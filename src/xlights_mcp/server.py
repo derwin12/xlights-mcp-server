@@ -434,6 +434,49 @@ def delete_effect(sequence_name: str, model_name: str, layer: int, index: int) -
     return _delete_effect(xsq_path, model_name, layer, index)
 
 
+@mcp.tool()
+def embed_sequence_media(
+    sequence_name: str,
+    kinds: list[str] | None = None,
+    dry_run: bool = False,
+) -> dict:
+    """Embed the pictures (and SVGs, shaders, text files) a sequence uses into the .xsq.
+
+    Every media file referenced by an effect (Pictures, Sketch background, Shape/
+    Ripple SVGs, Shader, Text file...) or listed un-embedded in <SequenceMedia> is
+    read from disk and stored base64 in the sequence, so it no longer depends on
+    files in the show folder. Videos, audio and Glediator files can't be embedded
+    and are left alone. A timestamped .bak is kept next to the sequence.
+
+    Close the sequence in xLights first (or close without saving and reopen after),
+    otherwise saving the open copy overwrites the embedded media.
+
+    Args:
+        sequence_name: Sequence name in the active show (without .xsq), or a full
+            path to an .xsq file
+        kinds: Which media to embed - any of "image", "svg", "shader", "text"
+            (default: all)
+        dry_run: Only report what would be embedded / is missing; don't write
+    """
+    from xlights_mcp.xlights.media_embed import embed_sequence_media as _embed
+
+    config = get_config()
+    show_path = config.active_show_path
+
+    if sequence_name.lower().endswith(".xsq"):
+        xsq_path = Path(sequence_name)
+        if not xsq_path.is_absolute() and show_path:
+            xsq_path = show_path / xsq_path
+    else:
+        if not show_path:
+            return {"error": "No active show configured"}
+        xsq_path = show_path / f"{sequence_name}.xsq"
+    if not xsq_path.exists():
+        return {"error": f"Sequence not found: {xsq_path}"}
+
+    return _embed(xsq_path, show_path=show_path, kinds=kinds, dry_run=dry_run)
+
+
 # ---------------------------------------------------------------------------
 # Live xLights Automation Tools (require a running xLights with xFade on)
 # ---------------------------------------------------------------------------
