@@ -22,6 +22,17 @@ python matrix_scenes.py stories/scenes/NAME.py "SHOW/SONG.xsq" --model MODEL --s
 python matrix_scenes.py stories/scenes/NAME.py "SHOW/SONG.xsq" --model MODEL --size WxH --out "SHOW/SONG-MatrixScenes.xsq"
 ```
 
+## Lessons from Patient Zero (2026-11-30; stories/scenes/patient_zero_*.py, see the video-to-house-show skill)
+- **Drawn pixel art only** (user: no emoji faces). Sprites are ASCII maps (`ART` + `art()` in patient_zero_common.py);
+  preview new sprites enlarged before using them.
+- One story per prop, each different, timed to the song's hook words (`runs()` finds the chorus runs from them).
+- Same story on different sizes: compute positions from `s.W`/`s.H` (patient_zero_tree.py `Y()` scales rows from the
+  75-row layout and clamps vertical words to fit; the snow globe centres itself in a taller window).
+- Vertical words on narrow columns: stack letters into one picture; pop it when it fits, glide (scroll) it when not.
+- After writing, run `scripts/check_xsq_refs.py` - refs into EffectDB/ColorPalettes must use table positions (a file
+  with duplicate entries once got off-by-n refs: red washes and missing pictures). Fixed in write_xsq.
+- Don't `render_model_frame` odd-sized matrices (xLights crashes in its libx265 fallback); check them in render_clip.
+
 ## How it maps to xLights
 - **Pictures** are tight-cropped RGBA PNGs at LED size with hard alpha: emoji posterised by matrix_storybook's
   `icon_image` (FLAT), words in the 3x5 font (`s.word`, which has no Q, Z or digits; use `font=6` for those), and props drawn with PIL
@@ -83,7 +94,10 @@ a pair of eyes, and the two-car garage with a door in each.
 ## Workflow
 1. Get the matrix size from `xlights_rgbeffects.xml`: strands = NumStrings x StrandsPerString, nodes per strand =
    NodesPerString / StrandsPerString. With `Vertical="true"` the strands are columns.
-2. Check what's already on the matrix in the sequence. `--out` replaces every effect on `--model` in the output file.
+2. Check what's already on the matrix in the sequence. `--out` replaces every effect on `--model` in the output file;
+   add `--overlay` to keep the model's own effects (e.g. Mega Tree shaders + tint) and put the story on top: the old
+   effects are cut only inside the story's scene windows (`s.windows = [(t0, t1), ...]` in build(), else the story's
+   busy spans). Any model or group row works, not only matrices (trees, Group - Floods, Group - Pixie Spheres).
 3. Write the story, check the contact sheet, then send the user the preview MP4.
 4. Write a `-MatrixScenes.xsq` copy and check it in xLights. Opening it switches the open sequence, so ask first if
    the user has another sequence open. Only touch the original after approval, with xLights closed on it and a

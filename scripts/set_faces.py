@@ -1,0 +1,73 @@
+"""Singing faces on matrices and colours for node-range faces (ChromaBulbs).
+
+    python scripts/set_faces.py SEQ.xsq --face "Matrix - 1L=GhibliTaylor:Auto:Lyrics" \
+        --palette "Bulb Red=#FFFFFF,#FFFFFF,#FF0000,#FFC020" --palette "Bulb Green=#FFC020,#FFFFFF,#00FF20,#C0C0C0"
+
+--face MODEL=FACEDEF[:EYES[:TRACK]] puts one full-length Faces effect on MODEL (settings copied from an existing Faces
+effect in the file). EYES is Auto (blinks; needs eyes-closed images) or Open (photo faces without closed images flash red
+when they blink). TRACK defaults to "Lyrics".
+--palette MODEL=c1,c2,c3,c4 sets the palette of MODEL's Faces effects. For node-range faces xLights takes the checked
+slots in order: mouth, eyes, outline (FaceOutline), socket/outline 2 (FaceOutline2) - FacesEffect.cpp.
+Backs the file up as .prefaces.
+"""
+import argparse
+import re
+import shutil
+import xml.etree.ElementTree as ET
+
+
+def pal(cols):
+    b = ",".join(f"C_BUTTON_Palette{i + 1}={(list(cols) + ['#FFFFFF'] * 8)[i]}" for i in range(8))
+    c = ",".join(f"C_CHECKBOX_Palette{i + 1}={1 if i < len(cols) else 0}" for i in range(8))
+    return f"{b},{c},C_SLIDER_Brightness=100,C_SLIDER_Contrast=0,C_SLIDER_SparkleFrequency=0"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("xsq")
+    ap.add_argument("--face", action="append", default=[])
+    ap.add_argument("--palette", action="append", default=[])
+    a = ap.parse_args()
+    shutil.copyfile(a.xsq, a.xsq + ".prefaces")
+    tree = ET.parse(a.xsq)
+    r = tree.getroot()
+    db, pals, eff, disp = r.find("EffectDB"), r.find("ColorPalettes"), r.find("ElementEffects"), r.find("DisplayElements")
+    dur = int(round(float(r.findtext("head/sequenceDuration")) * 1000))
+    tmpl = next((db[int(f.get("ref"))].text for el in eff for f in el.iter("Effect") if f.get("name") == "Faces"), None)
+    if a.face and tmpl is None:
+        raise SystemExit("no Faces effect in the file to copy settings from")
+
+    def add(table, tag, text):
+        ET.SubElement(table, tag).text = text
+        return str(len(table) - 1)
+
+    for spec in a.face:
+        model, rest = spec.split("=", 1)
+        face, eyes, track = (rest.split(":") + ["Auto", "Lyrics"])[:3]
+        s = re.sub(r"E_CHOICE_Faces_FaceDefinition=[^,]*", f"E_CHOICE_Faces_FaceDefinition={face}", tmpl)
+        s = re.sub(r"E_CHOICE_Faces_TimingTrack=[^,]*", f"E_CHOICE_Faces_TimingTrack={track}", s)
+        s = re.sub(r"E_CHOICE_Faces_Eyes=[^,]*", f"E_CHOICE_Faces_Eyes={eyes}", s)
+        for old in [x for x in eff if x.get("name") == model]:
+            eff.remove(old)
+        el = ET.SubElement(eff, "Element", type="model", name=model)
+        ET.SubElement(ET.SubElement(el, "EffectLayer"), "Effect",
+                      {"ref": add(db, "Effect", s), "name": "Faces", "startTime": "0", "endTime": str(dur)})
+        if not any(d.get("name") == model for d in disp):
+            ET.SubElement(disp, "Element", collapsed="0", type="model", name=model, visible="1", active="1")
+        print(f"{model}: Faces {face} (eyes {eyes}, track {track})")
+    for spec in a.palette:
+        model, cols = spec.split("=", 1)
+        for el in eff:
+            if el.get("name") == model:
+                for f in el.iter("Effect"):
+                    if f.get("name") == "Faces":
+                        f.set("palette", add(pals, "ColorPalette", pal(cols.split(","))))
+                        print(f"{model}: palette {cols}")
+    ET.indent(tree, space="    ")
+    with open(a.xsq, "w", encoding="utf-8") as fh:
+        fh.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+        tree.write(fh, encoding="unicode", xml_declaration=False)
+
+
+if __name__ == "__main__":
+    main()
