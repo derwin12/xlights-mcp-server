@@ -320,14 +320,17 @@ def add_lyric_words(sq: Seq, tree_blocks, bars) -> None:
         return
     # The Text effect's "Lyrics - Words" choice = a timing track named "Lyrics" with phrase/word/phoneme layers, as in the
     # user's own sequences; the singing props' tracks have other names, so copy the fullest one under that name
-    # (upper case for readability on the matrix; the props' own tracks keep their case).
+    # (phrases and words upper case for readability on the matrix; phonemes keep xLights' exact names - a Faces effect
+    # on this track looks up Mouth-<phoneme>, and "ETC" matched no mouth: a missing image flashing red, user 2026-11-30).
     if not any(e.get("name") == "Lyrics" and e.get("type") == "timing" for e in sq.eff):
         ET.SubElement(sq.disp, "Element", {"collapsed": "0", "type": "timing", "name": "Lyrics", "visible": "1", "active": "0"})
         track = ET.SubElement(sq.eff, "Element", {"type": "timing", "name": "Lyrics"})
-        for layer in src:
+        for li, layer in enumerate(src):
             lay = ET.SubElement(track, "EffectLayer")
             for e in layer.findall("Effect"):
-                ET.SubElement(lay, "Effect", {"label": e.get("label", "").upper().translate(_NO_PUNCT).strip(), "startTime": e.get("startTime"), "endTime": e.get("endTime")})
+                label = e.get("label", "")
+                label = label.upper().translate(_NO_PUNCT).strip() if li < 2 else label
+                ET.SubElement(lay, "Effect", {"label": label, "startTime": e.get("startTime"), "endTime": e.get("endTime")})
     best = src[1]
     # colour per word = colour story of the Trees block it falls in; the background On layer runs per block
     for b0, b1, pk in tree_blocks:
