@@ -108,6 +108,8 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   L/R from the user's own moves in spinner_flake_moves.json).
 
 ## 5. Lyrics and audio fixes
+- Ornaments (Ornament Left/Right, spinner-like, 18 submodels): `python scripts/add_ornaments.py SEQ --chorus "a-b;..."`
+  (the user's own ornament moves, ornament_moves.json; same timing scheme as the SS Spinners, L/R mirrored).
 - Swear word: `python scripts/lyric_edit.py SEQ.xsq --scrub <word> --json F:/ShowFolderAI/SongWork/<name>/fixed.json --json .../words.json`
   and `python scripts/radio_edit.py <show>/Audio/<name>.mp3 --cut START-END` (demucs: drops only the vocal for the span,
   music continues; original kept as .explicit.mp3). Tighten START-END on the printed vocal levels. Do it for every
@@ -120,7 +122,8 @@ the user noticed. Make each window/matrix its own story - never copies of each o
 ## 5b. End fade (always, last step before rendering)
 `python scripts/add_end_fade.py SEQ.xsq` - the user's own fade-out: an On effect on "99 Whole House w Matrix (last
 group)" over the last 0.65 s, black, layer blend Min, On end 0, 0.2 s fade out; that group must be the LAST model row in
-the master view (the script moves it). Re-run it after any trim (it keys off sequenceDuration) and after map_sequence.
+the master view (the script moves it). Re-run it after any trim (it keys off sequenceDuration), after map_sequence and after any script that adds rows
+(add_ornaments / add_spinners_flakes append rows below it) - it must be the very last step.
 
 ## 6. Render and review (QA), then production
 - `switch_show`, close/open the sequence via automation, `render_clip(..., port=49913)` (no width/height: the user does not need HD review renders) to
