@@ -1,10 +1,13 @@
 """Hand-drawn Ghibli-style pixel singing face (blonde bangs, red lips) for a 48x32 matrix.
 
-    python scripts/ghibli_face.py OUT_DIR [--sheet SHEET.png] [--size 48x32]
+    python scripts/ghibli_face.py OUT_DIR [--sheet SHEET.png] [--size 48x32] [--look opalite --name OpaliteTaylor]
 
 Writes the xLights face images <Name>_<mouth>_EO.png / _EC.png (mouths AI E etc FV L MBP O rest U WQ, eyes open/closed)
 at LED size, so each pixel is one LED. Soft palette: peach skin with a darker jaw shade, big dark eyes with two catch
 lights, rosy cheeks, straight-cut blonde bangs and long wavy hair, red lips.
+
+--look opalite: her look in the 'Opalite' video - wavy chestnut-brown hair with bangs, curls at the ends, an opal
+(teal/pink) hair clip and the red dress's neckline.
 """
 import argparse
 from pathlib import Path
@@ -120,8 +123,34 @@ def mouth(im: Image.Image, shape: str):
         d.line([(cx - 1, y), (cx, y)], fill=TONGUE)
 
 
+LOOKS = {
+    "classic": {},
+    "opalite": {"HAIR": (150, 85, 45), "HAIR_D": (95, 50, 25), "HAIR_L": (205, 135, 80)},
+}
+LOOK = "classic"
+
+
+def opalite_extras(im: Image.Image):
+    """Curls at the hair's ends, an opal clip over her right temple, the red dress at the neckline."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    for x in (cx - 16, cx - 12, cx + 11, cx + 15):        # curls kicking out at the ends
+        d.point((x, 29), fill=HAIR_D)
+        d.point((x, 30), fill=HAIR)
+    for x, y in ((cx - 14, 22), (cx + 13, 22), (cx - 14, 26), (cx + 13, 26)):   # wave highlights
+        d.point((x, y), fill=HAIR_L)
+    clip = [(32, 224, 208), (255, 96, 176), (176, 128, 255), (255, 255, 255)]
+    for i, (x, y) in enumerate(((cx + 6, 3), (cx + 7, 3), (cx + 6, 4), (cx + 7, 4))):
+        d.point((x, y), fill=clip[i])
+    d.rectangle([cx - 8, 30, cx - 4, 31], fill=(200, 20, 40))     # red dress
+    d.rectangle([cx + 3, 30, cx + 7, 31], fill=(200, 20, 40))
+    d.line([(cx - 4, 31), (cx + 3, 31)], fill=(200, 20, 40))
+
+
 def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
     im = base(W, H)
+    if LOOK == "opalite":
+        opalite_extras(im)
     eyes(im, closed)
     mouth(im, shape)
     return im
@@ -133,7 +162,11 @@ def main():
     ap.add_argument("--name", default="GhibliTaylor")
     ap.add_argument("--size", default="48x32")
     ap.add_argument("--sheet", type=Path)
+    ap.add_argument("--look", choices=sorted(LOOKS), default="classic")
     a = ap.parse_args()
+    global LOOK
+    LOOK = a.look
+    globals().update(LOOKS[a.look])
     W, H = (int(v) for v in a.size.split("x"))
     a.out.mkdir(parents=True, exist_ok=True)
     tiles = []

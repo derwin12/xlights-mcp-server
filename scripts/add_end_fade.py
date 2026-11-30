@@ -1,0 +1,69 @@
+"""Fade the whole house out at the end of a sequence, the way the user does it by hand (Patient Zero COMPLETE, 2026-11-30).
+
+    python scripts/add_end_fade.py SEQ.xsq [--group "99 Whole House w Matrix (last group)"] [--secs 0.65]
+
+Puts one On effect on GROUP over the last SECS of the sequence: colour black (#000000), layer blend "Min", On end level 0
+and a 0.2 s fade out - so every prop dims to black over the last moments. GROUP becomes the LAST model row in the
+master view (DisplayElements and ElementEffects; only the timing tracks follow it), which the blend needs: it has to
+render after everything else. Backs the file up as .preendfade. Run check_xsq_refs.py afterwards.
+"""
+import argparse
+import shutil
+import xml.etree.ElementTree as ET
+
+SETTINGS = ("E_TEXTCTRL_Eff_On_End=0,T_CHECKBOX_Canvas=0,T_CHECKBOX_LayerMorph=0,T_CHOICE_LayerMethod=Min,"
+            "T_SLIDER_EffectLayerMix=0,T_TEXTCTRL_Fadeout=0.20")
+PALETTE = ("C_BUTTON_Palette1=#ff00ff,C_BUTTON_Palette2=#00ffff,C_BUTTON_Palette3=#000000,C_BUTTON_Palette4=#ffff00,"
+           "C_BUTTON_Palette5=#0000ff,C_BUTTON_Palette6=#00ff00,C_BUTTON_Palette7=#ff0000,C_BUTTON_Palette8=#ffffff,"
+           "C_CHECKBOXBRIGHTNESSLEVEL=0,C_CHECKBOX_Chroma=0,C_CHECKBOX_MusicSparkles=0,C_CHECKBOX_Palette1=0,"
+           "C_CHECKBOX_Palette2=0,C_CHECKBOX_Palette3=1,C_CHECKBOX_Palette4=0,C_CHECKBOX_Palette5=0,"
+           "C_CHECKBOX_Palette6=0,C_CHECKBOX_Palette7=0,C_CHECKBOX_Palette8=0,C_SLIDER_SparkleFrequency=0")
+
+
+def move_last_model(parent, el):
+    """Move `el` right after the last non-timing child of `parent`."""
+    parent.remove(el)
+    kids = list(parent)
+    idx = max((i for i, k in enumerate(kids) if k.get("type") != "timing"), default=-1) + 1
+    parent.insert(idx, el)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("xsq")
+    ap.add_argument("--group", default="99 Whole House w Matrix (last group)")
+    ap.add_argument("--secs", type=float, default=0.65)
+    a = ap.parse_args()
+    shutil.copyfile(a.xsq, a.xsq + ".preendfade")
+    tree = ET.parse(a.xsq)
+    r = tree.getroot()
+    db, pals, eff, disp = r.find("EffectDB"), r.find("ColorPalettes"), r.find("ElementEffects"), r.find("DisplayElements")
+    end = int(round(float(r.findtext("head/sequenceDuration")) * 1000))
+    start = end - int(round(a.secs * 1000))
+    start -= start % 25
+
+    def add(table, tag, text):
+        ET.SubElement(table, tag).text = text
+        return str(len(table) - 1)
+
+    for old in [x for x in eff if x.get("name") == a.group]:
+        eff.remove(old)
+    el = ET.SubElement(eff, "Element", type="model", name=a.group)
+    ET.SubElement(ET.SubElement(el, "EffectLayer"), "Effect", {
+        "ref": add(db, "Effect", SETTINGS), "name": "On", "startTime": str(start), "endTime": str(end),
+        "palette": add(pals, "ColorPalette", PALETTE)})
+    move_last_model(eff, el)
+    d = next((x for x in disp if x.get("name") == a.group), None)
+    if d is None:
+        d = ET.SubElement(disp, "Element", collapsed="false", type="model", name=a.group, visible="true")
+    d.set("visible", "true")
+    move_last_model(disp, d)
+    ET.indent(tree, space="    ")
+    with open(a.xsq, "w", encoding="utf-8") as fh:
+        fh.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+        tree.write(fh, encoding="unicode", xml_declaration=False)
+    print(f"{a.group}: black Min-blend On {start / 1000:.3f}-{end / 1000:.3f} s, last model row")
+
+
+if __name__ == "__main__":
+    main()

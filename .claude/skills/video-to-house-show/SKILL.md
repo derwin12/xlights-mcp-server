@@ -8,6 +8,8 @@ description: Turn a music video (YouTube link or a local mp4 in a show's Videos 
 Worked example: Taylor Swift "Patient Zero" (2026-11-30, local mp4, 312 s). Production result:
 `E:\2023\ShowFolder3D\Taylor Swift - Patient Zero.xsq`; its stories are `scripts/stories/scenes/patient_zero_*.py`.
 Use those files as the template for a new song: copy, rename, re-time to the new song's hook words.
+Second example: Taylor Swift "Opalite" (2026-11-30, video cut to start at 46.963 s, song trimmed to 3:59);
+stories `scripts/stories/scenes/opalite_*.py` (shared art + `choruses()` hook finder in opalite_common.py).
 
 ```
 song_to_package (AI build) -> map_sequence (-> QA) -> stories + faces + props (QA) -> lyric/audio fixes
@@ -16,6 +18,14 @@ song_to_package (AI build) -> map_sequence (-> QA) -> stories + faces + props (Q
 Run from the repo root with `PYTHONPATH=src`. xLights automation is on port **49913**. After EVERY edit of an .xsq run
 `python scripts/check_xsq_refs.py SEQ.xsq` (must say "mismatched: none").
 
+## 0. Cut the source video (when the song starts late)
+Music videos often open with a skit. Find the exact first frame the user wants (`ffmpeg -ss A -t 4 -i V -vf
+"select='gt(scene,0.2)',showinfo" -f null -` lists shot cuts; tile frames around it to check), then cut once and use
+that file everywhere: `ffmpeg -ss <t> -i V -vf crop=<pillarbox> -c:v libx264 -crf 16 -c:a aac -b:a 256k
+F:/ShowFolderAI/Videos/<Artist>-<Title>.mp4` (`cropdetect` finds black side bars; Opalite: 640x360 with 4:3 content ->
+`crop=480:360:80:0`), mp3 from that cut, open it for the user to check. Copy the cut mp4 into F:/ShowFolderQA/Videos and
+E:/2023/ShowFolder3D/Videos too. The original stays in Downloads (user: not needed going forward).
+
 ## 1. Base build in ShowFolderAI
 - Local video: `ffmpeg -i Videos/<file>.mp4 -vn -c:a libmp3lame -q:a 2 F:/ShowFolderAI/<Artist>-<Title>.mp3`, then
   `python scripts/song_to_package.py F:/ShowFolderAI/<Artist>-<Title>.mp3 --track "<Title>" --artist "<Artist>" --name <Artist>-<Title> --show F:/ShowFolderAI --look-video <mp4> --palettes <name>.story.json --video-model "Matrix 2" --video-crop-x 12 --no-images --no-preview --port 49913`
@@ -23,19 +33,29 @@ Run from the repo root with `PYTHONPATH=src`. xLights automation is on port **49
 - Colour story (`<name>.story.json`, roles per section, see eclipse-song-pipeline): look at a contact sheet of the video
   (`ffmpeg -vf "fps=1/26,scale=160:90,tile=4x3"`) and blend its look with Christmas colours. Patient Zero: icy blue/white
   verses (snow scenes), red/gold and red/green choruses (candlelit ballroom), white/gold peak, ice outro.
+- Matrix 2 is 40x30 (4:3): a 4:3 video needs no `--video-crop-x`; a 16:9 one takes `--video-crop-x 12`.
+- **Where does the song end?** The build's lyrics_align prints the lrclib length - compare it with the audio. After the
+  song a video may run into dialogue (Opalite: a talk show from 3:59), which Whisper transcribes as "lyrics" and the
+  section detector calls a chorus. Check the vocal level / the Whisper words after the lrclib length, show the user the
+  shot change, and `trim_sequence.py --end` at the time they hear the music end (step 5).
 - `--no-images`: the shared lyric_icons.json uses emoji faces; the user wants **drawn pixel art, never emoji faces**.
 - Check the shader rotation: a shader that draws one big object (Fire World's planet) looks bad on the tree; it was
   dropped from shader_pool.json. Swap such a shader on the tree by pointing its effects at another shader's ref.
 
 ## 2. Map onto ShowFolderQA
 `python scripts/map_sequence.py F:/ShowFolderAI/<name>.xsq F:/ShowFolderQA --name <name> --map scripts/maps_ai_to_qa.json --face-def "ChromaBulb Face" --video-nocrop --os-font-text "TV-Right=150"`
+(`--video-nocrop` only for a 16:9 video. A 4:3 video on the 16:9 garage matrix: leave it off and set the Video effect's
+`E_TEXTCTRL_Video_CropBottom=12` / `CropTop=88` - percents from the bottom - so it fills the matrix.) xLights' show
+name for F:/ShowFolderQA in the MCP is **"main"** (`switch_show("main")`).
 - maps_ai_to_qa.json: Matrix 2 (video) -> Matrix Garage Right (48x27, 16:9: no crop); Lyrics Matrix -> TV-Right (150x100,
   bold Arial sized per word); Matrix -> Matrix Garage Left; Mega Tree -> AAA Mega Super Tree; Mega Topper -> Mega Super
   Star; Trees/Trees Stars -> Flat Trees/Flat Tree Stars; Pixel Forest -> PixStakes; Arches -> Arches + Yard Boarders;
   House Outline -> House Outline + Spiral Trees; FloodLights -> Floods; SS Spinner -> Showstopper Spinner; the four
   singing props -> Bulb Red/Green/Blue (male)/Yellow (female). SS Snowflake has no QA match (dropped).
 - `copy_rows.py SEQ "AAA Mega Super Tree=>AA Mega Tree:20" "Mega Super Star=>Mega Star" "Group - Flat Trees=>Group - Column Matrices" "Group - Flat Trees=>Group - Pixel Tree" "Eaves - Icicles=>Group - Pixie Poles"`
-  (`:20` drops the tree's story layers; rebuild the tree story at the AA tree's size).
+  (`:20` drops the tree's story layers; rebuild the tree story at the AA tree's size). With no story layers on the AAA tree
+  yet (stories not built), `:20` copies nothing - leave it off and run the tree story `--overlay` on both trees.
+- Then the flakes/spinners and the faces (step 4) - they don't depend on the stories.
 
 ## 3. Storybook scenes (matrix-scenes skill; all drawn pixel art, one story per prop, each different)
 | Prop (QA / production size) | Patient Zero story file | idea |
@@ -49,6 +69,19 @@ Run from the repo root with `PYTHONPATH=src`. xLights automation is on port **49
 | Matrix - 2R 48x32 | patient_zero_ballroom.py | scene from the video (ballroom couple, masks, cards, snow, moon) |
 | Group - Pixie Spheres | patient_zero_spheres.py | twinkle in the colour story, flash on the title words |
 | Group - Floods | patient_zero_floods.py | breathe in verses, pulse on chorus beats (now built into enhance_layout) |
+Opalite versions (each echoing the music video): `opalite_tree.py` (lightning / onyx moon / OPALITE -> big opal / sun /
+opal shower / storm / lit Christmas tree), `opalite_window_tv.py` (the old TV: spray-bottle ad, static, hook pictures on
+the screen), `opalite_window_rock.py` (pet rock on a pedestal in the clouds, turns opal, Santa hat at the end),
+`opalite_seeds_room.py` (living room: window shows the song's sky, lamp, couch, Christmas tree lit more each chorus),
+`opalite_minis.py` (dance contest, tinsel curtain, swap windows each chorus, the lift, trophy), `opalite_2r.py` (a tour of
+the video's places: bar, pool table, party, infomercial, storm + speed bump car, talk show), `opalite_columns.py` (word
+pairs split across the columns), `opalite_spheres.py`, `opalite_star.py` (both Mega Stars, `--size 30x30`: breathing
+opal wash + twinkle in verses, beat rings / bar sweeps / hook bursts in choruses - user: stars were dark too often;
+enhance_layout's topper only fires on chorus downbeats), `opalite_poles.py` (Group - Pixie Poles: the user's own
+most-used pole moves - Spirals, Fill, SingleStrand chase up the pole, Morph, Shockwave, Garlands - as raw Fx in a story;
+**no VU Meter and no plain washes on the poles**, user 2026-11-30). Minis: change the scene per song part (user: the same
+jumping figure all song got old) - Opalite: sway / dance / karaoke / kicks / swing set / lift / mixed moves / trophy. Font-6 words wider than ~40 px clip on 48 wide (use the 3x5 font
+or `letters()`); the 3x5 font has no digits.
 Shared sprites/timing: patient_zero_common.py (`ART` ASCII maps, `art()`, `runs()` = the chorus runs from the hook words).
 Look at the music video for scenes worth echoing (Patient Zero: snow, ballroom, night drive at 3:07-4:09) and ask what
 the user noticed. Make each window/matrix its own story - never copies of each other (user preference).
@@ -58,6 +91,11 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   eyes open/closed); `add_face_def.py SHOW --images SHOW/Faces/<Name> --name <Name> --models "Matrix - 1L"` (xLights must
   not have that show open); `set_faces.py SEQ --face "Matrix - 1L=<Name>:Auto:Lyrics"`. The user preferred the drawn face
   over the photo "Taylor" face (photo faces have no eyes-closed images: use `:Open` for them or they flash red).
+  **Match the face to the video** (user, Opalite): `--look opalite --name OpaliteTaylor` draws her look in that video
+  (wavy chestnut hair, bangs, opal hair clip, red dress neckline); add another entry to `LOOKS` in ghibli_face.py for a
+  new video (hair colours + an extras function) and show the user a side-by-side before installing it.
+- **Nelly Gnome = the female singer** (user): `set_faces.py SEQ --face "Nelly Gnome=Nelly Gnome:Auto:Lyrics:Static" --palette "Nelly Gnome="`
+  (Faces effect with "Use State as outline" = Static, no palette colours checked - as in the user's Choosin Texas sequence).
 - Bulb colours: `set_faces.py SEQ --palette "Bulb Red=#FFFFFF,#FFFFFF,#FF0000,#FFC020"` (slots: mouth, eyes, outline,
   socket); vary them per bulb.
 - Flakes/spinners: `python scripts/add_spinners_flakes.py SEQ --chorus "a-b;c-d;..."` (ChromaFlakes, EFlake46, SS Spinner
@@ -73,8 +111,13 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   and re-run every matrix_scenes story - their endings (candle out, waltz out, globe star) count back from the end.
 - A sung-out last word: `lyric_edit.py ... --hold zero=2.7` (Patient Zero's final "zero" fades for 2.7 s, Whisper had 0.4 s).
 
+## 5b. End fade (always, last step before rendering)
+`python scripts/add_end_fade.py SEQ.xsq` - the user's own fade-out: an On effect on "99 Whole House w Matrix (last
+group)" over the last 0.65 s, black, layer blend Min, On end 0, 0.2 s fade out; that group must be the LAST model row in
+the master view (the script moves it). Re-run it after any trim (it keys off sequenceDuration) and after map_sequence.
+
 ## 6. Render and review (QA), then production
-- `switch_show`, close/open the sequence via automation, `render_clip(..., width=1920, height=1058, port=49913)` to
+- `switch_show`, close/open the sequence via automation, `render_clip(..., port=49913)` (no width/height: the user does not need HD review renders) to
   `<show>/HousePreviewVideos/<name> vN.mp4` - a NEW vN each time (the user may be watching the last one).
 - **Let a render finish.** Cancelling render_clip does not stop xLights' export; a new request then leaves xLights deaf
   (restart it). Several xLights copies may be open: use the one listening on 49913.
@@ -86,6 +129,11 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   After the copy the production file is the working copy (the user renames the QA one); later changes go there.
 
 ## Lessons (2026-11-30)
+- **Colour story: give each role a different hue within a section** (user on Opalite v1: "very monotonic, each section
+  pretty much one color" - every role had the same pair). Spread the palette across props (e.g. verse: teal outline, pink
+  trees, lavender arches, purple floods) and mix Christmas red/green with the video's colours in choruses.
+- Re-running song_to_package `--redo xsq` after a trim rebuilds at the untrimmed length: trim again, then redo the QA
+  chain (move the old QA .xsq aside - map_sequence never overwrites).
 - matrix_scenes refs: new EffectDB/palette entries must index by table position (files from map_sequence contain
   duplicate entries); a wrong ref showed solid red windows and missing pictures. Fixed - but always run check_xsq_refs.
 - The copied "Lyrics" track used to upper-case phonemes: "ETC" matches no mouth and flashes red. Fixed in enhance_layout;
