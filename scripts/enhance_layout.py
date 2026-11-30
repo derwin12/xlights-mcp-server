@@ -200,10 +200,12 @@ class Seq:
                 cols = (PALETTES[key]["trees"][0],)
             elif role.startswith("tint"):
                 cols = (PALETTES[key]["megatree"][int(role[4:])],)
+            elif role in ("flood0", "flood1"):   # one colour of the flood pair, for the breathe/pulse alternation
+                cols = (PALETTES[key]["flood"][int(role[5:]) % len(PALETTES[key]["flood"])],)
             else:
                 cols = PALETTES[key][role]
             # no sparkles on the floods; the tint layer is Average-blended over the shader, so they go on the shader layer
-            sparkle = role not in ("treetint", "flood", "text", "lyric", "lyricbg", "video", "dropwhite")
+            sparkle = role not in ("treetint", "flood", "flood0", "flood1", "text", "lyric", "lyricbg", "video", "dropwhite")
             ET.SubElement(self.pals, "ColorPalette").text = palette_text(*cols, sparkle=sparkle, sparkle_color=SPARKLE_COLOR[key],
                                                                          brightness=VIDEO_BRIGHTNESS if role == "video" else 100)
             self._pal[(key, role)] = len(self.pals) - 1
@@ -304,6 +306,28 @@ def lyric_drift(word: str) -> int:
     width = sum(LYRIC_NARROW_PX if ch in "I'-1 " else LYRIC_CHAR_PX for ch in word)
     over = width - (LYRIC_MATRIX_PX - 2 * LYRIC_MARGIN_PX)
     return 0 if over <= 0 else min(200, int(round((over / 2 + 2) / LYRIC_MATRIX_PX * 100)))
+
+
+def add_floods(sq: "Seq", bars, bar_kind, bar_pal) -> None:
+    """FloodLights follow the music (user 2026-11-30: "the floods are always static on"): outside choruses one swell per
+    2 bars (fade up, fade down), alternating the section's two flood colours; in choruses one pulse per beat (the bar
+    split in 4) that fades out before the next, alternating the two colours."""
+    n = len(bars) - 1
+    fade = lambda fi, fo: f"{ON},T_TEXTCTRL_Fadein={fi:.2f},T_TEXTCTRL_Fadeout={fo:.2f}"  # noqa: E731
+    i = k = 0
+    while i < n:
+        if bar_kind[i] == "chorus":
+            for b in range(4):
+                t0 = bars[i] + (bars[i + 1] - bars[i]) * b // 4
+                t1 = bars[i] + (bars[i + 1] - bars[i]) * (b + 1) // 4
+                sq.add("FloodLights", 0, "On", t0, t1, fade(0, (t1 - t0) / 1000 * 0.7), bar_pal[i], role=f"flood{b % 2}")
+            i += 1
+            continue
+        j = i + 2 if i + 1 < n and bar_kind[i + 1] != "chorus" else i + 1   # a swell spans 2 bars (1 before a chorus)
+        half = (bars[j] - bars[i]) / 1000 / 2
+        sq.add("FloodLights", 0, "On", bars[i], bars[j], fade(half * 0.9, half * 0.9), bar_pal[i], role=f"flood{k % 2}")
+        k += 1
+        i = j
 
 
 def add_lyric_words(sq: Seq, tree_blocks, bars) -> None:
@@ -1010,17 +1034,14 @@ def main() -> None:
                 continue  # that matrix plays the video instead
             sq.add(m, 1, "Shader", bars[b0], bars[b1 + 1], shader_settings(shader, shader_dir), pk, role=ROLE["Mega Tree"])
             sq.add(m, 0, "On", bars[b0], bars[b1 + 1], ON_TINT, pk, role="treetint")
-    # Icicles: wash per 2 bars, FloodLights: wash per section
+    # Icicles: wash per 2 bars; FloodLights breathe in verses and pulse on chorus beats (add_floods)
     for i in range(0, n, 2):
         if args.more_moves and bar_kind[i] == "chorus":  # choruses: Meteors raining down the icicles, one per bar
             for j in range(i, min(i + 2, n)):
                 sq.add("Icicles", 0, "Meteors", bars[j], bars[j + 1], METEORS_RAIN, bar_pal[j])
         else:
             sq.add("Icicles", 0, "On", bars[i], bars[min(i + 2, n)], ON, bar_pal[i])
-    for s0, s1, kind, _ in secs:
-        idx = [i for i in range(n) if s0 <= bars[i] < s1]
-        if idx:
-            sq.add("FloodLights", 0, "On", bars[idx[0]], bars[idx[-1] + 1], ON, bar_pal[idx[0]])
+    add_floods(sq, bars, bar_kind, bar_pal)
 
     if args.video:
         sq.add(args.video_model, 0, "Video", 0, dur, VIDEO.format(f=args.video, ct=100 - args.video_crop, cb=args.video_crop,

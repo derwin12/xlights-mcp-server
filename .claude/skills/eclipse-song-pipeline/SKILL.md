@@ -69,7 +69,9 @@ Result: 4 lyric tracks (Tree Male/Female, Red/Green bulb, voices split by pitch)
     submodels. Both props are drawn with pixel size 1, so they look faint in the house preview; `render_model_frame` on
     them is the check (pick a time inside a chase).
   - Video on a matrix: colour-panel brightness 150 (`--video-brightness`, user 2026-10-26; videos are filmed dark).
-  - Icicles: On wash per 2 bars. FloodLights: On wash per section.
+  - Icicles: On wash per 2 bars. FloodLights (`add_floods`, 2026-11-30; user: "the floods are always static on"):
+    one swell per 2 bars outside choruses (On with fade in/out, alternating the section's two flood colours, roles
+    flood0/flood1) and one pulse per beat in choruses (fade out 70%, alternating colours). No sparkles on them.
   - Music Sparkles ("Sparkles reflect music") on, frequency 0, in a contrasting colour per section, on everything except the
     FloodLights and the Mega Tree tint layer. Unused rows hidden. Length stretched to the audio.
   - Moving heads MH-1..MH-8, white only (user: "don't bother with any colour"), one layer, dark between effects, pan fixed
