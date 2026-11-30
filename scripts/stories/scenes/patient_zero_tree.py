@@ -21,6 +21,12 @@ ICE, SNOW = (64, 160, 255), (190, 230, 255)
 Z_BG, Z_SWEEP, Z_RING, Z_BACK, Z_PIC, Z_FRONT, Z_WORD = 0, 10, 12, 18, 20, 25, 30
 W, H, CX = 20, 75, 10
 L, R = 5, 15
+SH = 75
+
+
+def Y(v):
+    """A row laid out for the 75-row tree, scaled to this tree's height."""
+    return round(v * SH / 75)
 
 
 # ---------------------------------------------------------------- pixel art (user: no emoji faces, drawn pixel art)
@@ -177,8 +183,10 @@ def art(s, name, scale=1):
     return s.drawn(f"{name}{scale}", w * scale, h * scale, draw)
 
 
-def vword(s, text, t0, t1, x, ytop, color, shade=None, stagger=0.08, step=9, hits=(), z=Z_WORD):
+def vword(s, text, t0, t1, x, ytop, color, shade=None, stagger=0.08, step=None, hits=(), z=Z_WORD):
     """A word written down the tree, one letter per row; letters drop in one after another."""
+    step = step or max(7, round(9 * s.H / 75))
+    ytop = max(0, min(ytop, s.H - len(text) * step))   # the whole word stays on the tree
     for i, ch in enumerate(text):
         if ch == " ":
             continue
@@ -198,13 +206,13 @@ def devil_halo(s):
     party, devil = c.w("party", 10), c.w("devil", 12)
     halo = c.w("halo", devil)
     t1 = halo + 1.6
-    s.show(art(s, "bauble"), party - 0.3, devil, CX, 37, enter="pop", exit="shrink", exit_s=0.2,
+    s.show(art(s, "bauble"), party - 0.3, devil, CX, Y(37), enter="pop", exit="shrink", exit_s=0.2,
            hits=c.beats_in(party, devil), amp=2)
     s.twinkle(party - 0.3, devil, (GOLD, RED, GREEN, WHITE), count=18)
-    s.show(art(s, "trident"), devil, t1, CX, 14, enter="top", hits=c.beats_in(devil + 0.4, t1), amp=2)
-    s.ring(devil + 0.2, CX, 14, RED, r=16)
-    s.show(art(s, "halo"), halo, t1, CX, 58, enter="bottom", hits=c.beats_in(halo + 0.4, t1), amp=2)
-    s.ring(halo + 0.2, CX, 58, GOLD, r=16)
+    s.show(art(s, "trident"), devil, t1, CX, Y(14), enter="top", hits=c.beats_in(devil + 0.4, t1), amp=2)
+    s.ring(devil + 0.2, CX, Y(14), RED, r=16)
+    s.show(art(s, "halo"), halo, t1, CX, Y(58), enter="bottom", hits=c.beats_in(halo + 0.4, t1), amp=2)
+    s.ring(halo + 0.2, CX, Y(58), GOLD, r=16)
     return party - 0.3, t1
 
 
@@ -214,12 +222,12 @@ def first_zero(s):
     pat = c.w("patient", 75)
     zero = c.w("zero", pat)
     t1 = min(zero + 5.5, c.w("bet", zero) - 0.3)
-    vword(s, "PATIENT", pat, zero + 1.6, L, 4, WHITE, shade=RED)
-    vword(s, "ZERO", zero, zero + 1.6, R, 18, GOLD, shade=RED)
-    s.ring(zero, CX, 37, RED, r=22)
-    s.show(art(s, "germ"), zero + 1.6, t1, CX, 30, enter="pop", exit="shrink", exit_s=0.2,
+    vword(s, "PATIENT", pat, zero + 1.6, L, Y(4), WHITE, shade=RED)
+    vword(s, "ZERO", zero, zero + 1.6, R, Y(18), GOLD, shade=RED)
+    s.ring(zero, CX, Y(37), RED, r=22)
+    s.show(art(s, "germ"), zero + 1.6, t1, CX, Y(30), enter="pop", exit="shrink", exit_s=0.2,
            hits=c.beats_in(zero + 1.8, t1), amp=2)
-    s.show(art(s, "tree"), zero + 2.2, t1, CX, 60, enter="bottom", hits=c.beats_in(zero + 2.4, t1)[1::2], amp=2,
+    s.show(art(s, "tree"), zero + 2.2, t1, CX, Y(60), enter="bottom", hits=c.beats_in(zero + 2.4, t1)[1::2], amp=2,
            z=Z_BACK)
     s.snow(zero + 1.6, t1, count=6)
     sweeps(s, pat, t1, (ICE, WHITE))
@@ -232,10 +240,10 @@ def zero_swaps(s):
     p1 = c.w("patient", 134)
     hits = [t for w, t, _ in c.words if p1 <= t <= p1 + 5.5 and (w.startswith("patient") or w.startswith("zero"))]
     t1 = hits[-1] + 1.4
-    vword(s, "ZERO", p1, t1, CX, 4, WHITE, shade=GREEN, stagger=0.05)
-    s.flash([art(s, n) for n in ("germ", "tree", "gift", "germ", "star", "flake")][:len(hits)], hits, CX, 56, end=t1)
+    vword(s, "ZERO", p1, t1, CX, Y(4), WHITE, shade=GREEN, stagger=0.05)
+    s.flash([art(s, n) for n in ("germ", "tree", "gift", "germ", "star", "flake")][:len(hits)], hits, CX, Y(56), end=t1)
     for i, h in enumerate(hits):
-        s.ring(h, CX, 56, (RED, GREEN, GOLD)[i % 3], r=14, dur=0.5)
+        s.ring(h, CX, Y(56), (RED, GREEN, GOLD)[i % 3], r=14, dur=0.5)
     return p1 - 0.2, t1
 
 
@@ -246,7 +254,7 @@ def loves(s):
     t1 = c.w_end("loves", c.w("loves", c.w("loves", t0 + 0.5) + 0.2)) + 1.2
     for i, b in enumerate(c.beats_in(t0, t1 - 1.0)):
         x = (L, R, CX)[i % 3]
-        s.glide(art(s, "heart"), [(b, x, 72), (b + 1.6, x + (2 if i % 2 else -2), 4)], z=Z_FRONT)
+        s.glide(art(s, "heart"), [(b, x, Y(72)), (b + 1.6, x + (2 if i % 2 else -2), Y(4))], z=Z_FRONT)
     s.twinkle(t0, t1, (RED, WHITE), count=10)
     return t0, t1
 
@@ -257,18 +265,19 @@ def ending(s):
     pat = c.w("patient", 285)
     zero = c.w("zero", pat)
     t1 = min(c.duration - 0.1, zero + 6)
-    vword(s, "PATIENT", pat, t1, L, 10, SNOW, shade=ICE)
-    vword(s, "ZERO", zero, t1, R, 24, WHITE, shade=RED)
-    s.show(art(s, "star"), zero + 0.6, t1, CX, 4, enter="pop", z=Z_FRONT)
-    s.ring(zero, CX, 37, WHITE, r=24, dur=1.0)
+    vword(s, "PATIENT", pat, t1, L, Y(10), SNOW, shade=ICE)
+    vword(s, "ZERO", zero, t1, R, Y(24), WHITE, shade=RED)
+    s.show(art(s, "star"), zero + 0.6, t1, CX, Y(4), enter="pop", z=Z_FRONT)
+    s.ring(zero, CX, Y(37), WHITE, r=24, dur=1.0)
     s.snow(pat, t1, count=8)
     return pat - 0.2, t1
 
 
 def build(s):
     """Works on any tree width: centre and the two word columns follow s.W (20 on ShowFolderAI, 32 on ShowFolderQA)."""
-    global CX, L, R
+    global CX, L, R, SH
     CX, L, R = s.W // 2, s.W // 4, s.W - s.W // 4
+    SH = s.H
     s.windows = [sc(s) for sc in (devil_halo, first_zero, zero_swaps, loves, ending)]
     for a, b in s.windows:
         print(f"  scene {a:6.2f} - {b:6.2f}")
