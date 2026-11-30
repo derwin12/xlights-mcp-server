@@ -189,6 +189,7 @@ def main() -> None:
                                           "pictures; the video goes to <show>/Videos/<name>.mp4")
     ap.add_argument("--video-crop", type=int, default=0, help="percent cropped from the video's top and bottom (2:1 Matrix: 6)")
     ap.add_argument("--video-crop-x", type=int, default=0, help="percent cropped from the video's left and right (4:3 Matrix 2: 12)")
+    ap.add_argument("--look-video", help="the song's video on disk (when URL is an mp3): its hues set the colour story")
     ap.add_argument("--port", type=int, default=int(os.environ.get("XLIGHTS_AUTOMATION_PORT", 49914)),
                     help="xLights automation port (49914 on this machine)")
     a = ap.parse_args()
@@ -222,10 +223,10 @@ def main() -> None:
             shutil.copyfile(download.with_suffix(".mp3"), mp3)
     clip = show / "Videos" / f"{name}.mp4"
     if a.video_model and not clip.exists():
-        if local:
-            sys.exit("--video-model needs a YouTube link")
+        if local and not a.look_video:
+            sys.exit("--video-model needs a YouTube link or --look-video")
         clip.parent.mkdir(exist_ok=True)
-        shutil.copyfile(fetch_video.fetch(a.url, audio=True), clip)
+        shutil.copyfile(a.look_video or fetch_video.fetch(a.url, audio=True), clip)
     if todo("words", words):
         run(str(HERE / "transcribe_words.py"), str(mp3), str(words), "--wav16k", str(wav), "--separate")
     lyrics = Path(a.lyrics) if a.lyrics else work / "lyrics.txt"
@@ -260,8 +261,8 @@ def main() -> None:
             cmd = [str(HERE / "enhance_layout.py"), str(xsq), "--artist", a.radio_artist or artist or meta.get("channel") or ""]
             if a.classic_look:
                 cmd += ["--classic-look"]
-            elif not local:   # the song's own video sets the colour story
-                cmd += ["--look-video", str(fetch_video.fetch(a.url, audio=True))]
+            elif a.look_video or not local:   # the song's own video sets the colour story
+                cmd += ["--look-video", a.look_video or str(fetch_video.fetch(a.url, audio=True))]
             if a.palettes:   # hand-picked colour story; overrides the roles it names
                 cmd += ["--palettes", a.palettes]
             if a.video_model:

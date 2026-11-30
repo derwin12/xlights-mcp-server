@@ -1,5 +1,5 @@
 {
- "_about": "Mega Tree / Matrix shader pool for enhance_layout.py. Settings = the user's own most common Mega Tree settings (E:/2023/ShowFolder3D sequences, transitions/layer keys and timing-track curves removed). mood: calm = verses/outro, drive = choruses, peak = loudest choruses; grouped by measured motion on the 20x75 Mega Tree (2026-10-26).",
+ "_about": "Mega Tree / Matrix shader pool for enhance_layout.py. Settings = the user's own most common Mega Tree settings (E:/2023/ShowFolder3D sequences, transitions/layer keys and timing-track curves removed). mood: calm = verses/outro, drive = choruses, peak = loudest choruses; grouped by measured motion on the 20x75 Mega Tree (2026-10-26). Dropped 2026-11-30: Fire World (one big planet sphere, too large for the tree; user).",
  "shaders": {
   "Aurora": {
    "mood": "calm",
@@ -222,12 +222,6 @@
    "motion": 71.87,
    "settings": "E_CHECKBOX_SHADERXYZZY_fractnoise=0,E_SLIDER_SHADERXYZZY_centerX=0,E_SLIDER_SHADERXYZZY_centerY=-50,E_SLIDER_SHADERXYZZY_contour=1600,E_SLIDER_SHADERXYZZY_detail=5,E_SLIDER_SHADERXYZZY_edge=50,E_SLIDER_SHADERXYZZY_freq=800,E_SLIDER_SHADERXYZZY_grow=100,E_SLIDER_SHADERXYZZY_hue=100,E_SLIDER_SHADERXYZZY_nudge=0,E_SLIDER_SHADERXYZZY_radius1=10,E_SLIDER_SHADERXYZZY_radius2=50,E_SLIDER_SHADERXYZZY_rate=250,E_SLIDER_SHADERXYZZY_rays=10000,E_SLIDER_SHADERXYZZY_tint=100,E_SLIDER_Shader_Speed=200,E_TEXTCTRL_Shader_LeadIn=0,E_TEXTCTRL_Shader_Offset_X=0,E_TEXTCTRL_Shader_Offset_Y=0,E_TEXTCTRL_Shader_Zoom=0",
    "from": "9 songs in E:/2023/ShowFolder3D (Mega Tree)"
-  },
-  "Fire World": {
-   "mood": "calm",
-   "motion": 7.42,
-   "settings": "E_SLIDER_SHADERXYZZY_mouseX=0,E_SLIDER_SHADERXYZZY_mouseY=0,E_SLIDER_Shader_Speed=107,E_TEXTCTRL_Shader_LeadIn=0,E_TEXTCTRL_Shader_Offset_X=0,E_TEXTCTRL_Shader_Offset_Y=0,E_TEXTCTRL_Shader_Zoom=-84",
-   "from": "5 songs in E:/2023/ShowFolder3D (Mega Tree)"
   },
   "PPD Light Show": {
    "mood": "peak",

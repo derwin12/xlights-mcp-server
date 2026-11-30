@@ -631,8 +631,52 @@ class Stage(Story):
 
 # ---------------------------------------------------------------- write the sequence
 
-def write_xsq(stories: dict[str, Story], src: Path, out: Path) -> dict:
-    """Replace the effects on each model with its story's layers and embed the pictures they use."""
+def scene_windows(story: Story, gap: float = 1.0) -> list[tuple[int, int]]:
+    """The story's busy spans in ms (effects closer than `gap` s merged); a story may set `windows` itself (s)."""
+    if getattr(story, "windows", None):
+        return [(round(a * 1000), round(b * 1000)) for a, b in story.windows]
+    spans = sorted((f.t0, f.t1) for f in story.fx)
+    out: list[list[int]] = []
+    for a, b in spans:
+        if out and a - out[-1][1] <= gap * 1000:
+            out[-1][1] = max(out[-1][1], b)
+        else:
+            out.append([a, b])
+    return [(a, b) for a, b in out]
+
+
+def _cut_windows(elem, wins):
+    """Clear the windows on every existing layer of a model: drop effects inside, trim or split those across."""
+    for le in elem.findall("EffectLayer"):
+        for e in list(le):
+            t0, t1 = int(e.get("startTime")), int(e.get("endTime"))
+            pieces = [(t0, t1)]
+            for a, b in wins:
+                nxt = []
+                for p0, p1 in pieces:
+                    if p1 <= a or p0 >= b:
+                        nxt.append((p0, p1))
+                        continue
+                    if p0 < a:
+                        nxt.append((p0, a))
+                    if p1 > b:
+                        nxt.append((b, p1))
+                pieces = nxt
+            pieces = [(p0, p1) for p0, p1 in pieces if p1 - p0 >= 50]
+            if pieces == [(t0, t1)]:
+                continue
+            idx = list(le).index(e)
+            le.remove(e)
+            for k, (p0, p1) in enumerate(pieces):
+                c = ET.Element(e.tag, dict(e.attrib))
+                c.set("startTime", str(p0))
+                c.set("endTime", str(p1))
+                le.insert(idx + k, c)
+
+
+def write_xsq(stories: dict[str, Story], src: Path, out: Path, overlay: bool = False) -> dict:
+    """Replace the effects on each model with its story's layers and embed the pictures they use.
+    overlay: keep the model's own effects, put the story on top and clear them only inside the story's windows."""
     tree = ET.parse(src)
     root = tree.getroot()
 
@@ -658,13 +702,16 @@ def write_xsq(stories: dict[str, Story], src: Path, out: Path) -> dict:
 
     db = root.find("EffectDB")
     pals = root.find("ColorPalettes")
-    db_idx = {(e.text or ""): i for i, e in enumerate(db)}
-    pal_idx = {(p.text or ""): i for i, p in enumerate(pals)}
+    db_idx, pal_idx = {}, {}
+    for i, e in enumerate(db):       # first occurrence wins, like xLights' own lookup
+        db_idx.setdefault(e.text or "", i)
+    for i, p in enumerate(pals):
+        pal_idx.setdefault(p.text or "", i)
 
     def ref(table, idx, tag, s):
-        if s not in idx:
+        if s not in idx:   # index = position in the table (it may already hold duplicate entries)
             ET.SubElement(table, tag).text = s
-            idx[s] = len(idx)
+            idx[s] = len(table) - 1
         return idx[s]
 
     effects = root.find("ElementEffects")
@@ -674,11 +721,15 @@ def write_xsq(stories: dict[str, Story], src: Path, out: Path) -> dict:
         elem = next((e for e in effects if e.get("type") == "model" and e.get("name") == model), None)
         if elem is None:
             elem = ET.SubElement(effects, "Element", type="model", name=model)
-        for c in list(elem):
-            elem.remove(c)
+        if overlay:   # the first EffectLayer is the top one: the story goes above the model's own layers
+            _cut_windows(elem, scene_windows(story))
+        else:
+            for c in list(elem):
+                elem.remove(c)
         lays = story.layers()
-        for lay in lays:
-            le = ET.SubElement(elem, "EffectLayer")
+        for i, lay in enumerate(lays):
+            le = ET.Element("EffectLayer")
+            elem.insert(i, le)
             for f in lay:
                 s = ",".join(f"{k}={v}" for k, v in sorted(f.settings.items()))
                 attrs = {"ref": str(ref(db, db_idx, "Effect", s)), "name": f.name,
@@ -832,6 +883,8 @@ def main():
     ap.add_argument("--at", default="")
     ap.add_argument("--preview", type=Path)
     ap.add_argument("--audio")
+    ap.add_argument("--overlay", action="store_true",
+                    help="keep the model's effects (e.g. Mega Tree shaders): story on top, the rest cut only in its windows")
     ap.add_argument("--from", dest="t_from", type=float, default=0.0)
     ap.add_argument("--to", dest="t_to", type=float, default=None)
     a = ap.parse_args()
@@ -865,7 +918,7 @@ def main():
         preview_video(story, a.preview, a.t_from, a.t_to or cues.duration, a.audio)
         print("preview:", a.preview)
     if a.out:
-        print(write_xsq(stories, a.xsq, a.out))
+        print(write_xsq(stories, a.xsq, a.out, a.overlay))
 
 
 if __name__ == "__main__":
