@@ -15,11 +15,56 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from patient_zero_common import GOLD, GREEN, ICE, NIGHT, RED, WHITE, art, runs  # noqa: E402
+from patient_zero_common import ART, GOLD, GREEN, ICE, NIGHT, RED, WHITE, art, runs  # noqa: E402
 
 PREFIX = "pz_minis"
 L, R = "Matrix-mini-left", "Matrix-mini-right"
 FEET_Y = 14          # character centre row (24 tall windows, characters 18 tall)
+DRIVE_FROM = 186.8   # the video's car scene starts here
+
+ART.update({
+    "car": """
+......SSSSSSSSSS.......
+.....SuuHHuSbbuuS......
+....SNuuHHuSbbuuNS.....
+NNNNNNNNNNNNNNNNNNNNNNS
+RNNNNNNNNNNNNNNNNNNNNNY
+SSSSSSSSSSSSSSSSSSSSSSS
+NNNNNNNNNNNNNNNNNNNNNNN
+..NssN..........NssN...
+...ss............ss....""",
+    "skyline": """
+.........n...............
+...nn....n.....nnn.......
+...nYn..nnn....nYn...n...
+n..nnn..nYn..n.nnn..nYn..
+nn.nYn..nnn.nnnnYn..nnn.n
+nYnnnn.nnYn.nYnnnnn.nYnnn
+nnnnYnnnnnnnnnnnYnnnnnnYn
+nYnnnnnYnnnnYnnnnnnYnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnn""",
+    "streetlamp": """
+.YYY.
+YWWWY
+.YYY.
+..S..
+..S..
+..S..""",
+    "dash": """
+www""",
+    "dot_gold": """
+YY
+YY""",
+    "dot_white": """
+WW
+WW""",
+    "dot_blue": """
+uu
+uu""",
+    "dot_red": """
+RR
+RR""",
+})
 
 
 def build(s):
@@ -45,24 +90,44 @@ def build(s):
     beats = c.beats
     on_hits = lambda a, b, odd: [t for t in c.beats_in(a, b)][odd::2]  # noqa: E731
 
+    drive0, drive1 = None, None
     if walk0:
+        # the music video's night drive (about 3:07-4:09): they get into a car in his window; her window becomes the
+        # city streaming past; streetlights sweep across both; the car pulls away before the last chorus
+        drive0 = max(walk0 + 8.0, DRIVE_FROM)
+        drive1 = ch[3][0] - 3.0
+        back = ch[3][0] - 0.3
         s.show(girl, 0.8, walk0, gx_home, y, enter="left", enter_s=1.2, hits=on_hits(ch[0][0], ch[0][1], 0)
                + on_hits(ch[1][0], ch[1][1], 0) + on_hits(ch[2][0], ch[2][1], 0), amp=2, z=20)
         s.glide(girl, [(walk0, gx_home, y), (walk0 + 5.0, gx_visit, y)], z=20)
-        s.show(girl, walk0 + 5.0, home, gx_visit, y, enter=None, hits=on_hits(walk0 + 5, home, 0), amp=1, z=20)
-        s.glide(girl, [(home, gx_visit, y), (home + 5.0, gx_home, y)], z=20)
-        s.show(girl, home + 5.0, end, gx_home, y, enter=None, hits=on_hits(ch[3][0], ch[3][1], 0), amp=2,
+        s.show(girl, walk0 + 5.0, drive0, gx_visit, y, enter=None, hits=on_hits(walk0 + 5, drive0, 0), amp=1, z=20)
+        s.glide(girl, [(drive1 + 1.0, gx_visit, y), (back, gx_home, y)], z=20)          # walks home after the ride
+        s.show(girl, back, end, gx_home, y, enter=None, hits=on_hits(ch[3][0], ch[3][1], 0), amp=2,
                exit="left", exit_s=1.2, z=20)
         s.show(boy, 0.8, walk0 + 4.0, bx_home, y, enter="right", enter_s=1.2,
                hits=sum((on_hits(a, b, 1) for a, b in ch[:3]), []), amp=2, z=20)
         s.glide(boy, [(walk0 + 4.0, bx_home, y), (walk0 + 5.0, bx_visit, y)], z=20)
-        s.show(boy, walk0 + 5.0, home + 1.0, bx_visit, y, enter=None, hits=on_hits(walk0 + 5, home, 1), amp=1, z=20)
-        s.glide(boy, [(home + 1.0, bx_visit, y), (home + 2.0, bx_home, y)], z=20)
-        s.show(boy, home + 2.0, end, bx_home, y, enter=None, hits=on_hits(ch[3][0], ch[3][1], 1), amp=2,
+        s.show(boy, walk0 + 5.0, drive0, bx_visit, y, enter=None, hits=on_hits(walk0 + 5, drive0, 1), amp=1, z=20)
+        s.show(boy, drive1 + 1.0, end, bx_home, y, enter="fade", hits=on_hits(ch[3][0], ch[3][1], 1), amp=2,
                exit="right", exit_s=1.2, z=20)
-        # together: a star rises between them, gold sparkle in his window
-        s.on(R).twinkle(walk0 + 5, home, (GOLD, WHITE), count=6, z=3)
-        s.glide(art(s, "star_s"), [(walk0 + 8, rx, ry + 12), (walk0 + 12, rx, ry - 9), (home, rx, ry - 9)], z=22)
+        s.on(R).twinkle(walk0 + 5, drive0, (GOLD, WHITE), count=6, z=3)
+
+        car, cy = art(s, "car"), ry + 6
+        s.glide(car, [(drive0 - 1.5, rx + 20, cy), (drive0, rx, cy)], z=24)               # pulls up, they get in
+        s.show(car, drive0, drive1, rx, cy, enter=None, hits=c.beats_in(drive0, drive1)[::2], amp=1, z=24)
+        s.glide(car, [(drive1, rx, cy), (drive1 + 1.0, rx + 22, cy)], z=24)               # and drives off
+        dash = art(s, "dash")
+        for t in c.beats_in(drive0, drive1 - 0.6):                                        # road markings rush by
+            s.glide(dash, [(t, rx + 13, ry + 11), (t + 0.6, rx - 14, ry + 11)], z=22)
+        s.show(art(s, "skyline"), drive0, drive1 + 1.0, lx, ly + 7, enter="fade", exit="fade", z=10)
+        dot_cols = ("dot_gold", "dot_white", "dot_blue", "dot_gold", "dot_red")
+        for k, t in enumerate(c.beats_in(drive0, drive1 - 1.4)):                          # city bokeh streams past
+            for j in range(2):
+                yy = ly - 9 + ((k * 7 + j * 11) % 12)
+                s.on(L).glide(art(s, dot_cols[(k + j) % 5]), [(t + j * 0.3, 27, yy + 12), (t + j * 0.3 + 1.4, -2, yy + 12)], z=12)
+        for t in c.bars_in(drive0, drive1 - 1.2)[::2]:                                    # streetlights sweep past
+            s.glide(art(s, "streetlamp"), [(t, rx + 14, ly - 4), (t + 1.2, lx - 14, ly - 4)], z=26)
+        s.on(R).twinkle(drive0, drive1, (GOLD, WHITE, ICE), count=4, z=3)
 
     # choruses: devil/halo swap owners each chorus; germ passed through the wall on patient zero
     for k, (a, z) in enumerate(ch):
@@ -105,6 +170,9 @@ def build(s):
         for x in (lx + 7, rx - 7):
             s.flash([art(s, "card_back"), art(s, "card")], [t, t + 0.35], x, ly - 6, z=24, end=t + 2.0)
     for i, t in enumerate([t for w, t, _ in c.words if w.startswith("love")]):   # hearts from her to him
+        if drive0 and drive0 <= t < drive1:      # in the car: a heart rises out of it
+            s.glide(art(s, "heart"), [(t, rx - 2, ry + 2), (t + 2.4, rx + 1, ry - 16)], z=25)
+            continue
         s.glide(art(s, "heart"), [(t, gx_home + 4, y - 6), (t + 1.2, (lx + rx) / 2, y - 12),
                                   (t + 2.4, bx_home - 4, y - 6)], z=25)
     fever = [t for w, t, _ in c.words if w.startswith("fever")]
