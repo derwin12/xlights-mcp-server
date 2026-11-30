@@ -81,7 +81,12 @@ opal wash + twinkle in verses, beat rings / bar sweeps / hook bursts in choruses
 enhance_layout's topper only fires on chorus downbeats), `opalite_poles.py` (Group - Pixie Poles: the user's own
 most-used pole moves - Spirals, Fill, SingleStrand chase up the pole, Morph, Shockwave, Garlands - as raw Fx in a story;
 **no VU Meter and no plain washes on the poles**, user 2026-11-30). Minis: change the scene per song part (user: the same
-jumping figure all song got old) - Opalite: sway / dance / karaoke / kicks / swing set / lift / mixed moves / trophy. Font-6 words wider than ~40 px clip on 48 wide (use the 3x5 font
+jumping figure all song got old) - Opalite: sway / dance / karaoke / kicks / swing set / lift / mixed moves / trophy. **Variety** (user): windows and Seeds switch scene in verse 2 and the bridge - `opalite_alt.py` (`carve(s, windows)`
+cuts the main scene out of a span; phone / disco ball, pet-rock wedding / umbrella, dinner / fireplace).
+**Effects over the tree shaders**: `opalite_tree_layers.py --overlay` after the tree story (sets `s.windows=[(0,0)]` so
+nothing is cut, stays out of the scene windows): the user's own over-shader moves - Morph sweeps, Shockwaves, Warp
+mirror/wavy (Canvas on), a twisted 1-arm Pinwheel, blurred spiral pairs.
+Font-6 words wider than ~40 px clip on 48 wide (use the 3x5 font
 or `letters()`); the 3x5 font has no digits.
 Shared sprites/timing: patient_zero_common.py (`ART` ASCII maps, `art()`, `runs()` = the chorus runs from the hook words).
 Look at the music video for scenes worth echoing (Patient Zero: snow, ballroom, night drive at 3:07-4:09) and ask what

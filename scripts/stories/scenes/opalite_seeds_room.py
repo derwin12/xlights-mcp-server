@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from opalite_alt import alt_windows, carve, seeds_dinner, seeds_fireplace  # noqa: E402
 from opalite_common import AQUA, GOLD, OPAL, PINK, TEAL, WHITE, art, choruses, times  # noqa: E402
 
 PREFIX = "op_seeds_room"
@@ -97,3 +98,9 @@ def build(s):
     s.show(lit, ch[-1]["a"], end, tx, ty, enter=None, hits=c.beats_in(ch[-1]["a"], end)[::2], amp=1, z=17)
     s.show(art(s, "star_s"), ch[-1]["a"], end, tx, ty - 8, enter="top", z=20)
     s.twinkle(ch[-1]["z"], end, (GOLD, WHITE), count=8, z=4)
+
+    # variety (user 2026-11-30): verse 2 and the bridge get their own scenes
+    wins = alt_windows(s)
+    carve(s, wins)
+    for (a, b), scene in zip(wins, (seeds_dinner, seeds_fireplace)):
+        scene(s, a, b)

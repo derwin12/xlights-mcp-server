@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from opalite_alt import alt_windows, carve, tv_phone, tv_disco  # noqa: E402
 from opalite_common import AQUA, GOLD, NIGHT, OPAL, PINK, TEAL, WHITE, art, choruses, times  # noqa: E402
 
 PREFIX = "op_window_tv"
@@ -84,6 +85,12 @@ def build(s):
     s.pic(s.drawn("dot", 2, 2, lambda d, im: d.rectangle([0, 0, 1, 1], fill=(255, 255, 255, 255))), end - 4, end - 3.4, SX + 0.5, SY, scale=(300, 100), z=20)
     s.show(art(s, "star_s"), end - 3.5, end, CX, 2, enter="top", z=22)
     s.twinkle(end - 3.5, end, (GOLD, WHITE), count=4, z=2)
+
+    # variety (user 2026-11-30): verse 2 and the bridge get their own scenes
+    wins = alt_windows(s)
+    carve(s, wins)
+    for (a, b), scene in zip(wins, (tv_phone, tv_disco)):
+        scene(s, a, b)
 
 
 def snow(s, a, b):

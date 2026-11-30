@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from opalite_alt import alt_windows, carve, rock_wedding, rock_umbrella  # noqa: E402
 from opalite_common import AQUA, GOLD, LAV, OPAL, PINK, TEAL, WHITE, art, choruses, times  # noqa: E402
 
 PREFIX = "op_window_rock"
@@ -91,3 +92,9 @@ def build(s):
     s.show(art(s, "santa_hat"), hat_t, end, CX, ROCK_Y - 5, enter="top", z=22)
     s.snow(hat_t, end, count=4, speed=6, z=4)
     s.twinkle(hat_t, end, (PINK, LAV, WHITE), count=4, z=2)
+
+    # variety (user 2026-11-30): verse 2 and the bridge get their own scenes
+    wins = alt_windows(s)
+    carve(s, wins)
+    for (a, b), scene in zip(wins, (rock_wedding, rock_umbrella)):
+        scene(s, a, b)
