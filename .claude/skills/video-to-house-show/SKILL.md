@@ -68,6 +68,9 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   and `python scripts/radio_edit.py <show>/Audio/<name>.mp3 --cut START-END` (demucs: drops only the vocal for the span,
   music continues; original kept as .explicit.mp3). Tighten START-END on the printed vocal levels. Do it for every
   copy of the audio/sequence (AI, QA, production).
+- Where does the song end? Music videos run on (Patient Zero: music ends 4:52, file 5:12 of room tone). Check the
+  level, then `python scripts/trim_sequence.py SEQ.xsq --end 295` (audio cut + 1.5 s fade, duration, effects trimmed)
+  and re-run every matrix_scenes story - their endings (candle out, waltz out, globe star) count back from the end.
 - A sung-out last word: `lyric_edit.py ... --hold zero=2.7` (Patient Zero's final "zero" fades for 2.7 s, Whisper had 0.4 s).
 
 ## 6. Render and review (QA), then production
