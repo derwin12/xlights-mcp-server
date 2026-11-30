@@ -53,14 +53,15 @@ name for F:/ShowFolderQA in the MCP is **"main"** (`switch_show("main")`).
   House Outline -> House Outline + Spiral Trees; FloodLights -> Floods; SS Spinner -> Showstopper Spinner; the four
   singing props -> Bulb Red/Green/Blue (male)/Yellow (female). SS Snowflake has no QA match (dropped).
 - `copy_rows.py SEQ "AAA Mega Super Tree=>AA Mega Tree:20" "Mega Super Star=>Mega Star" "Group - Flat Trees=>Group - Column Matrices" "Group - Flat Trees=>Group - Pixel Tree" "Eaves - Icicles=>Group - Pixie Poles"`
-  (`:20` drops the tree's story layers; rebuild the tree story at the AA tree's size). With no story layers on the AAA tree
+  (`:20` drops the tree's story layers; rebuild the tree story at the AA tree's size - **AA Mega Tree is 28x50**, not
+  32x75: run the tree story on it with `--size 28x50`; with the story already on AAA use `:27` (its 27 story layers)). With no story layers on the AAA tree
   yet (stories not built), `:20` copies nothing - leave it off and run the tree story `--overlay` on both trees.
 - Then the flakes/spinners and the faces (step 4) - they don't depend on the stories.
 
 ## 3. Storybook scenes (matrix-scenes skill; all drawn pixel art, one story per prop, each different)
 | Prop (QA / production size) | Patient Zero story file | idea |
 |---|---|---|
-| Mega trees 32x75 / 28x50 | patient_zero_tree.py (`--overlay`) | 5 short hook scenes over the shaders; rows scale with tree height |
+| AAA/AA Mega Super Tree 32x75, AA Mega Tree 28x50 (both layouts) | patient_zero_tree.py (`--overlay`) | 5 short hook scenes over the shaders; rows scale with tree height |
 | Window Frame-Upper-1 Matrix 13x27 | patient_zero_window_candle.py | candle; flame colour per hook word, smoke at the end |
 | Matrix Seeds 28x27 (prod 28x41) | patient_zero_seeds_globe.py | snow globe, house, shakes in choruses (centres itself in taller windows) |
 | Window Frame-Upper-3 Matrix 17x27 | patient_zero_window_fever.py | thermometer + potion, mercury climbs per chorus |
@@ -126,6 +127,9 @@ the master view (the script moves it). Re-run it after any trim (it keys off seq
 - Production: `python scripts/map_sequence.py "<QA file>" E:/2023/ShowFolder3D --name "<Artist> - <Title>" --map scripts/maps_qa_to_production.json`,
   then re-stage what differs: Matrix Seeds is 28x41 there (`--size 28x41`), Matrix - ColL is 16x20 (re-run the columns
   story with `--layout E:/2023/ShowFolder3D/xlights_rgbeffects.xml`), add the drawn face def to production Matrix - 1L.
+  **Check the production name first**: the user may already own a sequence of that song (Opalite: a 2025 album
+  version `Taylor Swift - Opalite.xsq` with .m4a) - never overwrite it; name ours `<Artist> - <Title> (Video)`.
+  Re-run add_end_fade.py on the production copy.
   After the copy the production file is the working copy (the user renames the QA one); later changes go there.
 
 ## Lessons (2026-11-30)
