@@ -31,6 +31,13 @@ def globe_img(s):
 
 
 def build(s):
+    """Laid out for 28x27; a taller window (production Matrix Seeds is 28x41) centres the globe vertically."""
+    shift = (s.H - 27) // 2
+    if shift:
+        pic, ring = s.pic, s.ring
+        s.pic = lambda key, t0, t1, x, y, *, to=None, **kw: pic(key, t0, t1, x, y + shift,
+                                                                 to=(to[0], to[1] + shift) if to else None, **kw)
+        s.ring = lambda t, x, y, color, **kw: ring(t, x, y + shift, color, **kw)
     c = s.cues
     end = c.duration - 0.2
     s.wash(0, end, NIGHT, z=0, fade_in=2, fade_out=2)
