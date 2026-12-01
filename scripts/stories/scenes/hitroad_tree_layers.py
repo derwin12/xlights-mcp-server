@@ -30,7 +30,7 @@ from hitroad_common import AQUA, GOLD, GREEN, LAV, PINK, RED, TEAL, WHITE, choru
 PREFIX = "hr_tree_layers"
 SPIRAL = ("B_SLIDER_Blur=5,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,"
           "E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=1,E_SLIDER_Spirals_Rotation=20,"
-          "E_SLIDER_Spirals_Thickness=10,E_TEXTCTRL_Spirals_Movement=1.0,T_TEXTCTRL_Fadein=0.15,T_TEXTCTRL_Fadeout=0.15")
+          "E_SLIDER_Spirals_Thickness=10,E_TEXTCTRL_Spirals_Movement=1.0,T_TEXTCTRL_Fadein=0.30,T_TEXTCTRL_Fadeout=0.30")
 WARP_MIRROR = ("E_CHOICE_Warp_Treatment_APPLYLAST=constant,E_CHOICE_Warp_Type=mirror,E_SLIDER_Warp_X=50,"
                "E_SLIDER_Warp_Y=50,E_TEXTCTRL_Warp_X=50,E_TEXTCTRL_Warp_Y=50,T_CHECKBOX_Canvas=1")
 WARP_WAVY = ("E_CHOICE_Warp_Treatment_APPLYLAST=constant,E_CHOICE_Warp_Type=wavy,E_SLIDER_Warp_Speed=20,"
@@ -62,7 +62,7 @@ def spiral(v):
             f"E_CHECKBOX_Spirals_Grow={v['Grow']},E_CHECKBOX_Spirals_Shrink={v['Shrink']},"
             f"E_SLIDER_Spirals_Count={v['Count']},E_SLIDER_Spirals_Rotation={v['Rotation']},"
             f"E_SLIDER_Spirals_Thickness={v['Thickness']},E_TEXTCTRL_Spirals_Movement={v['Movement']},"
-            "T_TEXTCTRL_Fadein=0.15,T_TEXTCTRL_Fadeout=0.15")
+            "T_TEXTCTRL_Fadein=0.30,T_TEXTCTRL_Fadeout=0.30")   # user: spirals fade in / out over 0.3 s
 
 
 def pinwheel(v):

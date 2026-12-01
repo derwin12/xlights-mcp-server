@@ -93,7 +93,7 @@ jumping figure all song got old) - Opalite: sway / dance / karaoke / kicks / swi
 cuts the main scene out of a span; phone / disco ball, pet-rock wedding / umbrella, dinner / fireplace).
 **Effects over the tree shaders**: `opalite_tree_layers.py --overlay` after the tree story (sets `s.windows=[(0,0)]` so
 nothing is cut, stays out of the scene windows): the user's own over-shader moves - Morph sweeps, Shockwaves, Warp
-mirror/wavy (Canvas on), a twisted 1-arm Pinwheel, blurred spiral pairs.
+mirror/wavy (Canvas on), a twisted 1-arm Pinwheel, blurred spiral pairs. **Spirals on the mega tree fade in and out over 0.3 s** (user, Hit The Road Jack); vary each spiral pair (arms, twist, thickness, speed, blur, 3D, grow/shrink) rather than repeating one.
 **No video = the garage matrices need a story too** (user, Hit The Road Jack): Matrix Garage Left/Right (48x27, Custom
 models - matrix_scenes' stage mode refuses them) get one story drawn on a virtual 96-wide stage, run once per door:
 `hitroad_garage.py` + `hitroad_garage_left.py` / `_right.py` (`--size 48x27`); things cross the gap on a shared path.
