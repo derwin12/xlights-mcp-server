@@ -126,6 +126,8 @@ def mouth(im: Image.Image, shape: str):
 LOOKS = {
     "classic": {},
     "opalite": {"HAIR": (150, 85, 45), "HAIR_D": (95, 50, 25), "HAIR_L": (205, 135, 80)},
+    "luke": {"HAIR": (70, 45, 30), "HAIR_D": (50, 32, 22), "HAIR_L": (105, 70, 45), "BLUSH": (240, 150, 130),
+             "LIP": (200, 90, 90), "LIP_D": (150, 60, 60), "IRIS": (90, 120, 160)},
 }
 LOOK = "classic"
 
@@ -147,10 +149,41 @@ def opalite_extras(im: Image.Image):
     d.line([(cx - 4, 31), (cx + 3, 31)], fill=(200, 20, 40))
 
 
+def luke_extras(im: Image.Image):
+    """Luke Combs live: short dark hair under a purple cap, full dark beard, black shirt collar."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.rectangle([cx - 16, 12, cx - 11, 31], fill=(0, 0, 0))      # no long hair
+    d.rectangle([cx + 10, 12, cx + 15, 31], fill=(0, 0, 0))
+    d.rectangle([cx - 11, 10, cx + 10, 12], fill=SKIN)              # forehead under the cap (no bangs)
+    d.line([(cx - 10, 13), (cx + 9, 13)], fill=SKIN)
+    d.rectangle([cx - 11, 10, cx - 10, 16], fill=HAIR_D)            # short sideburns
+    d.rectangle([cx + 9, 10, cx + 10, 16], fill=HAIR_D)
+    d.line([(cx - 7, 12), (cx - 4, 12)], fill=HAIR_D)               # brows
+    d.line([(cx + 3, 12), (cx + 6, 12)], fill=HAIR_D)
+    cap, cap_d = (110, 50, 170), (70, 30, 120)
+    d.ellipse([cx - 12, 0, cx + 11, 14], fill=cap)                  # crown
+    d.rectangle([cx - 12, 6, cx + 11, 9], fill=cap)
+    d.rectangle([cx - 14, 8, cx + 13, 9], fill=cap_d)               # brim
+    d.line([(cx - 3, 1), (cx + 2, 1)], fill=(150, 90, 210))         # highlight
+    beard, beard_l = (70, 45, 30), (105, 70, 45)
+    d.ellipse([cx - 10, 17, cx + 9, 31], fill=beard)                # full beard over the jaw
+    d.rectangle([cx - 10, 17, cx + 9, 21], fill=beard)
+    d.rectangle([cx - 8, 17, cx + 7, 20], fill=SKIN)                # cheeks above the beard line
+    for x, y in ((cx - 7, 25), (cx + 6, 25), (cx - 4, 29), (cx + 3, 29)):
+        d.point((x, y), fill=beard_l)
+    d.rectangle([cx - 5, 22, cx + 4, 27], fill=beard)               # moustache / chin around the mouth
+    d.point((cx, 20), fill=SKIN_D)                                  # nose
+    d.point((cx - 1, 21), fill=SKIN_D)
+    d.rectangle([cx - 12, 31, cx + 11, 31], fill=(25, 25, 30))      # black shirt
+
+
 def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
     im = base(W, H)
     if LOOK == "opalite":
         opalite_extras(im)
+    elif LOOK == "luke":
+        luke_extras(im)
     eyes(im, closed)
     mouth(im, shape)
     return im

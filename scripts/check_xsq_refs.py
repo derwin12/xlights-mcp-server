@@ -1,4 +1,5 @@
-"""Every effect's EffectDB settings must belong to its own effect type (catches off-by-n refs)."""
+"""Every effect's EffectDB settings must belong to its own effect type (catches off-by-n refs), and every embedded
+picture a Pictures effect uses must be in <SequenceMedia> (a missing one renders solid red)."""
 import collections
 import sys
 import xml.etree.ElementTree as ET
@@ -27,4 +28,12 @@ for el in r.find("ElementEffects"):
         if f.get("name") == "Color Wash" and f.get("ref") is not None and any(
                 kk in db[int(f.get("ref"))] for kk in ("Text_", "Pictures_", "Shockwave_", "Shader")):
             bad[(el.get("name"), "Color Wash (foreign settings)")] += 1
+import re
+media = {c.get("path") for c in (r.find("SequenceMedia") if r.find("SequenceMedia") is not None else [])}
+for el in r.find("ElementEffects"):
+    for f in el.iter("Effect"):
+        if f.get("name") == "Pictures" and f.get("ref") is not None:
+            m = re.search(r"E_TEXTCTRL_Pictures_Filename=([^,]*)", db[int(f.get("ref"))])
+            if m and m.group(1).startswith("MatrixScenes/") and m.group(1) not in media:
+                bad[(el.get("name"), "missing picture " + m.group(1).rsplit("/", 1)[-1])] += 1
 print(f"checked {n} effects; mismatched: {dict(bad) or 'none'}")

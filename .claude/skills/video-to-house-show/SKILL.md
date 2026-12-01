@@ -8,6 +8,10 @@ description: Turn a music video (YouTube link or a local mp4 in a show's Videos 
 Worked example: Taylor Swift "Patient Zero" (2026-11-30, local mp4, 312 s). Production result:
 `E:\2023\ShowFolder3D\Taylor Swift - Patient Zero.xsq`; its stories are `scripts/stories/scenes/patient_zero_*.py`.
 Use those files as the template for a new song: copy, rename, re-time to the new song's hook words.
+Third example: Luke Combs "Fast Car" (live video, no story scenes in it): stories from the LYRICS
+(`fastcar_*.py`: drive up the tree, traffic light, city skyline, night drive, the couple, the highway road trip),
+the generic prop scripts (star, poles, spheres, tree layers) copied from Opalite with `fastcar_common.choruses()`
+returning Opalite's hook key names. Male singer: `ghibli_face.py --look luke` (cap, beard, no long hair), no gnome.
 Second example: Taylor Swift "Opalite" (2026-11-30, video cut to start at 46.963 s, song trimmed to 3:59);
 stories `scripts/stories/scenes/opalite_*.py` (shared art + `choruses()` hook finder in opalite_common.py).
 
@@ -102,12 +106,17 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   new video (hair colours + an extras function) and show the user a side-by-side before installing it.
 - **Nelly Gnome = the female singer** (user): `set_faces.py SEQ --face "Nelly Gnome=Nelly Gnome:Auto:Lyrics:Static" --palette "Nelly Gnome="`
   (Faces effect with "Use State as outline" = Static, no palette colours checked - as in the user's Choosin Texas sequence).
+- **Nellis Gnome = the male singer** (user): `--face "Nellis Gnome=Nellis Gnome w eyes:Auto:Lyrics:Static" --palette "Nellis Gnome="`.
+  Use the gnome that matches the singer; leave the other dark. Re-run add_end_fade.py after (set_faces appends a row).
 - Bulb colours: `set_faces.py SEQ --palette "Bulb Red=#FFFFFF,#FFFFFF,#FF0000,#FFC020"` (slots: mouth, eyes, outline,
   socket); vary them per bulb.
 - Flakes/spinners: `python scripts/add_spinners_flakes.py SEQ --chorus "a-b;c-d;..."` (ChromaFlakes, EFlake46, SS Spinner
   L/R from the user's own moves in spinner_flake_moves.json).
 
 ## 5. Lyrics and audio fixes
+- Triple arches (Group - Triple Arches): `python scripts/add_triple_arches.py SEQ --chorus "a-b;..."` - a variation on the
+  arches from the user's own triple-arch moves (half-bar ping-pong chases, chorus fill/chase per beat + Morph per bar,
+  Bars opening each chorus, a Shockwave after it), in the house outline's colours.
 - Ornaments (Ornament Left/Right, spinner-like, 18 submodels): `python scripts/add_ornaments.py SEQ --chorus "a-b;..."`
   (the user's own ornament moves, ornament_moves.json; same timing scheme as the SS Spinners, L/R mirrored).
 - Swear word: `python scripts/lyric_edit.py SEQ.xsq --scrub <word> --json F:/ShowFolderAI/SongWork/<name>/fixed.json --json .../words.json`
@@ -117,6 +126,9 @@ the user noticed. Make each window/matrix its own story - never copies of each o
 - Where does the song end? Music videos run on (Patient Zero: music ends 4:52, file 5:12 of room tone). Check the
   level, then `python scripts/trim_sequence.py SEQ.xsq --end 295` (audio cut + 1.5 s fade, duration, effects trimmed)
   and re-run every matrix_scenes story - their endings (candle out, waltz out, globe star) count back from the end.
+- A word Whisper split in two ("someone" heard as "some more"): `lyric_edit.py SEQ.xsq [AI.xsq] --merge "some more=someone"
+  --json .../fixed.json` (word layer, phrase labels and the Text effects on the lyric matrices/TV). Read the chorus words
+  back after the build - hook finders must tolerate a missed word (Fast Car chorus 2 had no 'city').
 - A sung-out last word: `lyric_edit.py ... --hold zero=2.7` (Patient Zero's final "zero" fades for 2.7 s, Whisper had 0.4 s).
 
 ## 5b. End fade (always, last step before rendering)
@@ -141,6 +153,9 @@ the master view (the script moves it). Re-run it after any trim (it keys off seq
   After the copy the production file is the working copy (the user renames the QA one); later changes go there.
 
 ## Lessons (2026-11-30)
+- **Solid red tree = a missing embedded picture.** matrix_scenes used to drop all of a prefix's pictures on every run,
+  so running a story on the second tree deleted the first tree's size-specific pictures (Fast Car's road32x75). Fixed
+  (only re-added pictures are replaced, unused ones pruned); check_xsq_refs.py now reports missing pictures too.
 - **Colour story: give each role a different hue within a section** (user on Opalite v1: "very monotonic, each section
   pretty much one color" - every role had the same pair). Spread the palette across props (e.g. verse: teal outline, pink
   trees, lavender arches, purple floods) and mix Christmas red/green with the video's colours in choruses.

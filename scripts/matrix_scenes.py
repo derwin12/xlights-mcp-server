@@ -680,17 +680,19 @@ def write_xsq(stories: dict[str, Story], src: Path, out: Path, overlay: bool = F
     tree = ET.parse(src)
     root = tree.getroot()
 
-    # embedded pictures: drop any earlier copies of this story's media, then add the current ones
+    # embedded pictures: replace the ones this run uses. Others under the same prefix stay - the same story run on
+    # a second model (two trees of different sizes) must not delete the first one's size-specific pictures (a missing
+    # picture renders solid red). Pictures of this prefix that nothing references any more are pruned at the end.
     media = root.find("SequenceMedia")
     if media is None:
         media = ET.SubElement(root, "SequenceMedia")
     first = next(iter(stories.values()))
     pre = f"MatrixScenes/{first.prefix}/"
-    for c in list(media):
-        if (c.get("path") or "").startswith(pre):
-            media.remove(c)
     used = {f.settings["E_TEXTCTRL_Pictures_Filename"] for st in stories.values() for f in st.fx
             if f.name == "Pictures"}
+    for c in list(media):
+        if (c.get("path") or "") in used:
+            media.remove(c)
     images = {k: v for st in stories.values() for k, v in st.images.items()}
     for key, im in sorted(images.items()):
         if key not in used:
@@ -740,6 +742,18 @@ def write_xsq(stories: dict[str, Story], src: Path, out: Path, overlay: bool = F
         if not any(e.get("name") == model for e in disp):
             ET.SubElement(disp, "Element", collapsed="false", type="model", name=model, visible="true")
         counts[model] = {"layers": len(lays), "effects": len(story.fx)}
+
+    # prune this prefix's pictures that no effect uses any more
+    live_refs = {int(e.get("ref")) for e in root.iter("Effect") if e.get("name") == "Pictures" and e.get("ref")}
+    referenced = set()
+    for i in live_refs:
+        m = re.search(r"E_TEXTCTRL_Pictures_Filename=([^,]*)", db[i].text or "")
+        if m:
+            referenced.add(m.group(1))
+    for c in list(media):
+        p = c.get("path") or ""
+        if p.startswith(pre) and p not in referenced:
+            media.remove(c)
 
     ET.indent(tree, space="    ")
     with open(out, "w", encoding="utf-8") as fh:
