@@ -141,6 +141,49 @@ wYYYYYYYYYDbw
 wYYYYYYYYYDbw
 wYYYYYYYYYDDw
 wwwwwwwwwwwww""",
+    # the slammed door, half as wide as door_closed (user: the door was too big for the mega tree)
+    "door_closed_n": """
+wwwwwww
+wDDDDDw
+wDbbbDw
+wDbYbDw
+wDbbbDw
+wDDDDDw
+wDbbbDw
+wDbDbDw
+wDbDbDw
+wDbDYDw
+wDbDbDw
+wDbbbDw
+wDDDDDw
+wDbbbDw
+wDbDbDw
+wDbDbDw
+wDbbbDw
+wDDDDDw
+wDDDDDw
+wwwwwww""",
+    "door_open_n": """
+wwwwwww
+wYYYYDw
+wYYYYDw
+wYYYYDw
+wYYYYDw
+wYYYYDw
+wYYYYDw
+wYYYYDw
+wYYYYDw
+wYYYYYw
+wYYYYDw
+wYYYYDw
+wYYYYDw
+wYYYYDw
+wYYYYDw
+wYYYYDw
+wYYYYDw
+wYYYYDw
+wYYYYDw
+wwwwwww""",
     "porch_light": """
 .S.
 SYS

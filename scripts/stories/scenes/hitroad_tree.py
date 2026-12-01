@@ -3,7 +3,7 @@
     python matrix_scenes.py stories/scenes/hitroad_tree.py F:/ShowFolderQA/2WEI-Hit-The-Road-Jack.xsq \
         --model "AAA Mega Super Tree" --size 32x75 --overlay --out ...
 
-1. intro 'don't you come back no more': a lit doorway; it SLAMS shut on 'back' (white flash, the door shakes),
+1. intro 'don't you come back no more': a lit doorway (narrow door, 14x40 / 7x20 - user: half as wide); it SLAMS shut on 'back' (white flash, the door shakes),
    NO above it, MORE below
 2. the first hook: the road up the tree - Jack walks up it with his suitcase, shrinking into the distance, HIT /
    ROAD / JACK pop at the top on the words, the suitcase bounces after him on each 'hit'
@@ -48,8 +48,8 @@ def door_slam(s):
     t = times(s, "back", 0, 25)[0]
     t0, t1 = t - 1.6, t + 4.0
     ds = 2 if s.H >= 70 else 1
-    s.show(art(s, "door_open", ds), t0, t, CX, Y(40), enter="fade", enter_s=0.5, z=22)
-    s.hold(art(s, "door_closed", ds), t, t1 - 0.5, CX, Y(40), hits=[t + 0.05, t + 0.35], amp=2, fade_out=0.5, z=22)
+    s.show(art(s, "door_open_n", ds), t0, t, CX, Y(40), enter="fade", enter_s=0.5, z=22)
+    s.hold(art(s, "door_closed_n", ds), t, t1 - 0.5, CX, Y(40), hits=[t + 0.05, t + 0.35], amp=2, fade_out=0.5, z=22)
     s.wash(t, t + 0.25, WHITE, z=40, fade_out=0.2)
     s.ring(t, CX, Y(40), EMBER, r=26, width=3, dur=0.6)
     more = times(s, "more", t, t + 4)
