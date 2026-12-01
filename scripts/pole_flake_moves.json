@@ -1,0 +1,485 @@
+{
+ "group Pole N|Off": [
+  "T_TEXTCTRL_Fadeout=.2",
+  "",
+  "T_TEXTCTRL_Fadeout=.5",
+  "T_TEXTCTRL_Fadein=2 "
+ ],
+ "group Pole N|On": [
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_TEXTCTRL_Eff_On_End=0",
+  "E_TEXTCTRL_On_Cycles=1.0",
+  "E_TEXTCTRL_Eff_On_End=0",
+  ""
+ ],
+ "group Pole N|VU Meter": [
+  "E_CHOICE_VUMeter_TimingTrack=Beats,E_CHOICE_VUMeter_Type=Timing Event Pulse,E_SLIDER_VUMeter_Bars=9",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,B_CHOICE_BufferTransform=Rotate CC 90,E_CHECKBOX_VUMeter_SlowDownFalls=1,E_CHOICE_VUMeter_Shape=Filled Diamond,E_CHOICE_VUMeter_Type=Level Shape,E_SLIDER_VUMeter_Gain=-62,E_SLIDER_VUMeter_Sensitivity=70,E_SLIDER_VUMeter_XOffset=0,E_SLIDER_VUMeter_YOffset=0,E_TEXTCTRL_VUMeter_Gain=-62",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHOICE_VUMeter_TimingTrack=Note Onsets,E_CHOICE_VUMeter_Type=Timing Event Pulse,E_SLIDER_VUMeter_Bars=6,E_SLIDER_VUMeter_YOffset=0",
+  "B_CHOICE_BufferStyle=Default Model As A Pixel,E_CHOICE_VUMeter_TimingTrack=Hits,E_CHOICE_VUMeter_Type=Timing Event Bar,E_SLIDER_VUMeter_Bars=4"
+ ],
+ "group Pole N|Marquee": [
+  "B_CHOICE_BufferStyle=Per Model Single Line,E_CHECKBOX_Marquee_PixelOffsets=0,E_CHECKBOX_Marquee_Reverse=0,E_CHECKBOX_Marquee_WrapX=0,E_CHECKBOX_Marquee_WrapY=0,E_NOTEBOOK_Marquee=Settings,E_SLIDER_MarqueeXC=0,E_SLIDER_MarqueeYC=0,E_SLIDER_Marquee_Band_Size=1,E_SLIDER_Marquee_ScaleX=100,E_SLIDER_Marquee_ScaleY=100,E_SLIDER_Marquee_Skip_Size=5,E_SLIDER_Marquee_Speed=10,E_SLIDER_Marquee_Stagger=0,E_SLIDER_Marquee_Start=0,E_SLIDER_Marquee_Thickness=1,T_TEXTCTRL_Fadeout=.5",
+  "E_CHECKBOX_Marquee_PixelOffsets=0,E_CHECKBOX_Marquee_Reverse=0,E_CHECKBOX_Marquee_WrapX=0,E_CHECKBOX_Marquee_WrapY=0,E_NOTEBOOK_Marquee=Settings,E_SLIDER_MarqueeXC=0,E_SLIDER_MarqueeYC=0,E_SLIDER_Marquee_Band_Size=8,E_SLIDER_Marquee_ScaleX=100,E_SLIDER_Marquee_ScaleY=100,E_SLIDER_Marquee_Skip_Size=0,E_SLIDER_Marquee_Speed=1,E_SLIDER_Marquee_Stagger=0,E_SLIDER_Marquee_Start=23,E_SLIDER_Marquee_Thickness=8",
+  "B_CHOICE_BufferStyle=Per Model Single Line,E_CHECKBOX_Marquee_PixelOffsets=0,E_CHECKBOX_Marquee_Reverse=1,E_CHECKBOX_Marquee_WrapX=0,E_CHECKBOX_Marquee_WrapY=0,E_NOTEBOOK_Marquee=Settings,E_SLIDER_MarqueeXC=0,E_SLIDER_MarqueeYC=0,E_SLIDER_Marquee_Band_Size=1,E_SLIDER_Marquee_ScaleX=100,E_SLIDER_Marquee_ScaleY=100,E_SLIDER_Marquee_Skip_Size=13,E_SLIDER_Marquee_Speed=3,E_SLIDER_Marquee_Stagger=0,E_SLIDER_Marquee_Start=0,E_SLIDER_Marquee_Thickness=6"
+ ],
+ "Sflake|Pinwheel": [
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=Old Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=8,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=100,E_SLIDER_Pinwheel_Twist=0",
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=Old Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=8,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=100,E_SLIDER_Pinwheel_Twist=0",
+  "B_CHOICE_BufferStyle=Default,B_SLIDER_Blur=5,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=1,E_SLIDER_Pinwheel_Speed=9,E_SLIDER_Pinwheel_Thickness=50,E_SLIDER_Pinwheel_Twist=360,T_TEXTCTRL_Fadeout=0.50",
+  "E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=65,E_SLIDER_Pinwheel_Twist=0"
+ ],
+ "Sflake|Fill": [
+  "E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=20,E_SLIDER_Fill_Skip_Size=0",
+  "E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=25,E_SLIDER_Fill_Skip_Size=0",
+  "E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=15,E_SLIDER_Fill_Skip_Size=0",
+  "E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=30,E_SLIDER_Fill_Skip_Size=0"
+ ],
+ "Sflake|On": [
+  "B_CUSTOM_SubBuffer=0.00x0.00x100.00x100.00x",
+  "E_TEXTCTRL_Eff_On_End=0",
+  "B_CHOICE_BufferStyle=Per Preview,B_CUSTOM_SubBuffer=0.00x0.00x100.74x100.00,B_SLIDER_ZoomQuality=2,T_CHOICE_In_Transition_Type=Circle Explode,T_CHOICE_Out_Transition_Type=Circle Explode,T_TEXTCTRL_Fadein=.3,T_TEXTCTRL_Fadeout=.3",
+  "T_CHOICE_LayerMethod=Subtractive,T_CHOICE_Out_Transition_Type=Circular Swirl,T_TEXTCTRL_Fadeout=.4"
+ ],
+ "Sflake|VU Meter": [
+  "E_CHOICE_VUMeter_Type=Volume Bars,E_SLIDER_VUMeter_Bars=100,E_SLIDER_VUMeter_Gain=0,E_TEXTCTRL_VUMeter_Gain=0"
+ ],
+ "Star|Pinwheel": [
+  "E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=48,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadeout=.2",
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=Old Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=8,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=100,E_SLIDER_Pinwheel_Twist=0",
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=Old Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=8,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=100,E_SLIDER_Pinwheel_Twist=0",
+  "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=10,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=5,E_SLIDER_Pinwheel_Thickness=61,E_SLIDER_Pinwheel_Twist=0"
+ ],
+ "Star|SingleStrand": [
+  "E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=37,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
+  "B_CHOICE_BufferStyle=Default,B_CHOICE_BufferTransform=None,B_SLIDER_Rotation=20,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Dual Chase,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=2",
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=From Middle,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=6,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=.5,T_TEXTCTRL_Fadeout=0.50",
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=To Middle,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=43,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1,T_CHOICE_LayerMethod=1 is Unmask,T_TEXTCTRL_Fadeout=.25"
+ ],
+ "Star|Fan": [
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Fan_Blend_Edges=1,E_CHECKBOX_Fan_Reverse=1,E_CHECKBOX_Fan_Scale=0,E_NOTEBOOK_Fan=Options,E_SLIDER_Fan_Accel=0,E_SLIDER_Fan_Blade_Angle=90,E_SLIDER_Fan_Blade_Width=100,E_SLIDER_Fan_CenterX=50,E_SLIDER_Fan_CenterY=50,E_SLIDER_Fan_Duration=100,E_SLIDER_Fan_Element_Width=100,E_SLIDER_Fan_End_Radius=760,E_SLIDER_Fan_Num_Blades=3,E_SLIDER_Fan_Num_Elements=1,E_SLIDER_Fan_Revolutions=720,E_SLIDER_Fan_Start_Angle=0,E_SLIDER_Fan_Start_Radius=1,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=.75",
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Fan_Blend_Edges=1,E_CHECKBOX_Fan_Reverse=0,E_CHECKBOX_Fan_Scale=0,E_NOTEBOOK_Fan=Options,E_SLIDER_Fan_Accel=0,E_SLIDER_Fan_Blade_Angle=90,E_SLIDER_Fan_Blade_Width=100,E_SLIDER_Fan_CenterX=50,E_SLIDER_Fan_CenterY=50,E_SLIDER_Fan_Duration=100,E_SLIDER_Fan_Element_Width=100,E_SLIDER_Fan_End_Radius=760,E_SLIDER_Fan_Num_Blades=3,E_SLIDER_Fan_Num_Elements=1,E_SLIDER_Fan_Revolutions=720,E_SLIDER_Fan_Start_Angle=0,E_SLIDER_Fan_Start_Radius=1,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=.75",
+  "CHECKBOX_Fan_Scale=0,E_CHECKBOX_Fan_Blend_Edges=1,E_CHECKBOX_Fan_Reverse=0,E_NOTEBOOK_Fan=Blades,E_SLIDER_Fan_Accel=0,E_SLIDER_Fan_Blade_Angle=164,E_SLIDER_Fan_Blade_Width=100,E_SLIDER_Fan_CenterX=53,E_SLIDER_Fan_CenterY=49,E_SLIDER_Fan_Duration=50,E_SLIDER_Fan_Element_Width=92,E_SLIDER_Fan_End_Radius=343,E_SLIDER_Fan_Num_Blades=6,E_SLIDER_Fan_Num_Elements=1,E_SLIDER_Fan_Revolutions=1440,E_SLIDER_Fan_Start_Angle=244,E_SLIDER_Fan_Start_Radius=8,T_CHOICE_LayerMethod=Average",
+  "E_CHECKBOX_Fan_Blend_Edges=1,E_CHECKBOX_Fan_Reverse=0,E_NOTEBOOK_Fan=Position,E_SLIDER_Fan_Accel=0,E_SLIDER_Fan_Blade_Angle=90,E_SLIDER_Fan_Blade_Width=100,E_SLIDER_Fan_CenterX=50,E_SLIDER_Fan_CenterY=50,E_SLIDER_Fan_Duration=80,E_SLIDER_Fan_Element_Width=100,E_SLIDER_Fan_End_Radius=250,E_SLIDER_Fan_Num_Blades=3,E_SLIDER_Fan_Num_Elements=4,E_SLIDER_Fan_Revolutions=720,E_SLIDER_Fan_Start_Angle=160,E_SLIDER_Fan_Start_Radius=1"
+ ],
+ "Star|Twinkle": [
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Twinkle_ReRandom=1,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=Old Render Method,E_SLIDER_Twinkle_Count=29,E_SLIDER_Twinkle_Steps=13",
+  "E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=Old Render Method,E_SLIDER_Twinkle_Count=16,E_SLIDER_Twinkle_Steps=18",
+  "E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=New Render Method,E_SLIDER_Twinkle_Count=17,E_SLIDER_Twinkle_Steps=9",
+  "E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=Old Render Method,E_SLIDER_Twinkle_Count=49,E_SLIDER_Twinkle_Steps=13,T_TEXTCTRL_Fadein=1,T_TEXTCTRL_Fadeout=1"
+ ],
+ "Star|Spirals": [
+  "E_CHECKBOX_Spirals_3D=1,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=4,E_SLIDER_Spirals_Rotation=179,E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=2.6,T_TEXTCTRL_Fadein=.75,T_TEXTCTRL_Fadeout=.75",
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Spirals_3D=1,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=5,E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=-0.5",
+  "B_CHOICE_BufferStyle=Default,B_CHOICE_BufferTransform=Flip Horizontal,E_CHECKBOX_Spirals_3D=1,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=5,E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=-0.5",
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=1,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=1,E_SLIDER_Spirals_Rotation=20,E_SLIDER_Spirals_Thickness=30,E_TEXTCTRL_Spirals_Movement=1.0"
+ ],
+ "Star|Color Wash": [
+  "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_ColorWash_HFade=1,E_CHECKBOX_ColorWash_VFade=1,T_CHOICE_LayerMethod=Additive,T_TEXTCTRL_Fadein=1,T_TEXTCTRL_Fadeout=.3",
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_ColorWash_HFade=0,E_CHECKBOX_ColorWash_VFade=0",
+  "E_CHECKBOX_ColorWash_HFade=0,E_CHECKBOX_ColorWash_VFade=1,T_CHOICE_LayerMethod=Additive,T_TEXTCTRL_Fadein=0.10,T_TEXTCTRL_Fadeout=0.40",
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_ColorWash_HFade=1,E_CHECKBOX_ColorWash_ReverseFades=1,E_CHECKBOX_ColorWash_VFade=1,T_CHOICE_LayerMethod=Layered,T_TEXTCTRL_Fadeout=.25"
+ ],
+ "Star|Shockwave": [
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=100,E_SLIDER_Shockwave_End_Width=23,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5",
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=0,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=28,E_SLIDER_Shockwave_End_Width=53,E_SLIDER_Shockwave_Start_Radius=0,E_SLIDER_Shockwave_Start_Width=17",
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=40,E_SLIDER_Shockwave_End_Width=40,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5",
+  "E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=24,E_SLIDER_Shockwave_End_Width=22,E_SLIDER_Shockwave_Start_Radius=0,E_SLIDER_Shockwave_Start_Width=21"
+ ],
+ "Star|Off": [
+  "",
+  "T_TEXTCTRL_Fadein=0",
+  "T_TEXTCTRL_Fadeout=1",
+  "T_TEXTCTRL_Fadeout=1.50"
+ ],
+ "Group - Poles and Stars|Shockwave": [
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=104,E_SLIDER_Shockwave_End_Width=62,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=25,E_SLIDER_Shockwave_End_Width=60,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=60,E_SLIDER_Shockwave_End_Width=60,E_SLIDER_Shockwave_Start_Radius=25,E_SLIDER_Shockwave_Start_Width=5,T_TEXTCTRL_Fadeout=0.25",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=60,E_SLIDER_Shockwave_End_Width=60,E_SLIDER_Shockwave_Start_Radius=20,E_SLIDER_Shockwave_Start_Width=5,T_TEXTCTRL_Fadeout=0.50"
+ ],
+ "Group - Poles and Stars|Pinwheel": [
+  "B_CHOICE_BufferStyle=Per Model Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=14,E_SLIDER_Pinwheel_Thickness=11,E_SLIDER_Pinwheel_Twist=0",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=14,E_SLIDER_Pinwheel_Thickness=11,E_SLIDER_Pinwheel_Twist=0",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=0,E_SLIDER_Pinwheel_Thickness=11",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=0,E_SLIDER_Pinwheel_Thickness=11,T_TEXTCTRL_Fadeout=0.25"
+ ],
+ "Group - Poles and Stars|Fill": [
+  "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Skip_Size=0,T_TEXTCTRL_Fadeout=0.25",
+  "E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Skip_Size=0,T_TEXTCTRL_Fadeout=0.25",
+  "E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Colors=Palette,E_CHOICE_Fill_Direction=Right,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Skip_Size=0,T_CHOICE_LayerMethod=Additive"
+ ],
+ "Group - Poles and Stars|On": [
+  "E_TEXTCTRL_Eff_On_End=0",
+  "",
+  "T_CHOICE_LayerMethod=2 is Unmask",
+  "E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100"
+ ],
+ "Star|Bars": [
+  "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=Left,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=1.0,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25",
+  "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=Right,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=1.0,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25",
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=down,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=2,T_TEXTCTRL_Fadeout=0.25",
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=up,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=1.5,T_TEXTCTRL_Fadeout=.5"
+ ],
+ "Star|Fill": [
+  "B_CHOICE_BufferStyle=Default,B_CUSTOM_SubBuffer=25.00x0.00x50.00x100.00x0.00x0.00,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0",
+  "E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0",
+  "E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0,T_TEXTCTRL_Fadeout=.5",
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0"
+ ],
+ "Star|Fire": [
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Fire_GrowWithMusic=1,E_CHOICE_Fire_Location=Bottom,E_CHOICE_Fire_Style=Old Render Method,E_SLIDER_Fire_HueShift=55,T_TEXTCTRL_Fadeout=1",
+  "E_CHECKBOX_Fire_GrowWithMusic=0,E_CHOICE_Fire_Location=Bottom,E_SLIDER_Fire_Height=50,E_SLIDER_Fire_HueShift=0,E_TEXTCTRL_Fire_GrowthCycles=0.0,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=.5",
+  "E_CHECKBOX_Fire_GrowWithMusic=0,E_CHOICE_Fire_Colors=Palette,E_CHOICE_Fire_Location=Bottom,E_CHOICE_Fire_Style=Old Render Method,E_SLIDER_Fire_Height=69,E_SLIDER_Fire_HueShift=0,E_SLIDER_Fire_Speed=27,E_TEXTCTRL_Fire_GrowthCycles=3,T_CHECKBOX_In_Transition_Reverse=1,T_CHECKBOX_Out_Transition_Reverse=1,T_CHOICE_In_Transition_Type=Wipe,T_CHOICE_LayerMethod=Additive,T_CHOICE_Out_Transition_Type=Wipe,T_SLIDER_In_Transition_Adjust=50,T_SLIDER_Out_Transition_Adjust=50,T_TEXTCTRL_Fadein=1.5,T_TEXTCTRL_Fadeout=2",
+  "E_CHECKBOX_Fire_GrowWithMusic=0,E_CHOICE_Fire_Colors=Palette,E_CHOICE_Fire_Location=Bottom,E_CHOICE_Fire_Style=Old Render Method,E_SLIDER_Fire_Height=69,E_SLIDER_Fire_HueShift=0,E_SLIDER_Fire_Speed=10,E_TEXTCTRL_Fire_GrowthCycles=3,T_CHECKBOX_In_Transition_Reverse=1,T_CHECKBOX_Out_Transition_Reverse=1,T_CHOICE_In_Transition_Type=Wipe,T_CHOICE_Out_Transition_Type=Wipe,T_SLIDER_In_Transition_Adjust=50,T_SLIDER_Out_Transition_Adjust=50,T_TEXTCTRL_Fadein=1.5,T_TEXTCTRL_Fadeout=2"
+ ],
+ "Star|Candle": [
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_PerNode=0,E_TEXTCTRL_Candle_FlameAgility=5,E_TEXTCTRL_Candle_WindBaseline=87,E_TEXTCTRL_Candle_WindCalmness=2,E_TEXTCTRL_Candle_WindVariability=7"
+ ],
+ "Group - Poles and Stars|SingleStrand": [
+  "B_CHOICE_BufferStyle=Per Model Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=From Middle,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=19,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=To Middle,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=20,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
+  "E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Bounce from Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=25,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=2.0",
+  "B_CHOICE_BufferStyle=Single Line,B_CHOICE_BufferTransform=Rotate 180,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Skips,E_SLIDER_Color_Mix1=10,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=16,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=0,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=1.00"
+ ],
+ "Group - Poles and Stars|Off": [
+  "",
+  "B_CHECKBOX_OverlayBkg=1,B_CHOICE_BufferStyle=Per Model Default,E_CHOICE_Off_Style=Transparent,T_TEXTCTRL_Fadeout=0.5"
+ ],
+ "group Pole N|Color Wash": [
+  "E_CHECKBOX_ColorWash_HFade=1,E_CHECKBOX_ColorWash_VFade=1,E_TEXTCTRL_ColorWash_Cycles=20.0,T_CHOICE_LayerMethod=Layered",
+  "",
+  "B_CHOICE_BufferStyle=Per Model Default,T_TEXTCTRL_Fadein=1,T_TEXTCTRL_Fadeout=1",
+  "T_CHOICE_LayerMethod=2 reveals 1,T_TEXTCTRL_Fadein=1,T_TEXTCTRL_Fadeout=1"
+ ],
+ "group Pole N|SingleStrand": [
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=46,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1",
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Right-Left,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=46,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Bounce from Left,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0"
+ ],
+ "group Pole N|Plasma": [
+  "E_CHOICE_Plasma_Color=Normal,E_SLIDER_Plasma_Line_Density=6,E_SLIDER_Plasma_Speed=45,E_SLIDER_Plasma_Style=3,E_TEXTCTRL_Plasma_Speed=10,T_TEXTCTRL_Fadein=.75,T_TEXTCTRL_Fadeout=.75",
+  "B_CHOICE_BufferStyle=Per Preview,E_CHOICE_Plasma_Color=Normal,E_SLIDER_Plasma_Line_Density=6,E_SLIDER_Plasma_Speed=45,E_SLIDER_Plasma_Style=3,T_TEXTCTRL_Fadein=.75,T_TEXTCTRL_Fadeout=.75"
+ ],
+ "group Pole N|Shockwave": [
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=30,E_SLIDER_Shockwave_End_Width=20,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=22,E_SLIDER_Shockwave_End_Width=26,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5",
+  "B_CHOICE_BufferStyle=Overlay - Scaled,E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=35,E_SLIDER_Shockwave_End_Width=50,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=0",
+  "E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=0,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=10,E_SLIDER_Shockwave_End_Width=10,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5"
+ ],
+ "group Pole N|Bars": [
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=up,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=1.0",
+  "B_CHOICE_BufferStyle=Horizontal Stack,E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=1,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=down,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=1",
+  "B_CHOICE_BufferStyle=Horizontal Stack,E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=1,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=up,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=1",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=up,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=1.0"
+ ],
+ "group Pole N|Spirals": [
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=1,E_SLIDER_Spirals_Rotation=20,E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=2",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=1,E_SLIDER_Spirals_Rotation=20,E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=-2",
+  "B_CHOICE_BufferTransform=Rotate CC 90,B_CUSTOM_SubBuffer=50.00x0.00x100.00x100.00,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=1,E_SLIDER_Spirals_Rotation=-20,E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=-3,T_CHOICE_In_Transition_Type=From Middle,T_CHOICE_Out_Transition_Type=Circle Explode,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=.5",
+  "B_CHOICE_BufferTransform=Rotate CC 90,B_CUSTOM_SubBuffer=0.00x0.00x50.00x100.00,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=1,E_SLIDER_Spirals_Rotation=20,E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=3,T_CHOICE_In_Transition_Type=From Middle,T_CHOICE_Out_Transition_Type=Circle Explode,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=.5"
+ ],
+ "group Pole N|Morph": [
+  "E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=2,E_SLIDER_MorphDuration=48,E_SLIDER_MorphEndLength=21,E_SLIDER_MorphStartLength=21,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=0,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=100,E_SLIDER_Morph_Start_Y2=100",
+  "E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Start,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=20,E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=0,E_SLIDER_Morph_Repeat_Count=2,E_SLIDER_Morph_Repeat_Skip=5,E_SLIDER_Morph_Stagger=16,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=100,E_SLIDER_Morph_Start_Y2=100",
+  "E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=20,E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0",
+  "E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Start,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=20,E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=100,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=0,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100"
+ ],
+ "group Pole N|Ripple": [
+  "B_CHOICE_BufferStyle=Per Model Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Ripple3D=1,E_CHOICE_Ripple_Draw_Style=Old,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_FILEPICKERCTRL_Ripple_SVG=,E_SLIDER_Ripple_Thickness=3,E_SLIDER_Ripple_XC=0,E_SLIDER_Ripple_YC=0,E_TEXTCTRL_Ripple_Cycles=1.0",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Ripple3D=1,E_CHOICE_Ripple_Draw_Style=Old,E_CHOICE_Ripple_Movement=Implode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_FILEPICKERCTRL_Ripple_SVG=,E_SLIDER_Ripple_Thickness=3,E_SLIDER_Ripple_XC=0,E_SLIDER_Ripple_YC=0,E_TEXTCTRL_Ripple_Cycles=1.0",
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Ripple3D=0,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_SLIDER_Ripple_Thickness=22,E_TEXTCTRL_Ripple_Cycles=2.2",
+  "B_SLIDER_Rotations=10,B_SLIDER_ZoomQuality=2,E_CHECKBOX_Ripple3D=1,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Star,E_SLIDER_RIPPLE_POINTS=6,E_SLIDER_Ripple_Rotation=0,E_SLIDER_Ripple_Thickness=5,E_TEXTCTRL_Ripple_Cycles=1"
+ ],
+ "group Pole N|Pinwheel": [
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=49,E_SLIDER_Pinwheel_Twist=179,T_TEXTCTRL_Fadeout=0.2",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=49,E_SLIDER_Pinwheel_Twist=-179,T_TEXTCTRL_Fadeout=0.2",
+  "E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=238,E_SLIDER_Pinwheel_Arms=5,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=32,E_SLIDER_Pinwheel_Twist=-185",
+  "B_CHOICE_BufferStyle=Single Line Model As A Pixel,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Offset=171,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=0,E_SLIDER_Pinwheel_Twist=0"
+ ],
+ "group Pole N|Garlands": [
+  "B_CHOICE_BufferStyle=Per Model Single Line,E_CHOICE_Garlands_Direction=Right then Left,E_SLIDER_Garlands_Spacing=45,E_SLIDER_Garlands_Type=0,E_TEXTCTRL_Garlands_Cycles=1.0",
+  "B_CHOICE_BufferStyle=Per Model Single Line,E_CHOICE_Garlands_Direction=Up,E_SLIDER_Garlands_Spacing=10,E_SLIDER_Garlands_Type=0,E_TEXTCTRL_Garlands_Cycles=1.0,T_CHOICE_LayerMethod=Average,T_TEXTCTRL_Fadein=.75",
+  "B_CHOICE_BufferStyle=Per Model Single Line,E_CHOICE_Garlands_Direction=Left,E_SLIDER_Garlands_Spacing=10,E_SLIDER_Garlands_Type=0,E_TEXTCTRL_Garlands_Cycles=1.0,T_TEXTCTRL_Fadein=.75",
+  "B_CHOICE_BufferStyle=Per Model Single Line,E_CHOICE_Garlands_Direction=Right,E_SLIDER_Garlands_Spacing=10,E_SLIDER_Garlands_Type=0,E_TEXTCTRL_Garlands_Cycles=1.0,T_TEXTCTRL_Fadein=.75"
+ ],
+ "group Pole N|Fill": [
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Skip_Size=0",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Fill_Color_Time=1,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Right,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Skip_Size=0",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Left,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Skip_Size=0",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Fill_Color_Time=1,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Skip_Size=0"
+ ],
+ "Sflake|Shockwave": [
+  "E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=118,E_SLIDER_Shockwave_End_Width=130,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=62",
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=85,E_SLIDER_Shockwave_End_Width=60,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5",
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=85,E_SLIDER_Shockwave_End_Width=60,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5",
+  "E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=0,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=15,E_SLIDER_Shockwave_End_Width=27,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5,T_TEXTCTRL_Fadeout=0"
+ ],
+ "Star|Ripple": [
+  "E_CHECKBOX_Ripple3D=0,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_SLIDER_Ripple_Thickness=4,E_SLIDER_Ripple_XC=0,E_SLIDER_Ripple_YC=0,E_TEXTCTRL_Ripple_Cycles=1.0,T_CHOICE_LayerMethod=Layered",
+  "E_CHECKBOX_Ripple3D=0,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_SLIDER_Ripple_Thickness=1,E_SLIDER_Ripple_XC=0,E_SLIDER_Ripple_YC=0,E_TEXTCTRL_Ripple_Cycles=4",
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Ripple3D=0,E_CHOICE_Ripple_Movement=Implode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_SLIDER_Ripple_Thickness=2,E_SLIDER_Ripple_XC=0,E_SLIDER_Ripple_YC=0,E_TEXTCTRL_Ripple_Cycles=2",
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Ripple3D=0,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_SLIDER_Ripple_Thickness=3,E_SLIDER_Ripple_XC=0,E_SLIDER_Ripple_YC=0,E_TEXTCTRL_Ripple_Cycles=1.0"
+ ],
+ "Group - Poles and Stars|Marquee": [
+  "E_CHECKBOX_Marquee_PixelOffsets=0,E_CHECKBOX_Marquee_Reverse=0,E_CHECKBOX_Marquee_WrapX=0,E_CHECKBOX_Marquee_WrapY=0,E_CHOICE_Marquee_Colors=Palette,E_NOTEBOOK_Marquee=Settings,E_SLIDER_MarqueeXC=0,E_SLIDER_MarqueeYC=0,E_SLIDER_Marquee_Band_Size=4,E_SLIDER_Marquee_ScaleX=100,E_SLIDER_Marquee_ScaleY=100,E_SLIDER_Marquee_Skip_Size=4,E_SLIDER_Marquee_Speed=2,E_SLIDER_Marquee_Stagger=0,E_SLIDER_Marquee_Start=0,E_SLIDER_Marquee_Thickness=60,T_CHOICE_Out_Transition_Type=Circle Explode,T_TEXTCTRL_Fadein=0.3,T_TEXTCTRL_Fadeout=0.3"
+ ],
+ "Group - Poles and Stars|Meteors": [
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_FadeWithDistance=0,E_CHECKBOX_Meteors_UseMusic=0,E_CHOICE_Meteors_Colors=Palette,E_CHOICE_Meteors_Effect=Explode,E_CHOICE_Meteors_Type=Palette,E_SLIDER_Meteors_Count=10,E_SLIDER_Meteors_Length=25,E_SLIDER_Meteors_Speed=10,E_SLIDER_Meteors_Swirl_Intensity=0,E_TEXTCTRL_Meteors_XOffset=0,E_TEXTCTRL_Meteors_YOffset=0,T_CHOICE_LayerMethod=1 is True Unmask,T_TEXTCTRL_Fadein=0.1,T_TEXTCTRL_Fadeout=0.1"
+ ],
+ "Group - Poles and Stars|Curtain": [
+  "E_CHECKBOX_Curtain_Repeat=0,E_CHOICE_Curtain_Colors=Palette,E_CHOICE_Curtain_Edge=left,E_CHOICE_Curtain_Effect=open,E_SLIDER_Curtain_Swag=3,E_TEXTCTRL_Curtain_Speed=1.0,T_CHOICE_LayerMethod=Layered,T_TEXTCTRL_Fadein=.5",
+  "E_CHECKBOX_Curtain_Repeat=0,E_CHOICE_Curtain_Colors=Palette,E_CHOICE_Curtain_Edge=bottom,E_CHOICE_Curtain_Effect=close,E_SLIDER_Curtain_Speed=10,E_SLIDER_Curtain_Swag=3,T_CHOICE_LayerMethod=Layered,T_CHOICE_Out_Transition_Type=Doorway,T_TEXTCTRL_Fadeout=.4"
+ ],
+ "Group - Poles and Stars|Bars": [
+  "E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=1,E_CHOICE_Bars_Colors=Palette,E_CHOICE_Bars_Direction=up,E_SLIDER_Bars_BarCount=2,E_TEXTCTRL_Bars_Cycles=3.0,T_CHOICE_LayerMethod=Layered,T_CHOICE_Out_Transition_Type=Wipe,T_SLIDER_Out_Transition_Adjust=26,T_TEXTCTRL_Fadeout=1.4",
+  "B_CHOICE_BufferStyle=Per Model Single Line,E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Colors=Palette,E_CHOICE_Bars_Direction=Alternate Left,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=2.9,T_CHOICE_In_Transition_Type=Slide Bars,T_CHOICE_LayerMethod=2 reveals 1,T_SLIDER_In_Transition_Adjust=50,T_TEXTCTRL_Fadein=0.75,T_TEXTCTRL_Fadeout=1.00"
+ ],
+ "Group - Poles and Stars|Fire": [
+  "E_CHECKBOX_Fire_GrowWithMusic=0,E_CHOICE_Fire_Colors=Palette,E_CHOICE_Fire_Location=Bottom,E_CHOICE_Fire_Style=Old Render Method,E_SLIDER_Fire_Height=69,E_SLIDER_Fire_HueShift=0,E_SLIDER_Fire_Speed=61,E_TEXTCTRL_Fire_GrowthCycles=3,T_CHECKBOX_In_Transition_Reverse=1,T_CHECKBOX_Out_Transition_Reverse=1,T_CHOICE_In_Transition_Type=Wipe,T_CHOICE_LayerMethod=2 reveals 1,T_CHOICE_Out_Transition_Type=Wipe,T_SLIDER_In_Transition_Adjust=50,T_SLIDER_Out_Transition_Adjust=50,T_TEXTCTRL_Fadein=1.5,T_TEXTCTRL_Fadeout=2",
+  "B_CUSTOM_SubBuffer=0.00x0.00x100.18x82.25x0.00x0.00,E_CHECKBOX_Fire_GrowWithMusic=0,E_CHOICE_Fire_Location=Bottom,E_SLIDER_Fire_Height=66,E_SLIDER_Fire_HueShift=0,E_TEXTCTRL_Fire_GrowthCycles=0.0,T_CHOICE_LayerMethod=Max"
+ ],
+ "Group - Poles and Stars|Spirals": [
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=2,E_SLIDER_Spirals_Thickness=25,E_TEXTCTRL_Spirals_Movement=5.0",
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=2,E_SLIDER_Spirals_Thickness=25,E_TEXTCTRL_Spirals_Movement=5",
+  "E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_CHOICE_Spirals_Colors=Palette,E_SLIDER_Spirals_Count=1,E_SLIDER_Spirals_Speed=53,E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=8,T_CHECKBOX_In_Transition_Reverse=1,T_CHECKBOX_Out_Transition_Reverse=1,T_CHOICE_In_Transition_Type=Circle Explode,T_CHOICE_LayerMethod=2 reveals 1,T_CHOICE_Out_Transition_Type=Circle Explode,T_TEXTCTRL_Fadein=0.5,T_TEXTCTRL_Fadeout=0.5",
+  "B_SLIDER_Blur=3,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=2,E_SLIDER_Spirals_Rotation=40,E_SLIDER_Spirals_Thickness=25,E_TEXTCTRL_Spirals_Movement=-5.0,T_CHOICE_LayerMethod=1 is Unmask,T_TEXTCTRL_Fadein=.2,T_TEXTCTRL_Fadeout=.5"
+ ],
+ "Group - Poles and Stars|Ripple": [
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Ripple3D=0,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_SLIDER_Ripple_Thickness=16,E_TEXTCTRL_Ripple_Cycles=1.0",
+  "E_CHECKBOX_Ripple3D=0,E_CHOICE_Ripple_Colors=Palette,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_FILEPICKERCTRL_Ripple_SVG=,E_SLIDER_Ripple_Speed=95,E_SLIDER_Ripple_Thickness=1,E_SLIDER_Ripple_XC=0,E_SLIDER_Ripple_YC=0,E_TEXTCTRL_Ripple_Cycles=1.0,T_CHOICE_LayerMethod=1 reveals 2,T_CHOICE_Out_Transition_Type=Circle Explode,T_TEXTCTRL_Fadein=0.3,T_TEXTCTRL_Fadeout=0.3",
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Ripple3D=0,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_SLIDER_Ripple_Thickness=10,E_TEXTCTRL_Ripple_Cycles=1.0"
+ ],
+ "Group - Poles and Stars|Life": [
+  "E_CHOICE_Life_Colors=Palette,E_SLIDER_Life_Count=93,E_SLIDER_Life_Seed=2,E_SLIDER_Life_Speed=6,T_CHOICE_LayerMethod=Effect 2"
+ ],
+ "Group - Poles and Stars|Candle": [
+  "B_SLIDER_Rotations=10,B_SLIDER_ZoomQuality=2,E_CHECKBOX_PerNode=0,E_CHOICE_Candle_Colors=Palette,E_SLIDER_Candle_Speed=10,E_TEXTCTRL_Candle_FlameAgility=2,E_TEXTCTRL_Candle_WindBaseline=30,E_TEXTCTRL_Candle_WindCalmness=2,E_TEXTCTRL_Candle_WindVariability=5,T_CHOICE_LayerMethod=2 is True Unmask"
+ ],
+ "group Pole N|Kaleidoscope": [
+  "E_CHOICE_Kaleidoscope_Colors=Palette,E_CHOICE_Kaleidoscope_Type=Square,E_SLIDER_Kaleidoscope_Rotation=0,E_SLIDER_Kaleidoscope_Size=5,E_SLIDER_Kaleidoscope_Y=90,T_CHECKBOX_Canvas=1,T_CHOICE_LayerMethod=Layered"
+ ],
+ "group Pole N|Galaxy": [
+  "B_CHOICE_BufferStyle=Per Model Default,B_CHOICE_BufferTransform=Flip Vertical,E_CHECKBOX_Galaxy_Blend_Edges=1,E_CHECKBOX_Galaxy_Inward=0,E_CHECKBOX_Galaxy_Reverse=0,E_CHECKBOX_Galaxy_Scale=0,E_NOTEBOOK_Galaxy=Options,E_SLIDER_Galaxy_Accel=0,E_SLIDER_Galaxy_CenterX=50,E_SLIDER_Galaxy_CenterY=50,E_SLIDER_Galaxy_Duration=86,E_SLIDER_Galaxy_End_Radius=2,E_SLIDER_Galaxy_End_Width=10,E_SLIDER_Galaxy_Revolutions=1440,E_SLIDER_Galaxy_Start_Angle=0,E_SLIDER_Galaxy_Start_Radius=78,E_SLIDER_Galaxy_Start_Width=75",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Galaxy_Blend_Edges=1,E_CHECKBOX_Galaxy_Inward=0,E_CHECKBOX_Galaxy_Reverse=0,E_NOTEBOOK_Galaxy=End,E_SLIDER_Galaxy_Accel=0,E_SLIDER_Galaxy_CenterX=50,E_SLIDER_Galaxy_CenterY=50,E_SLIDER_Galaxy_Duration=20,E_SLIDER_Galaxy_End_Radius=30,E_SLIDER_Galaxy_End_Width=5,E_SLIDER_Galaxy_Revolutions=1080,E_SLIDER_Galaxy_Start_Angle=0,E_SLIDER_Galaxy_Start_Radius=1,E_SLIDER_Galaxy_Start_Width=5",
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Galaxy_Blend_Edges=1,E_CHECKBOX_Galaxy_Inward=0,E_CHECKBOX_Galaxy_Reverse=0,E_CHECKBOX_Galaxy_Scale=0,E_NOTEBOOK_Galaxy=Options,E_SLIDER_Galaxy_Accel=0,E_SLIDER_Galaxy_CenterX=50,E_SLIDER_Galaxy_CenterY=50,E_SLIDER_Galaxy_Duration=86,E_SLIDER_Galaxy_End_Radius=2,E_SLIDER_Galaxy_End_Width=10,E_SLIDER_Galaxy_Revolutions=1440,E_SLIDER_Galaxy_Start_Angle=0,E_SLIDER_Galaxy_Start_Radius=78,E_SLIDER_Galaxy_Start_Width=75",
+  "E_CHECKBOX_Galaxy_Blend_Edges=1,E_CHECKBOX_Galaxy_Inward=0,E_CHECKBOX_Galaxy_Reverse=0,E_CHOICE_Galaxy_Colors=Palette,E_NOTEBOOK_Galaxy=End,E_SLIDER_Galaxy_Accel=0,E_SLIDER_Galaxy_CenterX=50,E_SLIDER_Galaxy_CenterY=50,E_SLIDER_Galaxy_Duration=20,E_SLIDER_Galaxy_End_Radius=10,E_SLIDER_Galaxy_End_Width=5,E_SLIDER_Galaxy_Revolutions=1440,E_SLIDER_Galaxy_Start_Angle=0,E_SLIDER_Galaxy_Start_Radius=42,E_SLIDER_Galaxy_Start_Width=59,T_CHOICE_LayerMethod=Additive,T_TEXTCTRL_Fadein=0.3,T_TEXTCTRL_Fadeout=0.3"
+ ],
+ "group Pole N|Curtain": [
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Curtain_Repeat=1,E_CHOICE_Curtain_Edge=center,E_CHOICE_Curtain_Effect=open then close,E_SLIDER_Curtain_Swag=0,E_TEXTCTRL_Curtain_Speed=2",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Curtain_Repeat=0,E_CHOICE_Curtain_Edge=left,E_CHOICE_Curtain_Effect=close,E_SLIDER_Curtain_Swag=0,E_TEXTCTRL_Curtain_Speed=1.0",
+  "E_CHECKBOX_Curtain_Repeat=0,E_CHOICE_Curtain_Colors=Palette,E_CHOICE_Curtain_Edge=bottom,E_CHOICE_Curtain_Effect=close,E_SLIDER_Curtain_Speed=10,E_SLIDER_Curtain_Swag=3,T_CHOICE_LayerMethod=Layered,T_CHOICE_Out_Transition_Type=Doorway,T_TEXTCTRL_Fadeout=.4",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Curtain_Repeat=1,E_CHOICE_Curtain_Edge=center,E_CHOICE_Curtain_Effect=open then close,E_SLIDER_Curtain_Swag=0,E_TEXTCTRL_Curtain_Speed=2,T_TEXTCTRL_Fadein=2"
+ ],
+ "Star|On": [
+  "E_TEXTCTRL_Eff_On_End=0",
+  "E_TEXTCTRL_On_Cycles=1.0",
+  "B_CHOICE_BufferStyle=Default",
+  ""
+ ],
+ "Star|Snowflakes": [
+  "E_CHOICE_Falling=Driving,E_CHOICE_Snowflakes_Colors=Palette,E_SLIDER_Snowflakes_Count=2,E_SLIDER_Snowflakes_Speed=6,E_SLIDER_Snowflakes_Type=5,T_CHECKBOX_Canvas=1,T_CHOICE_LayerMethod=Layered,T_LayersSelected=0|1|2,T_TEXTCTRL_Fadein=1"
+ ],
+ "Star|Curtain": [
+  "E_CHECKBOX_Curtain_Repeat=0,E_CHOICE_Curtain_Colors=Palette,E_CHOICE_Curtain_Edge=bottom,E_CHOICE_Curtain_Effect=close,E_SLIDER_Curtain_Speed=78,E_SLIDER_Curtain_Swag=3,T_CHOICE_LayerMethod=1 reveals 2,T_CHOICE_Out_Transition_Type=Doorway,T_TEXTCTRL_Fadeout=.4"
+ ],
+ "Star|Shimmer": [
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_PRE_2017_7=0,E_CHECKBOX_Shimmer_Use_All_Colors=1,E_SLIDER_Shimmer_Duty_Factor=100,E_TEXTCTRL_Shimmer_Cycles=1.0,T_TEXTCTRL_Fadein=.25,T_TEXTCTRL_Fadeout=.05"
+ ],
+ "Star|Marquee": [
+  "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Marquee_PixelOffsets=0,E_CHECKBOX_Marquee_Reverse=1,E_CHECKBOX_Marquee_WrapX=0,E_CHECKBOX_Marquee_WrapY=0,E_NOTEBOOK_Marquee=Settings,E_SLIDER_MarqueeXC=0,E_SLIDER_MarqueeYC=0,E_SLIDER_Marquee_Band_Size=1,E_SLIDER_Marquee_ScaleX=100,E_SLIDER_Marquee_ScaleY=100,E_SLIDER_Marquee_Skip_Size=2,E_SLIDER_Marquee_Speed=3,E_SLIDER_Marquee_Stagger=0,E_SLIDER_Marquee_Start=0,E_SLIDER_Marquee_Thickness=1,T_CHOICE_In_Transition_Type=Circle Explode,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=.1",
+  "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Marquee_PixelOffsets=0,E_CHECKBOX_Marquee_Reverse=1,E_CHECKBOX_Marquee_WrapX=0,E_CHECKBOX_Marquee_WrapY=0,E_NOTEBOOK_Marquee=Settings,E_SLIDER_MarqueeXC=0,E_SLIDER_MarqueeYC=0,E_SLIDER_Marquee_Band_Size=1,E_SLIDER_Marquee_ScaleX=100,E_SLIDER_Marquee_ScaleY=100,E_SLIDER_Marquee_Skip_Size=2,E_SLIDER_Marquee_Speed=2,E_SLIDER_Marquee_Stagger=0,E_SLIDER_Marquee_Start=0,E_SLIDER_Marquee_Thickness=1,T_CHOICE_In_Transition_Type=Circle Explode,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=.1",
+  "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Marquee_PixelOffsets=0,E_CHECKBOX_Marquee_Reverse=0,E_CHECKBOX_Marquee_WrapX=0,E_CHECKBOX_Marquee_WrapY=0,E_NOTEBOOK_Marquee=Settings,E_SLIDER_MarqueeXC=0,E_SLIDER_MarqueeYC=0,E_SLIDER_Marquee_Band_Size=1,E_SLIDER_Marquee_ScaleX=100,E_SLIDER_Marquee_ScaleY=100,E_SLIDER_Marquee_Skip_Size=2,E_SLIDER_Marquee_Speed=3,E_SLIDER_Marquee_Stagger=0,E_SLIDER_Marquee_Start=0,E_SLIDER_Marquee_Thickness=1,T_CHOICE_In_Transition_Type=Circle Explode,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=.1",
+  "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Marquee_PixelOffsets=0,E_CHECKBOX_Marquee_Reverse=1,E_CHECKBOX_Marquee_WrapX=0,E_CHECKBOX_Marquee_WrapY=0,E_NOTEBOOK_Marquee=Settings,E_SLIDER_MarqueeXC=0,E_SLIDER_MarqueeYC=0,E_SLIDER_Marquee_Band_Size=1,E_SLIDER_Marquee_ScaleX=100,E_SLIDER_Marquee_ScaleY=100,E_SLIDER_Marquee_Skip_Size=2,E_SLIDER_Marquee_Speed=6,E_SLIDER_Marquee_Stagger=0,E_SLIDER_Marquee_Start=0,E_SLIDER_Marquee_Thickness=1,T_CHOICE_In_Transition_Type=Circle Explode,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=.1"
+ ],
+ "Star|VU Meter": [
+  "E_CHOICE_VUMeter_TimingTrack=Beats,E_CHOICE_VUMeter_Type=Timing Event Pulse,E_SLIDER_VUMeter_Bars=6,T_TEXTCTRL_Fadeout=0",
+  "E_CHOICE_VUMeter_TimingTrack=Beats,E_CHOICE_VUMeter_Type=Timing Event Color",
+  "E_CHOICE_VUMeter_TimingTrack=Strings,E_CHOICE_VUMeter_Type=Timing Event Pulse Color,E_SLIDER_VUMeter_Bars=3",
+  "E_CHOICE_VUMeter_TimingTrack=Beats,E_CHOICE_VUMeter_Type=Timing Event Pulse Color,E_SLIDER_VUMeter_Bars=8,T_TEXTCTRL_Fadeout=1"
+ ],
+ "Star|Circles": [
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Circles_Bounce=0,E_CHECKBOX_Circles_Bubbles=0,E_CHECKBOX_Circles_Collide=0,E_CHECKBOX_Circles_Linear_Fade=0,E_CHECKBOX_Circles_Plasma=0,E_CHECKBOX_Circles_Radial=1,E_CHECKBOX_Circles_Radial_3D=0,E_CHECKBOX_Circles_Random_m=0,E_SLIDER_Circles_Count=2,E_SLIDER_Circles_Size=6,E_SLIDER_Circles_Speed=6",
+  "B_SLIDER_Blur=4,E_CHECKBOX_Circles_Bounce=0,E_CHECKBOX_Circles_Bubbles=0,E_CHECKBOX_Circles_Linear_Fade=0,E_CHECKBOX_Circles_Plasma=0,E_CHECKBOX_Circles_Radial=1,E_CHECKBOX_Circles_Radial_3D=0,E_CHECKBOX_Circles_Random_m=0,E_SLIDER_Circles_Count=3,E_SLIDER_Circles_Size=8,E_SLIDER_Circles_Speed=5,T_CHOICE_Out_Transition_Type=Circle Explode,T_TEXTCTRL_Fadeout=.4"
+ ],
+ "Star|Morph": [
+  "E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Start,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=20,E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0",
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=20,E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0",
+  "B_CHOICE_BufferStyle=Default,B_CHOICE_BufferTransform=Rotate CC 90,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=20,E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0",
+  "B_CHOICE_BufferTransform=Rotate 180,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Start,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=20,E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=0,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=100,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=100,E_SLIDER_Morph_Start_Y2=100,T_CHOICE_LayerMethod=Normal,T_CHOICE_Out_Transition_Type=From Middle,T_TEXTCTRL_Fadeout=0.5"
+ ],
+ "Sflake|Off": [
+  "",
+  "B_CHOICE_BufferStyle=Default"
+ ],
+ "group Pole N|Fan": [
+  "B_CHOICE_BufferStyle=Per Model Default,B_CUSTOM_SubBuffer=,E_CHECKBOX_Fan_Blend_Edges=1,E_CHECKBOX_Fan_Reverse=0,E_NOTEBOOK_Fan=Position,E_SLIDER_Fan_Accel=0,E_SLIDER_Fan_Blade_Angle=90,E_SLIDER_Fan_Blade_Width=100,E_SLIDER_Fan_CenterX=50,E_SLIDER_Fan_CenterY=50,E_SLIDER_Fan_Duration=100,E_SLIDER_Fan_Element_Width=100,E_SLIDER_Fan_End_Radius=30,E_SLIDER_Fan_Num_Blades=3,E_SLIDER_Fan_Num_Elements=1,E_SLIDER_Fan_Revolutions=72,E_SLIDER_Fan_Start_Angle=0,E_SLIDER_Fan_Start_Radius=1",
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Fan_Blend_Edges=1,E_CHECKBOX_Fan_Reverse=0,E_NOTEBOOK_Fan=Position,E_SLIDER_Fan_Accel=0,E_SLIDER_Fan_Blade_Angle=90,E_SLIDER_Fan_Blade_Width=100,E_SLIDER_Fan_CenterX=50,E_SLIDER_Fan_CenterY=50,E_SLIDER_Fan_Duration=100,E_SLIDER_Fan_Element_Width=100,E_SLIDER_Fan_End_Radius=30,E_SLIDER_Fan_Num_Blades=3,E_SLIDER_Fan_Num_Elements=1,E_SLIDER_Fan_Revolutions=72,E_SLIDER_Fan_Start_Angle=0,E_SLIDER_Fan_Start_Radius=1",
+  "E_CHECKBOX_Fan_Blend_Edges=0,E_CHECKBOX_Fan_Reverse=0,E_CHECKBOX_Fan_Scale=0,E_NOTEBOOK_Fan=Position,E_SLIDER_Fan_Accel=0,E_SLIDER_Fan_Blade_Angle=-360,E_SLIDER_Fan_Blade_Width=100,E_SLIDER_Fan_CenterX=72,E_SLIDER_Fan_CenterY=0,E_SLIDER_Fan_Element_Width=5,E_SLIDER_Fan_End_Radius=500,E_SLIDER_Fan_Num_Blades=4,E_SLIDER_Fan_Num_Elements=3,E_SLIDER_Fan_Revolutions=344,E_SLIDER_Fan_Start_Angle=0,E_SLIDER_Fan_Start_Radius=0,T_TEXTCTRL_Fadeout=.25",
+  "E_CHECKBOX_Fan_Blend_Edges=1,E_CHECKBOX_Fan_Reverse=0,E_CHECKBOX_Fan_Scale=0,E_NOTEBOOK_Fan=Position,E_SLIDER_Fan_Accel=0,E_SLIDER_Fan_Blade_Angle=90,E_SLIDER_Fan_Blade_Width=100,E_SLIDER_Fan_CenterX=50,E_SLIDER_Fan_CenterY=50,E_SLIDER_Fan_Duration=80,E_SLIDER_Fan_Element_Width=100,E_SLIDER_Fan_End_Radius=10,E_SLIDER_Fan_Num_Blades=3,E_SLIDER_Fan_Num_Elements=1,E_SLIDER_Fan_Revolutions=720,E_SLIDER_Fan_Start_Angle=0,E_SLIDER_Fan_Start_Radius=0"
+ ],
+ "group Pole N|Butterfly": [
+  "E_CHOICE_Butterfly_Colors=Rainbow,E_CHOICE_Butterfly_Direction=Normal,E_SLIDER_Butterfly_Chunks=1,E_SLIDER_Butterfly_Skip=2,E_SLIDER_Butterfly_Speed=10,E_SLIDER_Butterfly_Style=1",
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHOICE_Butterfly_Colors=Palette,E_CHOICE_Butterfly_Direction=Normal,E_SLIDER_Butterfly_Chunks=1,E_SLIDER_Butterfly_Skip=2,E_SLIDER_Butterfly_Speed=10,E_SLIDER_Butterfly_Style=2",
+  "E_CHOICE_Butterfly_Colors=Palette,E_CHOICE_Butterfly_Direction=Normal,E_SLIDER_Butterfly_Chunks=1,E_SLIDER_Butterfly_Skip=2,E_SLIDER_Butterfly_Speed=10,E_SLIDER_Butterfly_Style=1",
+  "B_CHOICE_BufferStyle=Horizontal Per Model/Strand,E_CHOICE_Butterfly_Colors=Palette,E_CHOICE_Butterfly_Direction=Normal,E_SLIDER_Butterfly_Chunks=1,E_SLIDER_Butterfly_Skip=2,E_SLIDER_Butterfly_Speed=30,E_SLIDER_Butterfly_Style=1,T_TEXTCTRL_Fadein=4,T_TEXTCTRL_Fadeout=2"
+ ],
+ "Sflake|Ripple": [
+  "E_CHECKBOX_Ripple3D=1,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_SLIDER_Ripple_Thickness=12,E_TEXTCTRL_Ripple_Cycles=1.0",
+  "E_CHECKBOX_Ripple3D=0,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Star,E_SLIDER_RIPPLE_POINTS=6,E_SLIDER_Ripple_Thickness=4,E_TEXTCTRL_Ripple_Cycles=1.0",
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Ripple3D=1,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Star,E_SLIDER_RIPPLE_POINTS=5,E_SLIDER_Ripple_Rotation=0,E_SLIDER_Ripple_Thickness=4,E_TEXTCTRL_Ripple_Cycles=1,T_TEXTCTRL_Fadeout=0.2"
+ ],
+ "Star|Butterfly": [
+  "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHOICE_Butterfly_Colors=Palette,E_CHOICE_Butterfly_Direction=Reverse,E_SLIDER_Butterfly_Chunks=2,E_SLIDER_Butterfly_Skip=2,E_SLIDER_Butterfly_Speed=10,E_SLIDER_Butterfly_Style=3,T_TEXTCTRL_Fadein=0.15,T_TEXTCTRL_Fadeout=0.25",
+  "E_CHOICE_Butterfly_Colors=Palette,E_CHOICE_Butterfly_Direction=Normal,E_SLIDER_Butterfly_Chunks=1,E_SLIDER_Butterfly_Skip=2,E_SLIDER_Butterfly_Speed=25,E_SLIDER_Butterfly_Style=1,T_TEXTCTRL_Fadeout=0.50",
+  "E_CHOICE_Butterfly_Colors=Rainbow,E_CHOICE_Butterfly_Direction=Normal,E_SLIDER_Butterfly_Chunks=1,E_SLIDER_Butterfly_Skip=2,E_SLIDER_Butterfly_Speed=10,E_SLIDER_Butterfly_Style=1",
+  "B_CHOICE_BufferStyle=Default,E_CHOICE_Butterfly_Colors=Palette,E_CHOICE_Butterfly_Direction=Normal,E_SLIDER_Butterfly_Chunks=1,E_SLIDER_Butterfly_Skip=2,E_SLIDER_Butterfly_Speed=30,E_SLIDER_Butterfly_Style=1,T_TEXTCTRL_Fadein=4,T_TEXTCTRL_Fadeout=2"
+ ],
+ "Group - Poles and Stars|Butterfly": [
+  "E_CHOICE_Butterfly_Colors=Palette,E_CHOICE_Butterfly_Direction=Normal,E_SLIDER_Butterfly_Chunks=1,E_SLIDER_Butterfly_Skip=2,E_SLIDER_Butterfly_Speed=10,E_SLIDER_Butterfly_Style=1,T_TEXTCTRL_Fadein=0.5,T_TEXTCTRL_Fadeout=0.5"
+ ],
+ "Group - Poles and Stars|VU Meter": [
+  "E_CHOICE_VUMeter_TimingTrack=BEATS,E_CHOICE_VUMeter_Type=Timing Event Pulse Color,E_FILEPICKERCTRL_SVGFile=,E_SLIDER_VUMeter_Bars=6",
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHOICE_VUMeter_TimingTrack=PING PONG,E_CHOICE_VUMeter_Type=Timing Event Color,E_FILEPICKERCTRL_SVGFile=",
+  "E_CHOICE_VUMeter_TimingTrack=PING PONG,E_CHOICE_VUMeter_Type=Timing Event Pulse Color,E_FILEPICKERCTRL_SVGFile=,E_SLIDER_VUMeter_Bars=6",
+  "E_CHOICE_VUMeter_TimingTrack=OFF BEATS,E_CHOICE_VUMeter_Type=Timing Event Pulse Color,E_SLIDER_VUMeter_Bars=6"
+ ],
+ "group Pole N|Liquid": [
+  "E_CHECKBOX_BottomBarrier=1,E_CHECKBOX_Enabled2=0,E_CHECKBOX_Enabled3=0,E_CHECKBOX_Enabled4=0,E_CHECKBOX_FlowMusic1=1,E_CHECKBOX_HoldColor=1,E_CHECKBOX_LeftBarrier=0,E_CHECKBOX_MixColors=1,E_CHECKBOX_RightBarrier=0,E_CHECKBOX_TopBarrier=0,E_CHOICE_ParticleType=Elastic,E_NOTEBOOK1=1,E_TEXTCTRL_Despeckle=0,E_TEXTCTRL_Direction1=270,E_TEXTCTRL_Flow1=100,E_TEXTCTRL_LifeTime=1000,E_TEXTCTRL_Liquid_Gravity=10.0,E_TEXTCTRL_Liquid_SourceSize1=0,E_TEXTCTRL_Size=500,E_TEXTCTRL_Velocity1=100,E_TEXTCTRL_WarmUpFrames=0,E_TEXTCTRL_X1=50,E_TEXTCTRL_Y1=100,T_TEXTCTRL_Fadeout=0.5",
+  "E_CHECKBOX_BottomBarrier=1,E_CHECKBOX_Enabled2=0,E_CHECKBOX_Enabled3=0,E_CHECKBOX_Enabled4=0,E_CHECKBOX_FlowMusic1=1,E_CHECKBOX_HoldColor=1,E_CHECKBOX_LeftBarrier=0,E_CHECKBOX_MixColors=1,E_CHECKBOX_RightBarrier=0,E_CHECKBOX_TopBarrier=0,E_CHOICE_ParticleType=Elastic,E_NOTEBOOK1=1,E_TEXTCTRL_Despeckle=0,E_TEXTCTRL_Direction1=270,E_TEXTCTRL_Flow1=100,E_TEXTCTRL_LifeTime=1000,E_TEXTCTRL_Liquid_Gravity=10.0,E_TEXTCTRL_Liquid_SourceSize1=0,E_TEXTCTRL_Size=500,E_TEXTCTRL_Velocity1=100,E_TEXTCTRL_WarmUpFrames=0,E_TEXTCTRL_X1=50,E_TEXTCTRL_Y1=100"
+ ],
+ "group Pole N|Strobe": [
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Strobe_Music=0,E_SLIDER_Number_Strobes=90,E_SLIDER_Strobe_Duration=1,E_SLIDER_Strobe_Type=2",
+  "E_CHECKBOX_Strobe_Music=0,E_SLIDER_Number_Strobes=275,E_SLIDER_Strobe_Duration=10,E_SLIDER_Strobe_Type=1,T_TEXTCTRL_Fadein=1,T_TEXTCTRL_Fadeout=1",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Strobe_Music=0,E_SLIDER_Number_Strobes=297,E_SLIDER_Strobe_Duration=1,E_SLIDER_Strobe_Type=1"
+ ],
+ "Group - Poles and Stars|Shader": [
+  "B_CHOICE_BufferStyle=Per Preview,E_0FILEPICKERCTRL_IFS=E:\\2023\\ShowFolder3D\\Shaders\\Black Cherry Cosmos.fs,E_SLIDER_SHADERXYZZY_mouseX=0,E_SLIDER_SHADERXYZZY_mouseY=0,E_SLIDER_Shader_Speed=100,E_TEXTCTRL_Shader_LeadIn=0,E_TEXTCTRL_Shader_Offset_X=0,E_TEXTCTRL_Shader_Zoom=0,T_CHOICE_LayerMethod=1 is Unmask,T_CHOICE_Out_Transition_Type=Circle Explode,T_TEXTCTRL_Fadeout=.5"
+ ],
+ "Group - Poles and Stars|Color Wash": [
+  "",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_ColorWash_HFade=1,E_CHECKBOX_ColorWash_VFade=1",
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_ColorWash_HFade=1,E_CHECKBOX_ColorWash_VFade=1,T_CHECKBOX_Canvas=0,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=.5",
+  "E_CHECKBOX_ColorWash_HFade=1,E_CHECKBOX_ColorWash_VFade=1"
+ ],
+ "Group - Poles and Stars|Pictures": [
+  "B_CUSTOM_SubBuffer=0.00x0.00x100.18x82.25x0.00x0.00,E_CHECKBOX_LoopGIF=0,E_CHECKBOX_Pictures_PixelOffsets=0,E_CHECKBOX_Pictures_Shimmer=0,E_CHECKBOX_Pictures_TransparentBlack=0,E_CHECKBOX_Pictures_WrapX=0,E_CHECKBOX_SuppressGIFBackground=1,E_CHOICE_Pictures_Direction=none,E_CHOICE_Scaling=Scale To Fit,E_FILEPICKER_Pictures_Filename=E:\\2023\\ShowFolder3D\\ImportedMedia\\Taylor Swift Compilation Final 100fps\\Images\\fire1.gif,E_SLIDER_PicturesXC=0,E_SLIDER_PicturesYC=0,E_SLIDER_Pictures_EndScale=100,E_SLIDER_Pictures_StartScale=100,E_TEXTCTRL_Pictures_FrameRateAdj=1.0,E_TEXTCTRL_Pictures_Speed=3.7,E_TEXTCTRL_Pictures_TransparentBlack=0,T_CHOICE_LayerMethod=Max",
+  "B_CUSTOM_SubBuffer=0.00x0.00x100.18x82.25x0.00x0.00,E_CHECKBOX_LoopGIF=0,E_CHECKBOX_Pictures_PixelOffsets=0,E_CHECKBOX_Pictures_Shimmer=0,E_CHECKBOX_Pictures_TransparentBlack=0,E_CHECKBOX_Pictures_WrapX=0,E_CHECKBOX_SuppressGIFBackground=1,E_CHOICE_Pictures_Direction=none,E_CHOICE_Scaling=Scale To Fit,E_FILEPICKER_Pictures_Filename=E:\\2023\\ShowFolder3D\\ImportedMedia\\Taylor Swift Compilation Final 100fps\\Images\\fire1.gif,E_SLIDER_PicturesXC=0,E_SLIDER_PicturesYC=0,E_SLIDER_Pictures_EndScale=100,E_SLIDER_Pictures_StartScale=100,E_TEXTCTRL_Pictures_FrameRateAdj=1.0,E_TEXTCTRL_Pictures_Speed=3.7,E_TEXTCTRL_Pictures_TransparentBlack=0,T_CHOICE_LayerMethod=Max,T_CHOICE_Out_Transition_Type=Circle Explode,T_TEXTCTRL_Fadeout=1"
+ ],
+ "group Pole N|Twinkle": [
+  "B_CHOICE_BufferStyle=Per Model Per Preview,E_CHECKBOX_Twinkle_ReRandom=1,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=Old Render Method,E_SLIDER_Twinkle_Count=23,E_SLIDER_Twinkle_Steps=13",
+  "E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=Old Render Method,E_SLIDER_Twinkle_Count=51,E_SLIDER_Twinkle_Steps=30",
+  "B_CHOICE_BufferStyle=Overlay - Centered,E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=Old Render Method,E_SLIDER_Twinkle_Count=10,E_SLIDER_Twinkle_Steps=16,T_CHOICE_LayerMethod=2 reveals 1,T_TEXTCTRL_Fadein=1,T_TEXTCTRL_Fadeout=.25"
+ ],
+ "group Pole N|Shape": [
+  "E_CHECKBOX_Shape_FadeAway=1,E_CHECKBOX_Shape_FireTiming=0,E_CHECKBOX_Shape_RandomInitial=1,E_CHECKBOX_Shape_RandomLocation=1,E_CHECKBOX_Shape_UseMusic=0,E_CHOICE_Shape_ObjectToDraw=Circle,E_SLIDER_Shape_Growth=15,E_SLIDER_Shape_Lifetime=5,E_SLIDER_Shape_StartSize=0,E_SLIDER_Shape_Thickness=12,E_TEXTCTRL_Shape_Count=19"
+ ],
+ "group Pole N|Circles": [
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Circles_Bounce=0,E_CHECKBOX_Circles_Bubbles=0,E_CHECKBOX_Circles_Linear_Fade=0,E_CHECKBOX_Circles_Plasma=0,E_CHECKBOX_Circles_Radial=1,E_CHECKBOX_Circles_Radial_3D=0,E_CHECKBOX_Circles_Random_m=0,E_SLIDER_Circles_Count=3,E_SLIDER_Circles_Size=2,E_SLIDER_Circles_Speed=3",
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Circles_Bounce=0,E_CHECKBOX_Circles_Bubbles=0,E_CHECKBOX_Circles_Collide=0,E_CHECKBOX_Circles_Linear_Fade=0,E_CHECKBOX_Circles_Plasma=0,E_CHECKBOX_Circles_Radial=1,E_CHECKBOX_Circles_Radial_3D=0,E_CHECKBOX_Circles_Random_m=0,E_SLIDER_Circles_Count=3,E_SLIDER_Circles_Size=3,T_CHOICE_Out_Transition_Type=Blinds,T_SLIDER_Out_Transition_Adjust=50,T_TEXTCTRL_Fadeout=.7"
+ ],
+ "group Pole N|Fire": [
+  "B_CHOICE_BufferStyle=Per Model Per Preview,B_CHOICE_BufferTransform=Flip Vertical,B_CUSTOM_SubBuffer=0.03x0.27x100.25x63.44,E_CHECKBOX_Fire_GrowWithMusic=0,E_CHOICE_Fire_Location=Bottom,E_SLIDER_Fire_Height=60,E_SLIDER_Fire_HueShift=73,E_TEXTCTRL_Fire_GrowthCycles=0.0,T_CHOICE_LayerMethod=Additive,T_TEXTCTRL_Fadeout=3",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,B_CUSTOM_SubBuffer=0.03x0.27x100.25x63.44,E_CHECKBOX_Fire_GrowWithMusic=0,E_CHOICE_Fire_Location=Bottom,E_SLIDER_Fire_Height=60,E_SLIDER_Fire_HueShift=73,E_TEXTCTRL_Fire_GrowthCycles=0.0,T_TEXTCTRL_Fadeout=3",
+  "E_CHECKBOX_Fire_GrowWithMusic=0,E_CHOICE_Fire_Location=Bottom,E_SLIDER_Fire_Height=59,E_SLIDER_Fire_HueShift=60,E_TEXTCTRL_Fire_GrowthCycles=5.3,T_TEXTCTRL_Fadein=.2",
+  "E_CHECKBOX_Fire_GrowWithMusic=0,E_CHOICE_Fire_Location=Bottom,E_SLIDER_Fire_Height=59,E_SLIDER_Fire_HueShift=60,E_TEXTCTRL_Fire_GrowthCycles=5.3,T_TEXTCTRL_Fadeout=0.2"
+ ],
+ "Sflake|Circles": [
+  "E_CHECKBOX_Circles_Bounce=0,E_CHECKBOX_Circles_Bubbles=0,E_CHECKBOX_Circles_Linear_Fade=0,E_CHECKBOX_Circles_Plasma=0,E_CHECKBOX_Circles_Radial=1,E_CHECKBOX_Circles_Radial_3D=0,E_CHECKBOX_Circles_Random_m=0,E_SLIDER_Circles_Count=3,E_SLIDER_Circles_Size=5,E_SLIDER_Circles_Speed=16"
+ ],
+ "Sflake|Galaxy": [
+  "E_CHECKBOX_Galaxy_Blend_Edges=1,E_CHECKBOX_Galaxy_Inward=0,E_CHECKBOX_Galaxy_Reverse=0,E_CHECKBOX_Galaxy_Scale=0,E_NOTEBOOK_Galaxy=End,E_SLIDER_Galaxy_Accel=0,E_SLIDER_Galaxy_CenterX=50,E_SLIDER_Galaxy_CenterY=50,E_SLIDER_Galaxy_Duration=20,E_SLIDER_Galaxy_End_Radius=40,E_SLIDER_Galaxy_End_Width=82,E_SLIDER_Galaxy_Revolutions=1440,E_SLIDER_Galaxy_Start_Angle=0,E_SLIDER_Galaxy_Start_Radius=1,E_SLIDER_Galaxy_Start_Width=5,T_TEXTCTRL_Fadein=.25,T_TEXTCTRL_Fadeout=.25",
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Galaxy_Blend_Edges=1,E_CHECKBOX_Galaxy_Inward=0,E_CHECKBOX_Galaxy_Reverse=0,E_NOTEBOOK_Galaxy=Start,E_SLIDER_Galaxy_Accel=0,E_SLIDER_Galaxy_CenterX=50,E_SLIDER_Galaxy_CenterY=50,E_SLIDER_Galaxy_Duration=20,E_SLIDER_Galaxy_End_Radius=10,E_SLIDER_Galaxy_End_Width=5,E_SLIDER_Galaxy_Revolutions=1440,E_SLIDER_Galaxy_Start_Angle=0,E_SLIDER_Galaxy_Start_Radius=96,E_SLIDER_Galaxy_Start_Width=91"
+ ],
+ "Star|Video": [
+  "B_CUSTOM_SubBuffer=-23.00x-28.00x117.00x121.00,E_CHECKBOX_SynchroniseWithAudio=0,E_CHECKBOX_Video_AspectRatio=0,E_CHECKBOX_Video_TransparentBlack=0,E_CHOICE_Video_DurationTreatment=Loop,E_FILEPICKERCTRL_Video_Filename=E:\\2023\\ShowFolder3D\\Images\\Have Yourself A\\Images\\29.mov,E_TEXTCTRL_Duration=0:09.909,E_TEXTCTRL_Video_CropBottom=0,E_TEXTCTRL_Video_CropLeft=0,E_TEXTCTRL_Video_CropRight=100,E_TEXTCTRL_Video_CropTop=100,E_TEXTCTRL_Video_Starttime=0.00,E_TEXTCTRL_Video_TransparentBlack=0,T_CHOICE_LayerMethod=Average,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=1"
+ ],
+ "group Pole N|Snowflakes": [
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHOICE_Falling=Falling &amp; Accumulating,E_SLIDER_Snowflakes_Count=5,E_SLIDER_Snowflakes_Speed=11,E_SLIDER_Snowflakes_Type=2",
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHOICE_Falling=Falling &amp; Accumulating,E_SLIDER_Snowflakes_Count=4,E_SLIDER_Snowflakes_Speed=19,E_SLIDER_Snowflakes_Type=2",
+  "B_CHOICE_BufferStyle=Per Model Per Preview,B_CHOICE_BufferTransform=Rotate CC 90,E_CHOICE_Falling=Driving,E_SLIDER_Snowflakes_Count=100,E_SLIDER_Snowflakes_Speed=36,E_SLIDER_Snowflakes_Type=2",
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHOICE_Falling=Falling &amp; Accumulating,E_SLIDER_Snowflakes_Count=7,E_SLIDER_Snowflakes_Speed=3,E_SLIDER_Snowflakes_Type=2"
+ ],
+ "Sflake|Morph": [
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=60,E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0,T_CHOICE_LayerMethod=1 reveals 2",
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Start,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=20,E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=0,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=100,E_SLIDER_Morph_Start_Y2=100,T_CHOICE_LayerMethod=1 reveals 2",
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Start,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=20,E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=0,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=100,E_SLIDER_Morph_Start_Y2=100",
+  "E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Start,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=20,E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0"
+ ],
+ "Sflake|SingleStrand": [
+  "B_CHOICE_BufferTransform=Flip Horizontal,B_CUSTOM_SubBuffer=0.00x0.00x100.74x100.00,B_SLIDER_ZoomQuality=2,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=.5",
+  "B_CUSTOM_SubBuffer=0.00x0.00x100.74x100.00,B_SLIDER_ZoomQuality=2,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=.5",
+  "B_CHOICE_BufferStyle=Single Line,B_CHOICE_BufferTransform=Rotate CC 90,E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Right-Left,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=75,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=1,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=0,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1",
+  "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=15,E_SLIDER_Number_Chases=1,E_TEXTCTRL_Chase_Rotations=1.0"
+ ],
+ "Sflake|Fan": [
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Fan_Blend_Edges=1,E_CHECKBOX_Fan_Reverse=0,E_NOTEBOOK_Fan=Position,E_SLIDER_Fan_Accel=0,E_SLIDER_Fan_Blade_Angle=90,E_SLIDER_Fan_Blade_Width=100,E_SLIDER_Fan_CenterX=50,E_SLIDER_Fan_CenterY=50,E_SLIDER_Fan_Duration=80,E_SLIDER_Fan_Element_Width=100,E_SLIDER_Fan_End_Radius=40,E_SLIDER_Fan_Num_Blades=3,E_SLIDER_Fan_Num_Elements=1,E_SLIDER_Fan_Revolutions=720,E_SLIDER_Fan_Start_Angle=0,E_SLIDER_Fan_Start_Radius=0,T_CHOICE_LayerMethod=1 reveals 2",
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Fan_Blend_Edges=0,E_CHECKBOX_Fan_Reverse=0,E_NOTEBOOK_Fan=Position,E_SLIDER_Fan_Accel=0,E_SLIDER_Fan_Blade_Angle=90,E_SLIDER_Fan_Blade_Width=100,E_SLIDER_Fan_CenterX=50,E_SLIDER_Fan_CenterY=50,E_SLIDER_Fan_Duration=80,E_SLIDER_Fan_Element_Width=50,E_SLIDER_Fan_End_Radius=40,E_SLIDER_Fan_Num_Blades=5,E_SLIDER_Fan_Num_Elements=1,E_SLIDER_Fan_Revolutions=180,E_SLIDER_Fan_Start_Angle=0,E_SLIDER_Fan_Start_Radius=1",
+  "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Fan_Blend_Edges=0,E_CHECKBOX_Fan_Reverse=0,E_NOTEBOOK_Fan=Position,E_SLIDER_Fan_Accel=0,E_SLIDER_Fan_Blade_Angle=90,E_SLIDER_Fan_Blade_Width=100,E_SLIDER_Fan_CenterX=50,E_SLIDER_Fan_CenterY=50,E_SLIDER_Fan_Duration=80,E_SLIDER_Fan_Element_Width=50,E_SLIDER_Fan_End_Radius=40,E_SLIDER_Fan_Num_Blades=5,E_SLIDER_Fan_Num_Elements=1,E_SLIDER_Fan_Revolutions=180,E_SLIDER_Fan_Start_Angle=0,E_SLIDER_Fan_Start_Radius=1"
+ ],
+ "Sflake|Meteors": [
+  "E_CHECKBOX_Meteors_UseMusic=0,E_CHOICE_Meteors_Effect=Down,E_CHOICE_Meteors_Type=Palette,E_SLIDER_Meteors_Count=20,E_SLIDER_Meteors_Length=20,E_SLIDER_Meteors_Speed=25,E_SLIDER_Meteors_Swirl_Intensity=0,T_TEXTCTRL_Fadein=.25",
+  "E_CHECKBOX_Meteors_UseMusic=0,E_CHOICE_Meteors_Effect=Down,E_CHOICE_Meteors_Type=Palette,E_SLIDER_Meteors_Count=20,E_SLIDER_Meteors_Length=20,E_SLIDER_Meteors_Speed=25,E_SLIDER_Meteors_Swirl_Intensity=0,T_TEXTCTRL_Fadein=.1"
+ ],
+ "Sflake|Spirals": [
+  "E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=3,E_SLIDER_Spirals_Rotation=20,E_SLIDER_Spirals_Thickness=80,E_TEXTCTRL_Spirals_Movement=1.0",
+  "E_CHECKBOX_Spirals_3D=1,E_CHECKBOX_Spirals_Blend=1,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=2,E_SLIDER_Spirals_Rotation=31,E_SLIDER_Spirals_Thickness=100,E_TEXTCTRL_Spirals_Movement=8.0,T_TEXTCTRL_Fadein=.25"
+ ],
+ "Sflake|Spirograph": [
+  "B_CHOICE_BufferStyle=Default,E_SLIDER_Spirograph_R=56,E_SLIDER_Spirograph_d=30,E_SLIDER_Spirograph_r=10,E_TEXTCTRL_Spirograph_Animate=16,E_TEXTCTRL_Spirograph_Length=17,E_TEXTCTRL_Spirograph_Speed=28,E_TEXTCTRL_Spirograph_Width=4"
+ ],
+ "Sflake|Shape": [
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Shape_FadeAway=1,E_CHECKBOX_Shape_FireTiming=0,E_CHECKBOX_Shape_HoldColour=1,E_CHECKBOX_Shape_RandomInitial=1,E_CHECKBOX_Shape_RandomLocation=1,E_CHECKBOX_Shape_UseMusic=0,E_CHECKBOX_Shapes_RandomMovement=0,E_CHOICE_Shape_ObjectToDraw=Emoji,E_FONTPICKER_Shape_Font='segoe ui emoji' 10,E_SLIDER_Shape_Growth=8,E_SLIDER_Shape_Lifetime=31,E_SLIDER_Shape_StartSize=16,E_SLIDER_Shapes_Direction=90,E_SLIDER_Shapes_Velocity=0,E_SPINCTRL_Shape_Char=127925,E_TEXTCTRL_Shape_Count=5,E_TEXTCTRL_Shapes_Direction=90,E_TEXTCTRL_Shapes_Velocity=0,T_TEXTCTRL_Fadeout=0.5"
+ ],
+ "Star|Shape": [
+  "B_CHOICE_BufferStyle=Default,B_SLIDER_Blur=2,E_CHECKBOX_Shape_FadeAway=1,E_CHECKBOX_Shape_FireTiming=1,E_CHECKBOX_Shape_HoldColour=1,E_CHECKBOX_Shape_RandomInitial=0,E_CHECKBOX_Shape_RandomLocation=0,E_CHECKBOX_Shape_UseMusic=0,E_CHECKBOX_Shapes_RandomMovement=0,E_CHOICE_Shape_FireTimingTrack=Hits,E_CHOICE_Shape_ObjectToDraw=Circle,E_SLIDER_Shape_CentreX=50,E_SLIDER_Shape_CentreY=50,E_SLIDER_Shape_Growth=98,E_SLIDER_Shape_Lifetime=32,E_SLIDER_Shape_StartSize=4,E_SLIDER_Shape_Thickness=7,E_SLIDER_Shapes_Direction=90,E_SLIDER_Shapes_Velocity=0,E_TEXTCTRL_Shape_Count=4,E_TEXTCTRL_Shapes_Direction=90,E_TEXTCTRL_Shapes_Velocity=0,T_TEXTCTRL_Fadein=.3,T_TEXTCTRL_Fadeout=.25"
+ ],
+ "Group - Poles and Stars|Twinkle": [
+  "B_SLIDER_Blur=3,E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=Old Render Method,E_SLIDER_Twinkle_Count=94,E_SLIDER_Twinkle_Steps=30,T_TEXTCTRL_Fadein=.2,T_TEXTCTRL_Fadeout=.5"
+ ],
+ "Sflake|Bars": [
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=1,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=compress,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Center=0,E_TEXTCTRL_Bars_Cycles=1.0",
+  "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=Left,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=1.0,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25",
+  "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=Right,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=1.0,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25",
+  "E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=up,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=1.0"
+ ],
+ "Sflake|Color Wash": [
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_ColorWash_HFade=1,E_CHECKBOX_ColorWash_VFade=1,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "",
+  "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_ColorWash_CircularPalette=1,E_CHECKBOX_ColorWash_HFade=1,E_CHECKBOX_ColorWash_VFade=1,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "T_TEXTCTRL_Fadeout=0.25"
+ ],
+ "Star|Pictures": [
+  "E_CHECKBOX_Pictures_PixelOffsets=0,E_CHECKBOX_Pictures_Shimmer=0,E_CHECKBOX_Pictures_TransparentBlack=0,E_CHECKBOX_Pictures_WrapX=0,E_CHOICE_Pictures_Direction=wiggle,E_CHOICE_Scaling=No Scaling,E_FILEPICKER_Pictures_Filename=E:\\2023\\ShowFolder3D\\ImportedMedia\\Train - Santa Bring My Baby Back_Pro Layout\\Images\\candle-clipart-purple-5.png,E_SLIDER_PicturesXC=0,E_SLIDER_PicturesYC=0,E_SLIDER_Pictures_EndScale=20,E_SLIDER_Pictures_StartScale=20,E_TEXTCTRL_Pictures_FrameRateAdj=1.0,E_TEXTCTRL_Pictures_Speed=1.0,E_TEXTCTRL_Pictures_TransparentBlack=0,T_CHOICE_LayerMethod=Average,T_TEXTCTRL_Fadein=1,T_TEXTCTRL_Fadeout=.5"
+ ],
+ "Star|Warp": [
+  "E_CHOICE_Warp_Treatment_APPLYLAST=constant,E_CHOICE_Warp_Type=mirror,E_SLIDER_Warp_X=50,E_SLIDER_Warp_Y=50,E_TEXTCTRL1=The warp effect distorts the pixels in the layers below it. The Canvas option in Layer Blending must be enabled for it to work.,E_TEXTCTRL_Warp_X=50,E_TEXTCTRL_Warp_Y=50,T_CHECKBOX_Canvas=1"
+ ],
+ "Star|Garlands": [
+  "B_SLIDER_ZoomQuality=3,E_CHOICE_Garlands_Direction=Up,E_SLIDER_Garlands_Spacing=8,E_SLIDER_Garlands_Type=0,E_TEXTCTRL_Garlands_Cycles=1.0",
+  "E_CHOICE_Garlands_Direction=Up,E_SLIDER_Garlands_Spacing=15,E_SLIDER_Garlands_Type=3,E_TEXTCTRL_Garlands_Cycles=1.0",
+  "E_CHOICE_Garlands_Direction=Down,E_SLIDER_Garlands_Spacing=15,E_SLIDER_Garlands_Type=3,E_TEXTCTRL_Garlands_Cycles=1.0,T_TEXTCTRL_Fadeout=.2"
+ ],
+ "group Pole N|Tree": [
+  "E_CHECKBOX_Tree_ShowLights=0,E_SLIDER_Tree_Branches=4,E_SLIDER_Tree_Speed=10,T_CHOICE_In_Transition_Type=Fade,T_CHOICE_LayerMethod=1 is Unmask,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=2.45"
+ ],
+ "Group - Poles and Stars|Strobe": [
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Strobe_Music=0,E_SLIDER_Number_Strobes=3,E_SLIDER_Strobe_Duration=10,E_SLIDER_Strobe_Type=1"
+ ],
+ "Group - Poles and Stars|Wave": [
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Mirror_Wave=0,E_CHOICE_Fill_Colors=Palette,E_CHOICE_Wave_Direction=Right to Left,E_CHOICE_Wave_Type=Triangle,E_SLIDER_Number_Waves=900,E_SLIDER_Thickness_Percentage=19,E_SLIDER_Wave_Height=80,E_SLIDER_Wave_YOffset=0,E_TEXTCTRL_Wave_Speed=27",
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Mirror_Wave=1,E_CHOICE_Fill_Colors=Palette,E_CHOICE_Wave_Direction=Right to Left,E_CHOICE_Wave_Type=Triangle,E_SLIDER_Number_Waves=900,E_SLIDER_Thickness_Percentage=19,E_SLIDER_Wave_Height=80,E_SLIDER_Wave_YOffset=0,E_TEXTCTRL_Wave_Speed=27"
+ ],
+ "Group - Poles and Stars|Liquid": [
+  "B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_BottomBarrier=1,E_CHECKBOX_Enabled2=0,E_CHECKBOX_Enabled3=0,E_CHECKBOX_Enabled4=0,E_CHECKBOX_FlowMusic1=1,E_CHECKBOX_HoldColor=1,E_CHECKBOX_LeftBarrier=0,E_CHECKBOX_MixColors=0,E_CHECKBOX_RightBarrier=0,E_CHECKBOX_TopBarrier=0,E_CHOICE_ParticleType=Water,E_NOTEBOOK1=1,E_TEXTCTRL_Despeckle=0,E_TEXTCTRL_Direction1=270,E_TEXTCTRL_Flow1=100,E_TEXTCTRL_LifeTime=1000,E_TEXTCTRL_Liquid_Gravity=10.0,E_TEXTCTRL_Liquid_SourceSize1=0,E_TEXTCTRL_Size=500,E_TEXTCTRL_Velocity1=100,E_TEXTCTRL_WarmUpFrames=0,E_TEXTCTRL_X1=50,E_TEXTCTRL_Y1=100"
+ ],
+ "Sflake|Twinkle": [
+  "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=New Render Method,E_SLIDER_Twinkle_Count=48,E_SLIDER_Twinkle_Steps=2"
+ ],
+ "Group - Poles and Stars|Plasma": [
+  "E_CHOICE_Plasma_Color=Normal,E_SLIDER_Plasma_Line_Density=1,E_SLIDER_Plasma_Speed=65,E_SLIDER_Plasma_Style=10,T_TEXTCTRL_Fadein=1,T_TEXTCTRL_Fadeout=0.5"
+ ],
+ "Star|Strobe": [
+  "E_CHECKBOX_Strobe_Music=1,E_SLIDER_Number_Strobes=300,E_SLIDER_Strobe_Duration=1,E_SLIDER_Strobe_Type=1"
+ ]
+}

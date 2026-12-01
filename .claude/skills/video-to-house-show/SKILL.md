@@ -114,6 +114,11 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   L/R from the user's own moves in spinner_flake_moves.json).
 
 ## 5. Lyrics and audio fixes
+- Flat trees: `python scripts/replace_vu.py SEQ` swaps enhance_layout's VU Meter blocks on Group - Flat Trees for the
+  user's own moves (spirals / wave / bars in verses, climbing chases + fills + a pinwheel in choruses; user: too much VU).
+  `--rows ... --style stakes` does another group with a different order.
+- Pixel pole snowflakes (Pole 1..5 = Pole N Sflake 1-3 + Pole N Star): `python scripts/add_pole_flakes.py SEQ --chorus ...`
+  - shockwaves climbing each pole (a wave along the row in verses, all poles together in choruses), star flashes.
 - Triple arches (Group - Triple Arches): `python scripts/add_triple_arches.py SEQ --chorus "a-b;..."` - a variation on the
   arches from the user's own triple-arch moves (half-bar ping-pong chases, chorus fill/chase per beat + Morph per bar,
   Bars opening each chorus, a Shockwave after it), in the house outline's colours.
