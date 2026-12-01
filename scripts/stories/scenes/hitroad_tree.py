@@ -7,7 +7,7 @@
    NO above it, MORE below
 2. the first hook: the road up the tree - Jack walks up it with his suitcase, shrinking into the distance, HIT /
    ROAD / JACK pop at the top on the words, the suitcase bounces after him on each 'hit'
-3. 'what'd you say?': a big white speech bubble with a red '?', rings on the words
+3. 'what'd you say?': a big red '?' (scale 4 / 3) bouncing on the beats, rings on the words (no bubble - user)
 4. the double hook 'no more, no more...': the suitcase tumbles down the tree, NO MORE flashes on each 'more'
 5. the end: Jack's taxi drives up the road into an ember sunset under the stars
 """
@@ -85,9 +85,9 @@ def walk_away(s, h):
 def what_say(s):
     t = times(s, "what", 60, 75)[0]
     t0, t1 = t - 0.3, t + 3.5
-    s.show(art(s, "bubble", 2), t0, t1, CX, Y(34), enter="pop", exit="fade", z=22)
-    q = s.word("?", RED, font=6, scale=2)
-    s.show(q, t, t1, CX, Y(32), enter="pop", hits=c_beats(s, t, t1), amp=2, exit="fade", z=26)
+    # user: the speech bubble read as a white blob - just a big red '?' bouncing on the beats
+    q = s.word("?", RED, font=6, scale=4 if s.H >= 70 else 3, shade=DEEP, off=(1, 1))
+    s.show(q, t0, t1, CX, Y(34), enter="pop", hits=c_beats(s, t, t1), amp=3, exit="fade", z=26)
     for k, tw in enumerate(times(s, "", t, t + 1.6)[:3]):
         s.ring(tw, CX, Y(34), (GOLD, EMBER, WHITE)[k], r=24, width=2, dur=0.5)
     return t0, t1
