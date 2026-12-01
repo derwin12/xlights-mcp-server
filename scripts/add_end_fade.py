@@ -1,8 +1,9 @@
 """Fade the whole house out at the end of a sequence, the way the user does it by hand (Patient Zero COMPLETE, 2026-11-30).
 
     python scripts/add_end_fade.py SEQ.xsq [--group "99 Whole House w Matrix (last group)"] [--secs 0.65]
+        [--also "Bulb Red" "Nelly Gnome" ...]
 
-Puts one On effect on GROUP over the last SECS of the sequence: colour black (#000000), layer blend "Min", On end level 0
+Puts one On effect on GROUP (on its top layer; other layers on that row are kept) over the last SECS of the sequence: colour black (#000000), layer blend "Min", On end level 0
 and a 0.2 s fade out - so every prop dims to black over the last moments. GROUP becomes the LAST model row in the
 master view (DisplayElements and ElementEffects; only the timing tracks follow it), which the blend needs: it has to
 render after everything else. Backs the file up as .preendfade. Run check_xsq_refs.py afterwards.
@@ -33,6 +34,9 @@ def main():
     ap.add_argument("xsq")
     ap.add_argument("--group", default="99 Whole House w Matrix (last group)")
     ap.add_argument("--secs", type=float, default=0.65)
+    ap.add_argument("--also", nargs="*", default=[],
+                    help="props outside GROUP that must fade too (singing bulbs, gnomes): the same black Min On on the "
+                         "top layer of each one's own row")
     a = ap.parse_args()
     shutil.copyfile(a.xsq, a.xsq + ".preendfade")
     tree = ET.parse(a.xsq)
@@ -46,12 +50,34 @@ def main():
         ET.SubElement(table, tag).text = text
         return str(len(table) - 1)
 
-    for old in [x for x in eff if x.get("name") == a.group]:
-        eff.remove(old)
-    el = ET.SubElement(eff, "Element", type="model", name=a.group)
-    ET.SubElement(ET.SubElement(el, "EffectLayer"), "Effect", {
-        "ref": add(db, "Effect", SETTINGS), "name": "On", "startTime": str(start), "endTime": str(end),
-        "palette": add(pals, "ColorPalette", PALETTE)})
+    # keep the group's other layers (e.g. display-wide shockwaves); drop only an earlier end fade (black Min On)
+    el = next((x for x in eff if x.get("name") == a.group), None)
+    if el is None:
+        el = ET.SubElement(eff, "Element", type="model", name=a.group)
+    ref, pal = add(db, "Effect", SETTINGS), add(pals, "ColorPalette", PALETTE)
+
+    def fade_row(row):
+        for layer in list(row.findall("EffectLayer")):
+            for e in list(layer):
+                rf = e.get("ref")
+                if e.get("name") == "On" and rf is not None and "T_CHOICE_LayerMethod=Min" in (db[int(rf)].text or ""):
+                    layer.remove(e)
+            if len(layer) == 0:
+                row.remove(layer)
+        top = ET.Element("EffectLayer")   # layer 0 = top: the Min blend dims every layer below it too
+        row.insert(0, top)
+        ET.SubElement(top, "Effect", {"ref": ref, "name": "On", "startTime": str(start), "endTime": str(end),
+                                      "palette": pal})
+
+    fade_row(el)
+    also = []
+    for name in a.also:
+        row = next((x for x in eff if x.get("type") == "model" and x.get("name") == name), None)
+        if row is None:
+            print(f"  --also {name!r}: no such row, skipped")
+            continue
+        fade_row(row)
+        also.append(name)
     move_last_model(eff, el)
     d = next((x for x in disp if x.get("name") == a.group), None)
     if d is None:
@@ -62,7 +88,8 @@ def main():
     with open(a.xsq, "w", encoding="utf-8") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n')
         tree.write(fh, encoding="unicode", xml_declaration=False)
-    print(f"{a.group}: black Min-blend On {start / 1000:.3f}-{end / 1000:.3f} s, last model row")
+    print(f"{a.group}: black Min-blend On {start / 1000:.3f}-{end / 1000:.3f} s, last model row"
+          + (f"; also on {', '.join(also)}" if also else ""))
 
 
 if __name__ == "__main__":

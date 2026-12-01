@@ -12,6 +12,10 @@ Third example: Luke Combs "Fast Car" (live video, no story scenes in it): storie
 (`fastcar_*.py`: drive up the tree, traffic light, city skyline, night drive, the couple, the highway road trip),
 the generic prop scripts (star, poles, spheres, tree layers) copied from Opalite with `fastcar_common.choruses()`
 returning Opalite's hook key names. Male singer: `ghibli_face.py --look luke` (cap, beard, no long hair), no gnome.
+Fourth example: 2WEI "Hit The Road Jack" (epic cover, YouTube; the video is ONE STILL title card): no Matrix 2 video
+(user), stories from the lyrics (`hitroad_*.py`: door slam, Jack walking up the road, jazz club, street corner, the
+break-up across the minis, noir city on 2R), fixed hook spans in `hitroad_common.SPANS` (the song is almost all hook,
+enhance_layout's Song Parts were useless), drawn face `ghibli_face.py --look noir --name NoirJack`, Nelly Gnome.
 Second example: Taylor Swift "Opalite" (2026-11-30, video cut to start at 46.963 s, song trimmed to 3:59);
 stories `scripts/stories/scenes/opalite_*.py` (shared art + `choruses()` hook finder in opalite_common.py).
 
@@ -90,6 +94,9 @@ cuts the main scene out of a span; phone / disco ball, pet-rock wedding / umbrel
 **Effects over the tree shaders**: `opalite_tree_layers.py --overlay` after the tree story (sets `s.windows=[(0,0)]` so
 nothing is cut, stays out of the scene windows): the user's own over-shader moves - Morph sweeps, Shockwaves, Warp
 mirror/wavy (Canvas on), a twisted 1-arm Pinwheel, blurred spiral pairs.
+**No video = the garage matrices need a story too** (user, Hit The Road Jack): Matrix Garage Left/Right (48x27, Custom
+models - matrix_scenes' stage mode refuses them) get one story drawn on a virtual 96-wide stage, run once per door:
+`hitroad_garage.py` + `hitroad_garage_left.py` / `_right.py` (`--size 48x27`); things cross the gap on a shared path.
 Font-6 words wider than ~40 px clip on 48 wide (use the 3x5 font
 or `letters()`); the 3x5 font has no digits.
 Shared sprites/timing: patient_zero_common.py (`ART` ASCII maps, `art()`, `runs()` = the chorus runs from the hook words).
@@ -106,6 +113,9 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   new video (hair colours + an extras function) and show the user a side-by-side before installing it.
 - **Nelly Gnome = the female singer** (user): `set_faces.py SEQ --face "Nelly Gnome=Nelly Gnome:Auto:Lyrics:Static" --palette "Nelly Gnome="`
   (Faces effect with "Use State as outline" = Static, no palette colours checked - as in the user's Choosin Texas sequence).
+- **No male singer but a call-and-response?** (Hit The Road Jack, user chose a duet) measure each phrase's pitch
+  (librosa.pyin on the vocal stem: lead ~230-330 Hz, answers ~400+ Hz), split the Lyrics track into "Lyrics - Lead" /
+  "Lyrics - Backing" (phrase, word and phoneme layers by phrase), Nelly Gnome sings Lead, Nellis Gnome sings Backing.
 - **Nellis Gnome = the male singer** (user): `--face "Nellis Gnome=Nellis Gnome w eyes:Auto:Lyrics:Static" --palette "Nellis Gnome="`.
   Use the gnome that matches the singer; leave the other dark. Re-run add_end_fade.py after (set_faces appends a row).
 - Bulb colours: `set_faces.py SEQ --palette "Bulb Red=#FFFFFF,#FFFFFF,#FF0000,#FFC020"` (slots: mouth, eyes, outline,
@@ -117,11 +127,17 @@ the user noticed. Make each window/matrix its own story - never copies of each o
 - Flat trees: `python scripts/replace_vu.py SEQ` swaps enhance_layout's VU Meter blocks on Group - Flat Trees for the
   user's own moves (spirals / wave / bars in verses, climbing chases + fills + a pinwheel in choruses; user: too much VU).
   `--rows ... --style stakes` does another group with a different order.
+  Then `python scripts/pair_flat_trees.py SEQ` (user: pair them up rather than all 6 doing the same thing): the moves
+  go onto FlatTree-1..6 by neighbour pairs 1+2 / 3+4 / 5+6 (user; not mirror 1+6) - a different move per pair in the 2-bar blocks, beat chases
+  ping-pong pair 1 -> 2 -> 3 -> 2, Morphs pair by pair; the group keeps its Shockwave layer. Re-run add_end_fade.
 - Pixel pole snowflakes (Pole 1..5 = Pole N Sflake 1-3 + Pole N Star): `python scripts/add_pole_flakes.py SEQ --chorus ...`
   - shockwaves climbing each pole (a wave along the row in verses, all poles together in choruses), star flashes.
 - Triple arches (Group - Triple Arches): `python scripts/add_triple_arches.py SEQ --chorus "a-b;..."` - a variation on the
   arches from the user's own triple-arch moves (half-bar ping-pong chases, chorus fill/chase per beat + Morph per bar,
   Bars opening each chorus, a Shockwave after it), in the house outline's colours.
+- Arch chase variety: `python scripts/vary_chases.py SEQ` (user: not always Left-Right / Right-Left) - every 3rd chase on
+  Group - Arches / Yard Boarders / Triple Arches (by ping-pong pair) becomes Bounce / From-To Middle / Dual Chase, some
+  with 2 chases or a Head-and-Tail fade; rows start the cycle at different places so arches and borders differ.
 - Ornaments (Ornament Left/Right, spinner-like, 18 submodels): `python scripts/add_ornaments.py SEQ --chorus "a-b;..."`
   (the user's own ornament moves, ornament_moves.json; same timing scheme as the SS Spinners, L/R mirrored).
 - Swear word: `python scripts/lyric_edit.py SEQ.xsq --scrub <word> --json F:/ShowFolderAI/SongWork/<name>/fixed.json --json .../words.json`
@@ -139,7 +155,7 @@ the user noticed. Make each window/matrix its own story - never copies of each o
 ## 5b. End fade (always, last step before rendering)
 `python scripts/add_end_fade.py SEQ.xsq` - the user's own fade-out: an On effect on "99 Whole House w Matrix (last
 group)" over the last 0.65 s, black, layer blend Min, On end 0, 0.2 s fade out; that group must be the LAST model row in
-the master view (the script moves it). Re-run it after any trim (it keys off sequenceDuration), after map_sequence and after any script that adds rows
+the master view (the script moves it). Hit The Road Jack (user): the fade starts ~5 s sooner - `--secs 5.65`; the script keeps the group's other layers (display-wide shockwaves, `hitroad_shockwaves.py`: bass-band onset peaks, radius 0->135, width 6->16 with Scale on for a whole-display buffer). Props outside that group (singing bulbs, gnomes) need `--also "Bulb Red" ... "Nelly Gnome" "Nellis Gnome"` (user: they stayed lit through the fade). Re-run it after any trim (it keys off sequenceDuration), after map_sequence and after any script that adds rows
 (add_ornaments / add_spinners_flakes append rows below it) - it must be the very last step.
 
 ## 6. Render and review (QA), then production
@@ -154,10 +170,21 @@ the master view (the script moves it). Re-run it after any trim (it keys off seq
   story with `--layout E:/2023/ShowFolder3D/xlights_rgbeffects.xml`), add the drawn face def to production Matrix - 1L.
   **Check the production name first**: the user may already own a sequence of that song (Opalite: a 2025 album
   version `Taylor Swift - Opalite.xsq` with .m4a) - never overwrite it; name ours `<Artist> - <Title> (Video)`.
-  Re-run add_end_fade.py on the production copy.
+  Re-run add_end_fade.py on the production copy (with the song's `--secs` / `--also`). Before rendering production:
+  `changeShowFolder` to E:/2023/ShowFolder3D AND `switch_show("ShowFolder3D")`, openSequence by full path, check
+  getOpenSequence. Hit The Road Jack production: Seeds 28x41, ColL 16x20, garage story, 2WEISinger face def on 1L.
   After the copy the production file is the working copy (the user renames the QA one); later changes go there.
 
 ## Lessons (2026-11-30)
+- **Whisper mishears a repetitive cover** (Hit The Road Jack: 'hit the road' -> 'check me out' / 'check your arms',
+  a 90-word loop in 2 s) and lyrics_align only fixes phrases already >= 0.5 similar. If lrclib has synced lyrics whose
+  times match the vocals, build words.json from the lrclib lines (backup words.whisper.json), `--lrclib-id N --redo fix`,
+  then check the 'missed lines filled' - drop a filled line stretched over silence from fixed.json and `--redo xsq`.
+- **Face def on the QA layout while xLights has QA open**: close the sequence, `changeShowFolder` (automation command,
+  force=false) to F:/ShowFolderAI, add_face_def, change back, openSequence by FULL path. Never call the MCP's
+  `switch_show` for this: it changes the show the render tools resolve `sequence_name` in, so render_clip then opened
+  the AI copy of the song into the QA layout - a dark house with only moving heads lit (v1-v4 of Hit The Road Jack).
+  After any show juggling: `switch_show("main")` and check `getOpenSequence` shows the QA path before rendering.
 - **Solid red tree = a missing embedded picture.** matrix_scenes used to drop all of a prefix's pictures on every run,
   so running a story on the second tree deleted the first tree's size-specific pictures (Fast Car's road32x75). Fixed
   (only re-added pictures are replaced, unused ones pruned); check_xsq_refs.py now reports missing pictures too.

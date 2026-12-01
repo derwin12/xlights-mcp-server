@@ -128,6 +128,15 @@ LOOKS = {
     "opalite": {"HAIR": (150, 85, 45), "HAIR_D": (95, 50, 25), "HAIR_L": (205, 135, 80)},
     "luke": {"HAIR": (70, 45, 30), "HAIR_D": (50, 32, 22), "HAIR_L": (105, 70, 45), "BLUSH": (240, 150, 130),
              "LIP": (200, 90, 90), "LIP_D": (150, 60, 60), "IRIS": (90, 120, 160)},
+    "2wei_blond": {"HAIR": (245, 235, 200), "HAIR_D": (200, 185, 140), "HAIR_L": (255, 255, 240), "BLUSH": (245, 150, 130),
+                   "LIP": (200, 100, 95), "LIP_D": (150, 70, 65), "IRIS": (100, 150, 200)},
+    "2wei_dark": {"HAIR": (45, 32, 28), "HAIR_D": (28, 20, 18), "HAIR_L": (80, 60, 50), "BLUSH": (235, 150, 130),
+                  "LIP": (195, 95, 90), "LIP_D": (145, 65, 60), "IRIS": (110, 80, 50)},
+    "2wei_singer": {"SKIN": (170, 110, 78), "SKIN_D": (135, 82, 56), "BLUSH": (200, 105, 90),
+                    "HAIR": (75, 52, 46), "HAIR_D": (48, 33, 30), "HAIR_L": (140, 105, 95),
+                    "LIP": (225, 55, 65), "LIP_D": (160, 25, 40), "IRIS": (90, 55, 35), "LASH": (20, 12, 12)},
+    "noir": {"HAIR": (40, 32, 45), "HAIR_D": (18, 14, 22), "HAIR_L": (110, 95, 130), "LIP": (190, 0, 25),
+             "LIP_D": (120, 0, 15), "IRIS": (150, 90, 40), "SKIN": (250, 210, 185), "SKIN_D": (215, 160, 140)},
 }
 LOOK = "classic"
 
@@ -178,12 +187,110 @@ def luke_extras(im: Image.Image):
     d.rectangle([cx - 12, 31, cx + 11, 31], fill=(25, 25, 30))      # black shirt
 
 
+def man_extras(im: Image.Image, beard, quiff, collar, collar2=None):
+    """2WEI (the duo's press photo): short hair swept up (quiff rows), a trimmed beard, the shirt / jacket collar."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.rectangle([cx - 16, 12, cx - 11, 31], fill=(0, 0, 0))      # no long hair
+    d.rectangle([cx + 10, 12, cx + 15, 31], fill=(0, 0, 0))
+    d.rectangle([cx - 16, 0, cx + 15, 11], fill=(0, 0, 0))      # clear the base's crown / long-hair corners
+    d.rectangle([cx - 11, 12, cx - 11, 24], fill=beard)           # the base's side locks become beard
+    d.rectangle([cx + 10, 12, cx + 10, 24], fill=beard)
+    d.rectangle([cx - 11, 8, cx + 10, 12], fill=SKIN)             # forehead (no bangs)
+    d.rectangle([cx - 10, 13, cx + 9, 14], fill=SKIN)
+    d.ellipse([cx - 11, 1 - quiff, cx + 10, 13], fill=HAIR)       # short hair, swept up
+    d.rectangle([cx - 11, 6, cx + 10, 8], fill=HAIR)
+    d.rectangle([cx - 11, 8, cx - 10, 15], fill=HAIR_D)           # sideburns
+    d.rectangle([cx + 9, 8, cx + 10, 15], fill=HAIR_D)
+    for x in (cx - 6, cx - 1, cx + 4):
+        d.line([(x, 2 - quiff), (x + 2, 5)], fill=HAIR_L)
+    d.line([(cx - 7, 11), (cx - 4, 11)], fill=HAIR_D)             # brows
+    d.line([(cx + 3, 11), (cx + 6, 11)], fill=HAIR_D)
+    d.ellipse([cx - 10, 19, cx + 9, 31], fill=beard)              # trimmed beard on the jaw
+    d.rectangle([cx - 8, 19, cx + 7, 21], fill=SKIN)
+    d.rectangle([cx - 5, 22, cx + 4, 27], fill=SKIN)               # skin round the mouth, moustache line
+    d.line([(cx - 4, 22), (cx + 3, 22)], fill=beard)
+    d.point((cx, 20), fill=SKIN_D)
+    d.point((cx - 1, 21), fill=SKIN_D)
+    d.rectangle([cx - 13, 31, cx + 12, 31], fill=collar)
+    if collar2:                                                   # jacket lapels over the tee
+        d.line([(cx - 13, 30), (cx - 6, 31)], fill=collar2)
+        d.line([(cx + 12, 30), (cx + 5, 31)], fill=collar2)
+
+
+def singer_extras(im: Image.Image):
+    """2WEI 'Hit The Road Jack' singer (her Genius photo): big shoulder-length black curls with a full curly fringe,
+    long silver drop earrings, a silver sequin top."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    for x, y in ((cx - 16, 6), (cx + 15, 6), (cx - 17, 14), (cx + 16, 14), (cx - 17, 21), (cx + 16, 21),
+                 (cx - 16, 27), (cx + 15, 27), (cx - 13, 0), (cx + 12, 0)):       # curls puff the outline out
+        d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=HAIR_D)
+    for x, y in ((cx - 14, 8), (cx + 13, 9), (cx - 15, 17), (cx + 14, 18), (cx - 14, 25), (cx + 13, 26),
+                 (cx - 8, 2), (cx + 6, 1), (cx - 1, 3)):                          # curl highlights
+        d.point((x, y), fill=HAIR_L)
+        d.point((x + 1, y + 1), fill=HAIR)
+    for x in (cx - 9, cx - 5, cx - 1, cx + 3, cx + 7):                            # curly fringe tips
+        d.point((x, 12), fill=HAIR)
+        d.point((x + 1, 13), fill=HAIR_D)
+    mass = Image.new("L", im.size, 0)                                              # one big mass of curls behind
+    ImageDraw.Draw(mass).ellipse([cx - 17, -2, cx + 16, 31], fill=255)             # her (only where it's still black)
+    px, mk = im.load(), mass.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            if mk[x, y] and px[x, y] == (0, 0, 0):
+                px[x, y] = HAIR_D
+    silver = (225, 225, 235)
+    for x in (cx - 11, cx + 10):                                                  # drop earrings
+        d.line([(x, 21), (x, 27)], fill=silver)
+        d.point((x - 1, 26), fill=silver)
+        d.point((x + 1, 26), fill=silver)
+    d.rectangle([cx - 13, 31, cx + 12, 31], fill=(170, 170, 185))                 # sequin top
+    for x in range(cx - 12, cx + 12, 3):
+        d.point((x, 31), fill=(255, 255, 255))
+    d.line([(cx - 13, 30), (cx - 7, 31)], fill=(190, 190, 205))
+    d.line([(cx + 12, 30), (cx + 6, 31)], fill=(190, 190, 205))
+
+
+def noir_extras(im: Image.Image):
+    """2WEI 'Hit The Road Jack' (no video to copy): a 1940s noir jazz singer - glossy black finger waves swept to one
+    side instead of bangs, a red rose over her left ear, pearl necklace, black dress."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.rectangle([cx - 16, 20, cx - 11, 31], fill=(0, 0, 0))      # shoulder-length, rolled under
+    d.rectangle([cx + 10, 20, cx + 15, 31], fill=(0, 0, 0))
+    d.ellipse([cx - 15, 14, cx - 9, 23], fill=HAIR_D)
+    d.ellipse([cx + 8, 14, cx + 14, 23], fill=HAIR_D)
+    d.rectangle([cx - 11, 10, cx + 10, 12], fill=SKIN)           # forehead: no bangs, a deep side part
+    d.rectangle([cx - 10, 13, cx + 9, 14], fill=SKIN)            # (the base crown's tip reaches row 14)
+    d.ellipse([cx - 12, 0, cx + 11, 10], fill=HAIR)
+    d.polygon([(cx - 12, 5), (cx + 2, 5), (cx - 4, 11), (cx - 11, 13)], fill=HAIR)   # wave swept over her right brow
+    for x, y in ((cx - 8, 3), (cx - 4, 2), (cx + 1, 3), (cx + 6, 4), (cx - 9, 8), (cx - 5, 7)):  # finger-wave shine
+        d.line([(x, y), (x + 2, y + 1)], fill=HAIR_L)
+    d.line([(cx + 3, 12), (cx + 6, 12)], fill=HAIR_D)            # one arched brow shows
+    rose, rose_d = (230, 20, 40), (140, 0, 20)
+    d.ellipse([cx + 8, 4, cx + 13, 9], fill=rose)                # the rose
+    d.point((cx + 10, 6), fill=rose_d); d.point((cx + 11, 7), fill=rose_d)
+    d.point((cx + 13, 10), fill=(20, 120, 40)); d.point((cx + 12, 10), fill=(20, 120, 40))
+    d.rectangle([cx - 12, 31, cx + 11, 31], fill=(20, 15, 25))   # black dress
+    for x in range(cx - 5, cx + 5, 2):                           # pearls
+        d.point((x, 30 if abs(x - cx + 0.5) > 3 else 31), fill=(245, 240, 230))
+
+
 def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
     im = base(W, H)
     if LOOK == "opalite":
         opalite_extras(im)
     elif LOOK == "luke":
         luke_extras(im)
+    elif LOOK == "noir":
+        noir_extras(im)
+    elif LOOK == "2wei_singer":
+        singer_extras(im)
+    elif LOOK == "2wei_blond":
+        man_extras(im, beard=(200, 160, 110), quiff=1, collar=(190, 165, 120))       # beige sweater
+    elif LOOK == "2wei_dark":
+        man_extras(im, beard=(60, 42, 34), quiff=0, collar=(20, 20, 24), collar2=(60, 60, 70))  # leather jacket
     eyes(im, closed)
     mouth(im, shape)
     return im
