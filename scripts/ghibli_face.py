@@ -160,8 +160,50 @@ LOOKS = {
     "brandon": {"SKIN": (248, 208, 182), "SKIN_D": (215, 165, 140), "BLUSH": (238, 150, 135),
                 "HAIR": (38, 30, 28), "HAIR_D": (20, 16, 15), "HAIR_L": (95, 80, 75),
                 "LIP": (200, 105, 100), "LIP_D": (150, 70, 70), "IRIS": (95, 75, 55), "LASH": (25, 18, 15)},
+    "carly": {"SKIN": (252, 214, 196), "SKIN_D": (222, 170, 150), "BLUSH": (245, 150, 150),
+              "HAIR": (240, 175, 185), "HAIR_D": (205, 125, 145), "HAIR_L": (255, 225, 220),
+              "LIP": (215, 70, 90), "LIP_D": (160, 40, 60), "IRIS": (90, 140, 180), "LASH": (40, 25, 25)},
+    "mariah": {"SKIN": (245, 205, 175), "SKIN_D": (210, 160, 130), "BLUSH": (240, 150, 140),
+               "HAIR": (225, 180, 110), "HAIR_D": (175, 125, 65), "HAIR_L": (255, 230, 170),
+               "LIP": (205, 80, 90), "LIP_D": (150, 45, 60), "IRIS": (110, 80, 50), "LASH": (40, 25, 15)},
 }
 LOOK = "classic"
+
+
+def carly_extras(im: Image.Image):
+    """Carly Rae Jepsen 'It's Not Christmas Till Somebody Cries' video: soft pastel-pink waves to the shoulders, a red
+    velvet dress with a white lace collar."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    for x in (cx - 16, cx - 12, cx + 11, cx + 15):        # waves turning at the ends
+        d.point((x, 29), fill=HAIR_D)
+        d.point((x, 30), fill=HAIR)
+    for x, y in ((cx - 14, 18), (cx + 13, 18), (cx - 15, 24), (cx + 14, 24), (cx - 6, 3), (cx + 4, 2)):
+        d.point((x, y), fill=HAIR_L)                       # soft highlights
+    dress, lace = (170, 10, 30), (250, 248, 240)
+    d.rectangle([cx - 11, 31, cx + 10, 31], fill=dress)   # red velvet dress
+    for x in range(cx - 7, cx + 7):                        # white lace collar, scalloped
+        d.point((x, 30), fill=lace)
+        if x % 2 == 0:
+            d.point((x, 31), fill=lace)
+
+
+def mariah_extras(im: Image.Image):
+    """Mariah Carey 'All I Want for Christmas Is You' (Make My Wish Come True video): long honey-blonde waves with
+    lighter ends, a red Santa dress with a white fur collar."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    for x, y in ((cx - 15, 16), (cx + 14, 16), (cx - 16, 22), (cx + 15, 22), (cx - 15, 28), (cx + 14, 28),
+                 (cx - 7, 2), (cx + 3, 1), (cx - 12, 9), (cx + 11, 9)):
+        d.point((x, y), fill=HAIR_L)                       # golden highlights in the waves
+    for x in (cx - 16, cx - 13, cx + 12, cx + 15):         # waves curling at the ends
+        d.point((x, 30), fill=HAIR_D)
+        d.point((x, 31), fill=HAIR_L)
+    dress, fur = (200, 10, 30), (250, 250, 248)
+    d.rectangle([cx - 10, 31, cx + 9, 31], fill=dress)     # red Santa dress
+    d.rectangle([cx - 8, 30, cx + 7, 30], fill=fur)       # white fur collar
+    d.point((cx - 9, 31), fill=fur)
+    d.point((cx + 8, 31), fill=fur)
 
 
 def opalite_extras(im: Image.Image):
@@ -508,6 +550,10 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         brandon2_extras(im)
     elif LOOK == "opalite":
         opalite_extras(im)
+    elif LOOK == "carly":
+        carly_extras(im)
+    elif LOOK == "mariah":
+        mariah_extras(im)
     elif LOOK == "luke":
         luke_extras(im)
     elif LOOK == "noir":

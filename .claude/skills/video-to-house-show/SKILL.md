@@ -224,6 +224,7 @@ the master view (the script moves it). Hit The Road Jack (user): the fade starts
 - Production: `python scripts/map_sequence.py "<QA file>" E:/2023/ShowFolder3D --name "<Artist> - <Title>" --map scripts/maps_qa_to_production.json`,
   then re-stage what differs: Matrix Seeds is 28x41 there (`--size 28x41`), Matrix - ColL is 16x20 (re-run the columns
   story with `--layout E:/2023/ShowFolder3D/xlights_rgbeffects.xml`), add the drawn face def to production Matrix - 1L.
+  **No apostrophes in sequence / audio names** (user: "It's" -> `Its`; map_sequence.py now strips them).
   **Check the production name first**: the user may already own a sequence of that song (Opalite: a 2025 album
   version `Taylor Swift - Opalite.xsq` with .m4a) - never overwrite it; name ours `<Artist> - <Title> (Video)` (Fireball, user: `Pitbull - Fireball (2026).xsq` - ask which suffix).
   Re-run add_end_fade.py on the production copy (with the song's `--secs` / `--also`). Before rendering production:

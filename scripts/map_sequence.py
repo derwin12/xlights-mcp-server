@@ -35,6 +35,11 @@ def main():
     ap.add_argument("--os-font-text", action="append", default=[], help="MODEL=WIDTH: bold OS font sized to fit")
     ap.add_argument("--keep-unmapped", action="store_true", help="keep rows missing from the destination layout")
     a = ap.parse_args()
+    # user (2026-12-02, "It's Not Christmas..."): no apostrophes in sequence / audio file names
+    clean = a.name.replace("'", "").replace("’", "").replace("‘", "")
+    if clean != a.name:
+        print(f"name without apostrophes: {clean!r}")
+        a.name = clean
 
     src_show = a.src.parent
     out = a.dst_show / f"{a.name}.xsq"
