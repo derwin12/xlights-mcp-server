@@ -243,6 +243,16 @@ the master view (the script moves it). Hit The Road Jack (user): the fade starts
 (add_ornaments / add_spinners_flakes / add_spinner_submodels / add_flake_submodels append rows below it) - it must be the very last step.
 
 ## 6. Render and review (QA), then production
+- **Last production step - story videos** (user 2026-12-02: someone importing the song onto a different-size matrix
+  got small, misplaced pictures - our story Pictures are 'No Scaling' + 'Offsets In Pixels', i.e. pixel-exact for OUR
+  sizes): with the production sequence open, export every story model (Pictures with MatrixScenes images: both mega
+  trees, windows, Seeds, minis, columns, 2R, garage matrices when they carry a story) via render_model_clip
+  format `losslessrgb` (xLights writes .mov: raw RGB when width%8==0, else ProRes 4444), close it, then
+  `python scripts/story_to_video_layer.py SEQ --export-dir DIR --models ...` -> `Videos/<sequence> - <model>.mov`,
+  2x nearest-neighbour, ProRes 4444 (user: 2x; must play on a Mac - AVFoundation decodes ProRes, not qtrle); on the
+  row a NEW top layer Video + a layer Off under it, every original effect below render-disabled (X_Effect_RenderDisabled,
+  nothing deleted - user's design). Checked: played back through the Video effect it matches the original render
+  within 1-3 levels. `scripts/refresh_story_songs.py` does all of it (plus the current prop passes) for finished songs.
 - `switch_show`, close/open the sequence via automation, `render_clip(..., port=49913)` (no width/height: the user does not need HD review renders) to
   `<show>/HousePreviewVideos/<name> vN.mp4` - a NEW vN each time (the user may be watching the last one).
 - **Let a render finish.** Cancelling render_clip does not stop xLights' export; a new request then leaves xLights deaf

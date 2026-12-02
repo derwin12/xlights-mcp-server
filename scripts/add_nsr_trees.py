@@ -8,14 +8,14 @@ Replaces the rows of Spiral X NSR (Tree) 1 and 2 (the two trees stand one behind
 designed from the parts (spinner_designs.py NSR): climb (light up the spiral to the star, the star bursts),
 climb_fast, ball_cascade (ornaments light row by row from the top), front_swoosh, outline_fall, twinkle.
 
-  verses    DECORATING: a green tree body (Green Tree, soft green wash); the 12 balls light one by one, top row
+  verses    DECORATING: a tree body (Green Tree, a soft wash in a theme colour that changes per section); the 12 balls light one by one, top row
             first, and stay lit to the end of the section - the tree gets decorated as the verse goes; a slow climb
             every 2 bars, the two trees taking turns (call and response)
   choruses  per 2-bar block a stage: both trees climb fast / ball cascade on one, swoosh on the other / outline fall /
             a decorating race (a ball per beat) / call and response; the tree sitting a part out keeps the green body
   --hook    on each hook word both stars burst together (Star + Spiral and Star flash, the only moment the two trees
             do exactly the same thing)
-Colours: the spiral and outline take the song's colours per bar from the palette row; the tree body is green, the star
+Colours: the spiral and outline take the song's colours per bar from the palette row; the tree body changes colour per section (--body, default the theme ornament colours; the two trees differ), the star
 gold / white, and each ball has its own ornament colour (red, gold, silver-blue, green, pink, white, blue, orange;
 tree 2 offset) when the tree is decorated and in the race, with Sparkle to music on (user). Fades as on the spinners. Re-run add_end_fade.py afterwards.
 """
@@ -55,6 +55,7 @@ def main():
     ap.add_argument("--hook", help="hook word (prefix): both stars burst together on each")
     ap.add_argument("--palette-row", default="Group - Arches")
     ap.add_argument("--seed")
+    ap.add_argument("--body", help="tree-body colours '#hex,...' (default: the --ornaments colours), one per section")
     ap.add_argument("--ornaments", help="ball colours from the song's theme, '#hex,#hex,...' (repeats are fine; user: "
                                          "'the colors should go with the theme of the song')")
     a = ap.parse_args()
@@ -76,7 +77,11 @@ def main():
         ET.SubElement(pals, "ColorPalette").text = palette_text(*cols, brightness=brightness,
                                                                 music_sparkle=music_sparkle)
         return str(len(pals) - 1)
-    GREEN = fixed_pal("#008C28", "#00C040", brightness=60)
+    # user (2026-12-02): the tree body takes various colours from the song's theme instead of always green - one per
+    # section, the two trees different at the same time (dimmed so the balls / spiral stand out)
+    body_cols = (a.body.split(",") if a.body else (a.ornaments.split(",") if a.ornaments else ["#00C040"]))
+    BODY = [fixed_pal(c, brightness=60) for c in body_cols]
+    section_no = [0]
     STAR = fixed_pal("#FFC040", "#FFFFFF")
     # user (2026-12-02): every ball its own ornament colour when the tree is decorated
     ORNAMENT = [fixed_pal(c, music_sparkle=True)
@@ -102,7 +107,8 @@ def main():
             put(key, f.kind, f.sub, f.eff, t0 + f.b0 * 4 / beats * beat, t0 + f.b1 * 4 / beats * beat, p, f.settings)
 
     def body(key, t0, t1):
-        put(key, "bed", "Green Tree", "Color Wash", t0, t1, GREEN, GREEN_BED)
+        k = section_no[0] * 2 + (1 if key == "T2" else 0) * (len(BODY) // 2 or 1)
+        put(key, "bed", "Green Tree", "Color Wash", t0, t1, BODY[k % len(BODY)], GREEN_BED)
 
     # sections: verse spans between choruses
     marks_t = [bars[0]] + [t for c in choruses for t in c] + [end]
@@ -110,6 +116,7 @@ def main():
                [(c0, c1, k) for k, (c0, c1) in enumerate(choruses)]
     log = collections.Counter()
     for s0, s1, ch in sorted(sections):
+        section_no[0] += 1
         sb = [t for t in bars if s0 <= t < s1]
         if len(sb) < 1:
             continue
