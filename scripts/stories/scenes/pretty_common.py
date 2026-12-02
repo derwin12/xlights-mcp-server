@@ -175,6 +175,22 @@ R....W
 .....R
 .....W
 .....R""",
+    # a Christmas present (the tree's opening scene) - box and lid drawn apart so the lid can pop off
+    "gift_box": """
+RRRRWWRRRR
+RRRRWWRRRR
+RRRRWWRRRR
+WWWWWWWWWW
+RRRRWWRRRR
+RRRRWWRRRR
+RRRRWWRRRR
+rrrrWWrrrr""",
+    "gift_lid": """
+..WW..WW..
+...WWWW...
+....WW....
+rrrrWWrrrr
+RRRRWWRRRR""",
     "note": """
 .YYY
 .Y.Y

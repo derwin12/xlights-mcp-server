@@ -3,6 +3,8 @@
     python matrix_scenes.py stories/scenes/pretty_tree.py F:/ShowFolderQA/Alex-Sampson-Pretty-Baby.xsq \
         --model "AAA Mega Super Tree" --size 32x75 --overlay --out ...
 
+0. intro 'oh, maybe I've been a fool': a present rises up the tree, its lid pops off on 'oh' and notes /
+   hearts float out on each word
 1. 'lose my balance when it comes to you': Alex walks a candy-cane tightrope across the middle of the tree,
    wobbling; on 'balance' he tips and a heart drops to her at the foot of the tree
 2. chorus 1 'we'll look up at the stars / holding you in my arms': the tree goes night blue, a star pops on each
@@ -133,14 +135,25 @@ def finale(s, a):
 # ---- more scenes (user 2026-12-01 after v1: "can we add a few more scenes or images on the mega trees") - all kept
 # out of the chorus candy-cane spans ('kiss' -> 'stars', pretty_tree_layers.py) so the candy-cane tree stays.
 
-def mic_intro(s, a, b):
+def gift_intro(s, a, b):
+    """'oh, maybe I've been a fool': a present rises up the tree in a soft glow; on the first sung word its lid pops
+    off and notes and hearts float out of it on each word (user: the microphone here 'doesnt look appropriate')."""
     k = big(s)
-    s.wash(a, b, (12, 12, 16), z=1, fade_in=1.0, fade_out=0.4)
-    s.ring(a + 0.6, CX, Y(30), (110, 110, 120), r=s.W, width=s.W // 2, dur=1.5, z=2)     # the spotlight comes up
-    mic = art(s, "mic", k)
-    s.glide(mic, [(a + 0.3, CX, s.H + 10), (a + 3.0, CX, Y(44)), (b, CX, Y(44))], z=20)
-    for n, t in enumerate(t for _, t, _ in s.cues.words if a + 2 <= t < b):
-        s.glide(art(s, "note", k), [(t, CX + 2 * k, Y(36)), (t + 1.8, CX + (-9, 9)[n % 2] * k / 2, Y(4))], z=24)
+    s.wash(a, b, (16, 4, 8), z=1, fade_in=1.0, fade_out=0.4)
+    s.twinkle(a, b, (GOLD, CREAM), count=6, z=3)
+    box, lid = art(s, "gift_box", k), art(s, "gift_lid", k)
+    gy = Y(52)
+    ly = gy - 6.5 * k
+    t_open = first(s, "oh", a, b, 5.3)
+    s.glide(box, [(a + 0.3, CX, s.H + 10), (a + 3.0, CX, gy), (b, CX, gy)], z=20)
+    s.glide(lid, [(a + 0.3, CX, s.H + 10 - 6.5 * k), (a + 3.0, CX, ly), (t_open, CX, ly)], z=21)
+    s.glide(lid, [(t_open, CX, ly), (t_open + 0.5, CX + 3 * k, ly - Y(14)), (t_open + 1.0, CX + 6 * k, ly - Y(10)),
+                  (t_open + 1.3, CX + 6 * k, ly - Y(10))], z=21)
+    s.ring(t_open, CX, gy - 4 * k, GOLD, r=24, width=3, dur=0.6)
+    s.wash(t_open, t_open + 0.25, (80, 60, 20), z=2, fade_out=0.2)
+    for n, t in enumerate(t for _, t, _ in s.cues.words if t_open <= t < b):
+        key = art(s, ("note", "heart", "note", "heart_p")[n % 4], k)
+        s.glide(key, [(t, CX, gy - 5 * k), (t + 1.8, CX + (-9, 9)[n % 2] * k / 2, Y(4))], z=24)
     return a, b
 
 
@@ -279,7 +292,7 @@ def outro_lips(s, a, b):
 def build(s):
     global CX, SH
     CX, SH = s.W // 2, s.H
-    s.windows = [mic_intro(s, 0.4, 9.6), balance(s), heart_beat(s, 18.6, 31.6),
+    s.windows = [gift_intro(s, 0.4, 9.6), balance(s), heart_beat(s, 18.6, 31.6),
                  chorus_open(s, 0, 38.1, 47.8), stars_scene(s, 55.4, 68.4), face_scene(s, 68.7, 81.4),
                  lipstick(s, 81.6, 86.4), heart_rain(s, 86.6, 94.6), chorus_open(s, 1, 94.8, 104.5),
                  moon_scene(s, 116.5, 125.1), la_da(s, 129.2, 135.2), chorus_open(s, 2, 136.5, 146.2),
