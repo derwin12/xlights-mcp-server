@@ -17,3 +17,4 @@
 - [Face styles rejected](face-styles-rejected.md) � keep the video-drawn Ghibli face; photo faces (any method), cartoon, 8-bit, caricature, photo-based Ghibli redraw all rejected
 - [Spinner submodels](spinner-submodels.md) — single submodels not groups, only some of the 5 props at a time, use fades
 - [No lyrics in output](no-lyrics.md) — never quote lyric lines; hook words + numbers only
+- [Video files as downloaded](video-files-as-downloaded.md) — no re-encoded/cropped song videos; crop + start offset in the Video effect; 720p

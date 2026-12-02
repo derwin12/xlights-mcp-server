@@ -55,6 +55,12 @@ Run from the repo root with `PYTHONPATH=src`. xLights automation is on port **49
 `python scripts/check_xsq_refs.py SEQ.xsq` (must say "mismatched: none").
 
 ## 0. Cut the source video (when the song starts late)
+**Keep the downloaded video file exactly as downloaded** (user 2026-12-02: no re-encoding / cropping of the file).
+Black bars and the matrix's shape are handled in the Video effect: `python scripts/fit_video_crop.py SEQ [--model
+"Matrix Garage Right"]` finds the bars (ffmpeg cropdetect) and sets a centred crop with the model's aspect (production
+Garage Right is 66x44 = 3:2 since 2026-12-02; QA's is still 48x27). A late song start is the Video effect's
+`E_TEXTCTRL_Video_Starttime` (seconds into the file, e.g. Opalite 46.963), not a cut file. The audio mp3 is still
+made from the Opus stream as below. (The text below describes the old cut-file way - don't cut new files.)
 Music videos often open with a skit. Find the exact first frame the user wants (`ffmpeg -ss A -t 4 -i V -vf
 "select='gt(scene,0.2)',showinfo" -f null -` lists shot cuts; tile frames around it to check), then cut once and use
 that file everywhere: `ffmpeg -ss <t> -i V -vf crop=<pillarbox> -c:v libx264 -crf 16 -c:a aac -b:a 256k
