@@ -1,15 +1,16 @@
 ---
 name: feedback-face-styles
-description: "User rejected photo-pixel, flat cartoon, retro 8-bit and a photo-based Ghibli redraw for singing faces - don't offer them again"
+description: Singing faces - keep the Ghibli face drawn from the song's video; user rejected photo faces (any method), flat cartoon, retro 8-bit, caricature, and a photo-based Ghibli redraw
 metadata:
-  node_type: memory
   type: feedback
-  originSessionId: fc95accb-d4bc-43d6-a557-7a4ce0473b20
-  modified: 2026-12-02T04:24:09.687Z
 ---
 
-Pretty Baby (2026-12-01): asked for other face styles to compare, the user saw a photo-pixel face (EP photo at 48x32 with drawn mouths), a flat cartoon (bold outlines, round eyes), a retro 8-bit sprite, and a Ghibli redraw from the colour EP photo (`--look alex2`) - "i hate all of them... do not use these". They chose to go back to the first drawn face (`--look alex`, shaggy mop + cardigan, drawn from the B&W video).
+Pretty Baby (2026-12-01): the user asked for alternatives to the drawn singing face and rejected every one -
+- a Ghibli redraw from a colour cover photo (`ghibli_face.py --look alex2`),
+- photo-pixel faces: the EP photo at 48x32 with drawn mouths ("mouth shapes were terrible ... and so was eyes closed"), the same with mouths made from the photo's own lip colours, and an IMDb head-on headshot with mouths / eyelids painted at full resolution then reduced ("those are terrible"),
+- a flat-outline cartoon, a retro 8-bit sprite, and a soft caricature (big mop, 10-LED mouth).
+They chose to "stick with the original": the first Ghibli face drawn from the B&W music video (`--look alex`).
 
-**Why:** none read as the singer to them; the first hand-drawn Ghibli face from the music video was preferred.
+**Why:** none of the alternatives read right to them at LED size; photo faces especially - their mouths and blinks never looked natural.
 
-**How to apply:** keep using ghibli_face.py looks drawn from the song's video; never propose those four styles (the script that made the three new styles was deleted). If asked for a new style again, ask what look they have in mind before drawing. Related: [[feedback-storybook-imagery]].
+**How to apply:** for a new singer, draw a ghibli_face.py look from the song's video and stop there; don't offer photo faces or other styles (the scripts for them were deleted). If the user asks for a different style themselves, ask what they have in mind first. Related: [[feedback-storybook-imagery]].

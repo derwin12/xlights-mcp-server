@@ -23,7 +23,7 @@ red/white Spirals Count 3 Thickness 50 in `pretty_tree_layers.py`), barber-pole 
 hearts / stars / candy canes (`pretty_house.py`) instead of shockwaves, and **the singing face hopping 1L <-> 2R per
 song part** (`set_faces.py --spans "Matrix - 1L=a-b;..."`, face def on both matrices; `pretty_1l.py` / `pretty_2r.py`
 fill the free side with `--overlay`). 15 tree scenes (user after v1: "add a few more scenes on the mega trees").
-Face: `ghibli_face.py --look alex` (the user rejected a redraw from his EP photo (`alex2`) and three other styles - photo-pixel, flat cartoon, retro 8-bit: "i hate all of them" - and kept this first face). Redrawing a face in place (same names in Faces/<Name>) updates every sequence without touching the face def.
+Face: `ghibli_face.py --look alex` (the user rejected every alternative - a Ghibli redraw from his EP photo (`alex2`), photo faces from two photos with drawn or photo-painted mouths, a flat cartoon, a retro 8-bit sprite and a caricature - and kept this first face; draw from the video and stop there). Redrawing a face in place (same names in Faces/<Name>) updates every sequence without touching the face def.
 **Light the props the pipeline leaves dark** (user, Pretty Baby): Group - Candy Canes (`pretty_canes.py`) and Group -
 Presents = MediumPresent-1..4 + 3D Cube-1..4 (`pretty_presents.py`: the user's Fan / Stacked-Z chase / Per Preview
 Shockwave / Bars-expand / thick 3-arm Spirals). Neither is in maps_ai_to_qa.json - copy those scripts for every song,
