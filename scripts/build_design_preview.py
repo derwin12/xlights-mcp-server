@@ -41,7 +41,8 @@ def main():
             w.eff.remove(el)
     props = {"ORN": [("Ornament Left", False), ("Ornament Right", True)],
              "SS": [("SS Spinner L", False), (mid, False), ("SS Spinner R", True)],
-             "CF": [(CFL, False), (CFR, True)], "EF": [(EF, False)]}
+             "CF": [(CFL, False), (CFR, True)], "EF": [(EF, False)],
+             "NSR": [("Spiral X NSR (Tree) 1", False), ("Spiral X NSR (Tree) 2", False)]}
     els = {n: w.reset(n) for fam in props for n, _ in props[fam]}
     # label track
     tt = ET.SubElement(w.eff, "Element", type="timing", name="Designed Moves")

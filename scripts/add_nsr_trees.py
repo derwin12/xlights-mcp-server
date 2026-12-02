@@ -1,0 +1,176 @@
+"""The two Spiral X NSR trees on their submodels (user 2026-12-02: "add a new option to our skill the Spiral X NSR trees
+... make use of them" - they were dark in every pipeline song).
+
+    python scripts/add_nsr_trees.py SEQ.xsq --chorus "a-b;c-d;..." [--hook brightside] [--palette-row "Group - Arches"]
+
+Replaces the rows of Spiral X NSR (Tree) 1 and 2 (the two trees stand one behind the other on the left). Moves are
+designed from the parts (spinner_designs.py NSR): climb (light up the spiral to the star, the star bursts),
+climb_fast, ball_cascade (ornaments light row by row from the top), front_swoosh, outline_fall, twinkle.
+
+  verses    DECORATING: a green tree body (Green Tree, soft green wash); the 12 balls light one by one, top row
+            first, and stay lit to the end of the section - the tree gets decorated as the verse goes; a slow climb
+            every 2 bars, the two trees taking turns (call and response)
+  choruses  per 2-bar block a stage: both trees climb fast / ball cascade on one, swoosh on the other / outline fall /
+            a decorating race (a ball per beat) / call and response; the tree sitting a part out keeps the green body
+  --hook    on each hook word both stars burst together (Star + Spiral and Star flash, the only moment the two trees
+            do exactly the same thing)
+Colours: the spiral and outline take the song's colours per bar from the palette row; the tree body is green, the star
+gold / white, and each ball has its own ornament colour (red, gold, silver-blue, green, pink, white, blue, orange;
+tree 2 offset) when the tree is decorated and in the race (user). Fades as on the spinners. Re-run add_end_fade.py afterwards.
+"""
+import argparse
+import collections
+import random
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from add_spinners_flakes import Writer, timing
+from add_spinner_submodels import with_fade
+from spinner_designs import MOVES, BALL_ROWS, ON_DECAY, TWINKLE
+
+TREES = {"T1": "Spiral X NSR (Tree) 1", "T2": "Spiral X NSR (Tree) 2"}
+BALLS = [b for row in BALL_ROWS for b in row]
+GREEN_BED = "E_TEXTCTRL_ColorWash_Cycles=1.0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50"
+VERSE_STAGES = ["decorate_call"]
+ORNAMENT_COLOURS = ["#FF1020", "#FFC040", "#A0C8FF", "#00D040", "#FF60B0", "#FFFFFF", "#3050FF", "#FF8020"]
+CHORUS_STAGES = ["climb_both", "cascade_swoosh", "outline", "race", "call", "climb_both"]
+
+
+def palette_text(*cols, brightness=100):
+    btn = list(cols) + ["#FFFFFF"] * (8 - len(cols))
+    parts = [f"C_BUTTON_Palette{i + 1}={c}" for i, c in enumerate(btn)]
+    parts += [f"C_CHECKBOX_Palette{i + 1}={1 if i < len(cols) else 0}" for i in range(8)]
+    return ",".join(parts + [f"C_SLIDER_Brightness={brightness}"])
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("xsq")
+    ap.add_argument("--chorus", required=True)
+    ap.add_argument("--hook", help="hook word (prefix): both stars burst together on each")
+    ap.add_argument("--palette-row", default="Group - Arches")
+    ap.add_argument("--seed")
+    a = ap.parse_args()
+    layout = ET.parse(Path(a.xsq).parent / "xlights_rgbeffects.xml").getroot()
+    models = {m.get("name"): {s.get("name") for s in m.findall("subModel")} for m in layout.find("models")}
+    if not all(t in models for t in TREES.values()):
+        print("no Spiral X NSR trees in this layout - nothing to do")
+        return
+    w = Writer(a.xsq)
+    bars = timing(w.r, "Bars")
+    bars.append(bars[-1] + (bars[-1] - bars[-2]))
+    end = bars[-1]
+    choruses = [tuple(int(float(v) * 1000) for v in s.split("-")) for s in a.chorus.split(";") if s]
+    ref_row = next(e for e in w.eff if e.get("name") == a.palette_row)
+    marks = sorted((int(f.get("startTime")), f.get("palette")) for f in ref_row.iter("Effect") if f.get("palette"))
+    pals = w.r.find("ColorPalettes")
+
+    def fixed_pal(*cols, brightness=100):
+        ET.SubElement(pals, "ColorPalette").text = palette_text(*cols, brightness=brightness)
+        return str(len(pals) - 1)
+    GREEN = fixed_pal("#008C28", "#00C040", brightness=60)
+    STAR = fixed_pal("#FFC040", "#FFFFFF")
+    # user (2026-12-02): every ball its own ornament colour when the tree is decorated
+    ORNAMENT = [fixed_pal(c) for c in ORNAMENT_COLOURS]
+
+    def pal(t):
+        return next((p for s, p in reversed(marks) if s <= t + 30), marks[0][1])
+
+    def in_chorus(t):
+        return next((k for k, (c0, c1) in enumerate(choruses) if c0 <= t < c1), None)
+
+    rng = random.Random((a.seed or Path(a.xsq).stem) + "/nsr")
+    els = {k: w.reset(n) for k, n in TREES.items()}
+
+    def put(key, kind, sub, eff, t0, t1, p, st):
+        if sub != "(whole)" and sub not in models[TREES[key]]:
+            return
+        w.add(els[key], sub, eff, int(t0), int(t1), with_fade(st, kind, t1 - t0), STAR if sub == "Star" else p)
+
+    def design(key, name, t0, beat, p):
+        beats, fxs = MOVES["NSR"][name]
+        for f in fxs:
+            put(key, f.kind, f.sub, f.eff, t0 + f.b0 * 4 / beats * beat, t0 + f.b1 * 4 / beats * beat, p, f.settings)
+
+    def body(key, t0, t1):
+        put(key, "bed", "Green Tree", "Color Wash", t0, t1, GREEN, GREEN_BED)
+
+    # sections: verse spans between choruses
+    marks_t = [bars[0]] + [t for c in choruses for t in c] + [end]
+    sections = [(a0, b0, None) for a0, b0 in zip(marks_t[::2], marks_t[1::2])] + \
+               [(c0, c1, k) for k, (c0, c1) in enumerate(choruses)]
+    log = collections.Counter()
+    for s0, s1, ch in sorted(sections):
+        sb = [t for t in bars if s0 <= t < s1]
+        if len(sb) < 1:
+            continue
+        sb.append(min(s1, end))
+        if ch is None:
+            # DECORATING: green body all section, a ball per bar (both trees, tree 2 half a bar behind), slow climbs
+            for key in TREES:
+                body(key, s0, s1)
+            for k in range(len(sb) - 1):
+                b0, b1 = sb[k], sb[k + 1]
+                beat = (b1 - b0) / 4
+                p = pal(b0)
+                if k < len(BALLS):
+                    for j, key in enumerate(TREES):
+                        t = b0 + j * 2 * beat
+                        col = ORNAMENT[(k + j * 3) % len(ORNAMENT)]      # each ball its own colour, trees offset
+                        put(key, "bed", BALLS[k], "On", t, s1, col, "E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100")
+                if k % 2 == 0:
+                    design(("T1", "T2")[(k // 2) % 2], "climb", b0, beat, p)
+                log["decorate"] += 1
+            continue
+        stages = rng.sample(CHORUS_STAGES, len(CHORUS_STAGES))
+        for k in range(0, len(sb) - 1, 2):
+            b0, b1 = sb[k], sb[min(k + 2, len(sb) - 1)]
+            stage = stages[(k // 2) % len(stages)] if k else "climb_both"
+            log[stage] += 1
+            busy = set()
+            for i in range(k, min(k + 2, len(sb) - 1)):
+                t0, t1 = sb[i], sb[i + 1]
+                beat = (t1 - t0) / 4
+                p = pal(t0)
+                if stage == "climb_both":
+                    design("T1", "climb_fast", t0, beat, p)
+                    design("T2", "climb_fast", t0 + beat, beat, p)
+                    busy |= {"T1", "T2"}
+                elif stage == "cascade_swoosh":
+                    design("T1" if i % 2 == 0 else "T2", "ball_cascade", t0, beat, p)
+                    design("T2" if i % 2 == 0 else "T1", "front_swoosh", t0, beat, p)
+                    busy |= {"T1", "T2"}
+                elif stage == "outline":
+                    design("T1", "outline_fall", t0, beat, p)
+                    busy.add("T1")
+                elif stage == "race":                       # a ball per beat, the trees racing
+                    for j, key in enumerate(TREES):
+                        for q in range(4):
+                            n = ((i - k) * 4 + q + j * 2) % len(BALLS)
+                            put(key, "hit", BALLS[n], "On", t0 + q * beat, t0 + (q + 1) * beat,
+                                ORNAMENT[(n + j * 3) % len(ORNAMENT)], ON_DECAY)
+                    busy |= {"T1", "T2"}
+                elif stage == "call":
+                    design("T1" if i % 2 == 0 else "T2", "climb", t0, beat, p)
+                    busy.add("T1" if i % 2 == 0 else "T2")
+            for key in TREES:
+                if key not in busy:
+                    body(key, b0, b1)
+                    design(key, "twinkle", b0, (b1 - b0) / 8, pal(b0))
+    if a.hook:
+        words = next((e for e in w.eff if e.get("type") == "timing" and e.get("name") == "Lyrics"), None)
+        hooks = []
+        if words is not None:
+            L = words.findall("EffectLayer")
+            hooks = [int(e.get("startTime")) for e in (L[1] if len(L) > 1 else L[0]).iter("Effect")
+                     if (e.get("label") or "").lower().strip(".,!?'\"").startswith(a.hook.lower())]
+        for t in hooks:
+            for key in TREES:
+                put(key, "hit", "Spiral and Star", "On", t, t + 900, pal(t), ON_DECAY)
+        log["hook bursts"] = len(hooks)
+    w.save()
+    print(f"{w.count} effects on {', '.join(TREES.values())}: {dict(log)}")
+
+
+if __name__ == "__main__":
+    main()

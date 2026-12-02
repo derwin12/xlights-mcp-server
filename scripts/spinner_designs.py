@@ -204,4 +204,34 @@ EF = {
                            Fx("Tips", "On", 0, 1.5, ON_DECAY, "hit"), Fx("Tips", "On", 2, 3.5, ON_DECAY, "hit")]),
 }
 
-MOVES = {"ORN": ORN, "SS": SS, "CF": CF, "EF": EF}
+# Spiral X NSR (Tree) 1 / 2 (84x200 custom): Spiral Big [1v] and Front Spiral [1v] run from the base (y=0) up to the
+# star, so a y sweep 0 -> 100 climbs; Star [2h] outline + inner; Green Tree [1h] the cone; Outline the triangle's edge;
+# Ball 1..12 in rows from the top: 1 / 2-3 / 4-6 / 7-9 / 10-12 (Balls [12h] all of them, one row each)
+BALL_ROWS = [["Ball 1"], ["Ball 2", "Ball 3"], ["Ball 4", "Ball 5", "Ball 6"], ["Ball 7", "Ball 8", "Ball 9"],
+             ["Ball 10", "Ball 11", "Ball 12"]]
+NSR = {
+    # light climbs the whole spiral to the top, the star bursts
+    "climb": (4, [Fx("Spiral Big", "Morph", 0, 2.6, sweep_y(0, 100, 25), "chase"),
+                  Fx("Star", "On", 2.4, 3.8, ON_DECAY, "hit")]),
+    # two quick climbs a bar (choruses)
+    "climb_fast": (4, [Fx("Spiral Big", "Morph", 0, 1.6, sweep_y(0, 100, 30), "chase"),
+                       Fx("Star", "On", 1.5, 2.0, ON_DECAY, "hit"),
+                       Fx("Spiral Big", "Morph", 2, 3.6, sweep_y(0, 100, 30), "chase"),
+                       Fx("Star", "On", 3.5, 4.0, ON_DECAY, "hit")]),
+    # the ornaments light row by row from the top down, the star last
+    "ball_cascade": (4, [Fx(b, "On", r * 0.6, r * 0.6 + 1.2, ON_DECAY, "hit") for r, row in enumerate(BALL_ROWS)
+                         for b in row] + [Fx("Star", "On", 3.0, 4.0, ON_DECAY, "hit")]),
+    # a swoosh up the front of the spiral on 1 and 3
+    "front_swoosh": (4, [Fx("Front Spiral", "Morph", 0, 0.8, sweep_y(0, 100, 45), "chase"),
+                         Fx("Star", "On", 0.7, 1.2, ON_DECAY, "hit"),
+                         Fx("Front Spiral", "Morph", 2, 2.8, sweep_y(0, 100, 45), "chase"),
+                         Fx("Star", "On", 2.7, 3.2, ON_DECAY, "hit")]),
+    # light runs down the outline from the star to the base, the balls glow under it
+    "outline_fall": (4, [Fx("Star", "On", 0, 0.6, ON_DECAY, "hit"),
+                         Fx("Outline", "Morph", 0.3, 2.3, sweep_y(100, 0, 25), "chase"),
+                         Fx("Balls", "On", 2.0, 4.0, ON_DECAY, "bed")]),
+    # quiet: the star and the ornaments twinkle
+    "twinkle": (4, [Fx("Star", "Twinkle", 0, 4, TWINKLE, "bed"), Fx("Balls", "Twinkle", 0, 4, TWINKLE, "bed")]),
+}
+
+MOVES = {"ORN": ORN, "SS": SS, "CF": CF, "EF": EF, "NSR": NSR}

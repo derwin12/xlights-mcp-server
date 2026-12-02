@@ -1,135 +1,163 @@
 {
  "SS|01 Cascading Arches|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Default,B_CHOICE_BufferTransform=None,B_SLIDER_Zoom=8,B_SLIDER_ZoomQuality=6,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=From Middle,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=100,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 86,
-  "uses": 824,
-  "of": 2529,
+  "songs": 90,
+  "uses": 716,
+  "of": 2444,
   "beats": 2.04
  },
  "SS|33 Outer Swirl Left|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Vertical Per Strand,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=18,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=2,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 80,
-  "uses": 760,
-  "of": 2668,
+  "songs": 86,
+  "uses": 656,
+  "of": 2584,
   "beats": 2.0
  },
  "SS|08 Big Petals|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=14,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 76,
-  "uses": 528,
-  "of": 2256,
+  "songs": 79,
+  "uses": 424,
+  "of": 2165,
   "beats": 2.0
  },
  "SS|13 All Rings|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Dual Chase,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=20,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1",
-  "songs": 76,
-  "uses": 850,
-  "of": 2261,
+  "songs": 79,
+  "uses": 790,
+  "of": 2228,
   "beats": 2.0
  },
  "SS|34 Outer Swirl Right|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Horizontal Per Strand,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=40,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 67,
-  "uses": 416,
-  "of": 2201,
+  "songs": 72,
+  "uses": 344,
+  "of": 2145,
   "beats": 2.0
  },
  "SS|17 Spinners - Short|SingleStrand": {
   "settings": "E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=40,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 64,
-  "uses": 86,
-  "of": 1341,
+  "songs": 67,
+  "uses": 78,
+  "of": 1359,
   "beats": 1.6
  },
  "SS|26 Arrows-Long|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 59,
+  "songs": 65,
   "uses": 410,
-  "of": 1444,
-  "beats": 2.02
- },
- "SS|60 Center Rings|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=50,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 55,
-  "uses": 282,
-  "of": 924,
-  "beats": 2.08
+  "of": 1526,
+  "beats": 2.0
  },
  "ORN|Spinner|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Default,B_CHOICE_BufferTransform=None,B_SLIDER_Zoom=8,B_SLIDER_ZoomQuality=6,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=From Middle,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=100,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 54,
-  "uses": 940,
-  "of": 1660,
+  "songs": 59,
+  "uses": 788,
+  "of": 1574,
   "beats": 2.03
  },
- "SS|17 Spinners - Short PPD|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=46,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 54,
-  "uses": 832,
-  "of": 3343,
-  "beats": 1.53
+ "SS|60 Center Rings|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=50,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
+  "songs": 58,
+  "uses": 210,
+  "of": 905,
+  "beats": 2.11
  },
  "SS|18 Swirl Right|SingleStrand": {
   "settings": "E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=40,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 51,
-  "uses": 71,
-  "of": 384,
-  "beats": 2.0
- },
- "SS|43 Small Hearts|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=From Middle,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=20,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 48,
-  "uses": 448,
-  "of": 1177,
+  "songs": 56,
+  "uses": 65,
+  "of": 430,
   "beats": 2.0
  },
  "SS|23 Fireworks|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Bounce to Middle,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=From Middle,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=50,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=4,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=2,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1",
-  "songs": 48,
-  "uses": 598,
-  "of": 1538,
+  "songs": 54,
+  "uses": 470,
+  "of": 1463,
   "beats": 2.0
  },
  "ORN|Petals|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=14,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 46,
-  "uses": 812,
-  "of": 1468,
+  "songs": 52,
+  "uses": 686,
+  "of": 1476,
   "beats": 2.03
+ },
+ "SS|43 Small Hearts|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=From Middle,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=20,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0",
+  "songs": 52,
+  "uses": 428,
+  "of": 1171,
+  "beats": 2.0
+ },
+ "SS|17 Spinners - Short PPD|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=46,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
+  "songs": 52,
+  "uses": 772,
+  "of": 3283,
+  "beats": 1.44
  },
  "ORN|Arms|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 45,
-  "uses": 1006,
-  "of": 2191,
+  "songs": 49,
+  "uses": 830,
+  "of": 2051,
   "beats": 2.0
  },
  "SS|19 Swirl Left|SingleStrand": {
   "settings": "E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=40,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 45,
-  "uses": 76,
-  "of": 591,
-  "beats": 1.68
+  "songs": 49,
+  "uses": 70,
+  "of": 601,
+  "beats": 1.93
  },
  "ORN|SpiralsCCW|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=40,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.15",
-  "songs": 42,
-  "uses": 1052,
-  "of": 2245,
+  "songs": 48,
+  "uses": 916,
+  "of": 2156,
   "beats": 2.0
+ },
+ "SS|66 Stars|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=45,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.5,T_TEXTCTRL_Fadeout=0.25,T_VALUECURVE_In_Transition_Adjust=Active=TRUE|Id=ID_VALUECURVE_In_Transition_Adjust|Type=Ramp Up/Down|Min=0.00|Max=100.00|P1=33.00|P2=66.00|P3=33.00|RV=TRUE|,T_VALUECURVE_Out_Transition_Adjust=Active=TRUE|Id=ID_VALUECURVE_Out_Transition_Adjust|Type=Ramp|Min=0.00|Max=100.00|P1=67.00|P2=33.00|RV=TRUE|",
+  "songs": 44,
+  "uses": 80,
+  "of": 462,
+  "beats": 2.03
  },
  "EF|Spokes|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=40,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 39,
-  "uses": 2155,
-  "of": 2639,
+  "songs": 44,
+  "uses": 1627,
+  "of": 2127,
   "beats": 1.0
+ },
+ "ORN|SpiralsCW|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=30,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.15",
+  "songs": 42,
+  "uses": 861,
+  "of": 1671,
+  "beats": 2.0
+ },
+ "CF|Arms|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=55,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0,X_Effect_Locked=True",
+  "songs": 42,
+  "uses": 1069,
+  "of": 3681,
+  "beats": 1.0
+ },
+ "ORN|OuterDiamonds|Pinwheel": {
+  "settings": "E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=7,E_SLIDER_Pinwheel_Thickness=39,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 42,
+  "uses": 116,
+  "of": 413,
+  "beats": 8.09
  },
  "SS|57 Starburst|On": {
   "settings": "E_TEXTCTRL_Eff_On_End=0",
-  "songs": 38,
-  "uses": 1579,
-  "of": 2025,
+  "songs": 39,
+  "uses": 1383,
+  "of": 1847,
   "beats": 0.95
  },
  "SS|04 Circles (V)|SingleStrand": {
@@ -139,13 +167,6 @@
   "of": 179,
   "beats": 15.5
  },
- "SS|66 Stars|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=45,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.5,T_TEXTCTRL_Fadein=0.1,T_TEXTCTRL_Fadeout=0.1,T_VALUECURVE_In_Transition_Adjust=Active=TRUE|Id=ID_VALUECURVE_In_Transition_Adjust|Type=Ramp Up/Down|Min=0.00|Max=100.00|P1=33.00|P2=66.00|P3=33.00|RV=TRUE|,T_VALUECURVE_Out_Transition_Adjust=Active=TRUE|Id=ID_VALUECURVE_Out_Transition_Adjust|Type=Ramp|Min=0.00|Max=100.00|P1=67.00|P2=33.00|RV=TRUE|",
-  "songs": 37,
-  "uses": 20,
-  "of": 386,
-  "beats": 2.64
- },
  "SS|57 Starburst|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Dual Chase,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
   "songs": 37,
@@ -153,54 +174,96 @@
   "of": 340,
   "beats": 1.19
  },
- "ORN|SpiralsCW|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=30,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.15",
-  "songs": 36,
-  "uses": 997,
-  "of": 1760,
-  "beats": 2.0
- },
- "CF|Arms|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=55,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0,X_Effect_Locked=True",
-  "songs": 36,
-  "uses": 1069,
-  "of": 3929,
-  "beats": 1.0
- },
- "ORN|OuterDiamonds|Pinwheel": {
-  "settings": "E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=7,E_SLIDER_Pinwheel_Thickness=39,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
-  "songs": 34,
-  "uses": 44,
-  "of": 341,
-  "beats": 10.07
- },
  "SS|13 All Rings|On": {
   "settings": "E_TEXTCTRL_Eff_On_End=0",
-  "songs": 32,
+  "songs": 37,
   "uses": 122,
-  "of": 625,
-  "beats": 1.0
+  "of": 722,
+  "beats": 0.94
  },
  "CF|Inner Star|On": {
   "settings": "B_CHOICE_BufferStyle=Single Line",
-  "songs": 30,
-  "uses": 1476,
-  "of": 1598,
+  "songs": 36,
+  "uses": 1148,
+  "of": 1726,
   "beats": 0.74
  },
  "EF|Tips|Fill": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0",
-  "songs": 29,
-  "uses": 1892,
-  "of": 2615,
+  "songs": 35,
+  "uses": 1492,
+  "of": 2457,
   "beats": 0.95
  },
+ "CF|Inner Star|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,B_SLIDER_Blur=4,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=14,E_SLIDER_Number_Chases=3,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 34,
+  "uses": 184,
+  "of": 454,
+  "beats": 2.0
+ },
  "ORN|Small Circles|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=50,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.15",
-  "songs": 27,
+  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=50,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 34,
+  "uses": 146,
+  "of": 645,
+  "beats": 1.97
+ },
+ "SS|43 Small Hearts|Pinwheel": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=100,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 34,
+  "uses": 152,
+  "of": 470,
+  "beats": 4.53
+ },
+ "ORN|Center Flake|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=50,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 32,
+  "uses": 138,
+  "of": 500,
+  "beats": 2.0
+ },
+ "SS|20 Arrows|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=45,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 32,
   "uses": 72,
-  "of": 477,
+  "of": 509,
   "beats": 1.0
+ },
+ "SS|60 Center Rings|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0",
+  "songs": 30,
+  "uses": 189,
+  "of": 643,
+  "beats": 1.0
+ },
+ "SS|66 Stars|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0",
+  "songs": 30,
+  "uses": 366,
+  "of": 582,
+  "beats": 1.0
+ },
+ "SS|67 More Stars|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=From Middle,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=6,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=.5,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 29,
+  "uses": 57,
+  "of": 433,
+  "beats": 2.12
+ },
+ "SS|60 Center Rings|Pinwheel": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=Sweep,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=19,E_SLIDER_Pinwheel_Thickness=34,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 28,
+  "uses": 74,
+  "of": 348,
+  "beats": 3.29
+ },
+ "SS|10 Big Petals-Even|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=28,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1",
+  "songs": 28,
+  "uses": 62,
+  "of": 672,
+  "beats": 2.33
  },
  "SS|05 Circles-Odd (V)|SingleStrand": {
   "settings": "E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=40,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadein=0.15,T_TEXTCTRL_Fadeout=0.15",
@@ -209,82 +272,117 @@
   "of": 96,
   "beats": 14.82
  },
- "SS|43 Small Hearts|Pinwheel": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=100,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+ "SS|01 Cascading Arches|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0",
   "songs": 27,
-  "uses": 38,
-  "of": 356,
-  "beats": 2.11
- },
- "SS|60 Center Rings|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0",
-  "songs": 26,
-  "uses": 189,
-  "of": 613,
-  "beats": 1.08
- },
- "SS|66 Stars|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0",
-  "songs": 26,
-  "uses": 366,
-  "of": 504,
+  "uses": 182,
+  "of": 492,
   "beats": 1.0
  },
- "SS|67 More Stars|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=From Middle,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=6,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=.5,T_TEXTCTRL_Fadeout=0.50",
+ "SS|17 Spinners - Short|On": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_TEXTCTRL_Eff_On_End=0",
+  "songs": 27,
+  "uses": 70,
+  "of": 354,
+  "beats": 0.9
+ },
+ "ORN|OuterDiamonds|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Horizontal Per Strand,E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=From Middle,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 26,
+  "uses": 56,
+  "of": 504,
+  "beats": 2.0
+ },
+ "ORN|Outer Ring|SingleStrand": {
+  "settings": "E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Right,E_NOTEBOOK_SSEFFECT_TYPE=Skips,E_SLIDER_Color_Mix1=10,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=100,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=0,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 26,
+  "uses": 206,
+  "of": 266,
+  "beats": 2.0
+ },
+ "SS|60 Center Rings|Shockwave": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=104,E_SLIDER_Shockwave_End_Width=62,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5,T_TEXTCTRL_Fadeout=0.2",
   "songs": 25,
-  "uses": 26,
-  "of": 376,
-  "beats": 2.78
+  "uses": 326,
+  "of": 552,
+  "beats": 1.0
  },
  "ORN|Arms|On": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,E_TEXTCTRL_Eff_On_End=0",
   "songs": 25,
-  "uses": 708,
-  "of": 1060,
+  "uses": 644,
+  "of": 1008,
   "beats": 0.63
- },
- "SS|20 Arrows|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=45,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 25,
-  "uses": 48,
-  "of": 451,
-  "beats": 1.0
- },
- "CF|Inner Star|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Default,B_SLIDER_Blur=4,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=14,E_SLIDER_Number_Chases=3,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 24,
-  "uses": 24,
-  "of": 268,
-  "beats": 2.7
- },
- "SS|60 Center Rings|Pinwheel": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=Sweep,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=19,E_SLIDER_Pinwheel_Thickness=34,E_SLIDER_Pinwheel_Twist=0",
-  "songs": 24,
-  "uses": 48,
-  "of": 304,
-  "beats": 2.05
- },
- "ORN|Center Flake|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=50,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.15",
-  "songs": 24,
-  "uses": 72,
-  "of": 380,
-  "beats": 1.82
- },
- "SS|60 Center Rings|Shockwave": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=104,E_SLIDER_Shockwave_End_Width=62,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5,T_TEXTCTRL_Fadeout=0.2",
-  "songs": 23,
-  "uses": 390,
-  "of": 564,
-  "beats": 1.0
  },
  "SS|13 All Rings|Shockwave": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=104,E_SLIDER_Shockwave_End_Width=62,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5,T_TEXTCTRL_Fadeout=0.2",
-  "songs": 23,
-  "uses": 858,
-  "of": 1287,
+  "songs": 25,
+  "uses": 762,
+  "of": 1245,
   "beats": 1.0
+ },
+ "ORN|Spinner|Pinwheel": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=5,E_SLIDER_Pinwheel_Thickness=70,E_SLIDER_Pinwheel_Twist=0,E_VALUECURVE_Pinwheel_ArmSize=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_ArmSize|Type=Ramp Up/Down|Min=0.00|Max=400.00|P2=60.00|RV=TRUE|,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 25,
+  "uses": 122,
+  "of": 336,
+  "beats": 7.95
+ },
+ "ORN|Center Star|Pinwheel": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=4,E_SLIDER_Pinwheel_Thickness=30,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 25,
+  "uses": 72,
+  "of": 252,
+  "beats": 8.09
+ },
+ "ORN|Petals|Bars": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=1,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=H-compress,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Center=0,E_TEXTCTRL_Bars_Cycles=11.0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 25,
+  "uses": 158,
+  "of": 238,
+  "beats": 8.01
+ },
+ "ORN|Petals|Color Wash": {
+  "settings": "T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 24,
+  "uses": 102,
+  "of": 452,
+  "beats": 2.53
+ },
+ "SS|01 Cascading Arches|Pinwheel": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=5,E_SLIDER_Pinwheel_Thickness=70,E_SLIDER_Pinwheel_Twist=0,E_VALUECURVE_Pinwheel_ArmSize=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_ArmSize|Type=Ramp Up/Down|Min=0.00|Max=400.00|P2=60.00|RV=TRUE|,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 24,
+  "uses": 84,
+  "of": 260,
+  "beats": 7.87
+ },
+ "SS|33 Outer Swirl Left|Spirals": {
+  "settings": "B_CHOICE_BufferStyle=Default,B_CHOICE_BufferTransform=Rotate CC 90 Flip Horizontal,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=1,E_SLIDER_Spirals_Rotation=20,E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=2.0,T_CHOICE_LayerMethod=Average,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 23,
+  "uses": 168,
+  "of": 260,
+  "beats": 8.0
+ },
+ "ORN|OuterDiamonds|On": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_TEXTCTRL_Eff_On_End=0",
+  "songs": 23,
+  "uses": 1104,
+  "of": 1392,
+  "beats": 0.95
+ },
+ "ORN|Center Star|Color Wash": {
+  "settings": "E_CHECKBOX_ColorWash_HFade=1,E_CHECKBOX_ColorWash_ReverseFades=1,E_CHECKBOX_ColorWash_VFade=1,T_CHOICE_LayerMethod=1 is Unmask,X_Effect_Locked=True",
+  "songs": 23,
+  "uses": 132,
+  "of": 380,
+  "beats": 0.9
+ },
+ "SS|08 Big Petals|Color Wash": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_ColorWash_HFade=1,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 23,
+  "uses": 177,
+  "of": 279,
+  "beats": 8.01
  },
  "SS|13 All Rings|Color Wash": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_ColorWash_VFade=1,T_TEXTCTRL_Fadeout=.2",
@@ -293,12 +391,47 @@
   "of": 746,
   "beats": 0.74
  },
- "SS|01 Cascading Arches|On": {
+ "SS|67 More Stars|On": {
   "settings": "E_TEXTCTRL_Eff_On_End=0",
   "songs": 22,
-  "uses": 182,
-  "of": 434,
+  "uses": 48,
+  "of": 248,
+  "beats": 0.91
+ },
+ "CF|Spokes A|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Horizontal Per Strand,E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=25,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=2,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
+  "songs": 22,
+  "uses": 686,
+  "of": 886,
   "beats": 1.0
+ },
+ "ORN|Center Flake|Pinwheel": {
+  "settings": "E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=5,E_SLIDER_Pinwheel_Thickness=43,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50,X_Effect_Locked=True",
+  "songs": 22,
+  "uses": 66,
+  "of": 153,
+  "beats": 8.06
+ },
+ "SS|35 Outer Rings|SingleStrand": {
+  "settings": "E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Skips,E_SLIDER_Color_Mix1=10,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 22,
+  "uses": 82,
+  "of": 271,
+  "beats": 3.0
+ },
+ "SS|57 Starburst|Color Wash": {
+  "settings": "T_TEXTCTRL_Fadeout=0.14",
+  "songs": 22,
+  "uses": 64,
+  "of": 265,
+  "beats": 0.9
+ },
+ "SS|52 Cascading Leaf|SingleStrand": {
+  "settings": "E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=79,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=1,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=3,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1,T_CHECKBOX_Canvas=1,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 22,
+  "uses": 38,
+  "of": 188,
+  "beats": 2.0
  },
  "SS|08 Big Petals|On": {
   "settings": "E_TEXTCTRL_Eff_On_End=0",
@@ -307,40 +440,82 @@
   "of": 499,
   "beats": 0.38
  },
- "ORN|Center Star|Pinwheel": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=4,E_SLIDER_Pinwheel_Thickness=30,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
-  "songs": 21,
-  "uses": 28,
-  "of": 208,
-  "beats": 8.33
+ "SS|17 Spinners - Short|Pinwheel": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=3D Inverted,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=4,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=80,E_SLIDER_Pinwheel_Twist=72,E_VALUECURVE_Pinwheel_Offset=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_Offset|Type=Ramp|Min=0.00|Max=360.00|P2=200.00|RV=TRUE|,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 22,
+  "uses": 32,
+  "of": 264,
+  "beats": 3.0
  },
- "ORN|OuterDiamonds|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Horizontal Per Strand,E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=From Middle,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0",
+ "SS|02 Cascading Arches-Odd|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0",
   "songs": 21,
-  "uses": 28,
-  "of": 444,
+  "uses": 30,
+  "of": 221,
   "beats": 2.0
  },
- "SS|10 Big Petals-Even|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=28,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1",
+ "SS|08 Big Petals|Pinwheel": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=400,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=0,E_SLIDER_Pinwheel_Twist=0",
   "songs": 21,
-  "uses": 62,
-  "of": 621,
-  "beats": 2.64
+  "uses": 44,
+  "of": 263,
+  "beats": 2.11
  },
- "SS|17 Spinners - Short|On": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_TEXTCTRL_Eff_On_End=0",
+ "CF|Arm1|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.11",
   "songs": 20,
-  "uses": 70,
-  "of": 270,
-  "beats": 0.91
+  "uses": 91,
+  "of": 319,
+  "beats": 0.7
  },
- "SS|01 Cascading Arches|Pinwheel": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=5,E_SLIDER_Pinwheel_Thickness=70,E_SLIDER_Pinwheel_Twist=0,E_VALUECURVE_Pinwheel_ArmSize=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_ArmSize|Type=Ramp Up/Down|Min=0.00|Max=400.00|P2=60.00|RV=TRUE|",
+ "ORN|Small Circles|Pinwheel": {
+  "settings": "E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=5,E_SLIDER_Pinwheel_Thickness=43,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50,X_Effect_Locked=True",
   "songs": 20,
-  "uses": 16,
-  "of": 176,
-  "beats": 4.0
+  "uses": 36,
+  "of": 96,
+  "beats": 8.01
+ },
+ "SS|13 All Rings|Marquee": {
+  "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Marquee_PixelOffsets=0,E_CHECKBOX_Marquee_Reverse=0,E_CHECKBOX_Marquee_WrapX=0,E_CHECKBOX_Marquee_WrapY=0,E_NOTEBOOK_Marquee=Settings,E_SLIDER_MarqueeXC=0,E_SLIDER_MarqueeYC=0,E_SLIDER_Marquee_Band_Size=2,E_SLIDER_Marquee_ScaleX=100,E_SLIDER_Marquee_ScaleY=100,E_SLIDER_Marquee_Skip_Size=8,E_SLIDER_Marquee_Speed=3,E_SLIDER_Marquee_Stagger=0,E_SLIDER_Marquee_Start=0,E_SLIDER_Marquee_Thickness=1,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50,T_VALUECURVE_Out_Transition_Adjust=Active=TRUE|Id=ID_VALUECURVE_Out_Transition_Adjust|Type=Ramp Up/Down|Min=0.00|Max=100.00|P2=100.00|RV=TRUE|",
+  "songs": 20,
+  "uses": 106,
+  "of": 158,
+  "beats": 8.01
+ },
+ "CF|Arm2|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.11",
+  "songs": 19,
+  "uses": 91,
+  "of": 317,
+  "beats": 0.7
+ },
+ "CF|Arm3|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.11",
+  "songs": 19,
+  "uses": 91,
+  "of": 317,
+  "beats": 0.7
+ },
+ "CF|Arm4|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.11",
+  "songs": 19,
+  "uses": 91,
+  "of": 317,
+  "beats": 0.7
+ },
+ "CF|Arm5|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.11",
+  "songs": 19,
+  "uses": 91,
+  "of": 317,
+  "beats": 0.7
+ },
+ "CF|Arm6|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.11",
+  "songs": 19,
+  "uses": 91,
+  "of": 317,
+  "beats": 0.7
  },
  "SS|17 Spinners - Short|Shockwave": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=0,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=0,E_SLIDER_Shockwave_End_Width=0,E_SLIDER_Shockwave_Start_Radius=0,E_SLIDER_Shockwave_Start_Width=12",
@@ -349,19 +524,19 @@
   "of": 240,
   "beats": 2.0
  },
- "ORN|OuterDiamonds|On": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_TEXTCTRL_Eff_On_End=0",
+ "ORN|Center Star|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Dual Chase,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.25",
   "songs": 19,
-  "uses": 1268,
-  "of": 1508,
-  "beats": 0.95
+  "uses": 130,
+  "of": 360,
+  "beats": 1.99
  },
- "ORN|Spinner|Pinwheel": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=5,E_SLIDER_Pinwheel_Thickness=70,E_SLIDER_Pinwheel_Twist=0,E_VALUECURVE_Pinwheel_ArmSize=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_ArmSize|Type=Ramp Up/Down|Min=0.00|Max=400.00|P2=60.00|RV=TRUE|,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+ "ORN|Fireworks|SingleStrand": {
+  "settings": "E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=37,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.25",
   "songs": 19,
-  "uses": 16,
-  "of": 230,
-  "beats": 4.07
+  "uses": 92,
+  "of": 203,
+  "beats": 2.0
  },
  "SS|06 Circles-Even (V)|SingleStrand": {
   "settings": "E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=40,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.15",
@@ -370,25 +545,39 @@
   "of": 80,
   "beats": 13.84
  },
- "SS|08 Big Petals|Pinwheel": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=400,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=0,E_SLIDER_Pinwheel_Twist=0",
+ "ORN|Petals|Pinwheel": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=12,E_SLIDER_Pinwheel_Thickness=100,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
   "songs": 19,
-  "uses": 44,
-  "of": 238,
-  "beats": 2.0
+  "uses": 80,
+  "of": 202,
+  "beats": 8.09
  },
- "SS|17 Spinners - Short|Pinwheel": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=3D Inverted,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=4,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=80,E_SLIDER_Pinwheel_Twist=72,E_VALUECURVE_Pinwheel_Offset=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_Offset|Type=Ramp|Min=0.00|Max=360.00|P2=200.00|RV=TRUE|",
+ "ORN|Arms|Shockwave": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=1,E_SLIDER_Shockwave_End_Width=5,E_SLIDER_Shockwave_Start_Radius=25,E_SLIDER_Shockwave_Start_Width=30",
   "songs": 19,
-  "uses": 26,
-  "of": 232,
-  "beats": 3.0
+  "uses": 38,
+  "of": 710,
+  "beats": 2.12
  },
- "SS|67 More Stars|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0",
+ "SS|01 Cascading Arches|Bars": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=Left,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=2,T_CHOICE_LayerMethod=Layered,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 19,
+  "uses": 54,
+  "of": 144,
+  "beats": 8.05
+ },
+ "ORN|OuterDiamonds|Color Wash": {
+  "settings": "E_CHECKBOX_ColorWash_HFade=1,E_CHECKBOX_ColorWash_ReverseFades=1,E_CHECKBOX_ColorWash_VFade=1,T_CHOICE_LayerMethod=1 is Unmask,X_Effect_Locked=True",
+  "songs": 19,
+  "uses": 132,
+  "of": 294,
+  "beats": 0.6
+ },
+ "CF|Spokes B|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Horizontal Per Strand,E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Right-Left,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=15,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=2,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
   "songs": 18,
-  "uses": 48,
-  "of": 210,
+  "uses": 682,
+  "of": 826,
   "beats": 1.0
  },
  "SS|07 Cascading Petal|SingleStrand": {
@@ -398,33 +587,19 @@
   "of": 51,
   "beats": 29.58
  },
- "ORN|Center Flake|Pinwheel": {
-  "settings": "E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=5,E_SLIDER_Pinwheel_Thickness=43,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25,X_Effect_Locked=True",
+ "EF|Tips|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,B_CHOICE_BufferTransform=Rotate CC 90,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Bounce from Left,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Skips,E_SLIDER_Color_Mix1=100,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=20,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=2,T_TEXTCTRL_Fadeout=0.25",
   "songs": 18,
-  "uses": 12,
-  "of": 87,
-  "beats": 12.06
+  "uses": 26,
+  "of": 74,
+  "beats": 2.18
  },
- "ORN|Petals|Bars": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=1,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=H-compress,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Center=0,E_TEXTCTRL_Bars_Cycles=11.0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+ "SS|70 Outline|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Bounce from Left,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Skips,E_SLIDER_Color_Mix1=9,E_SLIDER_Number_Chases=2,E_SLIDER_Skips_Advance=15,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=0,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.5,T_TEXTCTRL_Fadeout=0.25",
   "songs": 18,
-  "uses": 40,
-  "of": 120,
-  "beats": 9.11
- },
- "SS|02 Cascading Arches-Odd|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 18,
-  "uses": 30,
-  "of": 205,
-  "beats": 2.0
- },
- "SS|08 Big Petals|Color Wash": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_ColorWash_HFade=1,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
-  "songs": 18,
-  "uses": 44,
-  "of": 146,
-  "beats": 8.02
+  "uses": 65,
+  "of": 151,
+  "beats": 2.02
  },
  "SS|01 Cascading Arches|Shockwave": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=67,E_SLIDER_Shockwave_End_Width=30,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5",
@@ -433,12 +608,33 @@
   "of": 554,
   "beats": 1.22
  },
- "ORN|Outer Ring|SingleStrand": {
-  "settings": "E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Right,E_NOTEBOOK_SSEFFECT_TYPE=Skips,E_SLIDER_Color_Mix1=10,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=100,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=0,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.25",
+ "SS|16 Spinners - Long|SingleStrand": {
+  "settings": "E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=40,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.25",
   "songs": 18,
-  "uses": 36,
-  "of": 86,
-  "beats": 2.52
+  "uses": 69,
+  "of": 217,
+  "beats": 2.0
+ },
+ "SS|13 All Rings|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=15,E_SLIDER_MorphStartLength=15,E_SLIDER_Morph_End_X1=100,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=0,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 18,
+  "uses": 84,
+  "of": 204,
+  "beats": 2.0
+ },
+ "SS|34 Outer Swirl Right|Spirals": {
+  "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=2,E_SLIDER_Spirals_Rotation=20,E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=.5,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 18,
+  "uses": 79,
+  "of": 127,
+  "beats": 8.0
+ },
+ "EF|Spokes|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=12,E_SLIDER_MorphStartLength=12,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 18,
+  "uses": 58,
+  "of": 88,
+  "beats": 4.0
  },
  "SS|43 Small Hearts|On": {
   "settings": "E_TEXTCTRL_Eff_On_End=0",
@@ -447,26 +643,68 @@
   "of": 373,
   "beats": 1.88
  },
- "ORN|Center Star|Color Wash": {
-  "settings": "E_CHECKBOX_ColorWash_HFade=1,E_CHECKBOX_ColorWash_ReverseFades=1,E_CHECKBOX_ColorWash_VFade=1,T_CHOICE_LayerMethod=1 is Unmask,X_Effect_Locked=True",
-  "songs": 17,
-  "uses": 132,
-  "of": 288,
-  "beats": 0.67
+ "EF|Tips|Pinwheel": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_BufferTransform=Flip Horizontal,B_CUSTOM_SubBuffer=-100.00x-100.00x200.00x200.00,B_SLIDER_Blur=4,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=80,E_SLIDER_Pinwheel_Arms=8,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=4,E_SLIDER_Pinwheel_Thickness=50,E_SLIDER_Pinwheel_Twist=0",
+  "songs": 18,
+  "uses": 5,
+  "of": 109,
+  "beats": 13.38
  },
- "ORN|Petals|Color Wash": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_ColorWash_HFade=0,E_CHECKBOX_ColorWash_VFade=1,T_TEXTCTRL_Fadeout=0.20",
+ "SS|66 Stars|Pinwheel": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_Arms=4,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=12,E_SLIDER_Pinwheel_Thickness=49,E_SLIDER_Pinwheel_Twist=0,E_VALUECURVE_Pinwheel_ArmSize=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_ArmSize|Type=Ramp Up/Down|Min=0.00|Max=400.00|P2=100.00|RV=TRUE|,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
   "songs": 17,
-  "uses": 40,
-  "of": 262,
-  "beats": 2.53
+  "uses": 58,
+  "of": 174,
+  "beats": 8.0
  },
- "ORN|Arms|Shockwave": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=1,E_SLIDER_Shockwave_End_Width=5,E_SLIDER_Shockwave_Start_Radius=25,E_SLIDER_Shockwave_Start_Width=30",
+ "SS|67 More Stars|Spirals": {
+  "settings": "E_CHECKBOX_Spirals_3D=1,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=4,E_SLIDER_Spirals_Rotation=179,E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=2.6,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 17,
+  "uses": 138,
+  "of": 252,
+  "beats": 8.01
+ },
+ "SS|25 Snowflake|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,B_CHOICE_BufferTransform=Rotate CC 90,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Right-Left,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=73,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0",
+  "songs": 17,
+  "uses": 12,
+  "of": 77,
+  "beats": 2.0
+ },
+ "ORN|Rings|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=100,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.25,T_VALUECURVE_In_Transition_Adjust=Active=TRUE|Id=ID_VALUECURVE_In_Transition_Adjust|Type=Ramp|Min=0.00|Max=100.00|P1=33.00|P2=67.00|RV=TRUE|,T_VALUECURVE_Out_Transition_Adjust=Active=TRUE|Id=ID_VALUECURVE_Out_Transition_Adjust|Type=Custom|Min=0.00|Max=100.00|P1=1.00|RV=TRUE|Values=0.00:0.30;0.14:0.50;0.22:0.63;0.31:0.78;0.42:0.85;0.51:0.78;0.57:0.69;0.64:0.56;0.73:0.40;0.80:0.28;0.89:0.20;0.93:0.20;1.00:0.29|",
+  "songs": 17,
+  "uses": 66,
+  "of": 308,
+  "beats": 2.86
+ },
+ "ORN|Outer Band|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=9,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=2.0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 17,
+  "uses": 52,
+  "of": 191,
+  "beats": 4.0
+ },
+ "ORN|Center Flake|Color Wash": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_ColorWash_VFade=0,T_TEXTCTRL_Fadeout=0.14",
   "songs": 17,
   "uses": 38,
-  "of": 686,
-  "beats": 2.14
+  "of": 188,
+  "beats": 0.9
+ },
+ "EF|Tips|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.20",
+  "songs": 17,
+  "uses": 194,
+  "of": 636,
+  "beats": 0.88
+ },
+ "EF|Spinner|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=From Middle,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=27,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 17,
+  "uses": 33,
+  "of": 382,
+  "beats": 1.0
  },
  "SS|43 Small Hearts|Color Wash": {
   "settings": "T_CHOICE_LayerMethod=Normal",
@@ -482,39 +720,18 @@
   "of": 148,
   "beats": 10.5
  },
- "ORN|OuterDiamonds|Color Wash": {
-  "settings": "E_CHECKBOX_ColorWash_HFade=1,E_CHECKBOX_ColorWash_ReverseFades=1,E_CHECKBOX_ColorWash_VFade=1,T_CHOICE_LayerMethod=1 is Unmask,X_Effect_Locked=True",
-  "songs": 17,
-  "uses": 132,
-  "of": 262,
-  "beats": 0.6
- },
- "EF|Tips|Pinwheel": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_BufferTransform=Flip Horizontal,B_CUSTOM_SubBuffer=-100.00x-100.00x200.00x200.00,B_SLIDER_Blur=4,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=80,E_SLIDER_Pinwheel_Arms=8,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=4,E_SLIDER_Pinwheel_Thickness=50,E_SLIDER_Pinwheel_Twist=0",
-  "songs": 17,
-  "uses": 5,
-  "of": 108,
-  "beats": 13.38
- },
- "SS|33 Outer Swirl Left|Spirals": {
-  "settings": "B_CHOICE_BufferStyle=Default,B_CHOICE_BufferTransform=Rotate CC 90 Flip Horizontal,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=1,E_SLIDER_Spirals_Rotation=20,E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=2.0,T_CHOICE_LayerMethod=Average,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+ "ORN|Large Fireworks|Shockwave": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=15,E_SLIDER_Shockwave_End_Width=35,E_SLIDER_Shockwave_Start_Radius=0,E_SLIDER_Shockwave_Start_Width=10",
   "songs": 16,
-  "uses": 38,
-  "of": 130,
-  "beats": 7.21
+  "uses": 1482,
+  "of": 1514,
+  "beats": 0.82
  },
- "CF|Spokes A|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Horizontal Per Strand,E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=25,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=2,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
+ "ORN|OuterDiamonds|Fill": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0",
   "songs": 16,
-  "uses": 882,
-  "of": 970,
-  "beats": 1.0
- },
- "CF|Spokes B|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Horizontal Per Strand,E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Right-Left,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=15,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=2,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 16,
-  "uses": 882,
-  "of": 950,
+  "uses": 108,
+  "of": 504,
   "beats": 1.0
  },
  "SS|03 Cascading Arches-Even|SingleStrand": {
@@ -524,26 +741,33 @@
   "of": 103,
   "beats": 5.33
  },
- "SS|35 Outer Rings|SingleStrand": {
-  "settings": "E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Skips,E_SLIDER_Color_Mix1=10,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0",
+ "ORN|Arms|Pinwheel": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=50,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
   "songs": 16,
-  "uses": 32,
-  "of": 201,
-  "beats": 4.14
+  "uses": 34,
+  "of": 155,
+  "beats": 7.95
  },
- "SS|57 Starburst|Color Wash": {
-  "settings": "",
+ "ORN|Arms|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=30,E_SLIDER_MorphStartLength=30,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=0,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=100,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100,T_TEXTCTRL_Fadeout=0.16",
   "songs": 16,
-  "uses": 54,
-  "of": 148,
+  "uses": 72,
+  "of": 157,
   "beats": 1.0
  },
- "SS|52 Cascading Leaf|SingleStrand": {
-  "settings": "E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=79,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=1,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=3,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1,T_CHECKBOX_Canvas=1",
+ "EF|Spokes|Shockwave": {
+  "settings": "E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=1,E_SLIDER_Shockwave_End_Width=10,E_SLIDER_Shockwave_Start_Radius=10,E_SLIDER_Shockwave_Start_Width=5,T_TEXTCTRL_Fadeout=0.14",
   "songs": 16,
-  "uses": 32,
-  "of": 150,
-  "beats": 2.0
+  "uses": 33,
+  "of": 189,
+  "beats": 0.94
+ },
+ "EF|Arms|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=55,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1",
+  "songs": 16,
+  "uses": 62,
+  "of": 221,
+  "beats": 1.06
  },
  "SS|60 Center Rings|Color Wash": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_ColorWash_HFade=1",
@@ -608,26 +832,19 @@
   "of": 233,
   "beats": 5.91
  },
- "ORN|Large Fireworks|Shockwave": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=15,E_SLIDER_Shockwave_End_Width=35,E_SLIDER_Shockwave_Start_Radius=0,E_SLIDER_Shockwave_Start_Width=10",
+ "ORN|Petals|Spirals": {
+  "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Spirals_3D=1,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=2,E_SLIDER_Spirals_Rotation=0,E_SLIDER_Spirals_Thickness=51,E_TEXTCTRL_Spirals_Movement=6.5,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
   "songs": 15,
-  "uses": 1646,
-  "of": 1664,
-  "beats": 0.82
+  "uses": 26,
+  "of": 102,
+  "beats": 8.93
  },
- "SS|04 Circles (V)|Shockwave": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=104,E_SLIDER_Shockwave_End_Width=62,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5,T_TEXTCTRL_Fadeout=0.2",
+ "ORN|Center Flake|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.10",
   "songs": 15,
-  "uses": 348,
-  "of": 506,
-  "beats": 1.0
- },
- "SS|25 Snowflake|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Default,B_CHOICE_BufferTransform=Rotate CC 90,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Right-Left,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=73,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 15,
-  "uses": 12,
-  "of": 66,
-  "beats": 4.95
+  "uses": 72,
+  "of": 327,
+  "beats": 0.5
  },
  "SS|09 Big Petals- Odd|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Default,B_SLIDER_Blur=4,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Dual Chase,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=14,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=3.0,T_TEXTCTRL_Fadein=1,T_TEXTCTRL_Fadeout=1",
@@ -636,40 +853,68 @@
   "of": 117,
   "beats": 5.33
  },
- "SS|13 All Rings|Marquee": {
-  "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Marquee_PixelOffsets=0,E_CHECKBOX_Marquee_Reverse=0,E_CHECKBOX_Marquee_WrapX=0,E_CHECKBOX_Marquee_WrapY=0,E_NOTEBOOK_Marquee=Settings,E_SLIDER_MarqueeXC=0,E_SLIDER_MarqueeYC=0,E_SLIDER_Marquee_Band_Size=2,E_SLIDER_Marquee_ScaleX=100,E_SLIDER_Marquee_ScaleY=100,E_SLIDER_Marquee_Skip_Size=8,E_SLIDER_Marquee_Speed=3,E_SLIDER_Marquee_Stagger=0,E_SLIDER_Marquee_Start=0,E_SLIDER_Marquee_Thickness=1,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50,T_VALUECURVE_Out_Transition_Adjust=Active=TRUE|Id=ID_VALUECURVE_Out_Transition_Adjust|Type=Ramp Up/Down|Min=0.00|Max=100.00|P2=100.00|RV=TRUE|",
+ "SS|10 Big Petals-Even|On": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_TEXTCTRL_On_Cycles=5,T_TEXTCTRL_Fadeout=0.20,T_VALUECURVE_In_Transition_Adjust=Active=TRUE|Id=ID_VALUECURVE_In_Transition_Adjust|Type=Ramp|Min=0.00|Max=100.00|P1=33.00|P2=67.00|RV=TRUE|",
   "songs": 15,
-  "uses": 22,
-  "of": 74,
-  "beats": 8.0
+  "uses": 48,
+  "of": 161,
+  "beats": 0.91
  },
- "SS|01 Cascading Arches|Bars": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=Left,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=2,T_CHOICE_LayerMethod=Layered",
+ "ORN|OuterDiamonds|Twinkle": {
+  "settings": "E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=Old Render Method,E_SLIDER_Twinkle_Count=47,E_SLIDER_Twinkle_Steps=30,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
   "songs": 15,
-  "uses": 14,
-  "of": 98,
-  "beats": 5.0
+  "uses": 81,
+  "of": 119,
+  "beats": 8.06
  },
- "SS|**WHOLE SPINNER|Pinwheel": {
-  "settings": "E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=Sweep,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=19,E_SLIDER_Pinwheel_Thickness=34,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadeout=0.3",
+ "EF|Petals|Fill": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0,T_TEXTCTRL_Fadeout=0.25,X_Effect_Locked=True",
+  "songs": 15,
+  "uses": 62,
+  "of": 235,
+  "beats": 0.9
+ },
+ "EF|Spokes|Pinwheel": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=4,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=27,E_VALUECURVE_Pinwheel_Twist=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_Twist|Type=Saw Tooth|Min=-360.00|Max=360.00|P2=100.00|P3=2.00|RV=TRUE|",
+  "songs": 15,
+  "uses": 10,
+  "of": 62,
+  "beats": 7.61
+ },
+ "SS|04 Circles (V)|Shockwave": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=104,E_SLIDER_Shockwave_End_Width=62,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5,T_TEXTCTRL_Fadeout=0.2",
   "songs": 14,
-  "uses": 34,
-  "of": 34,
-  "beats": 4.04
+  "uses": 284,
+  "of": 462,
+  "beats": 1.0
  },
- "ORN|Petals|Pinwheel": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=12,E_SLIDER_Pinwheel_Thickness=100,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+ "ORN|SpiralsCW|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=30,E_SLIDER_MorphStartLength=30,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 14,
+  "uses": 76,
+  "of": 204,
+  "beats": 2.0
+ },
+ "ORN|Center Star|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0",
+  "songs": 14,
+  "uses": 90,
+  "of": 386,
+  "beats": 0.9
+ },
+ "ORN|SpiralsCCW|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=30,E_SLIDER_MorphStartLength=30,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 14,
+  "uses": 76,
+  "of": 202,
+  "beats": 2.0
+ },
+ "EF|Burst|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,B_CHOICE_BufferTransform=Rotate CC 90,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=73,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.25",
   "songs": 14,
   "uses": 28,
-  "of": 150,
-  "beats": 8.22
- },
- "ORN|Arms|Pinwheel": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=50,E_SLIDER_Pinwheel_Twist=0",
-  "songs": 14,
-  "uses": 12,
-  "of": 121,
-  "beats": 7.11
+  "of": 58,
+  "beats": 2.0
  },
  "SS|13 All Rings|Pinwheel": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=200,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=0,E_SLIDER_Pinwheel_Thickness=30,E_VALUECURVE_Pinwheel_Twist=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_Twist|Type=Ramp|Min=-360.00|Max=360.00|P1=200.00|P2=-200.00|RV=TRUE|",
@@ -692,12 +937,12 @@
   "of": 36,
   "beats": 14.89
  },
- "SS|66 Stars|Pinwheel": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_Arms=4,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=12,E_SLIDER_Pinwheel_Thickness=49,E_SLIDER_Pinwheel_Twist=0,E_VALUECURVE_Pinwheel_ArmSize=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_ArmSize|Type=Ramp Up/Down|Min=0.00|Max=400.00|P2=100.00|RV=TRUE|",
+ "SS|25 Snowflake|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,T_CHOICE_LayerMethod=Brightness",
   "songs": 13,
-  "uses": 12,
-  "of": 116,
-  "beats": 3.78
+  "uses": 126,
+  "of": 274,
+  "beats": 1.0
  },
  "SS|14 Trophies|SingleStrand": {
   "settings": "E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Right-Left,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=25,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=2,E_SLIDER_Skips_Advance=34,E_SLIDER_Skips_BandSize=12,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=5.1",
@@ -713,19 +958,40 @@
   "of": 160,
   "beats": 1.22
  },
- "ORN|Small Circles|Pinwheel": {
-  "settings": "E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=5,E_SLIDER_Pinwheel_Thickness=43,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25,X_Effect_Locked=True",
+ "ORN|Petals|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.15",
   "songs": 13,
-  "uses": 12,
-  "of": 64,
-  "beats": 9.47
+  "uses": 48,
+  "of": 272,
+  "beats": 0.77
  },
- "SS|70 Outline|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Bounce from Left,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Skips,E_SLIDER_Color_Mix1=9,E_SLIDER_Number_Chases=2,E_SLIDER_Skips_Advance=15,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=0,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.5",
+ "SS|35 Outer Rings|Shockwave": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=104,E_SLIDER_Shockwave_End_Width=62,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5,T_TEXTCTRL_Fadeout=0.2",
   "songs": 13,
-  "uses": 22,
-  "of": 98,
-  "beats": 6.1
+  "uses": 302,
+  "of": 661,
+  "beats": 1.0
+ },
+ "ORN|Petals|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=100,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=100,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=0,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100,T_TEXTCTRL_Fadein=0.32,T_TEXTCTRL_Fadeout=0.32",
+  "songs": 13,
+  "uses": 20,
+  "of": 82,
+  "beats": 2.03
+ },
+ "SS|09 Big Petals- Odd|On": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_TEXTCTRL_Eff_On_End=80,E_TEXTCTRL_Eff_On_Start=10,T_TEXTCTRL_Fadeout=0.20",
+  "songs": 13,
+  "uses": 48,
+  "of": 129,
+  "beats": 0.9
+ },
+ "EF|Spokes|On": {
+  "settings": "",
+  "songs": 13,
+  "uses": 19,
+  "of": 77,
+  "beats": 2.0
  },
  "SS|17 Spinners - Short|Color Wash": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,T_TEXTCTRL_Fadeout=0.25",
@@ -755,6 +1021,20 @@
   "of": 96,
   "beats": 5.89
  },
+ "SS|43 Small Hearts|Twinkle": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=Old Render Method,E_SLIDER_Twinkle_Count=56,E_SLIDER_Twinkle_Steps=48,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 13,
+  "uses": 35,
+  "of": 81,
+  "beats": 8.0
+ },
+ "CF|Arms|Fill": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Right,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0",
+  "songs": 13,
+  "uses": 190,
+  "of": 515,
+  "beats": 1.0
+ },
  "SS|66 Stars|Color Wash": {
   "settings": "B_CHOICE_BufferStyle=Default,T_CHOICE_LayerMethod=2 is Unmask",
   "songs": 12,
@@ -769,19 +1049,12 @@
   "of": 160,
   "beats": 1.6
  },
- "ORN|Center Star|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Dual Chase,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
+ "SS|**WHOLE SPINNER|Pinwheel": {
+  "settings": "E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=Sweep,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=3,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=19,E_SLIDER_Pinwheel_Thickness=34,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadeout=0.3",
   "songs": 12,
-  "uses": 48,
-  "of": 240,
-  "beats": 1.67
- },
- "SS|25 Snowflake|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0,T_CHOICE_LayerMethod=Brightness",
-  "songs": 12,
-  "uses": 126,
-  "of": 254,
-  "beats": 1.0
+  "uses": 30,
+  "of": 30,
+  "beats": 4.05
  },
  "SS|29 Swirl and a Circle|SingleStrand": {
   "settings": "E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Right-Left,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=4,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=12,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.5",
@@ -790,12 +1063,12 @@
   "of": 26,
   "beats": 26.98
  },
- "ORN|Petals|Spirals": {
-  "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Spirals_3D=1,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=2,E_SLIDER_Spirals_Rotation=0,E_SLIDER_Spirals_Thickness=51,E_TEXTCTRL_Spirals_Movement=6.5,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=.5",
+ "SS|70 Outline|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0",
   "songs": 12,
-  "uses": 16,
-  "of": 76,
-  "beats": 13.89
+  "uses": 72,
+  "of": 188,
+  "beats": 0.91
  },
  "SS|33 Outer Swirl Left|Shockwave": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=40,E_SLIDER_Shockwave_End_Width=80,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=0,T_CHOICE_LayerMethod=Layered,T_TEXTCTRL_Fadeout=0.50",
@@ -804,12 +1077,40 @@
   "of": 172,
   "beats": 3.0
  },
- "SS|13 All Rings|Morph": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=15,E_SLIDER_MorphStartLength=15,E_SLIDER_Morph_End_X1=100,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=0,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100,T_TEXTCTRL_Fadeout=0.25",
+ "ORN|Outer Ring|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.12",
   "songs": 12,
-  "uses": 26,
-  "of": 88,
+  "uses": 72,
+  "of": 447,
+  "beats": 0.75
+ },
+ "CF|Tips|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Dual Chase,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=20,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 12,
+  "uses": 184,
+  "of": 195,
   "beats": 2.0
+ },
+ "EF|Petals|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.20",
+  "songs": 12,
+  "uses": 44,
+  "of": 65,
+  "beats": 1.2
+ },
+ "EF|Spinner|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.14",
+  "songs": 12,
+  "uses": 46,
+  "of": 143,
+  "beats": 0.9
+ },
+ "EF|Burst|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=25,E_SLIDER_MorphStartLength=25,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 12,
+  "uses": 188,
+  "of": 321,
+  "beats": 1.5
  },
  "SS|26 Arrows-Long|Shockwave": {
   "settings": "B_CHOICE_BufferStyle=Default,B_CHOICE_BufferTransform=None,CHECKBOX_Shockwave_Scale=0,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=0,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=25,E_SLIDER_Shockwave_End_Width=17,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5",
@@ -832,26 +1133,12 @@
   "of": 106,
   "beats": 2.09
  },
- "SS|67 More Stars|Spirals": {
-  "settings": "E_CHECKBOX_Spirals_3D=1,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=4,E_SLIDER_Spirals_Rotation=179,E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=2.6,T_TEXTCTRL_Fadein=.75,T_TEXTCTRL_Fadeout=.75",
-  "songs": 11,
-  "uses": 14,
-  "of": 124,
-  "beats": 8.09
- },
  "ORN|Arms|Ripple": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Ripple3D=0,E_CHOICE_Ripple_Draw_Style=Old,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_FILEPICKERCTRL_Ripple_SVG=,E_SLIDER_Ripple_Thickness=2,E_SLIDER_Ripple_XC=0,E_SLIDER_Ripple_YC=0,E_TEXTCTRL_Ripple_Cycles=1.0",
   "songs": 11,
   "uses": 44,
   "of": 174,
   "beats": 3.78
- },
- "ORN|Fireworks|SingleStrand": {
-  "settings": "E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=37,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 11,
-  "uses": 25,
-  "of": 121,
-  "beats": 4.67
  },
  "SS|24 Trident|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=8,E_SLIDER_Number_Chases=3,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=0.1",
@@ -860,33 +1147,61 @@
   "of": 123,
   "beats": 0.94
  },
- "ORN|Outer Band|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Horizontal Per Strand,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=40,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0",
+ "ORN|Outer Band|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_On_Cycles=2",
   "songs": 11,
-  "uses": 36,
-  "of": 99,
-  "beats": 0.78
+  "uses": 50,
+  "of": 136,
+  "beats": 0.51
  },
- "SS|16 Spinners - Long|SingleStrand": {
-  "settings": "E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=40,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadeout=0.15",
+ "SS|67 More Stars|Twinkle": {
+  "settings": "E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=New Render Method,E_SLIDER_Twinkle_Count=40,E_SLIDER_Twinkle_Steps=30,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
   "songs": 11,
-  "uses": 46,
-  "of": 164,
-  "beats": 2.02
+  "uses": 78,
+  "of": 82,
+  "beats": 4.0
  },
- "ORN|Center Flake|Color Wash": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_ColorWash_VFade=0",
+ "CF|Tips|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.13",
   "songs": 11,
-  "uses": 30,
-  "of": 114,
-  "beats": 0.9
+  "uses": 440,
+  "of": 1376,
+  "beats": 0.8
  },
- "SS|34 Outer Swirl Right|Spirals": {
-  "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=2,E_SLIDER_Spirals_Rotation=20,E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=.5,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+ "CF|Arms|Twinkle": {
+  "settings": "E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=New Render Method,E_SLIDER_Twinkle_Count=40,E_SLIDER_Twinkle_Steps=30,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
   "songs": 11,
-  "uses": 16,
-  "of": 64,
-  "beats": 7.92
+  "uses": 448,
+  "of": 448,
+  "beats": 8.0
+ },
+ "CF|SnowBurst|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=30,E_SLIDER_MorphStartLength=30,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 11,
+  "uses": 264,
+  "of": 596,
+  "beats": 1.2
+ },
+ "EF|Backlights|Twinkle": {
+  "settings": "E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=New Render Method,E_SLIDER_Twinkle_Count=40,E_SLIDER_Twinkle_Steps=30,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 11,
+  "uses": 302,
+  "of": 303,
+  "beats": 7.89
+ },
+ "EF|Spiral CW|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=30,E_SLIDER_MorphStartLength=30,E_SLIDER_Morph_End_X1=100,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=0,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 11,
+  "uses": 104,
+  "of": 104,
+  "beats": 2.0
+ },
+ "EF|Spiral CCW|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=30,E_SLIDER_MorphStartLength=30,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=0,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=100,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 11,
+  "uses": 78,
+  "of": 104,
+  "beats": 1.75
  },
  "SS|33 Outer Swirl Left|Color Wash": {
   "settings": "B_CHOICE_BufferStyle=Default",
@@ -951,13 +1266,6 @@
   "of": 81,
   "beats": 6.75
  },
- "ORN|OuterDiamonds|Fill": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0",
-  "songs": 10,
-  "uses": 108,
-  "of": 442,
-  "beats": 1.0
- },
  "ORN|Spinner|Bars": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=Right,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=2.6,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50,X_Effect_Locked=True",
   "songs": 10,
@@ -965,26 +1273,75 @@
   "of": 44,
   "beats": 15.07
  },
- "ORN|Rings|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=100,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0,T_TEXTCTRL_Fadein=.2,T_TEXTCTRL_Fadeout=.2,T_VALUECURVE_In_Transition_Adjust=Active=TRUE|Id=ID_VALUECURVE_In_Transition_Adjust|Type=Ramp|Min=0.00|Max=100.00|P1=33.00|P2=67.00|RV=TRUE|,T_VALUECURVE_Out_Transition_Adjust=Active=TRUE|Id=ID_VALUECURVE_Out_Transition_Adjust|Type=Custom|Min=0.00|Max=100.00|P1=1.00|RV=TRUE|Values=0.00:0.30;0.14:0.50;0.22:0.63;0.31:0.78;0.42:0.85;0.51:0.78;0.57:0.69;0.64:0.56;0.73:0.40;0.80:0.28;0.89:0.20;0.93:0.20;1.00:0.29|",
+ "ORN|Small Circles|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=10,E_SLIDER_MorphStartLength=10,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0,T_TEXTCTRL_Fadeout=0.25",
   "songs": 10,
-  "uses": 16,
-  "of": 236,
-  "beats": 3.71
+  "uses": 52,
+  "of": 70,
+  "beats": 3.69
  },
- "SS|35 Outer Rings|Shockwave": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=104,E_SLIDER_Shockwave_End_Width=62,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5,T_TEXTCTRL_Fadeout=0.2",
+ "ORN|OuterDiamonds|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=10,E_SLIDER_MorphStartLength=10,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0,T_TEXTCTRL_Fadeout=0.25",
   "songs": 10,
-  "uses": 302,
-  "of": 578,
-  "beats": 1.0
+  "uses": 52,
+  "of": 86,
+  "beats": 3.96
  },
- "ORN|Arms|Morph": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=30,E_SLIDER_MorphStartLength=30,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=0,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=100,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100,T_TEXTCTRL_Fadeout=0.22",
+ "SS|66 Stars|Twinkle": {
+  "settings": "E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=New Render Method,E_SLIDER_Twinkle_Count=40,E_SLIDER_Twinkle_Steps=30,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
   "songs": 10,
-  "uses": 24,
-  "of": 53,
-  "beats": 1.01
+  "uses": 78,
+  "of": 78,
+  "beats": 4.0
+ },
+ "SS|30 Geometric Explosion|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.10",
+  "songs": 10,
+  "uses": 43,
+  "of": 92,
+  "beats": 0.6
+ },
+ "SS|23 Fireworks|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=35,E_SLIDER_MorphStartLength=35,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0,T_TEXTCTRL_Fadeout=0.19",
+  "songs": 10,
+  "uses": 40,
+  "of": 92,
+  "beats": 1.2
+ },
+ "SS|65 Outer Balls|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.20",
+  "songs": 10,
+  "uses": 119,
+  "of": 292,
+  "beats": 1.19
+ },
+ "SS|15 Spinners - All|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=30,E_SLIDER_MorphStartLength=30,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 10,
+  "uses": 88,
+  "of": 122,
+  "beats": 1.5
+ },
+ "SS|35 Outer Rings|Pinwheel": {
+  "settings": "B_VALUECURVE_XRotation=Active=TRUE|Id=ID_VALUECURVE_XRotation|Type=Saw Tooth|Min=0.00|Max=360.00|P2=360.00|P3=2.00|TO=10|RV=TRUE|,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=100,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=4,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=10,E_VALUECURVE_Pinwheel_Twist=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_Twist|Type=Saw Tooth|Min=-360.00|Max=360.00|P1=-180.00|P2=180.00|P3=2.00|RV=TRUE|,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 10,
+  "uses": 28,
+  "of": 112,
+  "beats": 8.03
+ },
+ "SS|47 Diamonds|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=8,E_SLIDER_MorphStartLength=8,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 10,
+  "uses": 40,
+  "of": 40,
+  "beats": 4.0
+ },
+ "EF|Spinner Short|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.14",
+  "songs": 10,
+  "uses": 46,
+  "of": 124,
+  "beats": 0.9
  },
  "SS|01 Cascading Arches|Spirals": {
   "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Spirals_3D=1,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=1,E_SLIDER_Spirals_Rotation=8,E_SLIDER_Spirals_Thickness=60,E_TEXTCTRL_Spirals_Movement=2.6,T_TEXTCTRL_Fadein=0.15,T_TEXTCTRL_Fadeout=0.25",
@@ -1014,13 +1371,6 @@
   "of": 86,
   "beats": 2.12
  },
- "EF|Spokes|Pinwheel": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=4,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=27,E_VALUECURVE_Pinwheel_Twist=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_Twist|Type=Saw Tooth|Min=-360.00|Max=360.00|P2=100.00|P3=2.00|RV=TRUE|",
-  "songs": 10,
-  "uses": 10,
-  "of": 53,
-  "beats": 7.38
- },
  "SS|01 Cascading Arches|Marquee": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Marquee_PixelOffsets=0,E_CHECKBOX_Marquee_Reverse=0,E_CHECKBOX_Marquee_WrapX=0,E_CHECKBOX_Marquee_WrapY=0,E_NOTEBOOK_Marquee=Settings,E_SLIDER_MarqueeXC=0,E_SLIDER_MarqueeYC=0,E_SLIDER_Marquee_Band_Size=1,E_SLIDER_Marquee_ScaleX=100,E_SLIDER_Marquee_ScaleY=100,E_SLIDER_Marquee_Skip_Size=0,E_SLIDER_Marquee_Speed=3,E_SLIDER_Marquee_Stagger=0,E_SLIDER_Marquee_Start=0,E_VALUECURVE_Marquee_Thickness=Active=TRUE|Id=ID_VALUECURVE_Marquee_Thickness|Type=Ramp Up/Down|Min=1.00|Max=100.00|P1=1.00|P2=15.00|P3=1.00|RV=TRUE|",
   "songs": 10,
@@ -1034,13 +1384,6 @@
   "uses": 38,
   "of": 73,
   "beats": 0.33
- },
- "CF|Arm1|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0",
-  "songs": 9,
-  "uses": 22,
-  "of": 92,
-  "beats": 1.0
  },
  "ORN|Spinner|Color Wash": {
   "settings": "E_CHECKBOX_ColorWash_HFade=1,E_CHECKBOX_ColorWash_VFade=1,T_TEXTCTRL_Fadein=1,T_TEXTCTRL_Fadeout=1",
@@ -1056,12 +1399,12 @@
   "of": 22,
   "beats": 16.0
  },
- "EF|Tips|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Default,B_CHOICE_BufferTransform=Rotate CC 90,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Bounce from Left,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Skips,E_SLIDER_Color_Mix1=100,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=20,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=2",
+ "EF|Spokes|Spirals": {
+  "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Spirals_3D=1,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=2,E_SLIDER_Spirals_Rotation=20,E_TEXTCTRL_Spirals_Movement=.5,E_VALUECURVE_Spirals_Thickness=Active=TRUE|Id=ID_VALUECURVE_Spirals_Thickness|Type=Ramp Up/Down|Min=0.00|Max=100.00|P2=100.00|RV=TRUE|,T_TEXTCTRL_Fadein=.3,T_TEXTCTRL_Fadeout=3",
   "songs": 9,
-  "uses": 10,
-  "of": 48,
-  "beats": 3.85
+  "uses": 4,
+  "of": 26,
+  "beats": 7.84
  },
  "EF|Tips|Bars": {
   "settings": "E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=up,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=1.0,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25,X_Effect_Locked=True",
@@ -1077,33 +1420,12 @@
   "of": 30,
   "beats": 6.61
  },
- "ORN|Center Flake|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0",
+ "CF|Outer Ring|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.11",
   "songs": 9,
-  "uses": 60,
-  "of": 149,
-  "beats": 0.91
- },
- "ORN|SpiralsCW|Morph": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=30,E_SLIDER_MorphStartLength=30,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0,T_TEXTCTRL_Fadeout=0.25",
-  "songs": 9,
-  "uses": 20,
-  "of": 92,
-  "beats": 2.41
- },
- "ORN|Center Star|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0",
-  "songs": 9,
-  "uses": 90,
-  "of": 238,
-  "beats": 1.89
- },
- "ORN|SpiralsCCW|Morph": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=30,E_SLIDER_MorphStartLength=30,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=0,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=100,E_SLIDER_Morph_Start_Y2=100,T_TEXTCTRL_Fadeout=0.25",
-  "songs": 9,
-  "uses": 20,
-  "of": 90,
-  "beats": 2.78
+  "uses": 196,
+  "of": 400,
+  "beats": 0.7
  },
  "SS|34 Outer Swirl Right|Color Wash": {
   "settings": "B_CHOICE_BufferStyle=Default",
@@ -1161,41 +1483,6 @@
   "of": 59,
   "beats": 3.89
  },
- "CF|Arm2|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0",
-  "songs": 8,
-  "uses": 22,
-  "of": 90,
-  "beats": 1.0
- },
- "CF|Arm3|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0",
-  "songs": 8,
-  "uses": 22,
-  "of": 90,
-  "beats": 1.0
- },
- "CF|Arm4|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0",
-  "songs": 8,
-  "uses": 22,
-  "of": 90,
-  "beats": 1.0
- },
- "CF|Arm5|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0",
-  "songs": 8,
-  "uses": 22,
-  "of": 90,
-  "beats": 1.0
- },
- "CF|Arm6|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0",
-  "songs": 8,
-  "uses": 22,
-  "of": 90,
-  "beats": 1.0
- },
  "ORN|Center Star|Bars": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=Right,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=2.0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
   "songs": 8,
@@ -1203,19 +1490,19 @@
   "of": 38,
   "beats": 16.12
  },
- "EF|Spokes|Spirals": {
-  "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Spirals_3D=1,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=2,E_SLIDER_Spirals_Rotation=20,E_TEXTCTRL_Spirals_Movement=.5,E_VALUECURVE_Spirals_Thickness=Active=TRUE|Id=ID_VALUECURVE_Spirals_Thickness|Type=Ramp Up/Down|Min=0.00|Max=100.00|P2=100.00|RV=TRUE|,T_TEXTCTRL_Fadein=.3,T_TEXTCTRL_Fadeout=3",
-  "songs": 8,
-  "uses": 4,
-  "of": 25,
-  "beats": 7.84
- },
  "EF|Tips|Color Wash": {
   "settings": "E_CHECKBOX_ColorWash_HFade=0,E_CHECKBOX_ColorWash_ReverseFades=0,E_CHECKBOX_ColorWash_VFade=0,T_CHOICE_LayerMethod=1 is Unmask,X_Effect_Locked=True",
   "songs": 8,
   "uses": 64,
   "of": 237,
   "beats": 0.6
+ },
+ "EF|Petals|Color Wash": {
+  "settings": "B_CHOICE_BufferStyle=Default,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 8,
+  "uses": 11,
+  "of": 32,
+  "beats": 7.68
  },
  "SS|08 Big Petals|Bars": {
   "settings": "E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=down,E_SLIDER_Bars_BarCount=5,E_TEXTCTRL_Bars_Cycles=2.0",
@@ -1238,33 +1525,61 @@
   "of": 40,
   "beats": 5.44
  },
- "ORN|Petals|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0",
+ "ORN|Rings|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0",
   "songs": 8,
-  "uses": 30,
-  "of": 124,
-  "beats": 0.93
+  "uses": 108,
+  "of": 214,
+  "beats": 1.21
  },
- "SS|10 Big Petals-Even|On": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_TEXTCTRL_On_Cycles=5,T_TEXTCTRL_Fadeout=0.20,T_VALUECURVE_In_Transition_Adjust=Active=TRUE|Id=ID_VALUECURVE_In_Transition_Adjust|Type=Ramp|Min=0.00|Max=100.00|P1=33.00|P2=67.00|RV=TRUE|",
+ "ORN|Outer Ring|Color Wash": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_ColorWash_VFade=0,T_TEXTCTRL_Fadeout=0.14",
   "songs": 8,
-  "uses": 24,
-  "of": 65,
-  "beats": 1.07
+  "uses": 38,
+  "of": 86,
+  "beats": 0.9
  },
- "ORN|OuterDiamonds|Twinkle": {
-  "settings": "E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=Old Render Method,E_SLIDER_Twinkle_Count=47,E_SLIDER_Twinkle_Steps=30,T_TEXTCTRL_Fadein=.3,T_TEXTCTRL_Fadeout=.30",
+ "ORN|Fireworks|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=40,E_SLIDER_MorphStartLength=40,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=0,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=100,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100,T_TEXTCTRL_Fadeout=0.22",
   "songs": 8,
-  "uses": 12,
-  "of": 42,
-  "beats": 15.67
+  "uses": 32,
+  "of": 68,
+  "beats": 1.0
  },
- "SS|35 Outer Rings|Pinwheel": {
-  "settings": "B_VALUECURVE_XRotation=Active=TRUE|Id=ID_VALUECURVE_XRotation|Type=Saw Tooth|Min=0.00|Max=360.00|P2=360.00|P3=2.00|TO=10|RV=TRUE|,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=100,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=4,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=10,E_VALUECURVE_Pinwheel_Twist=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_Twist|Type=Saw Tooth|Min=-360.00|Max=360.00|P1=-180.00|P2=180.00|P3=2.00|RV=TRUE|,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+ "ORN|Large Fireworks|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=35,E_SLIDER_MorphStartLength=35,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=0,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=100,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100,T_TEXTCTRL_Fadeout=0.25",
   "songs": 8,
-  "uses": 14,
-  "of": 98,
-  "beats": 8.07
+  "uses": 40,
+  "of": 68,
+  "beats": 1.25
+ },
+ "SS|70 Outline|Pinwheel": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_BufferTransform=Flip Horizontal,B_CHOICE_PerPreviewCamera=2D,B_SLIDER_ZoomQuality=2,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=400,E_SLIDER_Pinwheel_Arms=16,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=8,E_SLIDER_Pinwheel_Thickness=100,E_SLIDER_Pinwheel_Twist=350,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 8,
+  "uses": 50,
+  "of": 60,
+  "beats": 8.0
+ },
+ "SS|Outer Band|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.20",
+  "songs": 8,
+  "uses": 60,
+  "of": 71,
+  "beats": 1.5
+ },
+ "EF|Backlights|Fill": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0,T_TEXTCTRL_Fadeout=0.20,X_Effect_Locked=True",
+  "songs": 8,
+  "uses": 4,
+  "of": 10,
+  "beats": 0.9
+ },
+ "EF|Spinner|Pinwheel": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=Sweep,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=2,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=18,E_SLIDER_Pinwheel_Thickness=22,E_VALUECURVE_Pinwheel_Twist=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_Twist|Type=Ramp Up/Down|Min=-360.00|Max=360.00|P1=-360.00|P2=360.00|P3=-360.00|RV=TRUE|",
+  "songs": 8,
+  "uses": 10,
+  "of": 57,
+  "beats": 3.84
  },
  "SS|08 Big Petals|Ripple": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Ripple3D=0,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_FILEPICKERCTRL_Ripple_SVG=,E_SLIDER_Ripple_Thickness=2,E_TEXTCTRL_Ripple_Cycles=1,T_TEXTCTRL_Fadein=0.2,T_TEXTCTRL_Fadeout=0.5",
@@ -1307,27 +1622,6 @@
   "uses": 14,
   "of": 119,
   "beats": 1.0
- },
- "CF|Arms|Fill": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Right,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0",
-  "songs": 8,
-  "uses": 190,
-  "of": 463,
-  "beats": 1.0
- },
- "SS|43 Small Hearts|Twinkle": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=Old Render Method,E_SLIDER_Twinkle_Count=56,E_SLIDER_Twinkle_Steps=48,T_TEXTCTRL_Fadein=.2,T_TEXTCTRL_Fadeout=.5",
-  "songs": 8,
-  "uses": 14,
-  "of": 46,
-  "beats": 8.0
- },
- "EF|Spokes|Morph": {
-  "settings": "B_CHOICE_BufferStyle=Default,B_SLIDER_Rotations=10,B_SLIDER_ZoomQuality=2,E_CHECKBOX_Morph_AutoRepeat=0,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Start,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=40,E_SLIDER_MorphEndLength=41,E_SLIDER_MorphStartLength=21,E_SLIDER_Morph_End_X1=100,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=0,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100,X_Effect_Locked=True",
-  "songs": 8,
-  "uses": 8,
-  "of": 29,
-  "beats": 3.06
  },
  "ORN|Petals|Fan": {
   "settings": "E_CHECKBOX_Fan_Blend_Edges=1,E_CHECKBOX_Fan_Reverse=1,E_NOTEBOOK_Fan=Options,E_SLIDER_Fan_Accel=0,E_SLIDER_Fan_Blade_Angle=90,E_SLIDER_Fan_Blade_Width=100,E_SLIDER_Fan_CenterX=50,E_SLIDER_Fan_CenterY=50,E_SLIDER_Fan_Duration=100,E_SLIDER_Fan_Element_Width=100,E_SLIDER_Fan_End_Radius=260,E_SLIDER_Fan_Num_Blades=3,E_SLIDER_Fan_Num_Elements=1,E_SLIDER_Fan_Revolutions=720,E_SLIDER_Fan_Start_Angle=0,E_SLIDER_Fan_Start_Radius=1,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25",
@@ -1469,12 +1763,19 @@
   "of": 35,
   "beats": 8.8
  },
- "ORN|Petals|Morph": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_AutoRepeat=0,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=End,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=40,E_SLIDER_MorphEndLength=11,E_SLIDER_MorphStartLength=11,E_SLIDER_Morph_End_X1=100,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=0,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100,X_Effect_Locked=True",
+ "SS|Inner Bands|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.20",
   "songs": 7,
-  "uses": 12,
-  "of": 46,
-  "beats": 3.0
+  "uses": 58,
+  "of": 70,
+  "beats": 0.91
+ },
+ "SS|Mid Band|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.20",
+  "songs": 7,
+  "uses": 48,
+  "of": 70,
+  "beats": 0.9
  },
  "SS|57 Starburst|Spirals": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Spirals_3D=1,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=1,E_SLIDER_Spirals_Rotation=20,E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=-6.6,T_TEXTCTRL_Fadeout=0.5",
@@ -1490,12 +1791,12 @@
   "of": 208,
   "beats": 0.15
  },
- "EF|Spinner|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=From Middle,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=27,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0",
+ "EF|Burst|Pinwheel": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=6,E_SLIDER_Pinwheel_Thickness=55,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
   "songs": 7,
-  "uses": 32,
-  "of": 349,
-  "beats": 1.0
+  "uses": 5,
+  "of": 14,
+  "beats": 8.14
  },
  "SS|08 Big Petals|Shockwave": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=104,E_SLIDER_Shockwave_End_Width=62,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5",
@@ -1616,20 +1917,6 @@
   "of": 128,
   "beats": 1.42
  },
- "EF|Petals|Color Wash": {
-  "settings": "B_CHOICE_BufferStyle=Default,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
-  "songs": 6,
-  "uses": 8,
-  "of": 29,
-  "beats": 7.61
- },
- "SS|70 Outline|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0",
-  "songs": 6,
-  "uses": 72,
-  "of": 124,
-  "beats": 1.0
- },
  "ORN|Spinner|Shockwave": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=67,E_SLIDER_Shockwave_End_Width=30,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5",
   "songs": 6,
@@ -1658,19 +1945,12 @@
   "of": 48,
   "beats": 7.0
  },
- "ORN|Outer Band|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_On_Cycles=2",
+ "SS|70 Outline|Shockwave": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=104,E_SLIDER_Shockwave_End_Width=62,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5,T_TEXTCTRL_Fadeout=0.20",
   "songs": 6,
-  "uses": 50,
-  "of": 88,
-  "beats": 0.93
- },
- "SS|09 Big Petals- Odd|On": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_TEXTCTRL_Eff_On_End=80,E_TEXTCTRL_Eff_On_Start=10,T_TEXTCTRL_Fadeout=0.20",
-  "songs": 6,
-  "uses": 24,
-  "of": 33,
-  "beats": 0.91
+  "uses": 56,
+  "of": 80,
+  "beats": 0.9
  },
  "SS|17 Spinners - Short|Bars": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=Right,E_SLIDER_Bars_BarCount=1,E_VALUECURVE_Bars_Cycles=Active=TRUE|Id=ID_VALUECURVE_Bars_Cycles|Type=Ramp|Min=0.00|Max=300.00|P1=10.00|P2=60.00|RV=TRUE|",
@@ -1714,13 +1994,6 @@
   "of": 96,
   "beats": 2.11
  },
- "EF|Arms|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=55,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1",
-  "songs": 6,
-  "uses": 62,
-  "of": 200,
-  "beats": 1.0
- },
  "EF|Petals|Pinwheel": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=4,E_SLIDER_Pinwheel_Offset=45,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=100,E_SLIDER_Pinwheel_Twist=72,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25",
   "songs": 6,
@@ -1735,12 +2008,12 @@
   "of": 48,
   "beats": 4.29
  },
- "EF|Tips|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0",
+ "CF|Spokes B|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.15",
   "songs": 6,
-  "uses": 23,
-  "of": 35,
-  "beats": 1.0
+  "uses": 84,
+  "of": 194,
+  "beats": 0.9
  },
  "SS|01 Cascading Arches|Ripple": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Ripple3D=0,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_FILEPICKERCTRL_Ripple_SVG=,E_SLIDER_Ripple_Thickness=3,E_SLIDER_Ripple_XC=0,E_SLIDER_Ripple_YC=0,E_TEXTCTRL_Ripple_Cycles=1.0,T_CHECKBOX_Canvas=0",
@@ -1804,13 +2077,6 @@
   "uses": 3,
   "of": 16,
   "beats": 21.19
- },
- "EF|Spokes|Shockwave": {
-  "settings": "E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=1,E_SLIDER_Shockwave_End_Width=10,E_SLIDER_Shockwave_Start_Radius=10,E_SLIDER_Shockwave_Start_Width=5",
-  "songs": 6,
-  "uses": 20,
-  "of": 100,
-  "beats": 1.27
  },
  "SS|17 Spinners - Short PPD|Morph": {
   "settings": "E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Start,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=20,E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=3,E_SLIDER_Morph_Repeat_Skip=5,E_SLIDER_Morph_Stagger=12,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0",
@@ -1917,13 +2183,6 @@
   "of": 14,
   "beats": 8.22
  },
- "ORN|Rings|Morph": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0",
-  "songs": 5,
-  "uses": 108,
-  "of": 190,
-  "beats": 1.14
- },
  "ORN|Rings|Shockwave": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=25,E_SLIDER_Shockwave_End_Width=60,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5",
   "songs": 5,
@@ -1966,27 +2225,6 @@
   "of": 16,
   "beats": 28.44
  },
- "ORN|Small Circles|Morph": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=10,E_SLIDER_MorphStartLength=10,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0,T_TEXTCTRL_Fadeout=0.25",
-  "songs": 5,
-  "uses": 12,
-  "of": 30,
-  "beats": 3.86
- },
- "ORN|Outer Ring|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0",
-  "songs": 5,
-  "uses": 68,
-  "of": 165,
-  "beats": 0.9
- },
- "ORN|OuterDiamonds|Morph": {
-  "settings": "B_CHOICE_BufferStyle=Default,B_CHOICE_BufferTransform=Rotate CC 90,E_CHECKBOX_Morph_AutoRepeat=0,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=20,E_SLIDER_MorphEndLength=11,E_SLIDER_MorphStartLength=21,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=0,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=100,E_SLIDER_Morph_Start_Y2=100,X_Effect_Locked=True",
-  "songs": 5,
-  "uses": 18,
-  "of": 46,
-  "beats": 1.0
- },
  "SS|34 Outer Swirl Right|Morph": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_AutoRepeat=0,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Start,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=33,E_SLIDER_MorphEndLength=2,E_SLIDER_MorphStartLength=2,E_SLIDER_Morph_End_X1=100,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=0,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100",
   "songs": 5,
@@ -2015,13 +2253,6 @@
   "of": 13,
   "beats": 8.22
  },
- "EF|Spinner|Pinwheel": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=Sweep,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=2,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=18,E_SLIDER_Pinwheel_Thickness=22,E_VALUECURVE_Pinwheel_Twist=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_Twist|Type=Ramp Up/Down|Min=-360.00|Max=360.00|P1=-360.00|P2=360.00|P3=-360.00|RV=TRUE|",
-  "songs": 5,
-  "uses": 10,
-  "of": 53,
-  "beats": 3.84
- },
  "SS|26 Arrows-Long|Spirals": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=1,E_SLIDER_Spirals_Rotation=-20,E_SLIDER_Spirals_Thickness=25,E_TEXTCTRL_Spirals_Movement=4,T_TEXTCTRL_Fadein=0.25",
   "songs": 5,
@@ -2035,13 +2266,6 @@
   "uses": 26,
   "of": 110,
   "beats": 4.06
- },
- "EF|Petals|Fill": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0,T_TEXTCTRL_Fadeout=0.25,X_Effect_Locked=True",
-  "songs": 5,
-  "uses": 62,
-  "of": 106,
-  "beats": 0.65
  },
  "ORN|Spinner|Marquee": {
   "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Marquee_PixelOffsets=0,E_CHECKBOX_Marquee_Reverse=0,E_CHECKBOX_Marquee_WrapX=0,E_CHECKBOX_Marquee_WrapY=0,E_NOTEBOOK_Marquee=Settings,E_SLIDER_MarqueeXC=0,E_SLIDER_MarqueeYC=0,E_SLIDER_Marquee_Band_Size=4,E_SLIDER_Marquee_ScaleX=100,E_SLIDER_Marquee_ScaleY=100,E_SLIDER_Marquee_Skip_Size=4,E_SLIDER_Marquee_Speed=3,E_SLIDER_Marquee_Stagger=0,E_SLIDER_Marquee_Start=0,E_SLIDER_Marquee_Thickness=1,T_TEXTCTRL_Fadein=0.10,T_TEXTCTRL_Fadeout=0.10",
@@ -2063,6 +2287,20 @@
   "uses": 24,
   "of": 82,
   "beats": 2.0
+ },
+ "CF|Spokes A|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.15",
+  "songs": 5,
+  "uses": 84,
+  "of": 192,
+  "beats": 0.9
+ },
+ "ORN|Outer Ring|Pinwheel": {
+  "settings": "B_VALUECURVE_XRotation=Active=TRUE|Id=ID_VALUECURVE_XRotation|Type=Saw Tooth|Min=0.00|Max=360.00|P2=360.00|P3=2.00|TO=10|RV=TRUE|,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=100,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=4,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=10,E_VALUECURVE_Pinwheel_Twist=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_Twist|Type=Saw Tooth|Min=-360.00|Max=360.00|P1=-180.00|P2=180.00|P3=2.00|RV=TRUE|,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 5,
+  "uses": 58,
+  "of": 106,
+  "beats": 8.05
  },
  "SS|13 All Rings|Ripple": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Ripple3D=0,E_CHOICE_Ripple_Movement=Implode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_FILEPICKERCTRL_Ripple_SVG=,E_SLIDER_Ripple_Thickness=2,E_SLIDER_Ripple_XC=0,E_SLIDER_Ripple_YC=0,E_TEXTCTRL_Ripple_Cycles=1,T_TEXTCTRL_Fadein=.1,T_TEXTCTRL_Fadeout=0.40",
@@ -2232,27 +2470,6 @@
   "of": 32,
   "beats": 8.07
  },
- "SS|70 Outline|Pinwheel": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_BufferTransform=Flip Horizontal,B_CHOICE_PerPreviewCamera=2D,B_SLIDER_ZoomQuality=2,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=400,E_SLIDER_Pinwheel_Arms=16,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=8,E_SLIDER_Pinwheel_Thickness=100,E_SLIDER_Pinwheel_Twist=350,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
-  "songs": 4,
-  "uses": 18,
-  "of": 28,
-  "beats": 8.0
- },
- "SS|67 More Stars|Twinkle": {
-  "settings": "E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=New Render Method,E_SLIDER_Twinkle_Count=40,E_SLIDER_Twinkle_Steps=30,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
-  "songs": 4,
-  "uses": 22,
-  "of": 26,
-  "beats": 4.04
- },
- "SS|Outer Band|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.20",
-  "songs": 4,
-  "uses": 30,
-  "of": 33,
-  "beats": 1.5
- },
  "SS|33 Outer Swirl Left|Morph": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_AutoRepeat=0,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Start,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=33,E_SLIDER_MorphEndLength=2,E_SLIDER_MorphStartLength=2,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=0,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=100,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100",
   "songs": 4,
@@ -2295,20 +2512,6 @@
   "of": 70,
   "beats": 4.08
  },
- "EF|Burst|Pinwheel": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=6,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=6,E_SLIDER_Pinwheel_Thickness=55,E_SLIDER_Pinwheel_Twist=0,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=.5",
-  "songs": 4,
-  "uses": 2,
-  "of": 9,
-  "beats": 9.17
- },
- "EF|Burst|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Default,B_CHOICE_BufferTransform=Rotate CC 90,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=73,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 4,
-  "uses": 8,
-  "of": 30,
-  "beats": 1.06
- },
  "ORN|Spinner|On": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100",
   "songs": 4,
@@ -2336,6 +2539,20 @@
   "uses": 2,
   "of": 8,
   "beats": 44.2
+ },
+ "NSR|Spiral Big|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Horizontal Per Strand,E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Bounce from Left,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Right,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=50,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=3,E_SLIDER_Skips_SkipSize=3,E_SLIDER_Skips_StartPos=2,E_TEXTCTRL_Chase_Rotations=2,T_TEXTCTRL_Fadeout= ",
+  "songs": 4,
+  "uses": 36,
+  "of": 144,
+  "beats": 4.67
+ },
+ "NSR|Spiral Big|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0",
+  "songs": 4,
+  "uses": 51,
+  "of": 75,
+  "beats": 0.56
  },
  "SS|26 Arrows-Long|Bars": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=compress,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Center=0,E_TEXTCTRL_Bars_Cycles=4,T_CHOICE_LayerMethod=Average,T_TEXTCTRL_Fadein=.2,T_TEXTCTRL_Fadeout=.5",
@@ -2694,76 +2911,6 @@
   "of": 36,
   "beats": 1.17
  },
- "ORN|Fireworks|Morph": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=40,E_SLIDER_MorphStartLength=40,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=0,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=100,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100,T_TEXTCTRL_Fadeout=0.22",
-  "songs": 3,
-  "uses": 18,
-  "of": 20,
-  "beats": 1.0
- },
- "ORN|Large Fireworks|Morph": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=35,E_SLIDER_MorphStartLength=35,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=0,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=100,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100,T_TEXTCTRL_Fadeout=0.25",
-  "songs": 3,
-  "uses": 20,
-  "of": 20,
-  "beats": 1.25
- },
- "SS|66 Stars|Twinkle": {
-  "settings": "E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=New Render Method,E_SLIDER_Twinkle_Count=40,E_SLIDER_Twinkle_Steps=30,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
-  "songs": 3,
-  "uses": 22,
-  "of": 22,
-  "beats": 4.0
- },
- "SS|30 Geometric Explosion|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.13",
-  "songs": 3,
-  "uses": 18,
-  "of": 18,
-  "beats": 0.6
- },
- "SS|23 Fireworks|Morph": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=35,E_SLIDER_MorphStartLength=35,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0,T_TEXTCTRL_Fadeout=0.25",
-  "songs": 3,
-  "uses": 18,
-  "of": 18,
-  "beats": 1.21
- },
- "SS|65 Outer Balls|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.18",
-  "songs": 3,
-  "uses": 44,
-  "of": 84,
-  "beats": 0.82
- },
- "SS|15 Spinners - All|Morph": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=30,E_SLIDER_MorphStartLength=30,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0,T_TEXTCTRL_Fadeout=0.25",
-  "songs": 3,
-  "uses": 44,
-  "of": 44,
-  "beats": 1.5
- },
- "SS|Inner Bands|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.20",
-  "songs": 3,
-  "uses": 30,
-  "of": 32,
-  "beats": 0.9
- },
- "SS|Mid Band|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_TEXTCTRL_Fadeout=0.20",
-  "songs": 3,
-  "uses": 28,
-  "of": 32,
-  "beats": 0.9
- },
- "SS|47 Diamonds|Morph": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=0,E_SLIDER_MorphEndLength=8,E_SLIDER_MorphStartLength=8,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0,T_TEXTCTRL_Fadeout=0.25",
-  "songs": 3,
-  "uses": 10,
-  "of": 10,
-  "beats": 4.04
- },
  "SS|34 Outer Swirl Right|Marquee": {
   "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Marquee_PixelOffsets=0,E_CHECKBOX_Marquee_Reverse=0,E_CHECKBOX_Marquee_WrapX=0,E_CHECKBOX_Marquee_WrapY=0,E_NOTEBOOK_Marquee=Settings,E_SLIDER_MarqueeXC=0,E_SLIDER_MarqueeYC=0,E_SLIDER_Marquee_Band_Size=4,E_SLIDER_Marquee_ScaleX=100,E_SLIDER_Marquee_ScaleY=100,E_SLIDER_Marquee_Skip_Size=5,E_SLIDER_Marquee_Speed=4,E_SLIDER_Marquee_Stagger=0,E_SLIDER_Marquee_Start=0,E_SLIDER_Marquee_Thickness=1,T_TEXTCTRL_Fadein=1,T_TEXTCTRL_Fadeout=.3",
   "songs": 3,
@@ -2840,6 +2987,13 @@
   "uses": 4,
   "of": 8,
   "beats": 19.07
+ },
+ "NSR|Star|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=From Middle,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Right,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=50,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=3,E_SLIDER_Skips_SkipSize=3,E_SLIDER_Skips_StartPos=2,E_TEXTCTRL_Chase_Rotations=2,T_TEXTCTRL_Fadeout= ",
+  "songs": 3,
+  "uses": 24,
+  "of": 90,
+  "beats": 4.8
  },
  "SS|02 Cascading Arches-Odd|Spirals": {
   "settings": "B_CHOICE_BufferStyle=Single Line,B_CHOICE_BufferTransform=Rotate 180,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=2,E_SLIDER_Spirals_Rotation=20,E_SLIDER_Spirals_Thickness=50,E_VALUECURVE_Spirals_Movement=Active=TRUE|Id=ID_VALUECURVE_Spirals_Movement|Type=Ramp|Min=-200.00|Max=200.00|P1=40.00|P2=140.00|RV=TRUE|,T_SLIDER_EffectLayerMix=4,T_TEXTCTRL_Fadeout=.2",
@@ -3072,6 +3226,20 @@
   "of": 10,
   "beats": 26.13
  },
+ "NSR|Green Tree|Color Wash": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_ColorWash_HFade=1,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 3,
+  "uses": 4,
+  "of": 18,
+  "beats": 58.5
+ },
+ "NSR|Front Spiral|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Default,B_CHOICE_BufferTransform=Rotate CC 90,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Right-Left,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=46,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1",
+  "songs": 3,
+  "uses": 126,
+  "of": 334,
+  "beats": 0.44
+ },
  "SS|08 Big Petals|Twinkle": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Twinkle_ReRandom=1,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=New Render Method,E_SLIDER_Twinkle_Count=61,E_SLIDER_Twinkle_Steps=18,T_TEXTCTRL_Fadein=.250",
   "songs": 3,
@@ -3177,6 +3345,13 @@
   "of": 8,
   "beats": 2.01
  },
+ "NSR|Front Spiral|On": {
+  "settings": "E_TEXTCTRL_Eff_On_End=0",
+  "songs": 3,
+  "uses": 229,
+  "of": 243,
+  "beats": 0.89
+ },
  "SS|01 Cascading Arches|Galaxy": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Galaxy_Blend_Edges=1,E_CHECKBOX_Galaxy_Inward=0,E_CHECKBOX_Galaxy_Reverse=0,E_CHECKBOX_Galaxy_Scale=0,E_NOTEBOOK_Galaxy=Start,E_SLIDER_Galaxy_Accel=0,E_SLIDER_Galaxy_CenterX=50,E_SLIDER_Galaxy_CenterY=50,E_SLIDER_Galaxy_Duration=20,E_SLIDER_Galaxy_End_Radius=10,E_SLIDER_Galaxy_End_Width=5,E_SLIDER_Galaxy_Revolutions=1440,E_SLIDER_Galaxy_Start_Angle=0,E_SLIDER_Galaxy_Start_Radius=1,E_SLIDER_Galaxy_Start_Width=5,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.50",
   "songs": 3,
@@ -3268,6 +3443,13 @@
   "of": 16,
   "beats": 2.0
  },
+ "ORN|Outer Band|Twinkle": {
+  "settings": "E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=New Render Method,E_SLIDER_Twinkle_Count=40,E_SLIDER_Twinkle_Steps=30,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 3,
+  "uses": 16,
+  "of": 18,
+  "beats": 4.0
+ },
  "ORN|Fireworks|Bars": {
   "settings": "B_CHOICE_BufferStyle=Horizontal Per Strand,E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=1,E_CHECKBOX_Bars_Highlight=0,E_CHECKBOX_Bars_UseFirstColorForHighlight=0,E_CHOICE_Bars_Direction=Right,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=4.4,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25",
   "songs": 3,
@@ -3281,13 +3463,6 @@
   "uses": 2,
   "of": 10,
   "beats": 15.7
- },
- "EF|Spokes|On": {
-  "settings": "",
-  "songs": 3,
-  "uses": 19,
-  "of": 19,
-  "beats": 1.0
  },
  "CF|Inner Star|Meteors": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Meteors_UseMusic=0,E_CHOICE_Meteors_Effect=Right,E_CHOICE_Meteors_Type=Palette,E_SLIDER_Meteors_Count=10,E_SLIDER_Meteors_Length=25,E_SLIDER_Meteors_Speed=10,E_SLIDER_Meteors_Swirl_Intensity=0",
@@ -3506,33 +3681,12 @@
   "of": 6,
   "beats": 3.08
  },
- "ORN|Outer Ring|Color Wash": {
-  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_ColorWash_VFade=0,T_TEXTCTRL_Fadeout=0.20",
-  "songs": 2,
-  "uses": 12,
-  "of": 12,
-  "beats": 0.9
- },
- "SS|70 Outline|Shockwave": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=104,E_SLIDER_Shockwave_End_Width=62,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5,T_TEXTCTRL_Fadeout=0.20",
-  "songs": 2,
-  "uses": 28,
-  "of": 28,
-  "beats": 0.9
- },
  "SS|09 Big Petals- Odd|Pinwheel": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Pinwheel_Rotation=0,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=203,E_SLIDER_Pinwheel_Arms=8,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=0,E_SLIDER_Pinwheel_Thickness=100,E_SLIDER_Pinwheel_Twist=0,T_CHOICE_In_Transition_Type=Fade,T_SLIDER_In_Transition_Adjust=50,T_TEXTCTRL_Fadein=.5,T_TEXTCTRL_Fadeout=0.4",
   "songs": 2,
   "uses": 10,
   "of": 28,
   "beats": 10.56
- },
- "EF|Spinner|On": {
-  "settings": "B_CHOICE_BufferStyle=Default,B_CUSTOM_SubBuffer=0.00x0.00x100.00x22.00,T_CHOICE_LayerMethod=1 is True Unmask",
-  "songs": 2,
-  "uses": 4,
-  "of": 19,
-  "beats": 2.0
  },
  "EF|Spinner|Fill": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0",
@@ -3653,6 +3807,13 @@
   "of": 24,
   "beats": 4.07
  },
+ "NSR|Balls|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=2D,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=From Middle,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Right,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=50,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=3,E_SLIDER_Skips_SkipSize=3,E_SLIDER_Skips_StartPos=2,E_TEXTCTRL_Chase_Rotations=2,T_TEXTCTRL_Fadeout= ",
+  "songs": 2,
+  "uses": 24,
+  "of": 106,
+  "beats": 4.67
+ },
  "SS|25 Snowflake|Shockwave": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=0,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=100,E_SLIDER_Shockwave_End_Width=74,E_SLIDER_Shockwave_Start_Radius=0,E_SLIDER_Shockwave_Start_Width=52,T_TEXTCTRL_Fadeout=0.40",
   "songs": 2,
@@ -3772,6 +3933,13 @@
   "of": 29,
   "beats": 2.05
  },
+ "NSR|Balls|Bars": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=1,E_CHECKBOX_Bars_Highlight=0,E_CHECKBOX_Bars_UseFirstColorForHighlight=0,E_CHOICE_Bars_Direction=up,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=8.5,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 2,
+  "uses": 2,
+  "of": 4,
+  "beats": 51.35
+ },
  "SS|51 Crosses|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Horizontal Per Strand,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Right-Left,E_CHOICE_Fade_Type=From Head,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=64,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=1.0",
   "songs": 2,
@@ -3834,13 +4002,6 @@
   "uses": 4,
   "of": 10,
   "beats": 16.73
- },
- "CF|Tips|SingleStrand": {
-  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Dual Chase,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=20,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=1.0",
-  "songs": 2,
-  "uses": 7,
-  "of": 9,
-  "beats": 1.33
  },
  "SS|All Rings-17 PPD|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Default,B_CUSTOM_SubBuffer=,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Dual Chase,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=46,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=1,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=3",
@@ -4094,13 +4255,6 @@
   "of": 10,
   "beats": 4.0
  },
- "ORN|Outer Band|Twinkle": {
-  "settings": "E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=New Render Method,E_SLIDER_Twinkle_Count=40,E_SLIDER_Twinkle_Steps=30,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
-  "songs": 2,
-  "uses": 4,
-  "of": 6,
-  "beats": 4.18
- },
  "SS|47 Diamonds|SingleStrand": {
   "settings": "B_CHOICE_BufferStyle=Horizontal Per Strand,E_CHECKBOX_Chase_Group_All=1,E_CHOICE_Chase_Type1=Right-Left,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=7,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Rotations=.2",
   "songs": 2,
@@ -4149,13 +4303,6 @@
   "uses": 12,
   "of": 14,
   "beats": 23.89
- },
- "EF|Petals|On": {
-  "settings": "E_TEXTCTRL_Eff_On_End=0",
-  "songs": 2,
-  "uses": 5,
-  "of": 7,
-  "beats": 2.0
  },
  "SS|13 All Rings|Twinkle": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Twinkle_ReRandom=0,E_CHECKBOX_Twinkle_Strobe=0,E_CHOICE_Twinkle_Style=New Render Method,E_SLIDER_Twinkle_Count=20,E_SLIDER_Twinkle_Steps=30,T_TEXTCTRL_Fadeout=.4",
@@ -4233,6 +4380,13 @@
   "uses": 4,
   "of": 4,
   "beats": 32.75
+ },
+ "NSR|Green Tree|Spirals": {
+  "settings": "B_SLIDER_Blur=2,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=2,E_SLIDER_Spirals_Rotation=0,E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=1.7",
+  "songs": 2,
+  "uses": 4,
+  "of": 16,
+  "beats": 8.37
  },
  "EF|Spinner|Shockwave": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=201,E_SLIDER_Shockwave_End_Width=255,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=15",
@@ -4373,6 +4527,13 @@
   "uses": 13,
   "of": 18,
   "beats": 1.44
+ },
+ "EF|Backlights|Color Wash": {
+  "settings": "B_CHOICE_BufferStyle=Default,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50",
+  "songs": 2,
+  "uses": 3,
+  "of": 3,
+  "beats": 8.0
  },
  "CF|Inner Star|Circles": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Circles_Bounce=0,E_CHECKBOX_Circles_Bubbles=0,E_CHECKBOX_Circles_Collide=0,E_CHECKBOX_Circles_Linear_Fade=0,E_CHECKBOX_Circles_Plasma=0,E_CHECKBOX_Circles_Radial=1,E_CHECKBOX_Circles_Radial_3D=0,E_CHECKBOX_Circles_Random_m=0,E_SLIDER_Circles_Count=3,E_SLIDER_Circles_Size=6,E_SLIDER_Circles_Speed=2",
@@ -4647,6 +4808,69 @@
   "of": 4,
   "beats": 17.6
  },
+ "NSR|Spiral Big|Butterfly": {
+  "settings": "E_CHOICE_Butterfly_Colors=Palette,E_CHOICE_Butterfly_Direction=Normal,E_SLIDER_Butterfly_Chunks=1,E_SLIDER_Butterfly_Skip=2,E_SLIDER_Butterfly_Speed=10,E_SLIDER_Butterfly_Style=1,T_TEXTCTRL_Fadeout=1",
+  "songs": 1,
+  "uses": 2,
+  "of": 2,
+  "beats": 15.87
+ },
+ "NSR|Star|Shockwave": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=0,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=10,E_SLIDER_Shockwave_End_Width=35,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5",
+  "songs": 1,
+  "uses": 14,
+  "of": 14,
+  "beats": 2.8
+ },
+ "NSR|Star|On": {
+  "settings": "E_CHECKBOX_On_Shimmer=1,E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_On_Cycles=0,E_TEXTCTRL_On_Transparency=20",
+  "songs": 1,
+  "uses": 4,
+  "of": 8,
+  "beats": 7.0
+ },
+ "NSR|Star|Morph": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Morph_AutoRepeat=0,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Start,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=20,E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=0",
+  "songs": 1,
+  "uses": 2,
+  "of": 2,
+  "beats": 2.8
+ },
+ "NSR|Star|Butterfly": {
+  "settings": "E_CHOICE_Butterfly_Colors=Palette,E_CHOICE_Butterfly_Direction=Normal,E_SLIDER_Butterfly_Chunks=1,E_SLIDER_Butterfly_Skip=2,E_SLIDER_Butterfly_Speed=10,E_SLIDER_Butterfly_Style=1,T_TEXTCTRL_Fadeout=1",
+  "songs": 1,
+  "uses": 2,
+  "of": 2,
+  "beats": 16.0
+ },
+ "NSR|Balls|On": {
+  "settings": "",
+  "songs": 1,
+  "uses": 10,
+  "of": 14,
+  "beats": 8.8
+ },
+ "NSR|Balls|Butterfly": {
+  "settings": "E_CHOICE_Butterfly_Colors=Palette,E_CHOICE_Butterfly_Direction=Normal,E_SLIDER_Butterfly_Chunks=1,E_SLIDER_Butterfly_Skip=2,E_SLIDER_Butterfly_Speed=10,E_SLIDER_Butterfly_Style=1,T_TEXTCTRL_Fadeout=1",
+  "songs": 1,
+  "uses": 2,
+  "of": 2,
+  "beats": 15.87
+ },
+ "NSR|Balls|Fan": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Fan_Blend_Edges=1,E_CHECKBOX_Fan_Reverse=0,E_CHECKBOX_Fan_Scale=0,E_NOTEBOOK_Fan=Blades,E_SLIDER_Fan_Accel=0,E_SLIDER_Fan_Blade_Angle=90,E_SLIDER_Fan_Blade_Width=100,E_SLIDER_Fan_CenterX=50,E_SLIDER_Fan_CenterY=50,E_SLIDER_Fan_Duration=100,E_SLIDER_Fan_Element_Width=100,E_SLIDER_Fan_End_Radius=0,E_SLIDER_Fan_Num_Blades=6,E_SLIDER_Fan_Num_Elements=1,E_SLIDER_Fan_Revolutions=720,E_SLIDER_Fan_Start_Angle=0,E_SLIDER_Fan_Start_Radius=1250,T_TEXTCTRL_Fadein=.4,T_TEXTCTRL_Fadeout=1",
+  "songs": 1,
+  "uses": 12,
+  "of": 12,
+  "beats": 15.93
+ },
+ "NSR|Balls|Spirals": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=2,E_SLIDER_Spirals_Rotation=20,E_SLIDER_Spirals_Thickness=50,E_VALUECURVE_Spirals_Movement=Active=TRUE|Id=ID_VALUECURVE_Spirals_Movement|Type=Ramp|Min=-200.00|Max=200.00|P1=80.00|P2=180.00|RV=TRUE|,T_SLIDER_EffectLayerMix=4,T_TEXTCTRL_Fadeout=.2",
+  "songs": 1,
+  "uses": 4,
+  "of": 4,
+  "beats": 18.0
+ },
  "SS|13 All Rings|Circles": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Circles_Bounce=0,E_CHECKBOX_Circles_Bubbles=0,E_CHECKBOX_Circles_Linear_Fade=0,E_CHECKBOX_Circles_Plasma=0,E_CHECKBOX_Circles_Radial=0,E_CHECKBOX_Circles_Radial_3D=0,E_CHECKBOX_Circles_Random_m=0,E_SLIDER_Circles_Count=6,E_SLIDER_Circles_Size=5,E_SLIDER_Circles_Speed=10,T_TEXTCTRL_Fadeout=.4",
   "songs": 1,
@@ -4710,6 +4934,62 @@
   "of": 2,
   "beats": 2.89
  },
+ "NSR|Outline|SingleStrand": {
+  "settings": "E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=4,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=7.0,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 1,
+  "uses": 2,
+  "of": 2,
+  "beats": 63.8
+ },
+ "NSR|Green Tree|Strobe": {
+  "settings": "E_CHECKBOX_Strobe_Music=0,E_SLIDER_Number_Strobes=74,E_SLIDER_Strobe_Duration=10,E_SLIDER_Strobe_Type=1",
+  "songs": 1,
+  "uses": 3,
+  "of": 3,
+  "beats": 60.93
+ },
+ "NSR|Star|Fill": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Right,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0",
+  "songs": 1,
+  "uses": 210,
+  "of": 406,
+  "beats": 0.93
+ },
+ "NSR|Front Spiral|Meteors": {
+  "settings": "E_CHECKBOX_Meteors_UseMusic=0,E_CHOICE_Meteors_Effect=Right,E_CHOICE_Meteors_Type=Palette,E_SLIDER_Meteors_Count=10,E_SLIDER_Meteors_Length=25,E_SLIDER_Meteors_Speed=5,E_SLIDER_Meteors_Swirl_Intensity=0,E_SLIDER_Meteors_WamupFrames=100,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 1,
+  "uses": 1,
+  "of": 2,
+  "beats": 30.77
+ },
+ "NSR|Balls|Fill": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0",
+  "songs": 1,
+  "uses": 210,
+  "of": 404,
+  "beats": 0.9
+ },
+ "NSR|Ball 1|Bars": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=1,E_CHECKBOX_Bars_Highlight=0,E_CHECKBOX_Bars_UseFirstColorForHighlight=0,E_CHOICE_Bars_Direction=up,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=8.5,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 1,
+  "uses": 1,
+  "of": 1,
+  "beats": 69.07
+ },
+ "NSR|Ball 1|Fill": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Up,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0",
+  "songs": 1,
+  "uses": 105,
+  "of": 202,
+  "beats": 0.9
+ },
+ "NSR|Spiral Big|Meteors": {
+  "settings": "E_CHECKBOX_Meteors_UseMusic=0,E_CHOICE_Meteors_Effect=Right,E_CHOICE_Meteors_Type=Palette,E_SLIDER_Meteors_Count=10,E_SLIDER_Meteors_Length=25,E_SLIDER_Meteors_Speed=5,E_SLIDER_Meteors_Swirl_Intensity=0,E_SLIDER_Meteors_WamupFrames=100,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25",
+  "songs": 1,
+  "uses": 1,
+  "of": 2,
+  "beats": 30.77
+ },
  "SS|41 Saucers|Fill": {
   "settings": "B_CHOICE_BufferStyle=Horizontal Per Strand,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Right,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0",
   "songs": 1,
@@ -4737,6 +5017,13 @@
   "uses": 4,
   "of": 4,
   "beats": 58.93
+ },
+ "NSR|Outline|Shockwave": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_PerPreviewCamera=Cam 2023,E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,E_SLIDER_Shockwave_End_Radius=0,E_SLIDER_Shockwave_End_Width=0,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=78",
+  "songs": 1,
+  "uses": 18,
+  "of": 21,
+  "beats": 1.0
  },
  "SS|16 Spinners - Long|Morph": {
   "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Start,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=20,E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=100,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=0,E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100",
@@ -4800,6 +5087,13 @@
   "uses": 1,
   "of": 1,
   "beats": 30.78
+ },
+ "NSR|Star|Ripple": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Ripple3D=0,E_CHOICE_Ripple_Draw_Style=Old,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_FILEPICKERCTRL_Ripple_SVG=,E_SLIDER_Ripple_Thickness=3,E_SLIDER_Ripple_XC=0,E_SLIDER_Ripple_YC=0,E_TEXTCTRL_Ripple_Cycles=1.0",
+  "songs": 1,
+  "uses": 246,
+  "of": 246,
+  "beats": 1.0
  },
  "SS|63 Center Balls-Odd|Spirals": {
   "settings": "B_CHOICE_BufferStyle=Vertical Per Strand,E_CHECKBOX_Spirals_3D=1,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=1,E_SLIDER_Spirals_Rotation=36,E_SLIDER_Spirals_Thickness=21,E_TEXTCTRL_Spirals_Movement=1",
@@ -5550,6 +5844,13 @@
   "of": 1,
   "beats": 37.8
  },
+ "NSR|Green Tree|Shockwave": {
+  "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=0,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=0,E_SLIDER_Shockwave_Cycles=1,E_SLIDER_Shockwave_End_Radius=100,E_SLIDER_Shockwave_End_Width=100,E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=5",
+  "songs": 1,
+  "uses": 54,
+  "of": 64,
+  "beats": 0.5
+ },
  "SS|43 Small Hearts|Wave": {
   "settings": "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Mirror_Wave=1,E_CHOICE_Fill_Colors=Palette,E_CHOICE_Wave_Direction=Right to Left,E_CHOICE_Wave_Type=Sine,E_SLIDER_Thickness_Percentage=19,E_SLIDER_Wave_Height=100,E_SLIDER_Wave_YOffset=0,E_TEXTCTRL_Number_Waves=2.50,E_TEXTCTRL_Wave_Speed=11.5",
   "songs": 1,
@@ -5836,13 +6137,6 @@
   "uses": 3,
   "of": 5,
   "beats": 1.4
- },
- "EF|Burst|Morph": {
-  "settings": "B_CHOICE_BufferTransform=Rotate CC 90,E_CHECKBOX_Morph_AutoRepeat=0,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=20,E_SLIDER_MorphEndLength=11,E_SLIDER_MorphStartLength=21,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=0,E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=100,E_SLIDER_Morph_Start_Y2=100,X_Effect_Locked=True",
-  "songs": 1,
-  "uses": 5,
-  "of": 13,
-  "beats": 1.0
  },
  "SS|36 Spinners - Outer|On": {
   "settings": "B_CHOICE_BufferStyle=Default,E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_On_Cycles=2",
@@ -6271,6 +6565,13 @@
   "of": 2,
   "beats": 27.35
  },
+ "NSR|Outline|Marquee": {
+  "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Marquee_PixelOffsets=0,E_CHECKBOX_Marquee_Reverse=0,E_CHECKBOX_Marquee_WrapX=0,E_CHECKBOX_Marquee_WrapY=0,E_NOTEBOOK_Marquee=Settings,E_SLIDER_MarqueeXC=0,E_SLIDER_MarqueeYC=0,E_SLIDER_Marquee_Band_Size=1,E_SLIDER_Marquee_ScaleX=100,E_SLIDER_Marquee_ScaleY=100,E_SLIDER_Marquee_Skip_Size=7,E_SLIDER_Marquee_Speed=2,E_SLIDER_Marquee_Stagger=0,E_SLIDER_Marquee_Start=0,E_SLIDER_Marquee_Thickness=1",
+  "songs": 1,
+  "uses": 2,
+  "of": 2,
+  "beats": 63.43
+ },
  "ORN|SpiralsCW|Ripple": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,B_SLIDER_Blur=3,E_CHECKBOX_Ripple3D=1,E_CHOICE_Ripple_Draw_Style=Lines Outward Ripple,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_FILEPICKERCTRL_Ripple_SVG=,E_SLIDER_Ripple_Direction=0,E_SLIDER_Ripple_Rotation=0,E_SLIDER_Ripple_Scale=100,E_SLIDER_Ripple_Thickness=20,E_SLIDER_Ripple_XC=0,E_SLIDER_Ripple_YC=0,E_TEXTCTRL_Ripple_Cycles=1.0,E_TEXTCTRL_Ripple_Outline=5.5,E_TEXTCTRL_Ripple_Spacing=1.9,E_TEXTCTRL_Ripple_Twist=0.0,E_TEXTCTRL_Ripple_Velocity=0.0,T_TEXTCTRL_Fadein=.3,T_TEXTCTRL_Fadeout=.5",
   "songs": 1,
@@ -6544,13 +6845,6 @@
   "of": 2,
   "beats": 15.59
  },
- "ORN|Outer Ring|Pinwheel": {
-  "settings": "B_VALUECURVE_XRotation=Active=TRUE|Id=ID_VALUECURVE_XRotation|Type=Saw Tooth|Min=0.00|Max=360.00|P2=360.00|P3=2.00|TO=10|RV=TRUE|,E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=None,E_CHOICE_Pinwheel_Style=New Render Method,E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=100,E_SLIDER_Pinwheel_ArmSize=100,E_SLIDER_Pinwheel_Arms=4,E_SLIDER_Pinwheel_Offset=0,E_SLIDER_Pinwheel_Speed=10,E_SLIDER_Pinwheel_Thickness=10,E_VALUECURVE_Pinwheel_Twist=Active=TRUE|Id=ID_VALUECURVE_Pinwheel_Twist|Type=Saw Tooth|Min=-360.00|Max=360.00|P1=-180.00|P2=180.00|P3=2.00|RV=TRUE|",
-  "songs": 1,
-  "uses": 24,
-  "of": 48,
-  "beats": null
- },
  "SS|02 Cascading Arches-Odd|Ripple": {
   "settings": "E_CHECKBOX_Ripple3D=0,E_CHOICE_Ripple_Movement=Explode,E_CHOICE_Ripple_Object_To_Draw=Circle,E_FILEPICKERCTRL_Ripple_SVG=,E_SLIDER_Ripple_Thickness=3,E_SLIDER_Ripple_XC=0,E_SLIDER_Ripple_YC=0,E_TEXTCTRL_Ripple_Cycles=1.0,T_CHOICE_Out_Transition_Type=Circle Explode,T_TEXTCTRL_Fadein=0.3,T_TEXTCTRL_Fadeout=0.3",
   "songs": 1,
@@ -6592,6 +6886,62 @@
   "uses": 18,
   "of": 18,
   "beats": null
+ },
+ "NSR|Spiral Big|Wave": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,B_CHOICE_BufferTransform=Rotate CC 90,E_CHECKBOX_Mirror_Wave=0,E_CHOICE_Fill_Colors=Palette,E_CHOICE_Wave_Direction=Right to Left,E_CHOICE_Wave_Type=Sine,E_SLIDER_Number_Waves=900,E_SLIDER_Thickness_Percentage=38,E_SLIDER_Wave_Height=50,E_SLIDER_Wave_YOffset=0,E_TEXTCTRL_Wave_Speed=10.00",
+  "songs": 1,
+  "uses": 4,
+  "of": 4,
+  "beats": 16.0
+ },
+ "NSR|Spiral Big|Bars": {
+  "settings": "E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=1,E_CHECKBOX_Bars_Highlight=0,E_CHECKBOX_Bars_UseFirstColorForHighlight=0,E_CHOICE_Bars_Direction=up,E_SLIDER_Bars_BarCount=1,E_TEXTCTRL_Bars_Cycles=1.0",
+  "songs": 1,
+  "uses": 4,
+  "of": 4,
+  "beats": 16.0
+ },
+ "NSR|Spiral and Star|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Single Line,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=7,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=5,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0,E_TEXTCTRL_Chase_Rotations=9.2",
+  "songs": 1,
+  "uses": 2,
+  "of": 2,
+  "beats": 29.79
+ },
+ "NSR|Green Tree|Bars": {
+  "settings": "E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=1,E_CHECKBOX_Bars_Highlight=0,E_CHECKBOX_Bars_UseFirstColorForHighlight=0,E_CHOICE_Bars_Direction=expand,E_SLIDER_Bars_BarCount=2,E_TEXTCTRL_Bars_Center=0,E_TEXTCTRL_Bars_Cycles=8.9",
+  "songs": 1,
+  "uses": 2,
+  "of": 6,
+  "beats": 16.05
+ },
+ "NSR|Green Tree|SingleStrand": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Chase_Group_All=0,E_CHOICE_Chase_Type1=Left-Right,E_CHOICE_Fade_Type=None,E_CHOICE_SingleStrand_Colors=Palette,E_CHOICE_SingleStrand_FX=Fireworks 1D,E_CHOICE_SingleStrand_FX_Palette=* Colors Only,E_CHOICE_Skips_Direction=Left,E_NOTEBOOK_SSEFFECT_TYPE=Chase,E_SLIDER_Color_Mix1=10,E_SLIDER_FX_Intensity=128,E_SLIDER_FX_Speed=128,E_SLIDER_Number_Chases=4,E_SLIDER_Skips_Advance=0,E_SLIDER_Skips_BandSize=1,E_SLIDER_Skips_SkipSize=1,E_SLIDER_Skips_StartPos=1,E_TEXTCTRL_Chase_Offset=0.0,E_TEXTCTRL_Chase_Rotations=7.8",
+  "songs": 1,
+  "uses": 2,
+  "of": 2,
+  "beats": 32.58
+ },
+ "NSR|Green Tree|Marquee": {
+  "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Marquee_PixelOffsets=0,E_CHECKBOX_Marquee_Reverse=0,E_CHECKBOX_Marquee_WrapX=0,E_CHECKBOX_Marquee_WrapY=0,E_NOTEBOOK_Marquee=Settings,E_SLIDER_MarqueeXC=0,E_SLIDER_MarqueeYC=0,E_SLIDER_Marquee_Band_Size=27,E_SLIDER_Marquee_ScaleX=100,E_SLIDER_Marquee_ScaleY=100,E_SLIDER_Marquee_Skip_Size=0,E_SLIDER_Marquee_Speed=10,E_SLIDER_Marquee_Stagger=0,E_SLIDER_Marquee_Start=0,E_SLIDER_Marquee_Thickness=70,T_TEXTCTRL_Fadein=0.50",
+  "songs": 1,
+  "uses": 4,
+  "of": 6,
+  "beats": 14.32
+ },
+ "NSR|Green Tree|Curtain": {
+  "settings": "E_CHECKBOX_Curtain_Repeat=1,E_CHOICE_Curtain_Edge=bottom,E_CHOICE_Curtain_Effect=open then close,E_SLIDER_Curtain_Swag=0,E_TEXTCTRL_Curtain_Speed=2",
+  "songs": 1,
+  "uses": 2,
+  "of": 6,
+  "beats": 4.21
+ },
+ "NSR|Green Tree|On": {
+  "settings": "",
+  "songs": 1,
+  "uses": 2,
+  "of": 2,
+  "beats": 33.68
  },
  "SS|01 Cascading Arches|Circles": {
   "settings": "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Circles_Bounce=0,E_CHECKBOX_Circles_Bubbles=0,E_CHECKBOX_Circles_Collide=0,E_CHECKBOX_Circles_Linear_Fade=0,E_CHECKBOX_Circles_Plasma=0,E_CHECKBOX_Circles_Radial=1,E_CHECKBOX_Circles_Radial_3D=0,E_CHECKBOX_Circles_Random_m=0,E_SLIDER_Circles_Count=5,E_SLIDER_Circles_Size=10,E_SLIDER_Circles_Speed=4,T_CHECKBOX_Canvas=0,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25",
@@ -6880,13 +7230,6 @@
   "of": 2,
   "beats": 44.89
  },
- "CF|Spokes B|On": {
-  "settings": "E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_Eff_On_End=100",
-  "songs": 1,
-  "uses": 2,
-  "of": 2,
-  "beats": null
- },
  "EF|Backlights|On": {
   "settings": "E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_Eff_On_End=100",
   "songs": 1,
@@ -6937,6 +7280,27 @@
   "beats": null
  },
  "SS|Bat Position 3|On": {
+  "settings": "E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_Eff_On_End=100",
+  "songs": 1,
+  "uses": 1,
+  "of": 1,
+  "beats": null
+ },
+ "NSR|Outline|On": {
+  "settings": "E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_Eff_On_End=100",
+  "songs": 1,
+  "uses": 1,
+  "of": 1,
+  "beats": null
+ },
+ "NSR|Ball 9|On": {
+  "settings": "E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_Eff_On_End=100",
+  "songs": 1,
+  "uses": 1,
+  "of": 1,
+  "beats": null
+ },
+ "NSR|SubModel-11|On": {
   "settings": "E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_Eff_On_End=100",
   "songs": 1,
   "uses": 1,

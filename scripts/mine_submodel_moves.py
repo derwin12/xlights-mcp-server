@@ -21,7 +21,8 @@ from pathlib import Path
 FAMILY = {"SS Spinner L": "SS", "SS Spinner R": "SS", "SS Spinner M": "SS", "Showstopper Spinner": "SS",
           "SS Spinner": "SS", "Ornament Left": "ORN", "Ornament Right": "ORN",
           # user 2026-12-02: the flakes too
-          "ChromaFlake 36 3 Prong - 01L": "CF", "ChromaFlake 36 3 Prong - 02R": "CF", "EFlake46": "EF"}
+          "ChromaFlake 36 3 Prong - 01L": "CF", "ChromaFlake 36 3 Prong - 02R": "CF", "EFlake46": "EF",
+          "Spiral X NSR (Tree) 1": "NSR", "Spiral X NSR (Tree) 2": "NSR"}
 KEEP = {"SingleStrand", "On", "Pinwheel", "Color Wash", "Shockwave", "Spirals", "Bars", "Twinkle", "Ripple", "Fill",
         "Marquee", "Fan", "Morph", "Galaxy", "Shimmer", "Meteors", "Butterfly", "Curtain", "Warp", "Wave", "Shape",
         "Spirograph", "Strobe", "Circles"}

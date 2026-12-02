@@ -142,6 +142,17 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   **Match the face to the video** (user, Opalite): `--look opalite --name OpaliteTaylor` draws her look in that video
   (wavy chestnut hair, bangs, opal hair clip, red dress neckline); add another entry to `LOOKS` in ghibli_face.py for a
   new video (hair colours + an extras function) and show the user a side-by-side before installing it.
+- **Lyric matrix / singing face out of sync after an lrclib build** (Mariah Carey 2026-12-02, user: "the lyric matrix is
+  not matched very well ... nor does the singing face"): on a video edit one lrclib offset may not hold all song, and
+  the lines the aligner gives up on keep lrclib's time (9 lines 1-3.6 s off). After `--redo fix`, run
+  `python scripts/whisper_anchor_words.py SongWork/<name>/fixed.json` (shifts each off line by its median offset to
+  the same words in Whisper, anchors words to Whisper's word times, spreads the rest by letter count; counts only),
+  `--redo xsq`, then for copies that already have stories: `copy_timing_tracks.py AI.xsq QA.xsq PROD.xsq` (lyric
+  tracks by name) + `retext_lyrics.py SEQ --model TV-Right --width 150 Lyrics`, and re-run the word-timed stories
+  (strip the house group's moments first - it is an --overlay row).
+- **Face name collision** (Mariah Carey, 2026-12-02): the user may already own a face def with the singer's name
+  (production 'Mariah' -> E:/2023/ShowFolder3D/Faces/Mariah). add_face_def then says "already has X" and keeps
+  THEIRS - name ours `<Name>Drawn` and never write into an existing Faces/<Name> folder.
 - **Nelly Gnome = the female singer** (user): `set_faces.py SEQ --face "Nelly Gnome=Nelly Gnome:Auto:Lyrics:Static" --palette "Nelly Gnome="`
   (Faces effect with "Use State as outline" = Static, no palette colours checked - as in the user's Choosin Texas sequence).
 - **No male singer but a call-and-response?** (Hit The Road Jack, user chose a duet) measure each phrase's pitch
@@ -157,6 +168,13 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   `add_ornaments.py`, then `add_spinner_submodels.py SEQ --chorus ...` (SS L/M/R + ornaments) and
   `add_flake_submodels.py SEQ --chorus ...` (ChromaFlakes + EFlake46) - details in step 5. Re-run them on the
   production copy after mapping (or check its spinner/flake rows came across), then add_end_fade.
+- **Spiral X NSR trees** (user 2026-12-02; dark in every pipeline song before - not in maps_ai_to_qa.json):
+  `python scripts/add_nsr_trees.py SEQ --chorus "a-b;..." --hook <word>` on QA and production. Verses DECORATE the
+  tree (green body, the 12 balls light one per bar from the top and stay, slow spiral climbs taking turns); choruses
+  a stage per 2 bars (both climb to the star / ball cascade + front swoosh / outline fall / a ball-per-beat race /
+  call and response); both stars burst together only on the hook word (Brightside 'brightside', Carly 'cries',
+  Mariah 'wish'). Moves in spinner_designs.py NSR; parts: Spiral Big / Front Spiral climb from the base (y 0->100),
+  Ball 1-12 in rows from the top. Tree 2's 'Spiral and Star' was vertical (tree 1 horizontal) - fixed in both layouts.
 
 ## 5. Lyrics and audio fixes
 - Flat trees: `python scripts/replace_vu.py SEQ` swaps enhance_layout's VU Meter blocks on Group - Flat Trees for the
@@ -166,7 +184,10 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   go onto FlatTree-1..6 by neighbour pairs 1+2 / 3+4 / 5+6 (user; not mirror 1+6) - a different move per pair in the 2-bar blocks, beat chases
   ping-pong pair 1 -> 2 -> 3 -> 2, Morphs pair by pair; the group keeps its Shockwave layer. Re-run add_end_fade.
 - Pixel pole snowflakes (Pole 1..5 = Pole N Sflake 1-3 + Pole N Star): `python scripts/add_pole_flakes.py SEQ --chorus ...`
-  - shockwaves climbing each pole (a wave along the row in verses, all poles together in choruses), star flashes.
+  - shockwaves on the flakes in a pattern per 2 bars (user: not always the same direction): up / down the pole (climb,
+  fall, bounce, middle out, sparkle - Sflake 1 is the TOP flake in the layout) x along the row (waves both ways,
+  odd / even, outside in, centre out, together); stars flash on chorus downbeats. `--seed <song>` keeps QA and
+  production the same.
 - Triple arches (Group - Triple Arches): `python scripts/add_triple_arches.py SEQ --chorus "a-b;..."` - a variation on the
   arches from the user's own triple-arch moves (half-bar ping-pong chases, chorus fill/chase per beat + Morph per bar,
   Bars opening each chorus, a Shockwave after it), in the house outline's colours.
@@ -226,7 +247,7 @@ the master view (the script moves it). Hit The Road Jack (user): the fade starts
   story with `--layout E:/2023/ShowFolder3D/xlights_rgbeffects.xml`), add the drawn face def to production Matrix - 1L.
   **No apostrophes in sequence / audio names** (user: "It's" -> `Its`; map_sequence.py now strips them).
   **Check the production name first**: the user may already own a sequence of that song (Opalite: a 2025 album
-  version `Taylor Swift - Opalite.xsq` with .m4a) - never overwrite it; name ours `<Artist> - <Title> (Video)` (Fireball, user: `Pitbull - Fireball (2026).xsq` - ask which suffix).
+  version `Taylor Swift - Opalite.xsq` with .m4a) - never overwrite it; name ours `<Artist> - <Title> (2026)` (user: Fireball and Mariah Carey - the year, not "(Video)"), and never refer to the other version or its vendor (e.g. PPD) in our names or notes.
   Re-run add_end_fade.py on the production copy (with the song's `--secs` / `--also`). Before rendering production:
   `changeShowFolder` to E:/2023/ShowFolder3D AND `switch_show("ShowFolder3D")`, openSequence by full path, check
   getOpenSequence. Hit The Road Jack production: Seeds 28x41, ColL 16x20, garage story, 2WEISinger face def on 1L.
