@@ -198,19 +198,22 @@ RRRRWWRRRR""",
 YY.Y
 YYYY
 ...Y""",
-    "eye": """
-..KKKKK..
-.KWWWWWK.
-KWWLLLWWK
-KWLLKLLWK
-KWWLLLWWK
-.KWWWWWK.
-..KKKKK..""",
-    "smile": """
-R........R
-.R......R.
-..RWWWWR..
-...RRRR...""",
+    # 'your light brown eyes, what a view / perfect smile': her portrait in a gold heart locket (replaces the eye /
+    # smile sprites - user: "they dont look appropriate")
+    "locket": """
+..YYYY...YYYY..
+.Y....Y.Y....Y.
+Y.....LLL.....Y
+Y....LCCCL....Y
+Y....LKCKL....Y
+Y....LCCCL....Y
+.Y...LCRCL...Y.
+..Y..L.C.L..Y..
+...Y.RRRRR.Y...
+....Y.RRR.Y....
+.....Y...Y.....
+......Y.Y......
+.......Y.......""",
     "guitar": """
 ..k..
 .kSk.

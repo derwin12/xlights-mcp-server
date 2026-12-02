@@ -101,17 +101,16 @@ def window_scale(s):
         s.twinkle(t, b, (WHITE, SILVER, (RED, GREEN, GOLD)[n]), count=6, z=2)
         if h["arms"]:
             s.show(art(s, "heart"), h["arms"], b, cx, 20, enter="pop", enter_s=0.2, exit="fade", exit_s=0.3, z=24)
-    # verse 2: a big light-brown eye that blinks on the bars
+    # verse 2 'your light brown eyes, what a view': her portrait in a gold heart locket, swaying on the bars;
+    # 'perfect smile': a heart pops under it
     a, b = vs[1]
     s.wash(a, b, (14, 6, 4), z=0, fade_in=0.4, fade_out=0.4)
-    eye = art(s, "eye")
-    bars = c.bars_in(a, b)
-    s.show(eye, a, b, cx, 12, enter="pop", enter_s=0.3, exit="fade", exit_s=0.3, z=20)
-    for t in bars[1::2]:
-        s.wash(t, t + 0.15, (14, 6, 4), z=22)          # blink: a quick lid over the eye
+    s.show(art(s, "locket"), a, b, cx, 12, enter="top", enter_s=0.5, exit="fade", exit_s=0.3,
+           hits=c.bars_in(a + 0.6, b - 0.4), amp=1, z=20)
+    s.twinkle(a, b, (GOLD, CREAM), count=4, z=2)
     t = first(s, "smile", a, b)
     if t:
-        s.show(art(s, "smile"), t, t + 3, cx, 21, enter="pop", enter_s=0.2, exit="fade", exit_s=0.3, z=24)
+        s.show(art(s, "heart_p"), t, t + 3, cx, 22, enter="pop", enter_s=0.2, exit="fade", exit_s=0.3, z=24)
     # bridge: notes; outro: stars and shooting stars
     a, b = vs[2]
     s.wash(a, b, (20, 4, 10), z=0, fade_in=0.4, fade_out=0.4)

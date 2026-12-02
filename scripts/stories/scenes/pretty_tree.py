@@ -216,13 +216,15 @@ def face_scene(s, a, b):
     ts = first(s, "smile", a, b, te + 4)
     tf = first(s, "five", a, b, ts + 1)
     td = first(s, "dancing", a, b, tf + 2)
-    eye = art(s, "eye", k)
-    for dx in (-6, 6):
-        s.show(eye, te, tf, CX + dx * k / 2 * (1.6 if k == 1 else 1), Y(24), enter="pop", enter_s=0.3, exit="fade",
-               exit_s=0.3, z=20)
-    for t in c.bars_in(te + 1, tf):
-        s.wash(t, t + 0.15, (14, 6, 10), z=22)                   # blink
-    s.show(art(s, "smile", k), ts, tf, CX, Y(40), enter="pop", enter_s=0.3, exit="fade", exit_s=0.3, z=20)
+    loc = art(s, "locket", k)                    # her portrait in a gold heart locket
+    s.show(loc, te, tf, CX, Y(28), enter="pop", enter_s=0.4, exit="fade", exit_s=0.3,
+           hits=c.bars_in(te + 0.6, tf - 0.4), amp=1, z=20)
+    for t in c.bars_in(te + 0.5, tf):
+        s.ring(t, CX, Y(28), GOLD, r=14 * k, width=1, dur=0.5, z=18)
+    s.twinkle(te, tf, (GOLD, CREAM), count=6, z=3)
+    for n, dx in enumerate((-9, 9)):             # 'perfect smile': hearts pop either side
+        s.show(art(s, "heart_p", k), ts + n * 0.2, tf, CX + dx * k / 2 * (1.4 if k == 1 else 1), Y(46),
+               enter="pop", enter_s=0.2, exit="fade", exit_s=0.3, z=22)
     # 'five-foot you' : she pops up at the foot of the tree, a head shorter than him
     girl, al = art(s, "girl"), art(s, "alex")
     s.show(girl, tf, b, CX + 6, Y(64), enter="pop", enter_s=0.3, exit="fade", exit_s=0.3,

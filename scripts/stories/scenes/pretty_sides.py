@@ -67,10 +67,13 @@ def verse2(s, a, b):
     t_lip = first(s, "lipstick", a, b, t_dance + 4)
     t_dar = first(s, "darling", a, b, t_lip + 5)
     t_weak = first(s, "weak", a, b, b - 2)
-    eye = art(s, "eye", 2)
-    for dx in (-10, 10):                        # 'your light brown eyes'
-        s.show(eye, t_eyes, t_five, cx + dx, cy - 5, enter="pop", enter_s=0.3, exit="fade", exit_s=0.3, z=20)
-    s.show(art(s, "smile", 2), t_smile, t_five, cx, cy + 9, enter="pop", enter_s=0.3, exit="fade", exit_s=0.3, z=20)
+    # 'your light brown eyes, what a view': her portrait in a gold heart locket; 'perfect smile': hearts pop
+    s.show(art(s, "locket", 2), t_eyes, t_five, cx, cy, enter="pop", enter_s=0.4, exit="fade", exit_s=0.3,
+           hits=c.bars_in(t_eyes + 0.6, t_five - 0.4), amp=1, z=20)
+    s.twinkle(t_eyes, t_five, (GOLD, CREAM), count=8, z=3)
+    for n, dx in enumerate((-18, 18)):
+        s.show(art(s, "heart_p"), t_smile + n * 0.2, t_five, cx + dx, cy, enter="pop", enter_s=0.2, exit="fade",
+               exit_s=0.3, z=22)
     girl, al = art(s, "girl"), art(s, "alex")
     s.show(girl, t_five, t_lip, cx + 10, cy + 1, enter="pop", enter_s=0.3, exit=None, z=20)
     s.show(al, t_five + 0.3, t_lip, cx - 10, cy - 1, enter="left", enter_s=0.5, exit=None, z=20)
