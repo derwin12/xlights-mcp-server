@@ -137,6 +137,20 @@ LOOKS = {
                     "LIP": (225, 55, 65), "LIP_D": (160, 25, 40), "IRIS": (90, 55, 35), "LASH": (20, 12, 12)},
     "noir": {"HAIR": (40, 32, 45), "HAIR_D": (18, 14, 22), "HAIR_L": (110, 95, 130), "LIP": (190, 0, 25),
              "LIP_D": (120, 0, 15), "IRIS": (150, 90, 40), "SKIN": (250, 210, 185), "SKIN_D": (215, 160, 140)},
+    "chipmunk": {"SKIN": (170, 110, 60), "SKIN_D": (125, 75, 40), "BLUSH": (235, 150, 120),
+              "HAIR": (170, 110, 60), "HAIR_D": (125, 75, 40), "HAIR_L": (230, 190, 140),
+              "LIP": (110, 50, 35), "LIP_D": (80, 35, 25), "MOUTH": (90, 20, 25), "TONGUE": (240, 110, 120),
+              "IRIS": (60, 40, 25), "LASH": (40, 25, 15)},
+    "hippo": {"SKIN": (150, 120, 175), "SKIN_D": (110, 85, 135), "BLUSH": (230, 140, 170),
+              "HAIR": (150, 120, 175), "HAIR_D": (110, 85, 135), "HAIR_L": (200, 180, 220),
+              "LIP": (95, 60, 110), "LIP_D": (70, 40, 85), "MOUTH": (120, 20, 40), "TONGUE": (240, 120, 150),
+              "IRIS": (70, 45, 30), "LASH": (40, 25, 50)},
+    "alex": {"SKIN": (250, 205, 175), "SKIN_D": (215, 160, 130), "BLUSH": (240, 150, 135),
+             "HAIR": (120, 82, 50), "HAIR_D": (80, 52, 32), "HAIR_L": (175, 130, 85),
+             "LIP": (205, 105, 100), "LIP_D": (155, 70, 70), "IRIS": (90, 130, 170), "LASH": (40, 25, 15)},
+    "pitbull": {"SKIN": (225, 170, 130), "SKIN_D": (185, 130, 95), "BLUSH": (215, 140, 110),
+                "HAIR": (45, 35, 30), "HAIR_D": (30, 22, 20), "HAIR_L": (255, 235, 215),
+                "LIP": (175, 95, 85), "LIP_D": (130, 65, 60), "IRIS": (90, 60, 35), "LASH": (30, 20, 15)},
 }
 LOOK = "classic"
 
@@ -277,9 +291,128 @@ def noir_extras(im: Image.Image):
         d.point((x, 30 if abs(x - cx + 0.5) > 3 else 31), fill=(245, 240, 230))
 
 
+def alex_extras(im: Image.Image):
+    """Alex Sampson 'Pretty Baby' video: a shaggy brown mop - a heavy fringe swept to his left over the brows, hair
+    over the ears down to the jaw, nothing long below it - clean-shaven, a white ribbed tank under a knit cardigan."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.rectangle([cx - 16, 22, cx - 11, 31], fill=(0, 0, 0))      # no long hair below the jaw
+    d.rectangle([cx + 10, 22, cx + 15, 31], fill=(0, 0, 0))
+    d.ellipse([cx - 14, 8, cx - 9, 23], fill=HAIR_D)              # mop over the ears
+    d.ellipse([cx + 8, 8, cx + 13, 23], fill=HAIR_D)
+    d.rectangle([cx - 11, 10, cx + 10, 14], fill=SKIN)            # forehead, then the fringe over it
+    d.ellipse([cx - 14, -1, cx + 13, 12], fill=HAIR)              # shaggy crown
+    d.polygon([(cx - 12, 6), (cx + 11, 5), (cx + 9, 11), (cx + 2, 12), (cx - 6, 11), (cx - 11, 13)], fill=HAIR)
+    for x, y in ((cx - 9, 12), (cx - 3, 13), (cx + 4, 12), (cx + 8, 12)):    # ragged fringe tips
+        d.point((x, y), fill=HAIR)
+    for x, y in ((cx - 7, 2), (cx - 2, 1), (cx + 3, 2), (cx + 7, 4), (cx - 10, 6)):   # swept strands, shine
+        d.line([(x, y), (x + 3, y + 3)], fill=HAIR_L)
+    for x, y in ((cx - 13, 14), (cx + 12, 15), (cx - 12, 19), (cx + 11, 20)):
+        d.point((x, y), fill=HAIR)
+    d.line([(cx - 7, 13), (cx - 4, 14)], fill=HAIR_D)             # brows under the fringe
+    d.line([(cx + 3, 14), (cx + 6, 13)], fill=HAIR_D)
+    tank, knit, knit_d = (240, 238, 230), (150, 120, 95), (95, 70, 55)
+    d.rectangle([cx - 13, 31, cx + 12, 31], fill=knit)            # cardigan
+    for x in range(cx - 13, cx + 13, 2):
+        d.point((x, 31), fill=knit_d)
+    d.rectangle([cx - 5, 30, cx + 4, 31], fill=tank)              # white tank at the neck
+    d.line([(cx - 13, 30), (cx - 6, 31)], fill=knit)
+    d.line([(cx + 12, 30), (cx + 5, 31)], fill=knit)
+
+
+def pitbull_extras(im: Image.Image):
+    """Pitbull 'Fireball' video: shaved bald head with a shine, short dark beard on the jaw, white dinner jacket
+    with black lapels and a black bow tie."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.rectangle([0, 0, im.width - 1, 31], fill=(0, 0, 0))         # start over: no hair at all
+    d.ellipse([cx - 11, 6, cx + 10, 31], fill=SKIN_D)              # face + jaw
+    d.ellipse([cx - 11, 5, cx + 10, 29], fill=SKIN)
+    d.ellipse([cx - 12, 0, cx + 11, 20], fill=SKIN)                # round shaved skull
+    d.ellipse([cx - 13, 14, cx - 10, 19], fill=SKIN_D)             # ears
+    d.ellipse([cx + 9, 14, cx + 12, 19], fill=SKIN_D)
+    d.line([(cx - 6, 2), (cx - 2, 1)], fill=HAIR_L)                # scalp shine
+    d.point((cx - 7, 3), fill=HAIR_L)
+    d.line([(cx - 7, 11), (cx - 4, 11)], fill=HAIR)                # brows
+    d.line([(cx + 3, 11), (cx + 6, 11)], fill=HAIR)
+    d.ellipse([cx - 10, 19, cx + 9, 31], fill=HAIR_D)              # short beard on the jaw
+    d.rectangle([cx - 8, 19, cx + 7, 21], fill=SKIN)
+    d.rectangle([cx - 5, 22, cx + 4, 27], fill=SKIN)
+    d.line([(cx - 4, 22), (cx + 3, 22)], fill=HAIR)               # moustache
+    d.rectangle([cx - 2, 28, cx + 1, 29], fill=HAIR)               # chin beard
+    d.point((cx, 20), fill=SKIN_D)                                 # nose
+    d.point((cx - 1, 21), fill=SKIN_D)
+    for x in (cx - 8, cx + 5):                                     # cheeks
+        d.point((x + 1, 20), fill=BLUSH)
+    jacket, lapel, bow = (245, 245, 240), (20, 20, 24), (10, 10, 12)
+    d.rectangle([cx - 15, 30, cx + 14, 31], fill=jacket)          # white dinner jacket
+    d.line([(cx - 6, 30), (cx - 3, 31)], fill=lapel)
+    d.line([(cx + 5, 30), (cx + 2, 31)], fill=lapel)
+    d.rectangle([cx - 3, 30, cx + 2, 31], fill=(255, 255, 255))    # shirt
+    d.polygon([(cx - 3, 29), (cx - 3, 31), (cx, 30), (cx + 2, 31), (cx + 2, 29), (cx, 30)], fill=bow)  # bow tie
+
+
+def chipmunk_extras(im: Image.Image):
+    """'You Spin Me Round x Big and Chunky' (the sped-up chipmunk version): an original chipmunk DJ - brown head, cream
+    muzzle and forehead stripe, round ears, buck teeth, big DJ headphones (silver band, pink cups) and a red / green
+    Christmas scarf."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.rectangle([0, 0, im.width - 1, 31], fill=(0, 0, 0))
+    for ex in (cx - 12, cx + 8):                                   # round ears
+        d.ellipse([ex, 1, ex + 4, 6], fill=SKIN_D)
+        d.ellipse([ex + 1, 2, ex + 3, 5], fill=BLUSH)
+    d.ellipse([cx - 12, 3, cx + 11, 29], fill=SKIN)                # head
+    d.ellipse([cx - 8, 15, cx + 7, 29], fill=HAIR_L)               # cream muzzle
+    for dx in (-1, 0):                                             # cream stripe up the forehead, dark edges
+        d.line([(cx + dx, 4), (cx + dx, 12)], fill=HAIR_L)
+    d.line([(cx - 2, 5), (cx - 2, 12)], fill=SKIN_D)
+    d.line([(cx + 1, 5), (cx + 1, 12)], fill=SKIN_D)
+    band, cup, cup_d = (200, 200, 215), (255, 60, 170), (170, 20, 110)
+    d.arc([cx - 14, 0, cx + 13, 30], 180, 360, fill=band)          # headphone band over the head
+    for x0 in (cx - 15, cx + 11):                                  # ear cups
+        d.rectangle([x0, 12, x0 + 3, 19], fill=cup)
+        d.line([(x0 + (3 if x0 < cx else 0), 13), (x0 + (3 if x0 < cx else 0), 18)], fill=cup_d)
+    d.rectangle([cx - 2, 20, cx + 1, 21], fill=(40, 20, 15))       # nose
+    red, green = (220, 20, 30), (20, 170, 60)
+    for k, x in enumerate(range(cx - 14, cx + 14, 3)):             # striped Christmas scarf
+        d.rectangle([x, 30, x + 2, 31], fill=(red, green)[k % 2])
+    d.rectangle([cx + 6, 28, cx + 8, 31], fill=red)                # the scarf's tail
+
+
+def hippo_extras(im: Image.Image):
+    """'You Spin Me Round x Big and Chunky' (the Madagascar 2 song): an original smooth crooner hippo - lavender-grey
+    head, round ears, a wide snout with nostrils (the mouth sits in it), a gold chain."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.rectangle([0, 0, im.width - 1, 31], fill=(0, 0, 0))
+    for ex in (cx - 11, cx + 8):                                   # round ears with pink insides
+        d.ellipse([ex, 0, ex + 4, 5], fill=SKIN_D)
+        d.ellipse([ex + 1, 1, ex + 3, 4], fill=BLUSH)
+    d.ellipse([cx - 11, 2, cx + 10, 22], fill=SKIN)                # head
+    d.ellipse([cx - 15, 14, cx + 14, 31], fill=SKIN_D)             # wide snout
+    d.ellipse([cx - 14, 14, cx + 13, 30], fill=(175, 150, 200))   # lighter muzzle
+    d.line([(cx - 5, 5), (cx + 4, 5)], fill=HAIR_L)                # forehead shine
+    for nx in (cx - 4, cx + 2):                                    # nostrils, between the eyes and the mouth
+        d.rectangle([nx, 20, nx + 1, 21], fill=LIP_D)
+    for x0 in (cx - 12, cx + 9):                                   # cheeks
+        d.rectangle([x0, 22, x0 + 2, 22], fill=BLUSH)
+    gold, gold_d = (255, 200, 40), (190, 130, 0)
+    for k, x in enumerate(range(cx - 12, cx + 12, 2)):             # gold chain
+        d.point((x, 31), fill=(gold, gold_d)[k % 2])
+
+
 def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
     im = base(W, H)
-    if LOOK == "opalite":
+    if LOOK == "chipmunk":
+        chipmunk_extras(im)
+    elif LOOK == "hippo":
+        hippo_extras(im)
+    elif LOOK == "pitbull":
+        pitbull_extras(im)
+    elif LOOK == "alex":
+        alex_extras(im)
+    elif LOOK == "opalite":
         opalite_extras(im)
     elif LOOK == "luke":
         luke_extras(im)
@@ -293,6 +426,11 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         man_extras(im, beard=(60, 42, 34), quiff=0, collar=(20, 20, 24), collar2=(60, 60, 70))  # leather jacket
     eyes(im, closed)
     mouth(im, shape)
+    if LOOK == "chipmunk":                                             # buck teeth under the nose, always showing
+        d = ImageDraw.Draw(im)
+        cx = im.width // 2
+        d.rectangle([cx - 2, 23, cx + 1, 24], fill=(255, 255, 245))
+        d.line([(cx - 0.5, 23), (cx - 0.5, 24)], fill=(200, 200, 190))
     return im
 
 

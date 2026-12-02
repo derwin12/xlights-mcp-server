@@ -16,6 +16,15 @@ Fourth example: 2WEI "Hit The Road Jack" (epic cover, YouTube; the video is ONE 
 (user), stories from the lyrics (`hitroad_*.py`: door slam, Jack walking up the road, jazz club, street corner, the
 break-up across the minis, noir city on 2R), fixed hook spans in `hitroad_common.SPANS` (the song is almost all hook,
 enhance_layout's Song Parts were useless), drawn face `ghibli_face.py --look noir --name NoirJack`, Nelly Gnome.
+Fifth example: Alex Sampson "Pretty Baby" (2026-12-01, B&W video on Matrix Garage Right, male singer) - the user asked
+for it to be **more unique than the others**: candy canes lit (`pretty_canes.py`, the user's own cane moves - the
+pipeline left Group - Candy Canes dark in every song before), a candy-cane mega tree in each chorus ('kiss'->'stars',
+red/white Spirals Count 3 Thickness 50 in `pretty_tree_layers.py`), barber-pole Pixie Poles, display-wide Shape
+hearts / stars / candy canes (`pretty_house.py`) instead of shockwaves, and **the singing face hopping 1L <-> 2R per
+song part** (`set_faces.py --spans "Matrix - 1L=a-b;..."`, face def on both matrices; `pretty_1l.py` / `pretty_2r.py`
+fill the free side with `--overlay`). 15 tree scenes (user after v1: "add a few more scenes on the mega trees").
+Face: `ghibli_face.py --look alex`. Run the scripts with the system `python` (the repo .venv has no faster_whisper);
+`--palettes` needs a full path. A re-run of an `--overlay` story stacks a second copy - clear its rows first.
 Second example: Taylor Swift "Opalite" (2026-11-30, video cut to start at 46.963 s, song trimmed to 3:59);
 stories `scripts/stories/scenes/opalite_*.py` (shared art + `choruses()` hook finder in opalite_common.py).
 
@@ -35,6 +44,9 @@ F:/ShowFolderAI/Videos/<Artist>-<Title>.mp4` (`cropdetect` finds black side bars
 E:/2023/ShowFolder3D/Videos too. The original stays in Downloads (user: not needed going forward).
 
 ## 1. Base build in ShowFolderAI
+- **Audio quality** (user, Fireball: "is the audio muffled?"): the mp4's AAC 128k track cuts off at ~16 kHz. Take the
+  audio from YouTube's Opus stream instead: `yt_dlp -f 251` (opus 134k, 20 kHz), check its offset against the mp4's
+  audio (Fireball: 35 ms early -> `adelay=35:all=1`), `-ar 44100 -c:a libmp3lame -b:a 320k`.
 - Local video: `ffmpeg -i Videos/<file>.mp4 -vn -c:a libmp3lame -q:a 2 F:/ShowFolderAI/<Artist>-<Title>.mp3`, then
   `python scripts/song_to_package.py F:/ShowFolderAI/<Artist>-<Title>.mp3 --track "<Title>" --artist "<Artist>" --name <Artist>-<Title> --show F:/ShowFolderAI --look-video <mp4> --palettes <name>.story.json --video-model "Matrix 2" --video-crop-x 12 --no-images --no-preview --port 49913`
   (`--look-video` = a video on disk sets the colour story and feeds `--video-model`; YouTube links work as before).
@@ -155,7 +167,7 @@ the user noticed. Make each window/matrix its own story - never copies of each o
 ## 5b. End fade (always, last step before rendering)
 `python scripts/add_end_fade.py SEQ.xsq` - the user's own fade-out: an On effect on "99 Whole House w Matrix (last
 group)" over the last 0.65 s, black, layer blend Min, On end 0, 0.2 s fade out; that group must be the LAST model row in
-the master view (the script moves it). Hit The Road Jack (user): the fade starts ~5 s sooner - `--secs 5.65`; the script keeps the group's other layers (display-wide shockwaves, `hitroad_shockwaves.py`: bass-band onset peaks, radius 0->135, width 6->16 with Scale on for a whole-display buffer). Props outside that group (singing bulbs, gnomes) need `--also "Bulb Red" ... "Nelly Gnome" "Nellis Gnome"` (user: they stayed lit through the fade). Re-run it after any trim (it keys off sequenceDuration), after map_sequence and after any script that adds rows
+the master view (the script moves it). Hit The Road Jack (user): the fade starts ~5 s sooner - `--secs 5.65`; the script keeps the group's other layers (display-wide shockwaves, `hitroad_shockwaves.py`: bass-band onset peaks, radius 0->135, width 6->16 with Scale on for a whole-display buffer). **Dance tracks** (Fireball, user: 67 were too many): the bass-hit rule fires every few seconds on a constant kick - put the display-wide shockwaves on the title hook word only (`fireball_shockwaves.py`: the 8 sung 'fireball's). Props outside that group (singing bulbs, gnomes) need `--also "Bulb Red" ... "Nelly Gnome" "Nellis Gnome"` (user: they stayed lit through the fade). Re-run it after any trim (it keys off sequenceDuration), after map_sequence and after any script that adds rows
 (add_ornaments / add_spinners_flakes append rows below it) - it must be the very last step.
 
 ## 6. Render and review (QA), then production
@@ -169,7 +181,7 @@ the master view (the script moves it). Hit The Road Jack (user): the fade starts
   then re-stage what differs: Matrix Seeds is 28x41 there (`--size 28x41`), Matrix - ColL is 16x20 (re-run the columns
   story with `--layout E:/2023/ShowFolder3D/xlights_rgbeffects.xml`), add the drawn face def to production Matrix - 1L.
   **Check the production name first**: the user may already own a sequence of that song (Opalite: a 2025 album
-  version `Taylor Swift - Opalite.xsq` with .m4a) - never overwrite it; name ours `<Artist> - <Title> (Video)`.
+  version `Taylor Swift - Opalite.xsq` with .m4a) - never overwrite it; name ours `<Artist> - <Title> (Video)` (Fireball, user: `Pitbull - Fireball (2026).xsq` - ask which suffix).
   Re-run add_end_fade.py on the production copy (with the song's `--secs` / `--also`). Before rendering production:
   `changeShowFolder` to E:/2023/ShowFolder3D AND `switch_show("ShowFolder3D")`, openSequence by full path, check
   getOpenSequence. Hit The Road Jack production: Seeds 28x41, ColL 16x20, garage story, 2WEISinger face def on 1L.

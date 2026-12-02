@@ -30,7 +30,12 @@ def main():
     ap.add_argument("xsq")
     ap.add_argument("--face", action="append", default=[])
     ap.add_argument("--palette", action="append", default=[])
+    ap.add_argument("--spans", action="append", default=[],
+                    help='MODEL=a-b;c-d (seconds): the face only in those spans, 0.25 s fades - a face that hops '
+                         'between matrices (Pretty Baby: 1L <-> 2R per song part); the story fills the gaps (--overlay)')
     a = ap.parse_args()
+    spans = {m: [tuple(float(v) for v in p.split("-")) for p in s.split(";") if p]
+             for m, s in (x.split("=", 1) for x in a.spans)}
     shutil.copyfile(a.xsq, a.xsq + ".prefaces")
     tree = ET.parse(a.xsq)
     r = tree.getroot()
@@ -55,8 +60,15 @@ def main():
         for old in [x for x in eff if x.get("name") == model]:
             eff.remove(old)
         el = ET.SubElement(eff, "Element", type="model", name=model)
-        ET.SubElement(ET.SubElement(el, "EffectLayer"), "Effect",
-                      {"ref": add(db, "Effect", s), "name": "Faces", "startTime": "0", "endTime": str(dur)})
+        layer = ET.SubElement(el, "EffectLayer")
+        if model in spans:
+            ref = add(db, "Effect", s + ",T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25")
+            for t0, t1 in spans[model]:
+                ET.SubElement(layer, "Effect", {"ref": ref, "name": "Faces", "startTime": str(round(t0 * 20) * 50),
+                                                "endTime": str(min(dur, round(t1 * 20) * 50))})
+        else:
+            ET.SubElement(layer, "Effect",
+                          {"ref": add(db, "Effect", s), "name": "Faces", "startTime": "0", "endTime": str(dur)})
         if not any(d.get("name") == model for d in disp):
             ET.SubElement(disp, "Element", collapsed="0", type="model", name=model, visible="1", active="1")
         print(f"{model}: Faces {face} (eyes {eyes}, track {track}{', state outline ' + state if state else ''})")
