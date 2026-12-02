@@ -13,3 +13,4 @@
 - [TuneTo model effects](tuneto-model-effects.md) — Text 'TITLE - ARTIST - TUNE TO 90.1FM' + Marquee on TuneTo; audio in <show>\Audio
 - [Render tools use MCP active show](render-tools-use-mcp-active-show.md) — switch_show before render_frame or a same-named sequence in another folder renders
 - [Window matrices own story](window-matrices-own-story.md) — ShowFolder3D window matrices + Seeds: their own window scenes, not copies of other matrices
+- [Storybook imagery + dark props](storybook-imagery.md) — no mic-on-stick / eye sprites (read inappropriately); light canes, presents, 3D cubes; video brightness 100

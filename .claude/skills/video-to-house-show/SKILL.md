@@ -23,7 +23,16 @@ red/white Spirals Count 3 Thickness 50 in `pretty_tree_layers.py`), barber-pole 
 hearts / stars / candy canes (`pretty_house.py`) instead of shockwaves, and **the singing face hopping 1L <-> 2R per
 song part** (`set_faces.py --spans "Matrix - 1L=a-b;..."`, face def on both matrices; `pretty_1l.py` / `pretty_2r.py`
 fill the free side with `--overlay`). 15 tree scenes (user after v1: "add a few more scenes on the mega trees").
-Face: `ghibli_face.py --look alex`. Run the scripts with the system `python` (the repo .venv has no faster_whisper);
+Face: `ghibli_face.py --look alex`.
+**Light the props the pipeline leaves dark** (user, Pretty Baby): Group - Candy Canes (`pretty_canes.py`) and Group -
+Presents = MediumPresent-1..4 + 3D Cube-1..4 (`pretty_presents.py`: the user's Fan / Stacked-Z chase / Per Preview
+Shockwave / Bars-expand / thick 3-arm Spirals). Neither is in maps_ai_to_qa.json - copy those scripts for every song,
+and check the layout for other groups with no row in the sequence before the review render.
+**Pictures that can read the wrong way** (user, Pretty Baby): no microphone (round head on a stick) on the mega trees
+- the tree intro became a present that opens; no eye / smile sprites - 'light brown eyes / perfect smile' became her
+portrait in a gold heart locket. Prefer objects (gifts, hearts, lockets, stars) over body parts.
+Video matrix brightness: Pretty Baby's garage video went 150 -> 100 (user) - give the Video effect its own palette
+entry when changing it (palettes are shared). Run the scripts with the system `python` (the repo .venv has no faster_whisper);
 `--palettes` needs a full path. A re-run of an `--overlay` story stacks a second copy - clear its rows first.
 Second example: Taylor Swift "Opalite" (2026-11-30, video cut to start at 46.963 s, song trimmed to 3:59);
 stories `scripts/stories/scenes/opalite_*.py` (shared art + `choruses()` hook finder in opalite_common.py).
