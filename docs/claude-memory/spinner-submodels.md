@@ -19,4 +19,5 @@ weave, diamond walk ...) - user: "i like this variations", "i like the variety".
 (draw_submodels.py) when designing for a new multi-submodel prop.
 Flakes too (add_flake_submodels.py: ChromaFlakes + EFlake46). User 2026-12-02: "great improvements" - Pretty
 Baby's main sequence now uses both passes; they are the default for every new song (video-to-house-show step 4).
+Pole snowflakes (Pole N Sflake) and HFlakes are small - leave them as they are (user 2026-12-02), no submodel pass.
 Don't target Group - Spinners / Spinner Arms / Rings etc. For other multi-submodel props, apply the same idea. Related: [[feedback-storybook-imagery]].
