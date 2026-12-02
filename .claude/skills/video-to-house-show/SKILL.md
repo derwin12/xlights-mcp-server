@@ -161,6 +161,21 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   with 2 chases or a Head-and-Tail fade; rows start the cycle at different places so arches and borders differ.
 - Ornaments (Ornament Left/Right, spinner-like, 18 submodels): `python scripts/add_ornaments.py SEQ --chorus "a-b;..."`
   (the user's own ornament moves, ornament_moves.json; same timing scheme as the SS Spinners, L/R mirrored).
+- **Spinners + ornaments on submodels** (user 2026-12-02, Pretty Baby v2): `python scripts/add_spinner_submodels.py SEQ
+  --chorus "a-b;..."` replaces SS Spinner L/M(Showstopper Spinner on QA)/R and Ornament L/R rows: chases, hits and
+  beds on ~20 submodels per spinner / 10 per ornament (spinner_submodel_moves.json from mine_submodel_moves.py), a new
+  submodel set per section, and a STAGE per 2-bar block so only some of the 5 props play (centre solo, L/R pair,
+  ornament pair, call/response, walk across, outside-in; choruses add trio, even/odd petals, all five on the opening).
+  User: **no submodel groups** (Group - Spinners etc.) - single submodels give more distinction - and not all 3 / 5 at
+  once. Fades on (beds 0.5 s in/out, chases 0.25 s out, hits 0.2 s out). Run it after add_spinners_flakes/add_ornaments.
+  Props that sit a block out keep a slow bed (user: v2 "too empty"). Small centre parts never alone (user): ornament
+  Center Flake / Ring 1 Inner / Center Star and spinner 60/61/63/64/53-55/58/59/62/Inner Bands share the move with an
+  outer part (Outer Ring, Petals, 70 Outline, 35 Outer Rings, 65 Outer Balls, the outer twin). Geometry-designed moves
+  (`spinner_designs.py`, user liked all): ornament breathing rings, centre burst, clock hand, firework, ring walk,
+  little wheels, weave, flower open, ticking rim, heartbeat; spinner rings step, bands close/open, swirl turn, star
+  sparkle, explosion, diamond walk, spoke burst - stages design_orn / design_ss / design_mix / design_all.
+  See a prop's parts: `python scripts/draw_submodels.py "SS Spinner L" OUT --scale 1.5 --match '^\d\d '`; preview the
+  designs: `python scripts/build_design_preview.py BASE.xsq "<show>/Spinner Designed Moves.xsq"` + render_model_clip.
 - Swear word: `python scripts/lyric_edit.py SEQ.xsq --scrub <word> --json F:/ShowFolderAI/SongWork/<name>/fixed.json --json .../words.json`
   and `python scripts/radio_edit.py <show>/Audio/<name>.mp3 --cut START-END` (demucs: drops only the vocal for the span,
   music continues; original kept as .explicit.mp3). Tighten START-END on the printed vocal levels. Do it for every

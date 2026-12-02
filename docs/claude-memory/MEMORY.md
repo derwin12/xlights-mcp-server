@@ -15,3 +15,4 @@
 - [Window matrices own story](window-matrices-own-story.md) — ShowFolder3D window matrices + Seeds: their own window scenes, not copies of other matrices
 - [Storybook imagery + dark props](storybook-imagery.md) — no mic-on-stick / eye sprites (read inappropriately); light canes, presents, 3D cubes; video brightness 100
 - [Face styles rejected](face-styles-rejected.md) � keep the video-drawn Ghibli face; photo faces (any method), cartoon, 8-bit, caricature, photo-based Ghibli redraw all rejected
+- [Spinner submodels](spinner-submodels.md) — single submodels not groups, only some of the 5 props at a time, use fades
