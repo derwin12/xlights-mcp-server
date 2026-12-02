@@ -148,6 +148,9 @@ LOOKS = {
     "alex": {"SKIN": (250, 205, 175), "SKIN_D": (215, 160, 130), "BLUSH": (240, 150, 135),
              "HAIR": (120, 82, 50), "HAIR_D": (80, 52, 32), "HAIR_L": (175, 130, 85),
              "LIP": (205, 105, 100), "LIP_D": (155, 70, 70), "IRIS": (90, 130, 170), "LASH": (40, 25, 15)},
+    "alex2": {"SKIN": (250, 210, 185), "SKIN_D": (220, 165, 140), "BLUSH": (240, 155, 140),
+              "HAIR": (95, 62, 38), "HAIR_D": (60, 38, 24), "HAIR_L": (165, 120, 75),
+              "LIP": (210, 120, 115), "LIP_D": (160, 80, 80), "IRIS": (110, 140, 165), "LASH": (40, 25, 15)},
     "pitbull": {"SKIN": (225, 170, 130), "SKIN_D": (185, 130, 95), "BLUSH": (215, 140, 110),
                 "HAIR": (45, 35, 30), "HAIR_D": (30, 22, 20), "HAIR_L": (255, 235, 215),
                 "LIP": (175, 95, 85), "LIP_D": (130, 65, 60), "IRIS": (90, 60, 35), "LASH": (30, 20, 15)},
@@ -320,6 +323,40 @@ def alex_extras(im: Image.Image):
     d.line([(cx + 12, 30), (cx + 5, 31)], fill=knit)
 
 
+def alex2_extras(im: Image.Image):
+    """Alex Sampson from the 'Blurry Vision' EP cover (colour photo, rotated upright): dark-brown wavy hair with
+    lighter tips swept up and back, a loose lock falling across his right brow, wavy sides over the tops of the ears,
+    clean-shaven, a sage-green knit polo collar and a thin silver chain."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.rectangle([cx - 16, 14, cx - 11, 31], fill=(0, 0, 0))       # no long hair below the ears
+    d.rectangle([cx + 10, 14, cx + 15, 31], fill=(0, 0, 0))
+    d.rectangle([cx - 16, 0, cx + 15, 9], fill=(0, 0, 0))         # clear the base crown
+    d.rectangle([cx - 11, 8, cx + 10, 14], fill=SKIN)             # forehead
+    d.ellipse([cx - 13, 16, cx - 10, 21], fill=SKIN_D)            # ears
+    d.ellipse([cx + 9, 16, cx + 12, 21], fill=SKIN_D)
+    d.ellipse([cx - 12, -1, cx + 11, 10], fill=HAIR)              # swept-up top
+    for x, y in ((cx - 12, 4), (cx + 11, 3), (cx - 7, 0), (cx + 5, 0), (cx - 1, -1)):   # waves break the outline
+        d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=HAIR)
+    # ragged hairline: wavy tufts hanging at uneven lengths (no straight edge)
+    for x0, y1 in ((cx - 12, 17), (cx - 10, 12), (cx - 2, 10), (cx + 1, 11), (cx + 4, 10), (cx + 7, 12), (cx + 9, 17)):
+        d.rectangle([x0, 8, x0 + 2, y1], fill=HAIR if abs(x0 - cx) < 9 else HAIR_D)
+    d.polygon([(cx - 8, 6), (cx - 1, 7), (cx - 5, 12), (cx - 9, 15), (cx - 10, 11)], fill=HAIR)   # the loose lock
+    d.line([(cx - 3, 8), (cx - 8, 14)], fill=HAIR_L)
+    for x, y in ((cx - 8, 2), (cx - 3, 0), (cx + 2, 1), (cx + 6, 3), (cx + 4, 6), (cx - 10, 7)):    # light tips
+        d.line([(x, y), (x + 2, y + 1)], fill=HAIR_L)
+    d.point((cx + 10, 16), fill=HAIR_L)
+    d.point((cx - 11, 16), fill=HAIR_L)
+    d.line([(cx + 3, 13), (cx + 6, 13)], fill=HAIR_D)             # the brow that shows under the lock
+    sage, sage_d, silver = (135, 160, 120), (95, 120, 85), (215, 215, 225)
+    d.rectangle([cx - 13, 30, cx + 12, 31], fill=sage)            # knit polo, open collar
+    for x in range(cx - 12, cx + 12, 2):
+        d.point((x, 31), fill=sage_d)
+    d.polygon([(cx - 4, 29), (cx + 3, 29), (cx, 31)], fill=SKIN)  # open neck
+    d.line([(cx - 3, 29), (cx, 31)], fill=silver)                 # chain
+    d.line([(cx + 3, 29), (cx, 31)], fill=silver)
+
+
 def pitbull_extras(im: Image.Image):
     """Pitbull 'Fireball' video: shaved bald head with a shine, short dark beard on the jaw, white dinner jacket
     with black lapels and a black bow tie."""
@@ -412,6 +449,8 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         pitbull_extras(im)
     elif LOOK == "alex":
         alex_extras(im)
+    elif LOOK == "alex2":
+        alex2_extras(im)
     elif LOOK == "opalite":
         opalite_extras(im)
     elif LOOK == "luke":
