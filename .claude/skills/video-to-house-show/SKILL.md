@@ -231,6 +231,9 @@ the master view (the script moves it). Hit The Road Jack (user): the fade starts
   `switch_show` for this: it changes the show the render tools resolve `sequence_name` in, so render_clip then opened
   the AI copy of the song into the QA layout - a dark house with only moving heads lit (v1-v4 of Hit The Road Jack).
   After any show juggling: `switch_show("main")` and check `getOpenSequence` shows the QA path before rendering.
+- **changeShowFolder can be refused** ("Layout has unsaved changes", Mr. Brightside 2026-12-02): send it ALONE, read the
+  result, and only then switch_show / openSequence / render. Sent in one batch, the production sequence opened in the
+  QA layout and rendered there (deleted). Never force it - the unsaved layout changes may be the user's; ask.
 - **Solid red tree = a missing embedded picture.** matrix_scenes used to drop all of a prefix's pictures on every run,
   so running a story on the second tree deleted the first tree's size-specific pictures (Fast Car's road32x75). Fixed
   (only re-added pictures are replaced, unused ones pruned); check_xsq_refs.py now reports missing pictures too.

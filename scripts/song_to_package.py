@@ -185,6 +185,8 @@ def main() -> None:
                     "left / kick / walk it by yourself) on the Mega Tree and Matrix (shuffle_dancer.py)")
     ap.add_argument("--classic-look", action="store_true", help="old fixed colours/shaders (songs built before 2026-10-26)")
     ap.add_argument("--palettes", help="colour story JSON for enhance_layout.py (roles per section, see eclipse-song-pipeline skill)")
+    ap.add_argument("--sections", help="song parts JSON for enhance_layout.py (overrides its loudness-based detection): "
+                                       "[[start_s, end_s, \"verse|pre|chorus|outro|intro\", energy], ...]")
     ap.add_argument("--video-model", help='matrix that plays the YouTube video (e.g. "Matrix 2") instead of shaders and '
                                           "pictures; the video goes to <show>/Videos/<name>.mp4")
     ap.add_argument("--video-crop", type=int, default=0, help="percent cropped from the video's top and bottom (2:1 Matrix: 6)")
@@ -265,6 +267,8 @@ def main() -> None:
                 cmd += ["--look-video", a.look_video or str(fetch_video.fetch(a.url, audio=True))]
             if a.palettes:   # hand-picked colour story; overrides the roles it names
                 cmd += ["--palettes", a.palettes]
+            if a.sections:   # the real song parts (a loud rock song is "all chorus" to the detector)
+                cmd += ["--sections", a.sections]
             if a.video_model:
                 cmd += ["--video", f"Videos/{clip.name}", "--video-model", a.video_model,
                         "--video-crop", str(a.video_crop), "--video-crop-x", str(a.video_crop_x)]

@@ -347,7 +347,7 @@ def add_lyric_words(sq: Seq, tree_blocks, bars) -> None:
     # (phrases and words upper case for readability on the matrix; phonemes keep xLights' exact names - a Faces effect
     # on this track looks up Mouth-<phoneme>, and "ETC" matched no mouth: a missing image flashing red, user 2026-11-30).
     if not any(e.get("name") == "Lyrics" and e.get("type") == "timing" for e in sq.eff):
-        ET.SubElement(sq.disp, "Element", {"collapsed": "0", "type": "timing", "name": "Lyrics", "visible": "1", "active": "0"})
+        ET.SubElement(sq.disp, "Element", {"collapsed": "1", "type": "timing", "name": "Lyrics", "visible": "1", "active": "0"})  # user: lyric tracks open collapsed
         track = ET.SubElement(sq.eff, "Element", {"type": "timing", "name": "Lyrics"})
         for li, layer in enumerate(src):
             lay = ET.SubElement(track, "EffectLayer")
@@ -863,7 +863,7 @@ def main() -> None:
     ap.add_argument("--classic-look", action="store_true", help="old fixed colour story and shader rotation for every song")
     ap.add_argument("--half-time", action="store_true",
                     help="tempo was detected double: keep every other downbeat (the parity with the stronger kick)")
-    ap.add_argument("--sections", help='JSON list overriding the detected sections: [[start_s, end_s, "verse|chorus|outro|intro", energy], ...]')
+    ap.add_argument("--sections", help="JSON list overriding the detected sections: [[start_s, end_s, 'verse|pre|chorus|outro|intro', energy], ...] ('pre' = a pre-chorus: verse effects, the colour story's 'pre' colours)")
     ap.add_argument("--drops", help='whole-house shockwaves + moving-head burst on bass drops: "auto" or seconds, e.g. "22.5,67.3"')
     ap.add_argument("--mh-hits", action="store_true",
                     help="moving heads flash/snap on the detected drum accents in verses and choruses (heavy-beat songs)")
@@ -887,7 +887,9 @@ def main() -> None:
         over = json.load(open(args.palettes, encoding="utf-8"))
         SPARKLE_COLOR.update(over.pop("sparkle", {}))
         for key, roles in over.items():
-            PALETTES[key].update({role: tuple(cols) for role, cols in roles.items()})
+            # a new key (e.g. "pre", user 2026-12-02: green creeping in on the pre-choruses) starts from the verse set
+            PALETTES.setdefault(key, dict(PALETTES["verse"])).update({role: tuple(cols) for role, cols in roles.items()})
+            SPARKLE_COLOR.setdefault(key, SPARKLE_COLOR["verse"])
     xsq = Path(args.xsq)
     mp3 = Path(args.mp3) if args.mp3 else xsq.with_suffix(".mp3")
 
@@ -938,6 +940,7 @@ def main() -> None:
                 return s
         return secs[-1]
 
+    pre_starts = {int(p.start_time * 1000) for p in parts if getattr(p, "label", "") == "pre"}
     # per-bar palette: chorus alternates A/B every 8 bars of chorus; peak overrides stars only
     chorus_bar = 0
     bar_pal, bar_kind, bar_peak = [], [], []
@@ -949,6 +952,8 @@ def main() -> None:
             chorus_bar += 1
         elif kind == "outro":
             pk = "outro"
+        elif s[0] in pre_starts and "pre" in PALETTES:     # a pre-chorus (--sections label "pre"): its own colours
+            pk = "pre"
         else:
             pk = "verse"
         bar_pal.append(pk)
@@ -1026,7 +1031,7 @@ def main() -> None:
     top = 0.97 * max([x[3] for x in secs if x[2] == "chorus"] or [1.0])
     for b0, b1, pk in tree_blocks:
         story = "peak" if bar_kind[b0] == "chorus" and sec_at(bars[b0])[3] >= top else pk
-        pick = SHADER_PICK[story]
+        pick = SHADER_PICK.get(story) or SHADER_PICK["verse"]   # a "pre" block uses the verse shaders
         shader = pick[used[story] % len(pick)]
         used[story] += 1
         for m in MEGA_TREE_LIKE:  # the two matrices carry the same look as the Mega Tree

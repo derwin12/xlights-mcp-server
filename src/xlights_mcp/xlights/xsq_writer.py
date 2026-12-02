@@ -171,7 +171,8 @@ def write_xsq(
     # Add timing tracks (lyric tracks, etc.) to DisplayElements
     for track in spec.timing_tracks:
         de = ET.SubElement(display_elems, "Element")
-        de.set("collapsed", "0")
+        # user (2026-12-02): lyric tracks open collapsed (phrase / word / phoneme layers take the whole screen)
+        de.set("collapsed", "1" if track.name.startswith("Lyrics") else "0")
         de.set("type", "timing")
         de.set("name", track.name)
         de.set("visible", "1")

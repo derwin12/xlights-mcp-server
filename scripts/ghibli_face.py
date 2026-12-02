@@ -154,6 +154,12 @@ LOOKS = {
     "pitbull": {"SKIN": (225, 170, 130), "SKIN_D": (185, 130, 95), "BLUSH": (215, 140, 110),
                 "HAIR": (45, 35, 30), "HAIR_D": (30, 22, 20), "HAIR_L": (255, 235, 215),
                 "LIP": (175, 95, 85), "LIP_D": (130, 65, 60), "IRIS": (90, 60, 35), "LASH": (30, 20, 15)},
+    "brandon2": {"SKIN": (248, 208, 182), "SKIN_D": (215, 165, 140), "BLUSH": (238, 150, 135),
+                 "HAIR": (38, 30, 28), "HAIR_D": (20, 16, 15), "HAIR_L": (95, 80, 75),
+                 "LIP": (200, 105, 100), "LIP_D": (150, 70, 70), "IRIS": (95, 75, 55), "LASH": (25, 18, 15)},
+    "brandon": {"SKIN": (248, 208, 182), "SKIN_D": (215, 165, 140), "BLUSH": (238, 150, 135),
+                "HAIR": (38, 30, 28), "HAIR_D": (20, 16, 15), "HAIR_L": (95, 80, 75),
+                "LIP": (200, 105, 100), "LIP_D": (150, 70, 70), "IRIS": (95, 75, 55), "LASH": (25, 18, 15)},
 }
 LOOK = "classic"
 
@@ -323,6 +329,51 @@ def alex_extras(im: Image.Image):
     d.line([(cx + 12, 30), (cx + 5, 31)], fill=knit)
 
 
+def brandon_extras(im: Image.Image):
+    """The Killers 'Mr. Brightside' video: dark hair slicked back and up into a neat quiff, short at the sides,
+    clean-shaven; a black suit over a white shirt and dark tie, the gold waistcoat showing at the collar."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.rectangle([cx - 16, 12, cx - 11, 31], fill=(0, 0, 0))      # no long hair
+    d.rectangle([cx + 10, 12, cx + 15, 31], fill=(0, 0, 0))
+    d.rectangle([cx - 16, 0, cx + 15, 11], fill=(0, 0, 0))      # clear the base's crown / long-hair corners
+    d.rectangle([cx - 11, 12, cx - 11, 24], fill=SKIN_D)          # jaw line instead of side locks
+    d.rectangle([cx + 10, 12, cx + 10, 24], fill=SKIN_D)
+    d.rectangle([cx - 11, 8, cx + 10, 12], fill=SKIN)             # forehead (no bangs)
+    d.rectangle([cx - 10, 13, cx + 9, 14], fill=SKIN)
+    d.ellipse([cx - 11, -1, cx + 10, 12], fill=HAIR)              # slicked-back hair with a quiff
+    d.ellipse([cx - 9, -3, cx + 6, 6], fill=HAIR)
+    d.rectangle([cx - 11, 6, cx + 10, 8], fill=HAIR)
+    d.rectangle([cx - 11, 8, cx - 10, 14], fill=HAIR_D)           # short sides / sideburns
+    d.rectangle([cx + 9, 8, cx + 10, 14], fill=HAIR_D)
+    for x in (cx - 6, cx - 2, cx + 2):                            # combed-back shine
+        d.line([(x, -1), (x + 4, 5)], fill=HAIR_L)
+    d.line([(cx - 7, 11), (cx - 4, 11)], fill=HAIR_D)             # brows
+    d.line([(cx + 3, 11), (cx + 6, 11)], fill=HAIR_D)
+    suit, shirt, vest, tie = (22, 20, 26), (245, 245, 240), (230, 180, 40), (60, 15, 20)
+    d.rectangle([cx - 13, 31, cx + 12, 31], fill=suit)            # black jacket
+    d.line([(cx - 13, 30), (cx - 6, 31)], fill=suit)
+    d.line([(cx + 12, 30), (cx + 5, 31)], fill=suit)
+    d.rectangle([cx - 5, 30, cx + 4, 31], fill=vest)              # gold waistcoat
+    d.rectangle([cx - 2, 29, cx + 1, 31], fill=shirt)             # white shirt, dark tie
+    d.line([(cx - 0.5, 30), (cx - 0.5, 31)], fill=tie)
+
+
+def brandon2_extras(im: Image.Image):
+    """'brandon' plus the user's cartoon still of him (2026-12-02): a taller swept-up quiff, a dark lock falling
+    over the forehead, heavier straight brows."""
+    brandon_extras(im)
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.ellipse([cx - 10, -5, cx + 8, 5], fill=HAIR)                # taller quiff
+    for x in (cx - 5, cx - 1, cx + 3):
+        d.line([(x, -3), (x + 3, 3)], fill=HAIR_L)
+    d.polygon([(cx - 3, 6), (cx + 1, 6), (cx - 2, 11), (cx - 4, 10)], fill=HAIR)   # forelock over the brow
+    d.point((cx - 3, 11), fill=HAIR_D)
+    d.rectangle([cx - 8, 10, cx - 4, 11], fill=HAIR_D)            # heavier straight brows
+    d.rectangle([cx + 3, 10, cx + 7, 11], fill=HAIR_D)
+
+
 def alex2_extras(im: Image.Image):
     """Alex Sampson from the 'Blurry Vision' EP cover (colour photo, rotated upright): dark-brown wavy hair with
     lighter tips swept up and back, a loose lock falling across his right brow, wavy sides over the tops of the ears,
@@ -451,6 +502,10 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         alex_extras(im)
     elif LOOK == "alex2":
         alex2_extras(im)
+    elif LOOK == "brandon":
+        brandon_extras(im)
+    elif LOOK == "brandon2":
+        brandon2_extras(im)
     elif LOOK == "opalite":
         opalite_extras(im)
     elif LOOK == "luke":
