@@ -173,7 +173,8 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   tree (green body, the 12 balls light one per bar from the top and stay, slow spiral climbs taking turns); choruses
   a stage per 2 bars (both climb to the star / ball cascade + front swoosh / outline fall / a ball-per-beat race /
   call and response); both stars burst together only on the hook word (Brightside 'brightside', Carly 'cries',
-  Mariah 'wish'). Moves in spinner_designs.py NSR; parts: Spiral Big / Front Spiral climb from the base (y 0->100),
+  Mariah 'wish'). `--ornaments "#hex,..."` = the ball colours from the SONG'S THEME (user; repeats fine), with
+  Sparkle to music on the balls (user). Moves in spinner_designs.py NSR; parts: Spiral Big / Front Spiral climb from the base (y 0->100),
   Ball 1-12 in rows from the top. Tree 2's 'Spiral and Star' was vertical (tree 1 horizontal) - fixed in both layouts.
 
 ## 5. Lyrics and audio fixes
@@ -230,6 +231,8 @@ the user noticed. Make each window/matrix its own story - never copies of each o
 - A sung-out last word: `lyric_edit.py ... --hold zero=2.7` (Patient Zero's final "zero" fades for 2.7 s, Whisper had 0.4 s).
 
 ## 5b. End fade (always, last step before rendering)
+Fade-in (user, Mariah Carey): `--fade-in SECS` brings the whole house up from black over the intro (a white Min-blend
+On ramping 0 -> 100) - use it on songs with a quiet intro, ending just before the first sung word.
 `python scripts/add_end_fade.py SEQ.xsq` - the user's own fade-out: an On effect on "99 Whole House w Matrix (last
 group)" over the last 0.65 s, black, layer blend Min, On end 0, 0.2 s fade out; that group must be the LAST model row in
 the master view (the script moves it). Hit The Road Jack (user): the fade starts ~5 s sooner - `--secs 5.65`; the script keeps the group's other layers (display-wide shockwaves, `hitroad_shockwaves.py`: bass-band onset peaks, radius 0->135, width 6->16 with Scale on for a whole-display buffer). **Dance tracks** (Fireball, user: 67 were too many): the bass-hit rule fires every few seconds on a constant kick - put the display-wide shockwaves on the title hook word only (`fireball_shockwaves.py`: the 8 sung 'fireball's). Props outside that group (singing bulbs, gnomes) need `--also "Bulb Red" ... "Nelly Gnome" "Nellis Gnome"` (user: they stayed lit through the fade). Re-run it after any trim (it keys off sequenceDuration), after map_sequence and after any script that adds rows

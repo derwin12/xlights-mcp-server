@@ -1,7 +1,7 @@
 """Fade the whole house out at the end of a sequence, the way the user does it by hand (Patient Zero COMPLETE, 2026-11-30).
 
     python scripts/add_end_fade.py SEQ.xsq [--group "99 Whole House w Matrix (last group)"] [--secs 0.65]
-        [--also "Bulb Red" "Nelly Gnome" ...]
+        [--also "Bulb Red" "Nelly Gnome" ...] [--fade-in 10.5]
 
 Puts one On effect on GROUP (on its top layer; other layers on that row are kept) over the last SECS of the sequence: colour black (#000000), layer blend "Min", On end level 0
 and a 0.2 s fade out - so every prop dims to black over the last moments. GROUP becomes the LAST model row in the
@@ -21,6 +21,17 @@ PALETTE = ("C_BUTTON_Palette1=#ff00ff,C_BUTTON_Palette2=#00ffff,C_BUTTON_Palette
            "C_CHECKBOX_Palette6=0,C_CHECKBOX_Palette7=0,C_CHECKBOX_Palette8=0,C_SLIDER_SparkleFrequency=0")
 
 
+# --fade-in (user 2026-12-02, Mariah Carey: "the fade in a bit longer to lead into the initial singing"): the house
+# comes up from black over the intro - a WHITE On whose level ramps 0 -> 100, layer blend Min, so every prop below is
+# capped by the ramp (black at the start, untouched at the end).
+FADE_IN_SETTINGS = ("E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=0,T_CHECKBOX_Canvas=0,T_CHECKBOX_LayerMorph=0,"
+                    "T_CHOICE_LayerMethod=Min,T_SLIDER_EffectLayerMix=0")
+WHITE = ("C_BUTTON_Palette1=#FFFFFF,C_BUTTON_Palette2=#FFFFFF,C_BUTTON_Palette3=#FFFFFF,C_BUTTON_Palette4=#FFFFFF,"
+         "C_BUTTON_Palette5=#FFFFFF,C_BUTTON_Palette6=#FFFFFF,C_BUTTON_Palette7=#FFFFFF,C_BUTTON_Palette8=#FFFFFF,"
+         "C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=0,C_CHECKBOX_Palette3=0,C_CHECKBOX_Palette4=0,C_CHECKBOX_Palette5=0,"
+         "C_CHECKBOX_Palette6=0,C_CHECKBOX_Palette7=0,C_CHECKBOX_Palette8=0,C_SLIDER_SparkleFrequency=0")
+
+
 def move_last_model(parent, el):
     """Move `el` right after the last non-timing child of `parent`."""
     parent.remove(el)
@@ -37,6 +48,9 @@ def main():
     ap.add_argument("--also", nargs="*", default=[],
                     help="props outside GROUP that must fade too (singing bulbs, gnomes): the same black Min On on the "
                          "top layer of each one's own row")
+    ap.add_argument("--fade-in", type=float, default=0.0,
+                    help="seconds from the start over which the whole house comes up from black (e.g. up to the "
+                         "first sung word); re-running replaces it")
     a = ap.parse_args()
     shutil.copyfile(a.xsq, a.xsq + ".preendfade")
     tree = ET.parse(a.xsq)
@@ -55,6 +69,9 @@ def main():
     if el is None:
         el = ET.SubElement(eff, "Element", type="model", name=a.group)
     ref, pal = add(db, "Effect", SETTINGS), add(pals, "ColorPalette", PALETTE)
+    fin = int(round(a.fade_in * 1000)) // 25 * 25
+    if fin:
+        fref, fpal = add(db, "Effect", FADE_IN_SETTINGS), add(pals, "ColorPalette", WHITE)
 
     def fade_row(row):
         for layer in list(row.findall("EffectLayer")):
@@ -66,6 +83,9 @@ def main():
                 row.remove(layer)
         top = ET.Element("EffectLayer")   # layer 0 = top: the Min blend dims every layer below it too
         row.insert(0, top)
+        if fin:
+            ET.SubElement(top, "Effect", {"ref": fref, "name": "On", "startTime": "0", "endTime": str(fin),
+                                          "palette": fpal})
         ET.SubElement(top, "Effect", {"ref": ref, "name": "On", "startTime": str(start), "endTime": str(end),
                                       "palette": pal})
 
@@ -89,6 +109,7 @@ def main():
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n')
         tree.write(fh, encoding="unicode", xml_declaration=False)
     print(f"{a.group}: black Min-blend On {start / 1000:.3f}-{end / 1000:.3f} s, last model row"
+          + (f"; fade-in from black 0-{fin / 1000:.2f} s" if fin else "")
           + (f"; also on {', '.join(also)}" if also else ""))
 
 

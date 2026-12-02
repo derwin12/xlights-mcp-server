@@ -2,6 +2,7 @@
 ... make use of them" - they were dark in every pipeline song).
 
     python scripts/add_nsr_trees.py SEQ.xsq --chorus "a-b;c-d;..." [--hook brightside] [--palette-row "Group - Arches"]
+        [--ornaments "#FF1020,#FFC020,..."]   (the ball colours, from the song's theme)
 
 Replaces the rows of Spiral X NSR (Tree) 1 and 2 (the two trees stand one behind the other on the left). Moves are
 designed from the parts (spinner_designs.py NSR): climb (light up the spiral to the star, the star bursts),
@@ -16,7 +17,7 @@ climb_fast, ball_cascade (ornaments light row by row from the top), front_swoosh
             do exactly the same thing)
 Colours: the spiral and outline take the song's colours per bar from the palette row; the tree body is green, the star
 gold / white, and each ball has its own ornament colour (red, gold, silver-blue, green, pink, white, blue, orange;
-tree 2 offset) when the tree is decorated and in the race (user). Fades as on the spinners. Re-run add_end_fade.py afterwards.
+tree 2 offset) when the tree is decorated and in the race, with Sparkle to music on (user). Fades as on the spinners. Re-run add_end_fade.py afterwards.
 """
 import argparse
 import collections
@@ -36,11 +37,15 @@ ORNAMENT_COLOURS = ["#FF1020", "#FFC040", "#A0C8FF", "#00D040", "#FF60B0", "#FFF
 CHORUS_STAGES = ["climb_both", "cascade_swoosh", "outline", "race", "call", "climb_both"]
 
 
-def palette_text(*cols, brightness=100):
+def palette_text(*cols, brightness=100, music_sparkle=False):
     btn = list(cols) + ["#FFFFFF"] * (8 - len(cols))
     parts = [f"C_BUTTON_Palette{i + 1}={c}" for i, c in enumerate(btn)]
     parts += [f"C_CHECKBOX_Palette{i + 1}={1 if i < len(cols) else 0}" for i in range(8)]
-    return ",".join(parts + [f"C_SLIDER_Brightness={brightness}"])
+    parts.append(f"C_SLIDER_Brightness={brightness}")
+    if music_sparkle:     # user: the balls' colours sparkle to the music (count = slider x the audio level)
+        parts += ["C_CHECKBOX_MusicSparkles=1", "C_SLIDER_SparkleFrequency=150",
+                  "C_COLOURPICKERCTRL_SparklesColour=#FFFFFF"]
+    return ",".join(parts)
 
 
 def main():
@@ -50,6 +55,8 @@ def main():
     ap.add_argument("--hook", help="hook word (prefix): both stars burst together on each")
     ap.add_argument("--palette-row", default="Group - Arches")
     ap.add_argument("--seed")
+    ap.add_argument("--ornaments", help="ball colours from the song's theme, '#hex,#hex,...' (repeats are fine; user: "
+                                         "'the colors should go with the theme of the song')")
     a = ap.parse_args()
     layout = ET.parse(Path(a.xsq).parent / "xlights_rgbeffects.xml").getroot()
     models = {m.get("name"): {s.get("name") for s in m.findall("subModel")} for m in layout.find("models")}
@@ -65,13 +72,15 @@ def main():
     marks = sorted((int(f.get("startTime")), f.get("palette")) for f in ref_row.iter("Effect") if f.get("palette"))
     pals = w.r.find("ColorPalettes")
 
-    def fixed_pal(*cols, brightness=100):
-        ET.SubElement(pals, "ColorPalette").text = palette_text(*cols, brightness=brightness)
+    def fixed_pal(*cols, brightness=100, music_sparkle=False):
+        ET.SubElement(pals, "ColorPalette").text = palette_text(*cols, brightness=brightness,
+                                                                music_sparkle=music_sparkle)
         return str(len(pals) - 1)
     GREEN = fixed_pal("#008C28", "#00C040", brightness=60)
     STAR = fixed_pal("#FFC040", "#FFFFFF")
     # user (2026-12-02): every ball its own ornament colour when the tree is decorated
-    ORNAMENT = [fixed_pal(c) for c in ORNAMENT_COLOURS]
+    ORNAMENT = [fixed_pal(c, music_sparkle=True)
+                for c in (a.ornaments.split(",") if a.ornaments else ORNAMENT_COLOURS)]
 
     def pal(t):
         return next((p for s, p in reversed(marks) if s <= t + 30), marks[0][1])
@@ -117,7 +126,12 @@ def main():
                     for j, key in enumerate(TREES):
                         t = b0 + j * 2 * beat
                         col = ORNAMENT[(k + j * 3) % len(ORNAMENT)]      # each ball its own colour, trees offset
-                        put(key, "bed", BALLS[k], "On", t, s1, col, "E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100")
+                        # user: once lit, each ball fades off and on at its own random pace - not all on at once
+                        while t < s1 - 300:
+                            on = rng.uniform(1500, 4000)
+                            put(key, "bed", BALLS[k], "On", t, min(t + on, s1), col,
+                                "E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100")
+                            t += on + rng.uniform(400, 1400)
                 if k % 2 == 0:
                     design(("T1", "T2")[(k // 2) % 2], "climb", b0, beat, p)
                 log["decorate"] += 1
