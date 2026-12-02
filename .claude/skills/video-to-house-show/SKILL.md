@@ -150,6 +150,10 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   `--redo xsq`, then for copies that already have stories: `copy_timing_tracks.py AI.xsq QA.xsq PROD.xsq` (lyric
   tracks by name) + `retext_lyrics.py SEQ --model TV-Right --width 150 Lyrics`, and re-run the word-timed stories
   (strip the house group's moments first - it is an --overlay row).
+- **Embed the face in the sequence** (user 2026-12-02; Sequence Settings > Faces): after set_faces, on QA and production
+  `python scripts/embed_faces.py SEQ --face <Name>` - the 20 images go into <SequenceMedia> (Faces/<Name>/...) and the
+  definition into <FaceDefinitions> (must follow SequenceMedia). The Faces effect uses the model's face of that name
+  first, then the sequence's, so the song plays its face on any layout / from a package.
 - **Face name collision** (Mariah Carey, 2026-12-02): the user may already own a face def with the singer's name
   (production 'Mariah' -> E:/2023/ShowFolder3D/Faces/Mariah). add_face_def then says "already has X" and keeps
   THEIRS - name ours `<Name>Drawn` and never write into an existing Faces/<Name> folder.
