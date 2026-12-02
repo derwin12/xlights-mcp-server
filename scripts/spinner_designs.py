@@ -152,4 +152,56 @@ SS = {
                         Fx("65 Outer Balls", "On", 3.2, 4, ON_DECAY, "hit")]),
 }
 
-MOVES = {"ORN": ORN, "SS": SS}
+# ChromaFlake 36 3 Prong (96 px): Arm1..Arm6 run clockwise from the left arm; SnowBurst [9h] rows = layers centre
+# (row 0) -> V tips; Tips [6h] the 6 V ends; Spokes A/B every other arm; Outer Ring 18 rim points; Inner Star a small
+# centre hexagon (centre part -> always with Tips / Outer Ring)
+CF = {
+    # one arm at a time, round once per bar (anticlockwise on the right flake: Arm k <-> Arm 7-k)
+    "arm_clock": (4, [Fx(f"Arm{k + 1}", "On", k * 4 / 6, k * 4 / 6 + 0.7, ON_DECAY, "hit") for k in range(6)]),
+    # the flake bursts out from the centre hexagon to the V tips, the tips catch it
+    "snowburst": (4, [Fx("SnowBurst", "Morph", 0, 1.2, sweep_y(0, 100, 30), "chase"),
+                      Fx("Tips", "On", 1, 1.8, ON_DECAY, "hit"),
+                      Fx("SnowBurst", "Morph", 2, 3.2, sweep_y(0, 100, 30), "chase"),
+                      Fx("Tips", "On", 3, 3.8, ON_DECAY, "hit")]),
+    # every other arm, swapping each beat
+    "spoke_swap": (4, [Fx("Spokes A", "On", 0, 0.9, ON_DECAY, "hit"), Fx("Spokes B", "On", 1, 1.9, ON_DECAY, "hit"),
+                       Fx("Spokes A", "On", 2, 2.9, ON_DECAY, "hit"), Fx("Spokes B", "On", 3, 3.9, ON_DECAY, "hit")]),
+    # lub-dub: centre star + tips, then the rim points
+    "heartbeat": (4, [Fx("Inner Star", "On", 0, 0.45, ON_DECAY, "hit"), Fx("Tips", "On", 0, 0.45, ON_DECAY, "hit"),
+                      Fx("Outer Ring", "On", 0.5, 1.2, ON_DECAY, "hit"),
+                      Fx("Inner Star", "On", 2, 2.45, ON_DECAY, "hit"), Fx("Tips", "On", 2, 2.45, ON_DECAY, "hit"),
+                      Fx("Outer Ring", "On", 2.5, 3.2, ON_DECAY, "hit")]),
+    # frost: the arms twinkle, the tips flash on 1 and 3
+    "frost": (4, [Fx("Arms", "Twinkle", 0, 4, TWINKLE, "bed"),
+                  Fx("Tips", "On", 0, 0.8, ON_DECAY, "hit"), Fx("Tips", "On", 2, 2.8, ON_DECAY, "hit")]),
+}
+
+# EFlake46 (450 px): every part has 6 rows = the 6 arms (Spinner long spokes, Spinner Short, Spokes, Arms, Tips,
+# Spiral CW / CCW with x running out along each arm); Burst [8h] rows = layers centre (row 0) -> white tips;
+# Petals a small centre flower (centre part -> always with Tips); Backlights 60 pixels scattered behind
+EF = {
+    # layer by layer from the centre to the tips, twice a bar
+    "burst_out": (4, [Fx("Burst", "Morph", 0, 1.5, sweep_y(0, 100, 25), "chase"),
+                      Fx("Tips", "On", 1.2, 2, ON_DECAY, "hit"),
+                      Fx("Burst", "Morph", 2, 3.5, sweep_y(0, 100, 25), "chase"),
+                      Fx("Tips", "On", 3.2, 4, ON_DECAY, "hit")]),
+    # the star changes size: long spokes, short spokes, long, short
+    "star_size": (4, [Fx("Spinner", "On", 0, 0.9, ON_DECAY, "hit"), Fx("Spinner Short", "On", 1, 1.9, ON_DECAY, "hit"),
+                      Fx("Spinner", "On", 2, 2.9, ON_DECAY, "hit"), Fx("Spinner Short", "On", 3, 3.9, ON_DECAY, "hit")]),
+    # clockwise spirals run out, anticlockwise run in half a beat later
+    "weave": (4, [Fx("Spiral CW", "Morph", 0, 2, sweep_x(0, 100, 30), "chase"),
+                  Fx("Spiral CCW", "Morph", 0.5, 2.5, sweep_x(100, 0, 30), "chase"),
+                  Fx("Spiral CW", "Morph", 2, 4, sweep_x(0, 100, 30), "chase"),
+                  Fx("Spiral CCW", "Morph", 2.5, 4, sweep_x(100, 0, 30), "chase")]),
+    # the centre flower opens with the tips, then the arms glow
+    "bloom": (4, [Fx("Petals", "On", 0, 1.2, ON_DECAY, "hit"), Fx("Tips", "On", 0, 1.2, ON_DECAY, "hit"),
+                  Fx("Spokes", "On", 1, 3, ON_DECAY, "bed")]),
+    # one arm at a time round the flake over the bar, backlights twinkling behind
+    "arm_clock": (4, [Fx("Spokes", "Morph", 0, 4, sweep_y(0, 100, 12), "chase"),
+                      Fx("Backlights", "Twinkle", 0, 4, TWINKLE, "bed")]),
+    # quiet: backlights twinkle, tips breathe on 1 and 3
+    "backlight_glow": (4, [Fx("Backlights", "Twinkle", 0, 4, TWINKLE, "bed"),
+                           Fx("Tips", "On", 0, 1.5, ON_DECAY, "hit"), Fx("Tips", "On", 2, 3.5, ON_DECAY, "hit")]),
+}
+
+MOVES = {"ORN": ORN, "SS": SS, "CF": CF, "EF": EF}

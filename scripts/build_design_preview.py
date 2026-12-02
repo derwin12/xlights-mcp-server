@@ -3,7 +3,7 @@
     python scripts/build_design_preview.py BASE.xsq OUT.xsq [--palette-row "Group - Arches"] [--at 38.1]
 
 BASE gives the audio, Bars/Beats and palettes. All other effects are removed. Each move plays for 2 bars, then 1 bar
-of rest: the ornament moves on Ornament Left + Right, the spinner moves on SS Spinner L / M / R (right-hand props
+of rest: the ornament moves on Ornament Left + Right, the spinner moves on SS Spinner L / M / R, the flake moves on the ChromaFlakes / EFlake46 (right-hand props
 mirrored, parts a prop lacks skipped). A timing track "Designed Moves" names each one. Colours: the palette row's
 palette at --at seconds (default: the first chorus).
 """
@@ -15,6 +15,7 @@ from pathlib import Path
 from add_spinners_flakes import Writer, timing
 from add_spinner_submodels import MIRROR, with_fade
 from spinner_designs import MOVES, mirror_settings
+from add_flake_submodels import ARM_MIRROR, CFL, CFR, EF
 
 
 def main():
@@ -23,6 +24,7 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--palette-row", default="Group - Arches")
     ap.add_argument("--at", type=float, default=38.1)
+    ap.add_argument("--families", nargs="+", default=["ORN", "SS", "CF", "EF"])
     a = ap.parse_args()
     shutil.copy(a.base, a.out)
     layout = ET.parse(Path(a.out).parent / "xlights_rgbeffects.xml").getroot()
@@ -38,7 +40,8 @@ def main():
         if el.get("type") != "timing":
             w.eff.remove(el)
     props = {"ORN": [("Ornament Left", False), ("Ornament Right", True)],
-             "SS": [("SS Spinner L", False), (mid, False), ("SS Spinner R", True)]}
+             "SS": [("SS Spinner L", False), (mid, False), ("SS Spinner R", True)],
+             "CF": [(CFL, False), (CFR, True)], "EF": [(EF, False)]}
     els = {n: w.reset(n) for fam in props for n, _ in props[fam]}
     # label track
     tt = ET.SubElement(w.eff, "Element", type="timing", name="Designed Moves")
@@ -46,7 +49,7 @@ def main():
     if not any(d.get("name") == "Designed Moves" for d in w.disp):
         ET.SubElement(w.disp, "Element", type="timing", name="Designed Moves", visible="1", active="1", collapsed="0")
     bi, placed = 1, []
-    for fam in ("ORN", "SS"):
+    for fam in a.families:
         for name, (beats, fxs) in MOVES[fam].items():
             if bi + 3 >= len(bars):
                 break
@@ -57,7 +60,7 @@ def main():
                 beat = (b1 - b0) / 4
                 for model, right in props[fam]:
                     for f in fxs:
-                        sub = MIRROR.get(f.sub, f.sub) if right else f.sub
+                        sub = (ARM_MIRROR.get(f.sub, MIRROR.get(f.sub, f.sub))) if right else f.sub
                         if sub not in models[model]:
                             continue
                         st = mirror_settings(f.settings) if right else f.settings

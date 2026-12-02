@@ -176,6 +176,12 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   sparkle, explosion, diamond walk, spoke burst - stages design_orn / design_ss / design_mix / design_all.
   See a prop's parts: `python scripts/draw_submodels.py "SS Spinner L" OUT --scale 1.5 --match '^\d\d '`; preview the
   designs: `python scripts/build_design_preview.py BASE.xsq "<show>/Spinner Designed Moves.xsq"` + render_model_clip.
+- **Flakes on submodels** (user 2026-12-02): `python scripts/add_flake_submodels.py SEQ --chorus "a-b;..."` after
+  add_spinners_flakes - replaces ChromaFlake 01L/02R + EFlake46 rows: designed moves (CF arm clock / snowburst /
+  spoke swap / heartbeat / frost; EF burst out / star size / weave / bloom / arm clock / backlight glow) + the user's
+  own chases, stages (ChromaFlake pair, EFlake solo, arm relay L -> R, call/response, all three, burst together), a
+  whole-flake Shockwave only on each chorus's first downbeat (was 82 per flake), quiet beds for flakes sitting out,
+  Inner Star / Petals always with Tips. Preview: build_design_preview.py ... --families CF EF.
 - Swear word: `python scripts/lyric_edit.py SEQ.xsq --scrub <word> --json F:/ShowFolderAI/SongWork/<name>/fixed.json --json .../words.json`
   and `python scripts/radio_edit.py <show>/Audio/<name>.mp3 --cut START-END` (demucs: drops only the vocal for the span,
   music continues; original kept as .explicit.mp3). Tighten START-END on the printed vocal levels. Do it for every

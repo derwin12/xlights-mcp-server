@@ -1,4 +1,4 @@
-"""Mine the user's own settings per (prop family, submodel, effect) for the SS Spinners and the Ornaments (user
+"""Mine the user's own settings per (prop family, submodel, effect) for the SS Spinners, the Ornaments and the ChromaFlakes / EFlake46 (user
 2026-12-02: "look at using submodels more. they provide more distinction and perhaps not do it on all 3 or 5 every time").
 
     python scripts/mine_submodel_moves.py [--shows E:/2023/ShowFolder3D F:/ShowFolderQA]
@@ -19,7 +19,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 FAMILY = {"SS Spinner L": "SS", "SS Spinner R": "SS", "SS Spinner M": "SS", "Showstopper Spinner": "SS",
-          "SS Spinner": "SS", "Ornament Left": "ORN", "Ornament Right": "ORN"}
+          "SS Spinner": "SS", "Ornament Left": "ORN", "Ornament Right": "ORN",
+          # user 2026-12-02: the flakes too
+          "ChromaFlake 36 3 Prong - 01L": "CF", "ChromaFlake 36 3 Prong - 02R": "CF", "EFlake46": "EF"}
 KEEP = {"SingleStrand", "On", "Pinwheel", "Color Wash", "Shockwave", "Spirals", "Bars", "Twinkle", "Ripple", "Fill",
         "Marquee", "Fan", "Morph", "Galaxy", "Shimmer", "Meteors", "Butterfly", "Curtain", "Warp", "Wave", "Shape",
         "Spirograph", "Strobe", "Circles"}
