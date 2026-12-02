@@ -34,6 +34,16 @@ portrait in a gold heart locket. Prefer objects (gifts, hearts, lockets, stars) 
 Video matrix brightness: Pretty Baby's garage video went 150 -> 100 (user) - give the Video effect its own palette
 entry when changing it (palettes are shared). Run the scripts with the system `python` (the repo .venv has no faster_whisper);
 `--palettes` needs a full path. A re-run of an `--overlay` story stacks a second copy - clear its rows first.
+Sixth example: The Killers "Mr. Brightside" (2026-12-02, video on the garage, male singer, `brightside_*.py`): a THEATRE
+motif (red velvet curtains opening / closing on the matrices, gold-glitter twinkle, the cardinal and its cage), drawn
+face `--look brandon`. Lessons: **Whisper missed most of a fast rock vocal** (lrclib similarity 0.40) - lrclib's synced
+lines were 3.2 s early against the video's audio (find the shift that lines them up with the Whisper phrases), then
+`lrc_to_words.py --offset 3.2` + `--lrclib-id N --redo fix`. **A loud rock song is "one long chorus"** to the loudness
+section detector (17-202 s), so the verse colours never showed: pass the real parts with `song_to_package.py --sections
+sections.json` ([[a, b, "intro|verse|pre|chorus|outro", energy]...]; "pre" uses the colour story's "pre" colours).
+User liked a colour ARC over the song (warm red/gold/mint verses -> green creeping in on the pre-choruses -> green
+on 'jealousy' -> a whole-house gold-white flash on the title word) and a colour unique to the song (mint, her dress).
+**Never quote lyric lines** (chat, comments, docstrings) - key scenes off single hook words from the timing data.
 Second example: Taylor Swift "Opalite" (2026-11-30, video cut to start at 46.963 s, song trimmed to 3:59);
 stories `scripts/stories/scenes/opalite_*.py` (shared art + `choruses()` hook finder in opalite_common.py).
 

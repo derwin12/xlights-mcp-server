@@ -16,3 +16,4 @@
 - [Storybook imagery + dark props](storybook-imagery.md) — no mic-on-stick / eye sprites (read inappropriately); light canes, presents, 3D cubes; video brightness 100
 - [Face styles rejected](face-styles-rejected.md) � keep the video-drawn Ghibli face; photo faces (any method), cartoon, 8-bit, caricature, photo-based Ghibli redraw all rejected
 - [Spinner submodels](spinner-submodels.md) — single submodels not groups, only some of the 5 props at a time, use fades
+- [No lyrics in output](no-lyrics.md) — never quote lyric lines; hook words + numbers only
