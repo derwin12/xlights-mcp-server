@@ -142,7 +142,11 @@ the user noticed. Make each window/matrix its own story - never copies of each o
 - Bulb colours: `set_faces.py SEQ --palette "Bulb Red=#FFFFFF,#FFFFFF,#FF0000,#FFC020"` (slots: mouth, eyes, outline,
   socket); vary them per bulb.
 - Flakes/spinners: `python scripts/add_spinners_flakes.py SEQ --chorus "a-b;c-d;..."` (ChromaFlakes, EFlake46, SS Spinner
-  L/R from the user's own moves in spinner_flake_moves.json).
+  L/R from the user's own moves in spinner_flake_moves.json), then ALWAYS the submodel passes (user 2026-12-02, "great
+  improvements" - the standard for every new song, QA and production; they detect Showstopper Spinner vs SS Spinner M):
+  `add_ornaments.py`, then `add_spinner_submodels.py SEQ --chorus ...` (SS L/M/R + ornaments) and
+  `add_flake_submodels.py SEQ --chorus ...` (ChromaFlakes + EFlake46) - details in step 5. Re-run them on the
+  production copy after mapping (or check its spinner/flake rows came across), then add_end_fade.
 
 ## 5. Lyrics and audio fixes
 - Flat trees: `python scripts/replace_vu.py SEQ` swaps enhance_layout's VU Meter blocks on Group - Flat Trees for the
@@ -198,7 +202,7 @@ the user noticed. Make each window/matrix its own story - never copies of each o
 `python scripts/add_end_fade.py SEQ.xsq` - the user's own fade-out: an On effect on "99 Whole House w Matrix (last
 group)" over the last 0.65 s, black, layer blend Min, On end 0, 0.2 s fade out; that group must be the LAST model row in
 the master view (the script moves it). Hit The Road Jack (user): the fade starts ~5 s sooner - `--secs 5.65`; the script keeps the group's other layers (display-wide shockwaves, `hitroad_shockwaves.py`: bass-band onset peaks, radius 0->135, width 6->16 with Scale on for a whole-display buffer). **Dance tracks** (Fireball, user: 67 were too many): the bass-hit rule fires every few seconds on a constant kick - put the display-wide shockwaves on the title hook word only (`fireball_shockwaves.py`: the 8 sung 'fireball's). Props outside that group (singing bulbs, gnomes) need `--also "Bulb Red" ... "Nelly Gnome" "Nellis Gnome"` (user: they stayed lit through the fade). Re-run it after any trim (it keys off sequenceDuration), after map_sequence and after any script that adds rows
-(add_ornaments / add_spinners_flakes append rows below it) - it must be the very last step.
+(add_ornaments / add_spinners_flakes / add_spinner_submodels / add_flake_submodels append rows below it) - it must be the very last step.
 
 ## 6. Render and review (QA), then production
 - `switch_show`, close/open the sequence via automation, `render_clip(..., port=49913)` (no width/height: the user does not need HD review renders) to

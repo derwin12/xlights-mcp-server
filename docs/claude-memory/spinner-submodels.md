@@ -1,6 +1,6 @@
 ---
 name: feedback-spinner-submodels
-description: SS Spinners + Ornaments - use individual submodels, not submodel groups; vary which of the 5 props play; use effect fades
+description: SS Spinners, Ornaments, ChromaFlakes, EFlake - use individual submodels, not submodel groups; vary which of the 5 props play; use effect fades
 metadata:
   type: feedback
 ---
@@ -17,4 +17,6 @@ with an outer part (Outer Ring / Petals) in the same move (user: "just the few p
 Moves designed from the submodel geometry (spinner_designs.py: rings breathing, clock hand, firework chain,
 weave, diamond walk ...) - user: "i like this variations", "i like the variety". Draw a prop's parts first
 (draw_submodels.py) when designing for a new multi-submodel prop.
+Flakes too (add_flake_submodels.py: ChromaFlakes + EFlake46). User 2026-12-02: "great improvements" - Pretty
+Baby's main sequence now uses both passes; they are the default for every new song (video-to-house-show step 4).
 Don't target Group - Spinners / Spinner Arms / Rings etc. For other multi-submodel props, apply the same idea. Related: [[feedback-storybook-imagery]].
