@@ -38,6 +38,7 @@ SONGS = {
     "The Killers - Mr. Brightside": ("The-Killers-Mr-Brightside", "brightside"),
     "Luke Combs - Fast Car": ("Luke Combs - Fast Car", "car"),
     "Pitbull - Fireball (2026)": ("Pitbull-Fireball", "fireball"),
+    "Jason Mraz - Snow in San Diego": ("Jason-Mraz-Snow-In-San-Diego", "diego"),
     "Taylor Swift - Opalite (Video)": ("Taylor-Swift-Opalite", "opalite"),
     "Taylor Swift - Patient Zero": ("Taylor-Swift-Patient-Zero", "zero"),
     "Mariah Carey - All I Want For Christmas Is You (2026)": ("Mariah-Carey-All-I-Want-For-Christmas-Is-You", "wish"),

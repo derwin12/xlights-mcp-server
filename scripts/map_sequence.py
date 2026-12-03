@@ -105,7 +105,7 @@ def main():
                 w = m.group(1) if m else ""
                 pt = max(14, min(40, int(int(font_w[dst]) * 0.92 / (0.72 * max(1, len(w))))))
                 t = re.sub(r"E_CHOICE_Text_Font=[^,]*", "E_CHOICE_Text_Font=Use OS Fonts", t)
-                t = re.sub(r"E_FONTPICKER_Text_Font=[^,]*", f"E_FONTPICKER_Text_Font=bold 'arial' {pt} windows-1252", t)
+                t = re.sub(r"E_FONTPICKER_Text_Font=[^,]*", f"E_FONTPICKER_Text_Font=bold arial {pt} windows-1252", t)
                 t = re.sub(r"E_SLIDER_Text_X(Start|End)=[^,]*", r"E_SLIDER_Text_X\1=0", t)
             if t != s:
                 f.set("ref", new_ref(t))

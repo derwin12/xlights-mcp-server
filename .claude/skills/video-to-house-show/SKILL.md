@@ -44,6 +44,22 @@ sections.json` ([[a, b, "intro|verse|pre|chorus|outro", energy]...]; "pre" uses 
 User liked a colour ARC over the song (warm red/gold/mint verses -> green creeping in on the pre-choruses -> green
 on 'jealousy' -> a whole-house gold-white flash on the title word) and a colour unique to the song (mint, her dress).
 **Never quote lyric lines** (chat, comments, docstrings) - key scenes off single hook words from the timing data.
+Seventh example: Jason Mraz "Snow in San Diego" (2026-12-03, YouTube LYRIC video: he sits still before a red curtain,
+male singer, `sandiego_*.py`, fixed hook spans in `sandiego_spans.json`): user chose **no video + a two-door garage
+story** (beach -> snow on the beach -> mission lights go dark -> on to Mexico) and drawn face + Nellis Gnome
+(`ghibli_face.py --look jason`, face name `JasonMraz`). Lessons: **Docker Desktop must be running** (spleeter is the
+karaokeer container; `docker start karaokeer` failed until Desktop was started). lrclib had nothing and the YouTube
+description was CREDITS, not lyrics (lyrics_align printed "similarity 0.06" - the Whisper words were kept): in a lyric
+video read the doubtful lines off the frames (`ffmpeg -ss T -frames:v 1` at each phrase) and fix the words in
+fixed.json before `--redo xsq` (Whisper: 'bur' -> 'Brr', 'boat' -> 'bone'). A verse-hook song (every stanza ends on
+the title) has no loud chorus: hand-pick 3 hook runs for `--sections` and the stories. The music fades out by
+itself (195-200 s): `add_end_fade.py --secs 4.65` follows it. User after v1: **no orange** (coral #FF5030 + gold
+read orange on the flat trees / columns) -> sea-glass teal + white; **phrase-final words ended early** on TV-Right (the
+aligner's ends are short on held notes) -> hold each word before a gap while the vocal stem stays within 18 dB, then
+`--redo xsq` + copy_timing_tracks + retext_lyrics; **pixel forest**: `add_forest_waves_snow.py SEQ --chorus ...`
+(waves rolling back->front in verses, snow falling down the stakes in hooks, on each PixStake-Rk's Row 1-5
+submodels). Lesson: a whole-model effect on a model covers that model's own submodel rows - put the base on the
+group row instead.
 Second example: Taylor Swift "Opalite" (2026-11-30, video cut to start at 46.963 s, song trimmed to 3:59);
 stories `scripts/stories/scenes/opalite_*.py` (shared art + `choruses()` hook finder in opalite_common.py).
 
@@ -170,6 +186,9 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   "Lyrics - Backing" (phrase, word and phoneme layers by phrase), Nelly Gnome sings Lead, Nellis Gnome sings Backing.
 - **Nellis Gnome = the male singer** (user): `--face "Nellis Gnome=Nellis Gnome w eyes:Auto:Lyrics:Static" --palette "Nellis Gnome="`.
   Use the gnome that matches the singer; leave the other dark. Re-run add_end_fade.py after (set_faces appends a row).
+- **Gnome eyes while singing** (user 2026-12-03, as in their own sequences): `python scripts/add_gnome_eyes.py SEQ
+  [--model "Nellis Gnome" --state eyes]` - a State effect with the gnome's eyes state (Graduate, <ALL>) on a new top
+  layer over each sung stretch, the Faces effect below. Nelly Gnome's state is `Eyes`. Then add_end_fade.py.
 - Bulb colours: `set_faces.py SEQ --palette "Bulb Red=#FFFFFF,#FFFFFF,#FF0000,#FFC020"` (slots: mouth, eyes, outline,
   socket); vary them per bulb.
 - Flakes/spinners: `python scripts/add_spinners_flakes.py SEQ --chorus "a-b;c-d;..."` (ChromaFlakes, EFlake46, SS Spinner

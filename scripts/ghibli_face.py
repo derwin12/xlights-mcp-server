@@ -166,6 +166,9 @@ LOOKS = {
     "mariah": {"SKIN": (245, 205, 175), "SKIN_D": (210, 160, 130), "BLUSH": (240, 150, 140),
                "HAIR": (225, 180, 110), "HAIR_D": (175, 125, 65), "HAIR_L": (255, 230, 170),
                "LIP": (205, 80, 90), "LIP_D": (150, 45, 60), "IRIS": (110, 80, 50), "LASH": (40, 25, 15)},
+    "jason": {"SKIN": (248, 205, 178), "SKIN_D": (212, 160, 132), "BLUSH": (238, 150, 130),
+              "HAIR": (125, 90, 60), "HAIR_D": (85, 60, 40), "HAIR_L": (170, 130, 90),
+              "LIP": (200, 110, 100), "LIP_D": (150, 75, 70), "IRIS": (110, 140, 160), "LASH": (40, 28, 20)},
 }
 LOOK = "classic"
 
@@ -532,6 +535,50 @@ def hippo_extras(im: Image.Image):
         d.point((x, 31), fill=(gold, gold_d)[k % 2])
 
 
+def jason_extras(im: Image.Image):
+    """Jason Mraz 'Snow in San Diego' lyric video: a brown-and-cream herringbone tweed newsboy cap pulled low and
+    puffed out to one side, short light-brown hair at the sides, clean-shaven, a dark green shirt open at the neck."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.rectangle([cx - 16, 12, cx - 11, 31], fill=(0, 0, 0))      # no long hair
+    d.rectangle([cx + 10, 12, cx + 15, 31], fill=(0, 0, 0))
+    d.rectangle([cx - 16, 0, cx + 15, 11], fill=(0, 0, 0))      # clear the base's crown / long-hair corners
+    d.rectangle([cx - 11, 12, cx - 11, 24], fill=SKIN_D)          # jaw line instead of side locks
+    d.rectangle([cx + 10, 12, cx + 10, 24], fill=SKIN_D)
+    d.rectangle([cx - 11, 9, cx + 10, 12], fill=SKIN)             # forehead (no bangs)
+    d.rectangle([cx - 10, 13, cx + 9, 14], fill=SKIN)
+    d.rectangle([cx - 11, 9, cx - 10, 15], fill=HAIR)             # short sides under the cap
+    d.rectangle([cx + 9, 9, cx + 10, 15], fill=HAIR)
+    d.point((cx - 11, 16), fill=HAIR_D)
+    d.point((cx + 10, 16), fill=HAIR_D)
+    tweed, tweed_d, cream = (125, 95, 65), (75, 55, 38), (215, 195, 160)
+    d.ellipse([cx - 14, -1, cx + 15, 10], fill=tweed)             # puffy newsboy crown, fuller to his left
+    d.ellipse([cx - 4, -2, cx + 16, 8], fill=tweed)
+    d.rectangle([cx - 13, 6, cx + 12, 9], fill=tweed)
+    for y in range(0, 9):                                         # herringbone: cream / dark zig-zag rows
+        for x in range(cx - 14, cx + 16):
+            if im.getpixel((x, y)) == tweed:
+                k = (x + (y if (x // 4) % 2 else -y)) % 6
+                if k == 0 and y % 2 == 0:
+                    d.point((x, y), fill=cream)
+                elif k == 3:
+                    d.point((x, y), fill=tweed_d)
+    for x, y in ((cx - 9, 1), (cx - 3, 0), (cx + 6, 0), (cx + 11, 2)):   # soft shine on the puffed crown
+        d.point((x, y), fill=(165, 130, 95))
+    d.point((cx + 3, 0), fill=tweed_d)                            # button on top
+    d.rectangle([cx - 13, 9, cx + 11, 10], fill=tweed_d)          # short brim, low over the brows
+    d.line([(cx - 10, 11), (cx + 8, 11)], fill=(170, 125, 100))   # brim shadow on the forehead
+    d.line([(cx - 7, 12), (cx - 4, 12)], fill=HAIR_D)             # brows
+    d.line([(cx + 3, 12), (cx + 6, 12)], fill=HAIR_D)
+    shirt, shirt_d = (20, 70, 40), (10, 45, 25)
+    d.rectangle([cx - 13, 31, cx + 12, 31], fill=shirt)           # dark green shirt
+    d.line([(cx - 13, 30), (cx - 5, 31)], fill=shirt)
+    d.line([(cx + 12, 30), (cx + 4, 31)], fill=shirt)
+    d.line([(cx - 5, 30), (cx - 2, 31)], fill=shirt_d)            # open collar, skin in the V
+    d.line([(cx + 4, 30), (cx + 1, 31)], fill=shirt_d)
+    d.rectangle([cx - 1, 30, cx, 31], fill=SKIN_D)
+
+
 def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
     im = base(W, H)
     if LOOK == "chipmunk":
@@ -556,6 +603,8 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         mariah_extras(im)
     elif LOOK == "luke":
         luke_extras(im)
+    elif LOOK == "jason":
+        jason_extras(im)
     elif LOOK == "noir":
         noir_extras(im)
     elif LOOK == "2wei_singer":
