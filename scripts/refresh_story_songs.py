@@ -10,8 +10,8 @@ Per song (production copies in E:/2023/ShowFolder3D, the table SONGS below):
      add_end_fade.py with the song's OWN end-fade length / fade-in / extra rows as found in the file (Hit The Road Jack
      keeps its 5.65 s fade). Chorus spans come from the song's Song Parts track.
   2. video (xLights automation, port 49913): open the sequence, export every story model (Pictures effects with
-     embedded MatrixScenes pictures) as lossless .mov, close it (force=false), then story_to_video_layer.py (2x ProRes
-     4444 videos, Video + Off on top, the story effects render-disabled).
+     embedded MatrixScenes pictures) as lossless .mov, close it (force=false), then story_to_video_layer.py (1x raw RGB
+     .mov videos, Video + Off on top, the story effects render-disabled).
 Prints a line per step. Stops a song (not the run) if xLights refuses to close / open.
 """
 import argparse
@@ -39,7 +39,7 @@ SONGS = {
     "Luke Combs - Fast Car": ("Luke Combs - Fast Car", "car"),
     "Pitbull - Fireball (2026)": ("Pitbull-Fireball", "fireball"),
     "Jason Mraz - Snow in San Diego": ("Jason-Mraz-Snow-In-San-Diego", "diego"),
-    "Taylor Swift - Opalite (Video)": ("Taylor-Swift-Opalite", "opalite"),
+    "Taylor Swift - Opalite (2026)": ("Taylor-Swift-Opalite", "opalite"),
     "Taylor Swift - Patient Zero": ("Taylor-Swift-Patient-Zero", "zero"),
     "Mariah Carey - All I Want For Christmas Is You (2026)": ("Mariah-Carey-All-I-Want-For-Christmas-Is-You", "wish"),
 }

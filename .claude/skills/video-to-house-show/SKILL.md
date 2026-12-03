@@ -274,7 +274,7 @@ the master view (the script moves it). Hit The Road Jack (user): the fade starts
   trees, windows, Seeds, minis, columns, 2R, garage matrices when they carry a story) via render_model_clip
   format `losslessrgb` (xLights writes .mov: raw RGB when width%8==0, else ProRes 4444), close it, then
   `python scripts/story_to_video_layer.py SEQ --export-dir DIR --models ...` -> `Videos/<sequence> - <model>.mov`,
-  2x nearest-neighbour, ProRes 4444 (user: 2x; must play on a Mac - AVFoundation decodes ProRes, not qtrle); on the
+  1x, uncompressed RGB .mov (user 2026-12-03: zips ~10x smaller than 2x ProRes, bit-exact; must play on Mac + iPad); on the
   row a NEW top layer Video + a layer Off under it, every original effect below render-disabled (X_Effect_RenderDisabled,
   nothing deleted - user's design). Checked: played back through the Video effect it matches the original render
   within 1-3 levels. `scripts/refresh_story_songs.py` does all of it (plus the current prop passes) for finished songs.

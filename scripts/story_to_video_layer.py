@@ -6,11 +6,11 @@ bigger / smaller matrix the pictures stay small and misplaced; a Video effect sc
        to EXPORT_DIR/<model>.mov (xLights writes .mov for this format: raw RGB when the model width is a multiple of
        8, else ProRes 4444 12-bit - full-colour, visually identical)
     2. python scripts/story_to_video_layer.py SEQ.xsq --export-dir EXPORT_DIR --models "Matrix - 2R" "AA Mega Tree" ...
-           [--scale 2] [--videos-dir <show>/Videos]
+           [--scale 1] [--videos-dir <show>/Videos]
 
-For each model: EXPORT_DIR/<model>.avi -> <show>/Videos/<sequence> - <model>.mov, upscaled --scale x (default 2; user 2026-12-02) with
-nearest-neighbour pixels and encoded ProRes 4444 (plays in xLights on Windows, Mac and iPad) so it stays crisp when
-xLights scales it to any matrix. Then on the model's row (user's design): two NEW top layers - layer 1 a Video effect over the whole song,
+For each model: EXPORT_DIR/<model>.avi -> <show>/Videos/<sequence> - <model>.mov at the model's own size (--scale 1;
+user 2026-12-03, like the Pixel Pro Displays packages) as uncompressed RGB: bit-exact to the export and it zips ~10x
+(Snow in San Diego: 12 videos 164 MB zipped as 2x ProRes 4444 -> ~17 MB), so the .xsqz stays small. Then on the model's row (user's design): two NEW top layers - layer 1 a Video effect over the whole song,
 layer 2 an Off effect over the whole song - and every original effect below (its layers, submodel and strand layers)
 is render-disabled (X_Effect_RenderDisabled, right-click -> enable to get it back). Nothing is deleted. Re-running
 replaces the two layers and the video. Backs up as .prevideo. Close the sequence in xLights first.
@@ -29,10 +29,10 @@ VIDEO = ("E_CHECKBOX_SynchroniseWithAudio=0,E_CHECKBOX_Video_AspectRatio=0,E_CHE
 OFF = "X_Effect_Description=Hides the render-disabled story effects under the video"
 PALETTE = "C_BUTTON_Palette1=#FFFFFF,C_CHECKBOX_Palette1=1,C_SLIDER_Brightness=100"
 MARK = "X_Effect_Description=Story video"
-# ProRes 4444 (12-bit 4:4:4): the codec xLights' own .mov export uses because AVFoundation decodes it - xLights on a
-# Mac tries AVFoundation first and the iPad uses only AVFoundation, which can't be relied on for QuickTime Animation
-# (qtrle); Windows / Linux decode it with FFmpeg. Visually identical to the pixel art (user: must work on a Mac).
-CODEC = ["-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuv444p12le", "-vendor", "apl0"]
+# Uncompressed RGB24 in .mov with pasp (1:1) + fiel (progressive) atoms - what xLights' own VideoWriter writes for
+# raw .mov so AVFoundation (Mac, iPad) reads it, and what its .avi converter produces. ProRes 4444 compresses each frame
+# alone and is ~10x bigger once zipped; HEVC/H.264 4:2:0 (the only kinds the iPad decodes) smear LED colours.
+CODEC = ["-c:v", "rawvideo", "-pix_fmt", "rgb24", "-field_order", "progressive"]
 
 
 def main():
@@ -40,7 +40,7 @@ def main():
     ap.add_argument("xsq", type=Path)
     ap.add_argument("--export-dir", type=Path, required=True)
     ap.add_argument("--models", nargs="+", required=True)
-    ap.add_argument("--scale", type=int, default=2)
+    ap.add_argument("--scale", type=int, default=1)
     ap.add_argument("--videos-dir", type=Path)
     a = ap.parse_args()
     vdir = a.videos_dir or a.xsq.parent / "Videos"
@@ -79,7 +79,7 @@ def main():
             continue
         out = vdir / f"{a.xsq.stem} - {model}.mov"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf",
-                        f"scale=iw*{a.scale}:ih*{a.scale}:flags=neighbor", *CODEC, "-an", str(out)], check=True)
+                        f"scale=iw*{a.scale}:ih*{a.scale}:flags=neighbor,setsar=1", *CODEC, "-an", str(out)], check=True)
         el = next((x for x in eff if x.get("type") == "model" and x.get("name") == model), None)
         if el is None:
             print(f"{model}: no row in the sequence - skipped")

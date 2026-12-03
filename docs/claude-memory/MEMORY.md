@@ -18,3 +18,4 @@
 - [Spinner submodels](spinner-submodels.md) — single submodels not groups, only some of the 5 props at a time, use fades
 - [No lyrics in output](no-lyrics.md) — never quote lyric lines; hook words + numbers only
 - [Video files as downloaded](video-files-as-downloaded.md) — no re-encoded/cropped song videos; crop + start offset in the Video effect; 720p
+- [Story video format](story-video-format.md) — 1x uncompressed RGB .mov (zips ~10x smaller than 2x ProRes); iPad must play it
