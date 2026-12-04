@@ -162,6 +162,12 @@ cuts the main scene out of a span; phone / disco ball, pet-rock wedding / umbrel
 **Effects over the tree shaders**: `opalite_tree_layers.py --overlay` after the tree story (sets `s.windows=[(0,0)]` so
 nothing is cut, stays out of the scene windows): the user's own over-shader moves - Morph sweeps, Shockwaves, Warp
 mirror/wavy (Canvas on), a twisted 1-arm Pinwheel, blurred spiral pairs. **Spirals on the mega tree fade in and out over 0.3 s** (user, Hit The Road Jack); vary each spiral pair (arms, twist, thickness, speed, blur, 3D, grow/shrink) rather than repeating one.
+**Mind the tree's width** (user 2026-12-04, Brightside: the 30-wide taxi was "the yellow thing on the bottom" - "we
+need to keep the width in mind when we place text on the tree"): a 360 mega tree shows the street only about half its
+strings (~16 of 32, ~14 of 28). Words and objects wider than that wrap round the cone and can't be read. Put words on
+a tree as a vertical stack of letters (or a 3-4 letter word), objects at most ~half the tree wide; only backgrounds
+(curtains, waves, skylines) go all the way round. matrix_scenes prints a WARNING for every picture that wraps on a
+Tree model - fix them before the review render.
 **Not just spirals** (user 2026-12-03, Mr. Brightside: "change up the simple spiral effects"): give each verse slot its own
 effect and the chorus something with punch - `brightside_tree_layers.py` VERSE_FX / CHORUS_FX (cage Bars, Curtain open,
 Galaxy, Meteors up, star Ripple, Fireworks, Butterfly, 3D Bars; Fan blades in the choruses). The user's older files render
