@@ -48,10 +48,15 @@ def main():
     ap.add_argument("--pops", required=True, help='comma-separated TIME[:STYLE[:SECS]]')
     a = ap.parse_args()
 
-    shutil.copy2(a.xsq, a.xsq.with_suffix(".xsq.premh"))
+    backup = a.xsq.with_suffix(".xsq.premh")
+    if not backup.exists():          # keep the first backup: a re-run must not overwrite the original heads
+        shutil.copy2(a.xsq, backup)
     sq = Seq(a.xsq)
-    pal = len(sq.pals)
-    ET.SubElement(sq.pals, "ColorPalette").text = palette_text("#FFFFFF")
+    white = palette_text("#FFFFFF")
+    pal = next((i for i, p in enumerate(sq.pals) if p.text == white), None)   # reuse it on a re-run
+    if pal is None:
+        pal = len(sq.pals)
+        ET.SubElement(sq.pals, "ColorPalette").text = white
 
     rows = {}
     for el in sq.eff.findall("Element"):

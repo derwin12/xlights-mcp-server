@@ -4,7 +4,7 @@ place simple background on the matrices that are playing a singing face?").
     python scripts/face_backgrounds.py SEQ.xsq --bg "Matrix - 1L=#5A2808,#4A0812:#C08020,#806040" \
                                                --bg "Matrix - 2R=#241C3C,#0E2A40:#8080C0,#606060"
 
-MODEL=WASH1,WASH2[:TWINKLE1,TWINKLE2]. Under every (enabled) Faces effect on MODEL's row it puts, on two NEW bottom
+MODEL=WASH1,WASH2[:TWINKLE1,TWINKLE2], or just MODEL with --palette STORY.json (colours from the song). Under every (enabled) Faces effect on MODEL's row it puts, on two NEW bottom
 layers of that row: a Color Wash drifting slowly between the two dark wash colours (vertical fade on, so it glows in
 the middle and falls off top / bottom) and, above it, a sparse slow Twinkle in the two dim twinkle colours. Both fade
 in / out over 0.25 s with the face. The face images are transparent around the face
@@ -32,17 +32,40 @@ TWINKLE = ("B_CHOICE_BufferStyle=Default,E_CHECKBOX_Twinkle_ReRandom=1,E_CHECKBO
            "T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25," + TAG)
 
 
+def _dim(c, f):
+    return "#%02X%02X%02X" % tuple(int(v * f) for v in c)
+
+
+def song_colours(story):
+    """WASH1,WASH2:TW1,TW2 from the song's colour story: its two most saturated verse colours at ~25 % (dark enough
+    for the face to read) and a twinkle of its glow + sparkle colour at ~55 %."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "stories" / "scenes"))
+    from song_palette import load
+    P = load(story)
+    v = P.verse4
+    tw = [c for c in P.twinkle("verse") if c != (255, 255, 255)] or [(255, 255, 255)]
+    return f"{_dim(v[0], .25)},{_dim(v[1], .25)}:{_dim(P.glow, .55)},{_dim(tw[0], .55)}"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("xsq", type=Path)
     ap.add_argument("--bg", action="append", required=True)
     ap.add_argument("--transparent-black", type=int, default=20)
+    ap.add_argument("--palette", type=Path, help="the song's <name>.story.json: a --bg with no colours ('--bg \"Matrix -"
+                    " 1L\"') gets a dark wash of the song's two main verse colours and a dim twinkle in its glow /"
+                    " sparkle colours")
     a = ap.parse_args()
     shutil.copy2(a.xsq, a.xsq.with_suffix(".xsq.prebg"))
     sq = Seq(a.xsq)
     db = [e.text or "" for e in sq.db]
     for spec in a.bg:
-        model, cols = spec.split("=", 1)
+        model, _, cols = spec.partition("=")
+        if not cols:
+            if not a.palette:
+                sys.exit(f"--bg {model}: give colours or --palette STORY.json")
+            cols = song_colours(a.palette)
+            print(f"{model}: song colours {cols}")
         wash, _, tw = cols.partition(":")
         wash = wash.split(",")
         tw = tw.split(",") if tw else []

@@ -72,11 +72,9 @@ the garage, a DUET, `textme_*.py`): Genius labels each section Kristen / Mike / 
 cues.json` ([[t, "female"|"male"|"all"]...]) and `--redo xsq`, so "Lyrics - Singing Tree Female/Male" split the
 voices; her drawn face (`--look kristen`, KristenDoll) on 1L and his (`--look snc`, SNCGuy) on 2R with
 `set_faces --spans` per singer, `textme_matrices.py --overlay` fills each matrix while its singer is quiet; Nelly
-Gnome on the female track, Nellis on the male. **Minimal moving heads** (user): `python scripts/mh_pops.py AI.xsq
---pops "19.85:burst:2,113.78:cross:2.5,..."` before map_sequence (clears enhance_layout's 1000+ head effects; pick
-the biggest RMS lifts + the final word). **Mini trees** (user: "do we sequence the mini trees?"): Lg/Md 360 Mini Tree
-Coro - 01L/02R were dark in every song - `textme_minitrees.py`, run once per tree model (Group - Mini Trees L/R also
-hold the FlatTrees: never the groups). yt-dlp gave AV1 (xLights can't play it): ask for `vcodec^=avc1`.
+Gnome on the female track, Nellis on the male. Moving heads cut to a few pops, the mini trees lit and a background
+under each face started here - now standard steps in section 4. yt-dlp gave AV1 (xLights can't play it): ask for
+`vcodec^=avc1`.
 Second example: Taylor Swift "Opalite" (2026-11-30, video cut to start at 46.963 s, song trimmed to 3:59);
 stories `scripts/stories/scenes/opalite_*.py` (shared art + `choruses()` hook finder in opalite_common.py).
 
@@ -232,6 +230,26 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   Mariah 'wish'). `--ornaments "#hex,..."` = the ball colours from the SONG'S THEME (user; repeats fine), with
   Sparkle to music on the balls (user). Moves in spinner_designs.py NSR; parts: Spiral Big / Front Spiral climb from the base (y 0->100),
   Ball 1-12 in rows from the top. Tree 2's 'Spiral and Star' was vertical (tree 1 horizontal) - fixed in both layouts.
+- **Mini trees** (user 2026-12-04: "do we sequence the mini trees?" - Lg/Md 360 Mini Tree Coro - 01L/02R were dark
+  in every song before): a 3-line `<song>_minitrees.py` wrapper around `stories/scenes/minitrees_generic.py`
+  (`make_build(choruses, song_palette.load(STORY), pins=..., rings=...)`, see brightside_minitrees.py; a duet passes
+  `cues_path=` so the Md pair sings with her, the Lg pair with him). Run it once per tree, on the tree models (Group -
+  Mini Trees L/R also hold the FlatTrees: never the groups). They are Tree models, so pass `--size`: Md 10x10, Lg 10x17.
+- **Moving heads: only a few pops** (user 2026-12-04: "only use it when the sequence really needs a pop"):
+  `python scripts/mh_pops.py SEQ --pops "61.43:burst:2,113.33:cross:2.5,...,211.38:fan:4.5"` clears every MH-1..8
+  effect and fires 4-6 white pops (burst / cross / rise / fan). Pick the first chorus downbeat, the biggest loudness
+  lift (mean dB of the 2 s after vs the 2 s before), the last chorus, the last hook word and a slow fan on the held
+  final word; snap each to the Beats track. Works on the AI build before mapping or on a finished QA / production
+  copy; a re-run keeps the first `.premh` backup. A new build can skip the heads with `enhance_layout --no-heads`.
+- **A background behind each singing face** (user 2026-12-04): `python scripts/face_backgrounds.py SEQ --palette
+  STORY.json --bg "Matrix - 1L"` (dark wash of the song's verse colours + a dim twinkle under every Faces span), or
+  hand-picked `--bg "Matrix - 1L=#4A0610,#2A0308:#A07818,#605020"` (Brightside: theatre velvet + gold glitter). Keep
+  it dark so the face reads. The drawn faces are transparent PNGs (`face_transparent.py` for older folders); the face
+  def is `ImagePlacement="Scaled"` (add_face_def), so it fits any matrix size.
+- **No video on a matrix that only shows a face** (user 2026-12-04): Faces + the background are cheap live effects -
+  leave them as effects. `story_to_video_layer.py` only for rows that carry a picture story; where a face shares its
+  matrix with a story (Text Me 1L / 2R), bake only the story stretches, not the face spans, so lyric retiming or a
+  redrawn face never needs a re-export.
 
 ## 5. Lyrics and audio fixes
 - Flat trees: `python scripts/replace_vu.py SEQ` swaps enhance_layout's VU Meter blocks on Group - Flat Trees for the
