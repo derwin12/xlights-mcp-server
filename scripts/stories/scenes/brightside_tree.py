@@ -38,6 +38,21 @@ def big(s):
     return 2 if s.H >= 70 else 1
 
 
+def stack(s, word, cols, t0, t1, y0=None, shade=None, z=26):
+    """A word as a vertical stack of letters down the front of the tree (user 2026-12-04: a 360 tree shows only about
+    half its width, so DESTINY / JEALOUSY written across wrapped round the cone). Letters drop in one after another;
+    cols = one colour per letter (or one for all). Bold 6-row font on the tall tree, 3x5 on the short one.
+    Returns the y just below the last letter."""
+    tall = s.H >= 70
+    step = 7 if tall else 6
+    y = (y0 if y0 is not None else (4 if tall else 3))
+    for i, ch in enumerate(word):
+        col = cols[i] if isinstance(cols[0], (tuple, list)) else cols
+        key = s.word(ch, col, font=6, shade=shade) if tall else s.word(ch, col)
+        s.show(key, t0 + i * 0.07, t1, CX, y + i * step, enter="top", enter_s=0.2, exit="fade", exit_s=0.2, z=z)
+    return y + len(word) * step
+
+
 def words_in(s, a, b):
     return [t for _, t, _ in s.cues.words if a <= t < b]
 
@@ -180,13 +195,10 @@ def jealousy(s, n, a, b):
     tj = first(s, "jealous", a, b, a + 0.1)
     ts = first(s, "saint", a, b, tj + 0.9)
     tsea = first(s, "sea", a, b, ts + 1.4)
-    s.show(s.word("JEAL", GREEN, font=6, shade=(0, 70, 20)), tj, ts, CX, Y(16), enter="top", enter_s=0.25,
-           exit="fade", exit_s=0.2, z=26)
-    s.show(s.word("OUSY", WHITE, font=6, shade=(0, 70, 20)), tj + 0.3, ts, CX, Y(28), enter="bottom", enter_s=0.25,
-           exit="fade", exit_s=0.2, z=26)
-    heart = art(s, "heart_g", 2 * k)
-    s.show(heart, tj, tsea, CX, Y(48), enter="pop", enter_s=0.3, exit="fade", exit_s=0.3,
-           hits=c.beats_in(tj + 0.3, tsea), amp=2, z=22)
+    stack(s, "JEALOUSY", [GREEN] * 4 + [WHITE] * 4, tj, ts, shade=(0, 70, 20))
+    heart = art(s, "heart_g", 2)                     # 14 wide: the tree's front face (was 28 on the tall tree)
+    s.show(heart, ts, tsea, CX, Y(48), enter="pop", enter_s=0.3, exit="fade", exit_s=0.3,
+           hits=c.beats_in(ts + 0.3, tsea), amp=2, z=22)
     if n == 1:                                       # chorus 2: the heart cracks
         s.glide(heart, [(tsea - 0.6, CX, Y(48)), (tsea - 0.45, CX - 2, Y(48)), (tsea - 0.3, CX + 2, Y(48)),
                         (tsea - 0.15, CX, Y(48))], z=22)
@@ -229,19 +241,17 @@ def destiny(s, a, b):
     k = big(s)
     s.wash(a, b, (24, 14, 0), z=1, fade_in=0.2, fade_out=0.3)
     td = first(s, "destiny", a, b, a + 0.1)
-    s.show(s.word("DESTINY", GOLD, font=5) if s.W < 32 else s.word("DESTINY", GOLD, font=6, shade=(110, 60, 0)),
-           td, b, CX, Y(14), enter="pop", enter_s=0.25, exit="fade", exit_s=0.3, z=26)
-    bell = art(s, "bell", k)
+    below = stack(s, "DESTINY", GOLD, td, b, shade=(110, 60, 0) if s.H >= 70 else None)
     beats = c.beats_in(td, b)
-    for side in (-1, 1):
-        x = CX + side * 7 * k
-        pts = [(td, x, Y(44))]
-        for j, t in enumerate(beats):
-            pts.append((t, x + side * ((j % 2) * 2 - 1) * k, Y(44)))
-        pts.append((b, x, Y(44)))
-        s.glide(bell, pts, z=22)
+    if s.H >= 70:                                    # small bells under the word, inside the front face
+        bell = art(s, "bell", 1)
+        yb = below + 6
+        for side in (-1, 1):
+            x = CX + side * 4
+            pts = [(td, x, yb)] + [(t, x + side * ((j % 2) * 2 - 1), yb) for j, t in enumerate(beats)] + [(b, x, yb)]
+            s.glide(bell, pts, z=22)
     for j, t in enumerate(beats):
-        s.ring(t, CX + (-7, 7)[j % 2] * k, Y(46), (GOLD, WHITE)[j % 2], r=10 * k, width=2, dur=0.4, z=20)
+        s.ring(t, CX + (-4, 4)[j % 2], min(below + 6, s.H - 4), (GOLD, WHITE)[j % 2], r=8, width=2, dur=0.4, z=20)
     return a, b
 
 
@@ -252,7 +262,7 @@ def brightside(s, a, b):
     te = first(s, "eyes", a, b, a + 0.1)
     tb = first(s, "brightside", a, b, te + 1.5)
     curtains(s, te, te + 1.2, opening=True, z=30)
-    sun = art(s, "sun", k)
+    sun = art(s, "sun", 1)                           # 13 wide: the tree's front face (was 26 on the tall tree)
     s.glide(sun, [(te, CX, s.H + 8), (tb, CX, Y(22)), (tb + 1.0, CX, Y(14)), (b, CX, Y(14))], z=24)
     for j, col in enumerate((GOLD, WHITE, (255, 140, 0), GOLD)):
         s.ring(tb + j * 0.18, CX, Y(14), col, r=s.H * 0.8, width=3, dur=0.9, z=22)
