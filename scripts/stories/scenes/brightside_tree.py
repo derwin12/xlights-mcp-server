@@ -162,7 +162,11 @@ def cab_scene(s, a, b, city=False):
     tc = first(s, "cab", a, b, ta + 1.5)
     cab = art(s, "cab", 1)        # 15 wide = the tree's front face (scale 2 wrapped round the cone)
     yb = s.H - 9 / 2              # wheels on the bottom row (the sprite is 9 rows tall)
-    s.glide(cab, [(tc - 0.4, -10, yb), (tc + 2.2, s.W / 2, yb), (b, s.W + 10, yb)], z=24)
+    # user 2026-12-04: the cab should show up sooner - it drives in on 'calling' and pulls up on 'cab', waits,
+    # then drives off at the end of the scene
+    tcall = first(s, "calling", a, tc, tc - 0.8)
+    s.glide(cab, [(tcall - 0.5, -10, yb), (tc + 0.2, s.W / 2, yb), (b - 1.0, s.W / 2 + 1, yb), (b, s.W + 10, yb)],
+            z=24)
     for t in times(s, "calling", a, b):
         s.ring(t, CX, Y(30), GOLD, r=10 * k, width=2, dur=0.4, z=20)
     return a, b
