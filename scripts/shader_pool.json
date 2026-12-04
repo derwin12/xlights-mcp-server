@@ -1,5 +1,5 @@
 {
- "_about": "Mega Tree / Matrix shader pool for enhance_layout.py. Settings = the user's own most common Mega Tree settings (E:/2023/ShowFolder3D sequences, transitions/layer keys and timing-track curves removed). mood: calm = verses/outro, drive = choruses, peak = loudest choruses; grouped by measured motion on the 20x75 Mega Tree (2026-10-26). Dropped 2026-11-30: Fire World (one big planet sphere, too large for the tree; user).",
+ "_about": "Mega Tree / Matrix shader pool for enhance_layout.py. Settings = the user's own most common Mega Tree settings (E:/2023/ShowFolder3D sequences, transitions/layer keys and timing-track curves removed). mood: calm = verses/outro, drive = choruses, peak = loudest choruses; grouped by measured motion on the 20x75 Mega Tree (2026-10-26). Dropped 2026-11-30: Fire World (one big planet sphere, too large for the tree; user). Dropped 2026-12-04: Tie Die (user: 'lets not use the Tie Die.fs').",
  "shaders": {
   "Aurora": {
    "mood": "calm",
@@ -54,12 +54,6 @@
    "motion": 35.59,
    "settings": "E_SLIDER_SHADERXYZZY_WarpX=60,E_SLIDER_SHADERXYZZY_WarpY=60,E_SLIDER_SHADERXYZZY_Width=1000,E_SLIDER_SHADERXYZZY_Zoom=100,E_SLIDER_Shader_Speed=100,E_TEXTCTRL_Shader_LeadIn=0,E_TEXTCTRL_Shader_Offset_X=0,E_TEXTCTRL_Shader_Offset_Y=0,E_TEXTCTRL_Shader_Zoom=12",
    "from": "8 songs in E:/2023/ShowFolder3D (Mega Tree)"
-  },
-  "Tie Die": {
-   "mood": "calm",
-   "motion": 10.1,
-   "settings": "E_CHECKBOX_SHADERXYZZY_uContRot=1,E_CHOICE_SHADERXYZZY_uColMode=Shader Defaults ,E_SLIDER_SHADERXYZZY_uIntensity=100,E_SLIDER_SHADERXYZZY_uOffsetX=0,E_SLIDER_SHADERXYZZY_uOffsetY=0,E_SLIDER_SHADERXYZZY_uRotate=0,E_SLIDER_SHADERXYZZY_uZoom=100,E_TEXTCTRL_Shader_LeadIn=0,E_TEXTCTRL_Shader_Offset_X=0,E_TEXTCTRL_Shader_Offset_Y=0,E_TEXTCTRL_Shader_Zoom=0,E_VALUECURVE_Shader_Speed=Active=TRUE|Id=ID_VALUECURVE_Shader_Speed|Type=Custom|Min=-1000.00|Max=1000.00|RV=TRUE|Values=0.00:0.64;1.00:0.41|",
-   "from": "6 songs in E:/2023/ShowFolder3D (Mega Tree)"
   },
   "Twin Rays": {
    "mood": "drive",

@@ -116,7 +116,7 @@ E:/2023/ShowFolder3D/Videos too. The original stays in Downloads (user: not need
   shot change, and `trim_sequence.py --end` at the time they hear the music end (step 5).
 - `--no-images`: the shared lyric_icons.json uses emoji faces; the user wants **drawn pixel art, never emoji faces**.
 - Check the shader rotation: a shader that draws one big object (Fire World's planet) looks bad on the tree; it was
-  dropped from shader_pool.json. Swap such a shader on the tree by pointing its effects at another shader's ref.
+  dropped from shader_pool.json. Tie Die.fs dropped too (user 2026-12-04: "lets not use the Tie Die.fs"). Swap such a shader on the tree by pointing its effects at another shader's ref.
 
 ## 2. Map onto ShowFolderQA
 `python scripts/map_sequence.py F:/ShowFolderAI/<name>.xsq F:/ShowFolderQA --name <name> --map scripts/maps_ai_to_qa.json --face-def "ChromaBulb Face" --video-nocrop --os-font-text "TV-Right=150"`
