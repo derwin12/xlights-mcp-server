@@ -169,6 +169,15 @@ LOOKS = {
     "jason": {"SKIN": (248, 205, 178), "SKIN_D": (212, 160, 132), "BLUSH": (238, 150, 130),
               "HAIR": (125, 90, 60), "HAIR_D": (85, 60, 40), "HAIR_L": (170, 130, 90),
               "LIP": (200, 110, 100), "LIP_D": (150, 75, 70), "IRIS": (110, 140, 160), "LASH": (40, 28, 20)},
+    "kristen": {"SKIN": (252, 212, 190), "SKIN_D": (220, 168, 145), "BLUSH": (245, 150, 145),
+                "HAIR": (245, 228, 185), "HAIR_D": (205, 180, 130), "HAIR_L": (255, 250, 230),
+                "LIP": (215, 75, 85), "LIP_D": (160, 45, 55), "IRIS": (70, 150, 90), "LASH": (40, 28, 20)},
+    "snc": {"SKIN": (245, 205, 178), "SKIN_D": (210, 158, 132), "BLUSH": (235, 150, 130),
+            "HAIR": (45, 32, 26), "HAIR_D": (25, 18, 15), "HAIR_L": (100, 78, 62),
+            "LIP": (195, 105, 95), "LIP_D": (145, 70, 65), "IRIS": (90, 65, 45), "LASH": (25, 18, 15)},
+    "cowboy": {"SKIN": (245, 200, 165), "SKIN_D": (205, 150, 115), "BLUSH": (235, 145, 120),
+               "HAIR": (110, 75, 45), "HAIR_D": (75, 50, 30), "HAIR_L": (150, 110, 70),
+               "LIP": (190, 95, 85), "LIP_D": (140, 60, 55), "IRIS": (85, 65, 45), "LASH": (35, 22, 15)},
 }
 LOOK = "classic"
 
@@ -207,6 +216,27 @@ def mariah_extras(im: Image.Image):
     d.rectangle([cx - 8, 30, cx + 7, 30], fill=fur)       # white fur collar
     d.point((cx - 9, 31), fill=fur)
     d.point((cx + 8, 31), fill=fur)
+
+
+def kristen_extras(im: Image.Image):
+    """Kristen Bell's doll in 'Text Me Merry Christmas': long platinum-blonde waves, green eyes, a red plaid sweater
+    with a fluffy white fur collar."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    for x, y in ((cx - 15, 17), (cx + 14, 17), (cx - 16, 23), (cx + 15, 23), (cx - 6, 2), (cx + 4, 1),
+                 (cx - 12, 10), (cx + 11, 10)):
+        d.point((x, y), fill=HAIR_L)                       # pale shine in the waves
+    for x in (cx - 16, cx - 13, cx + 12, cx + 15):         # ends curling
+        d.point((x, 30), fill=HAIR_D)
+    red, dark, fur = (200, 20, 35), (110, 10, 20), (250, 250, 248)
+    d.rectangle([cx - 10, 31, cx + 9, 31], fill=red)       # plaid sweater
+    for x in range(cx - 10, cx + 10, 3):
+        d.point((x, 31), fill=dark)
+    d.rectangle([cx - 9, 29, cx + 8, 30], fill=fur)        # fluffy fur collar
+    for x in (cx - 10, cx + 9):
+        d.point((x, 30), fill=fur)
+    for x in range(cx - 8, cx + 8, 4):
+        d.point((x, 29), fill=(225, 225, 230))
 
 
 def opalite_extras(im: Image.Image):
@@ -253,6 +283,38 @@ def luke_extras(im: Image.Image):
     d.point((cx, 20), fill=SKIN_D)                                  # nose
     d.point((cx - 1, 21), fill=SKIN_D)
     d.rectangle([cx - 12, 31, cx + 11, 31], fill=(25, 25, 30))      # black shirt
+
+
+def cowboy_extras(im: Image.Image):
+    """The Beat Farmers 'Happy Boy' video singer: a tan cowboy hat with a dark band over shoulder-length brown hair,
+    a moustache and stubble, a brown duster collar over a blue plaid shirt."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.rectangle([cx - 16, 0, cx + 15, 10], fill=(0, 0, 0))          # clear the base's crown for the hat
+    hat, hat_d, band = (190, 140, 85), (140, 95, 55), (60, 35, 20)
+    d.rectangle([cx - 9, 1, cx + 8, 8], fill=hat)                     # crown
+    d.line([(cx - 1, 1), (cx, 1)], fill=hat_d)                        # crown dent
+    d.line([(cx - 7, 0), (cx + 6, 0)], fill=hat)
+    d.rectangle([cx - 9, 7, cx + 8, 8], fill=band)                    # hat band
+    d.rectangle([cx - 16, 9, cx + 15, 10], fill=hat)                  # wide brim, curled up at the ends
+    d.point((cx - 16, 8), fill=hat)
+    d.point((cx + 15, 8), fill=hat)
+    d.line([(cx - 15, 11), (cx + 14, 11)], fill=hat_d)                # brim shadow
+    d.line([(cx - 7, 12), (cx - 4, 12)], fill=HAIR_D)                 # brows
+    d.line([(cx + 3, 12), (cx + 6, 12)], fill=HAIR_D)
+    tash = (95, 62, 38)
+    d.line([(cx - 4, 22), (cx + 3, 22)], fill=tash)                   # moustache
+    d.point((cx - 5, 23), fill=tash)
+    d.point((cx + 4, 23), fill=tash)
+    for x, y in ((cx - 8, 24), (cx + 7, 24), (cx - 6, 27), (cx + 5, 27), (cx - 2, 29), (cx + 1, 29),
+                 (cx - 9, 21), (cx + 8, 21)):
+        d.point((x, y), fill=SKIN_D)                                  # stubble
+    d.point((cx, 20), fill=SKIN_D)                                    # nose
+    d.point((cx - 1, 21), fill=SKIN_D)
+    coat, shirt, shirt_l = (110, 70, 40), (50, 80, 150), (120, 150, 200)
+    d.rectangle([cx - 12, 31, cx + 11, 31], fill=coat)                # duster collar
+    for x in range(cx - 4, cx + 4):                                   # blue plaid shirt in the V
+        d.point((x, 31), fill=shirt_l if x % 2 else shirt)
 
 
 def man_extras(im: Image.Image, beard, quiff, collar, collar2=None):
@@ -402,6 +464,18 @@ def brandon_extras(im: Image.Image):
     d.rectangle([cx - 5, 30, cx + 4, 31], fill=vest)              # gold waistcoat
     d.rectangle([cx - 2, 29, cx + 1, 31], fill=shirt)             # white shirt, dark tie
     d.line([(cx - 0.5, 30), (cx - 0.5, 31)], fill=tie)
+
+
+def snc_extras(im: Image.Image):
+    """The man in Straight No Chaser's 'Text Me Merry Christmas' video: dark slicked-back hair, a black suit over a
+    white shirt and a red tie (Brandon's cut without the gold waistcoat)."""
+    brandon_extras(im)
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    suit, shirt, tie = (22, 20, 26), (245, 245, 240), (215, 20, 35)
+    d.rectangle([cx - 5, 30, cx + 4, 31], fill=suit)
+    d.rectangle([cx - 2, 29, cx + 1, 31], fill=shirt)
+    d.rectangle([cx - 1, 30, cx, 31], fill=tie)
 
 
 def brandon2_extras(im: Image.Image):
@@ -601,6 +675,12 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         carly_extras(im)
     elif LOOK == "mariah":
         mariah_extras(im)
+    elif LOOK == "snc":
+        snc_extras(im)
+    elif LOOK == "kristen":
+        kristen_extras(im)
+    elif LOOK == "cowboy":
+        cowboy_extras(im)
     elif LOOK == "luke":
         luke_extras(im)
     elif LOOK == "jason":
@@ -640,7 +720,8 @@ def main():
     for m in MOUTHS:
         for closed in (False, True):
             im = frame(m, closed, W, H)
-            im.save(a.out / f"{a.name}_{m}_{'EC' if closed else 'EO'}.png")
+            from face_transparent import transparent   # black surround -> alpha 0 (user 2026-12-04)
+            transparent(im).save(a.out / f"{a.name}_{m}_{'EC' if closed else 'EO'}.png")
             tiles.append(im)
     if a.sheet:
         z = 8

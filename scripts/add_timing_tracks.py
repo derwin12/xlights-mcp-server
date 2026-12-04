@@ -38,7 +38,7 @@ def _insert(disp, eff, name: str, layers: list[list[tuple[str, int, int]]], repl
         for parent in (disp, eff):
             for el in [e for e in parent if e.get("type") == "timing" and e.get("name") == name]:
                 parent.remove(el)
-    for parent, attrs in ((disp, {"collapsed": "0", "type": "timing", "name": name, "visible": "1", "active": "0"}),
+    for parent, attrs in ((disp, {"collapsed": "1" if name.startswith("Lyrics") else "0", "type": "timing", "name": name, "visible": "1", "active": "0"}),
                           (eff, {"type": "timing", "name": name})):
         idx = max((i for i, e in enumerate(parent) if e.get("type") == "timing"), default=-1) + 1
         el = ET.Element("Element", attrs)

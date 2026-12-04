@@ -38,15 +38,20 @@ SONGS = {
     "The Killers - Mr. Brightside": ("The-Killers-Mr-Brightside", "brightside"),
     "Luke Combs - Fast Car": ("Luke Combs - Fast Car", "car"),
     "Pitbull - Fireball (2026)": ("Pitbull-Fireball", "fireball"),
+    "Beat Farmers - Happy Boy": ("Beat-Farmers-Happy-Boy", "happy"),
     "Jason Mraz - Snow in San Diego": ("Jason-Mraz-Snow-In-San-Diego", "diego"),
+    "Teknova - Popcorn 2k18": ("Teknova-Popcorn-2k18", "pop"),
+    "EON - Popcorn (Remix)": ("Popcorn-2012", "pop"),
     "Taylor Swift - Opalite (2026)": ("Taylor-Swift-Opalite", "opalite"),
     "Taylor Swift - Patient Zero": ("Taylor-Swift-Patient-Zero", "zero"),
     "Mariah Carey - All I Want For Christmas Is You (2026)": ("Mariah-Carey-All-I-Want-For-Christmas-Is-You", "wish"),
+    "Straight No Chaser - Text Me Merry Christmas (2026)": ("Straight-No-Chaser-Text-Me-Merry-Christmas", "merry"),
 }
 # hand-picked ornament colours (the user approved these); other songs take theirs from the story.json
 ORNAMENTS = {
     "The Killers - Mr. Brightside": "#FF1020,#FFC020,#40FFC0,#00E040,#FFC020,#FF1020,#FFFFFF,#40FFC0",
     "Carly Rae Jepsen - Its Not Christmas Till Somebody Cries": "#FF1020,#FF70B0,#80C8FF,#FFFFFF,#FF70B0,#FF1020,#80C8FF,#FFC040",
+    "Straight No Chaser - Text Me Merry Christmas (2026)": "#FF1020,#FFC020,#20B0FF,#00E040,#FFFFFF,#FF1020",
     "Mariah Carey - All I Want For Christmas Is You (2026)": "#FF1020,#FFFFFF,#C0D0FF,#FFC040,#FF1020,#FFFFFF,#FFC040,#C0D0FF",
 }
 SINGERS = ["Bulb Red", "Bulb Green", "Bulb Blue", "Bulb Yellow", "Nellis Gnome", "Nelly Gnome"]
@@ -143,6 +148,8 @@ def end_fade(seq, fade_secs, fade_in, also):
     fade = ["add_end_fade.py", seq, "--secs", fade_secs, "--also", *SINGERS, *[a for a in also if a not in SINGERS]]
     if fade_in:
         fade += ["--fade-in", fade_in]
+    if fade_secs > 2:                    # a long fade with the music is a gradual ramp, not the black cut
+        fade.append("--ramp")
     py(*fade)
 
 

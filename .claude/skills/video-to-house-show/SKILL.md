@@ -24,6 +24,8 @@ hearts / stars / candy canes (`pretty_house.py`) instead of shockwaves, and **th
 song part** (`set_faces.py --spans "Matrix - 1L=a-b;..."`, face def on both matrices; `pretty_1l.py` / `pretty_2r.py`
 fill the free side with `--overlay`). 15 tree scenes (user after v1: "add a few more scenes on the mega trees").
 Face: `ghibli_face.py --look alex` (the user rejected every alternative - a Ghibli redraw from his EP photo (`alex2`), photo faces from two photos with drawn or photo-painted mouths, a flat cartoon, a retro 8-bit sprite and a caricature - and kept this first face; draw from the video and stop there). Redrawing a face in place (same names in Faces/<Name>) updates every sequence without touching the face def.
+**Group - PixStakes gets a move per song part** (user 2026-12-04: the pipeline's Shockwaves + VU Meter all song had no variety): `textme_stakes.py` (`--model "Group - PixStakes" --size 10x10`, replaces the row) - the user's own most-used stake settings: sine Wave, rotated rolling Wave, Fireworks-palette SingleStrand chase, Morph sweeps, 3D Pinwheel, Ripple, Meteors, Bars H-expand, Fill, Curtain. Copy it per song (or `add_forest_waves_snow.py` for a sea / snow look on the row submodels).
+**Prop colours come from the song's story.json** (user 2026-12-04: every hook looked red / green / gold): the shared prop scripts (star, poles, spheres, canes, presents, tree_layers, shockwaves) take their colours from `song_palette.py` - `<song>_common.py` sets `PALETTE = load("F:/ShowFolderAI/<name>.story.json")` and the scripts use `P.verse4 / verse_pairs / chorus_sets / chorus_pairs / burst / glow / sig / twinkle(sec)`. Copy the textme_* versions (the first ones done this way), never a script with hard-coded TEAL / PINK / LAV / RED / GREEN / GOLD. `python stories/scenes/song_palette.py STORY.json` prints what the props will get. Candy-cane stripes stay red / white.
 **Light the props the pipeline leaves dark** (user, Pretty Baby): Group - Candy Canes (`pretty_canes.py`) and Group -
 Presents = MediumPresent-1..4 + 3D Cube-1..4 (`pretty_presents.py`: the user's Fan / Stacked-Z chase / Per Preview
 Shockwave / Bars-expand / thick 3-arm Spirals). Neither is in maps_ai_to_qa.json - copy those scripts for every song,
@@ -65,6 +67,16 @@ aligner's ends are short on held notes) -> hold each word before a gap while the
 (waves rolling back->front in verses, snow falling down the stakes in hooks, on each PixStake-Rk's Row 1-5
 submodels). Lesson: a whole-model effect on a model covers that model's own submodel rows - put the base on the
 group row instead.
+Eighth example: Straight No Chaser feat. Kristen Bell "Text Me Merry Christmas" (2026-12-04, stop-motion video on
+the garage, a DUET, `textme_*.py`): Genius labels each section Kristen / Mike / both - turn that into `--cues
+cues.json` ([[t, "female"|"male"|"all"]...]) and `--redo xsq`, so "Lyrics - Singing Tree Female/Male" split the
+voices; her drawn face (`--look kristen`, KristenDoll) on 1L and his (`--look snc`, SNCGuy) on 2R with
+`set_faces --spans` per singer, `textme_matrices.py --overlay` fills each matrix while its singer is quiet; Nelly
+Gnome on the female track, Nellis on the male. **Minimal moving heads** (user): `python scripts/mh_pops.py AI.xsq
+--pops "19.85:burst:2,113.78:cross:2.5,..."` before map_sequence (clears enhance_layout's 1000+ head effects; pick
+the biggest RMS lifts + the final word). **Mini trees** (user: "do we sequence the mini trees?"): Lg/Md 360 Mini Tree
+Coro - 01L/02R were dark in every song - `textme_minitrees.py`, run once per tree model (Group - Mini Trees L/R also
+hold the FlatTrees: never the groups). yt-dlp gave AV1 (xLights can't play it): ask for `vcodec^=avc1`.
 Second example: Taylor Swift "Opalite" (2026-11-30, video cut to start at 46.963 s, song trimmed to 3:59);
 stories `scripts/stories/scenes/opalite_*.py` (shared art + `choruses()` hook finder in opalite_common.py).
 
@@ -272,6 +284,24 @@ the user noticed. Make each window/matrix its own story - never copies of each o
 - A word Whisper split in two ("someone" heard as "some more"): `lyric_edit.py SEQ.xsq [AI.xsq] --merge "some more=someone"
   --json .../fixed.json` (word layer, phrase labels and the Text effects on the lyric matrices/TV). Read the chorus words
   back after the build - hook finders must tolerate a missed word (Fast Car chorus 2 had no 'city').
+- **Repeated words on the text matrix** (user, Beat Farmers 'Happy Boy': 'hubba hubba hubba' read as one held word -
+  each word's Text effect ended where the next began): `python scripts/blank_repeated_words.py SEQ --model TV-Right`
+  (AI copy: `--model "Lyrics Matrix"`) ends each repeat 80 ms early so the word blinks. Do it on every song.
+- **Faces trading words back and forth** (user, Teknova 'Popcorn 2k18' instrumental: "each of the singing faces doing
+  the pops back n forth"): `python scripts/pingpong_faces.py SEQ --faces "Nelly Gnome,Nellis Gnome,Bulb Yellow,Bulb Red,
+  Bulb Green,Bulb Blue"` (yard order, left to right) gives each word to ONE face, bouncing end to end; `--group a-b=faces`
+  limits a span to some faces (Popcorn: bulbs in intro/builds, the two gnomes trade in the breaks), `--together t,...`
+  = every face at once (the drop hits). Writes "Pops - <face>" tracks and repoints the Faces effects; give the gnomes
+  their Faces first with set_faces (track "Pops - Nelly Gnome"), then re-run add_end_fade with --also on all six.
+- **Instrumental 'pops' from the melody stem** (EON Popcorn, user: "when do the pop words show - they seem somewhat
+  random" - full-mix onsets left 6-12 s gaps in the drops): demucs htdemucs 'other' stem, then
+  `python scripts/melody_pops.py stems/other.wav SEQ.xsq SongWork/<name>/fixed.json --rel 0.5` (onsets snapped to
+  the Beats track's eighths, one threshold for the whole song), then `--redo xsq` and the QA chain again.
+  Spiral X balls pop with them: `add_nsr_trees.py ... --pops Lyrics` (a ball bursts white -> its colour with sparks
+  on each pop, the trees taking turns; the ball's own effect is cut around the burst - submodel rows have one layer).
+  Pictures that are just a blob of colour (Popcorn's big yellow kernel on 1L) don't read - draw a recognisable
+  object (a microwave with a puffing bag) instead. One garage door dark: run the two-door story on the other
+  door alone (popcorn_garage.py 'both').
 - A sung-out last word: `lyric_edit.py ... --hold zero=2.7` (Patient Zero's final "zero" fades for 2.7 s, Whisper had 0.4 s).
 
 ## 5b. End fade (always, last step before rendering)

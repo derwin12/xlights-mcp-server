@@ -65,12 +65,12 @@
   "median_ms": 325.0
  },
  "(whole)|Off": {
-  "settings": "E_CHOICE_Off_Style=Transparent -> Black,T_CHECKBOX_Canvas=1,X_Effect_Locked=True",
+  "settings": "E_CHOICE_Off_Style=Transparent -> Black,T_CHECKBOX_Canvas=1",
   "n": 554,
   "median_ms": 250.0
  },
  "(whole)|Color Wash": {
-  "settings": "B_CHOICE_BufferStyle=Default,B_CUSTOM_SubBuffer=25.00x25.00x75.00x75.00x0.00x0.00,E_CHECKBOX_ColorWash_HFade=1,E_CHECKBOX_ColorWash_VFade=1,X_Effect_Locked=True",
+  "settings": "B_CHOICE_BufferStyle=Default,B_CUSTOM_SubBuffer=25.00x25.00x75.00x75.00x0.00x0.00,E_CHECKBOX_ColorWash_HFade=1,E_CHECKBOX_ColorWash_VFade=1",
   "n": 486,
   "median_ms": 2750.0
  },
