@@ -248,6 +248,10 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   final word; snap each to the Beats track. Works on the AI build before mapping or on a finished QA / production
   copy; a re-run keeps the first `.premh` backup. Each gap before a pop is a dark LINKED Moving Head effect (pan/tilt only,
   "Link end position to next" on) holding the pop's start pose, so the heads are in place before they light (user). A new build can skip the heads with `enhance_layout --no-heads`.
+- **Whole-show Shockwaves on single hits** (user 2026-12-04, Brightside's two intro cymbals): find stand-alone crashes
+  as high-band (> 6 kHz) onsets in a quiet stretch, then `python scripts/add_house_shockwaves.py SEQ --hits
+  "1.387,3.016"` puts one white-to-gold ring (1.1 s) per hit on the top layer of the "(last group)" row so it sweeps
+  across the whole house. A re-run replaces its own rings; backup `.preshock`.
 - **A background behind each singing face** (user 2026-12-04): `python scripts/face_backgrounds.py SEQ --palette
   STORY.json --bg "Matrix - 1L"` (dark wash of the song's verse colours + a dim twinkle under every Faces span), or
   hand-picked `--bg "Matrix - 1L=#4A0610,#2A0308:#A07818,#605020"` (Brightside: theatre velvet + gold glitter). Keep
