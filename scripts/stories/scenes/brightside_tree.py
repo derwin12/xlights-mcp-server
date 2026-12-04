@@ -146,7 +146,7 @@ def cab_scene(s, a, b, city=False):
         s.pic(sk, a, b, CX, s.H - Y(13), fade_in=0.4, fade_out=0.4, z=12)
     tc = first(s, "cab", a, b, ta + 1.5)
     cab = art(s, "cab", k)
-    yb = s.H - (Y(6) if not city else Y(4))
+    yb = s.H - 9 * k / 2          # wheels on the bottom row (the sprite is 9 rows tall)
     s.glide(cab, [(tc - 0.4, -10 * k, yb), (tc + 2.2, s.W / 2, yb), (b, s.W + 10 * k, yb)], z=24)
     for t in times(s, "calling", a, b):
         s.ring(t, CX, Y(30), GOLD, r=10 * k, width=2, dur=0.4, z=20)
