@@ -179,8 +179,7 @@ def cab_scene(s, a, b, city=False):
     tcall = first(s, "calling", a, tc, tc - 0.8)
     s.glide(cab, [(tcall - 0.5, -10, yb), (tc + 0.2, s.W / 2, yb), (b - 1.0, s.W / 2 + 1, yb), (b, s.W + 10, yb)],
             z=24)
-    for t in times(s, "calling", a, b):
-        s.ring(t, CX, Y(30), GOLD, r=10 * k, width=2, dur=0.4, z=20)
+    # (no gold ring on 'calling' - the cab arriving marks it; beside the moon the ring read as a '?', user 2026-12-04)
     return a, b
 
 
