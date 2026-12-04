@@ -80,6 +80,18 @@ def main():
         plan[h].append((s, e, p0, p1, t0, t1, dim))
 
     def put(h, s, e, settings):
+        # mh_settings writes slot 1 / "Heads: 1"; xLights only re-keys that to the fixture when the sequence is opened in
+        # the editor - a render / fseq export of the file as written lights MH-1 alone (2026-12-04, Brightside). Write
+        # each head's own fixture slot (MH-n = fixture n), as xLights saves them.
+        n = h + 1
+        if n != 1:
+            parts = settings.split(",")
+            val = next(p for p in parts if p.startswith("E_TEXTCTRL_MH1_Settings=")).split("=", 1)[1]
+            val = val.replace(";Heads: 1", f";Heads: {n}")
+            parts = [("E_TEXTCTRL_MH1_Settings=" if p.startswith("E_TEXTCTRL_MH1_Settings=") else
+                      f"E_TEXTCTRL_MH{n}_Settings={val}" if p.startswith(f"E_TEXTCTRL_MH{n}_Settings=") else p)
+                     for p in parts]
+            settings = ",".join(parts)
         ET.SubElement(rows[MH_MODELS[h]].find("EffectLayer"), "Effect", {
             "name": "Moving Head", "startTime": str(s), "endTime": str(e), "ref": str(sq.ref(settings)),
             "palette": str(pal)})
