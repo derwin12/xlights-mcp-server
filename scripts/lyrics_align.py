@@ -316,13 +316,21 @@ def align(audio: Path, words: list[str], container: str, start: float | None = N
     return [(float(s) + off, float(e) + off, w) for s, e, w in rows]
 
 
-def rebuild(phrases, fixed, aligned) -> tuple[list[dict], int]:
-    """Phrases with aligned word times; returns (phrases, phrases that kept Whisper timing)."""
+def rebuild(phrases, fixed, aligned, end_slack: float = 0.0) -> tuple[list[dict], int]:
+    """Phrases with aligned word times; returns (phrases, phrases that kept Whisper timing).
+
+    end_slack > 0 (realign_tracks --end-slack): also take a phrase whose start is within DRIFT_S but whose last word
+    is held past the window (user, Mr. Brightside: held notes made every chorus phrase fall back to evenly spread
+    words, 1-4 s early) - up to end_slack s past it, and only if it ends before the next phrase's aligned start."""
     out, fallback, k = [], 0, 0
     for p, words in zip(phrases, fixed):
         got = aligned[k:k + len(words)]
         k += len(words)
+        nxt = aligned[k] if k < len(aligned) else None
         ok = got and None not in got and got[0][0] >= p["start"] - DRIFT_S and got[-1][1] <= p["end"] + DRIFT_S
+        if (not ok and end_slack and got and None not in got and abs(got[0][0] - p["start"]) <= DRIFT_S
+                and got[-1][1] <= p["end"] + end_slack and (nxt is None or got[-1][1] <= nxt[0] + 0.05)):
+            ok = True
         if ok:
             # times only: a word missing from the aligner's dictionary comes back labelled BREATH* (BOOYAH,
             # GRINCHIFICATION, WHOVILLE), so the label is always our own word

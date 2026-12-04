@@ -4,8 +4,8 @@ of the shaders used on the mega trees").
     python matrix_scenes.py stories/scenes/pretty_tree_layers.py F:/ShowFolderQA/The-Killers-Mr-Brightside.xsq \
         --model "AAA Mega Super Tree" --size 32x75 --overlay --out ...
 
-Mr. Brightside: each chorus twists GREEN-and-red 'jealousy' stripes up the tree from 'jealousy' to 'destiny' (outside
-the story scenes), the other way each chorus; the outro's between its 'never' fireworks.
+Mr. Brightside: each chorus turns red-and-gold Fan blades from the top of the tree from 'kiss' to 'stars'
+(outside the story scenes), the other way each chorus; the outro's between its 'never' fireworks.
 
 Run AFTER pretty_tree.py (the storybook scenes): it adds new top layers and cuts nothing (windows = an empty span),
 and it stays out of the storybook scenes' time windows so the pictures keep a dark tree.
@@ -13,8 +13,8 @@ and it stays out of the storybook scenes' time windows so the pictures keep a da
 What the user does over shaders in his own sequences (109 of the E:/2023/ShowFolder3D sequences, counted 2026-11-30):
 Morph 1384, Shockwave 864, Warp 492 (mirror / wavy, Canvas on), Pinwheel 481, Spirals 264. Settings below are his
 most-used ones on the mega trees:
-  verses   a pair of blurred spirals every other 2 bars - each pair a different variant (arms, twist, thickness,
-           speed/direction, blur, 3D, grow/shrink), its partner mirrored a different way
+  verses   one effect every other 2 bars, a different one each time (VERSE_FX: cage bars, curtain opening, galaxy,
+           meteors, star ripples, fireworks, butterfly, 3D bars - user 2026-12-03: change up the plain spirals)
   choruses a Morph sweep up the tree per bar, Shockwaves from the bottom on beats 2 and 4, and a Warp (mirror) over
            the second half (from the second 'sky' to the end) - a different Warp each chorus (mirror, ripple, circular
            swirl, banded swirl)
@@ -31,9 +31,6 @@ from matrix_scenes import Fx, Story, palette, snap  # noqa: E402
 from brightside_common import AQUA, GOLD, GREEN, LAV, PINK, RED, ROSE, TEAL, WHITE, choruses  # noqa: E402
 
 PREFIX = "mb_tree_layers"
-SPIRAL = ("B_SLIDER_Blur=5,E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,"
-          "E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=1,E_SLIDER_Spirals_Rotation=20,"
-          "E_SLIDER_Spirals_Thickness=10,E_TEXTCTRL_Spirals_Movement=1.0,T_TEXTCTRL_Fadein=0.30,T_TEXTCTRL_Fadeout=0.30")
 WARP_MIRROR = ("E_CHOICE_Warp_Treatment_APPLYLAST=constant,E_CHOICE_Warp_Type=mirror,E_SLIDER_Warp_X=50,"
                "E_SLIDER_Warp_Y=50,E_TEXTCTRL_Warp_X=50,E_TEXTCTRL_Warp_Y=50,T_CHECKBOX_Canvas=1")
 WARP_WAVY = ("E_CHOICE_Warp_Treatment_APPLYLAST=constant,E_CHOICE_Warp_Type=wavy,E_SLIDER_Warp_Speed=20,"
@@ -42,34 +39,51 @@ PINWHEEL = ("E_CHECKBOX_Pinwheel_Rotation=1,E_CHOICE_Pinwheel_3D=3D,E_CHOICE_Pin
             "E_SLIDER_PinwheelXC=0,E_SLIDER_PinwheelYC=0,E_SLIDER_Pinwheel_ArmSize=65,E_SLIDER_Pinwheel_Arms=1,"
             "E_SLIDER_Pinwheel_Speed=0,E_SLIDER_Pinwheel_Thickness=10,E_SLIDER_Pinwheel_Twist=-56,T_TEXTCTRL_Fadeout=0.25")
 CHORUS_COLS = [(RED, GOLD), (GREEN, WHITE), (GOLD, RED)]
-CANDY = ("E_CHECKBOX_Spirals_3D=0,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,E_CHECKBOX_Spirals_Shrink=0,"
-         "E_SLIDER_Spirals_Count=3,E_SLIDER_Spirals_Rotation={rot},E_SLIDER_Spirals_Thickness=50,"
-         "E_TEXTCTRL_Spirals_Movement={move},T_TEXTCTRL_Fadein=0.30,T_TEXTCTRL_Fadeout=0.30")
-CANDY_TURNS = [(40, "0.6"), (-40, "-0.6"), (60, "1.0")]
-
-# user (Fireball v5): "the same spiral can be tweaked for each sequence" - every spiral pair is a variant
-# (count, rotation = twist, thickness, movement = speed/direction, blur, 3D, grow/shrink) and its partner is mirrored a
-# different way; the bridge pinwheel and the chorus warp change too.
-SPIRAL_VARIANTS = [
-    dict(Count=1, Rotation=20, Thickness=10, Movement="1.0", Blur=5, D3=0, Grow=0, Shrink=0),
-    dict(Count=2, Rotation=-35, Thickness=18, Movement="-1.5", Blur=3, D3=0, Grow=0, Shrink=0),
-    dict(Count=3, Rotation=60, Thickness=6, Movement="2.0", Blur=0, D3=1, Grow=0, Shrink=0),
-    dict(Count=1, Rotation=-80, Thickness=30, Movement="-0.7", Blur=8, D3=0, Grow=1, Shrink=0),
-    dict(Count=2, Rotation=45, Thickness=8, Movement="1.2", Blur=2, D3=1, Grow=0, Shrink=1),
-    dict(Count=4, Rotation=-15, Thickness=5, Movement="-2.5", Blur=4, D3=0, Grow=0, Shrink=0),
+BLACK = (0, 0, 0)
+FADE = ",T_TEXTCTRL_Fadein=0.30,T_TEXTCTRL_Fadeout=0.30"   # user (Hit The Road Jack): tree overlays fade 0.3 s
+# user 2026-12-03 ("change up the simple spiral effects"): each verse slot gets its own effect instead of a spiral pair,
+# settings from the user's most-used ones on mega trees in E:/2023/ShowFolder3D, resized for a 28x50 / 32x75 tree
+# (older files render Galaxy / Fan radii in pixels; current xLights scales them as % of the tree). Wave and Spirograph
+# were tried first and dropped: on a 28-wide tree they read as vertical slats / a faint dot. (effect, settings, colours)
+VERSE_FX = [
+    ("Bars", "E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=Left,"
+             "E_SLIDER_Bars_BarCount=4,E_TEXTCTRL_Bars_Cycles=1" + FADE, (GOLD, BLACK)),           # cage bars circling
+    ("Curtain", "E_CHECKBOX_Curtain_Repeat=0,E_CHOICE_Curtain_Edge=center,E_CHOICE_Curtain_Effect=open,"
+                "E_SLIDER_Curtain_Swag=3,E_TEXTCTRL_Curtain_Speed=1.0,T_TEXTCTRL_Fadeout=0.30", (GOLD,)),  # out of the cage
+    ("Galaxy", "E_CHECKBOX_Galaxy_Blend_Edges=1,E_CHECKBOX_Galaxy_Inward=0,E_CHECKBOX_Galaxy_Reverse=0,"
+               "E_NOTEBOOK_Galaxy=Start,E_SLIDER_Galaxy_Accel=0,E_SLIDER_Galaxy_CenterX=50,E_SLIDER_Galaxy_CenterY=50,"
+               "E_SLIDER_Galaxy_Duration=60,E_SLIDER_Galaxy_End_Radius=110,E_SLIDER_Galaxy_End_Width=40,"
+               "E_SLIDER_Galaxy_Revolutions=1440,E_SLIDER_Galaxy_Start_Angle=0,E_SLIDER_Galaxy_Start_Radius=1,"
+               "E_SLIDER_Galaxy_Start_Width=10,E_CHECKBOX_Galaxy_Scale=1" + FADE, (GREEN, WHITE)),  # jealousy green
+    ("Meteors", "E_CHECKBOX_Meteors_UseMusic=0,E_CHOICE_Meteors_Effect=Up,E_CHOICE_Meteors_Type=Palette,"
+                "E_SLIDER_Meteors_Count=20,E_SLIDER_Meteors_Length=20,E_SLIDER_Meteors_Speed=25,"
+                "E_SLIDER_Meteors_Swirl_Intensity=0" + FADE, (GOLD, RED)),
+    ("Ripple", "E_CHECKBOX_Ripple3D=0,E_CHOICE_Ripple_Draw_Style=Old,E_CHOICE_Ripple_Movement=Explode,"   # the user's
+               "E_CHOICE_Ripple_Object_To_Draw=Star,E_SLIDER_Ripple_Thickness=3,E_SLIDER_Ripple_XC=0,"  # #1 tree effect
+               "E_SLIDER_Ripple_YC=0,E_TEXTCTRL_Ripple_Cycles=3" + FADE, (GOLD, WHITE)),
+    ("Fireworks", "E_CHECKBOX_FIRETIMING=0,E_CHECKBOX_Fireworks_Gravity=1,E_CHECKBOX_Fireworks_HoldColour=1,"
+                  "E_CHECKBOX_Fireworks_UseMusic=0,E_SLIDER_Fireworks_Count=50,E_SLIDER_Fireworks_Explosions=16,"
+                  "E_SLIDER_Fireworks_Fade=50,E_SLIDER_Fireworks_Velocity=2,E_SLIDER_Fireworks_XLocation=-1,"
+                  "E_SLIDER_Fireworks_XVelocity=0,E_SLIDER_Fireworks_YLocation=-1,E_SLIDER_Fireworks_YVelocity=0",
+     (GOLD, RED, WHITE)),
+    ("Butterfly", "E_CHOICE_Butterfly_Colors=Palette,E_CHOICE_Butterfly_Direction=Reverse,E_SLIDER_Butterfly_Chunks=4,"
+                  "E_SLIDER_Butterfly_Skip=5,E_SLIDER_Butterfly_Speed=52,E_SLIDER_Butterfly_Style=1" + FADE, (RED, GOLD)),
+    ("Bars", "E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,E_CHOICE_Bars_Direction=expand,"
+             "E_SLIDER_Bars_BarCount=2,E_TEXTCTRL_Bars_Center=0,E_TEXTCTRL_Bars_Cycles=2" + FADE, (RED, GOLD)),
 ]
-PARTNER = ["Flip Horizontal", "Flip Vertical", "Rotate 180", "Flip Horizontal", "Rotate CC 90", "Flip Vertical"]
+# choruses ('kiss' -> 'stars'): Fan blades from the top of the tree (the user's own Fan), turning the other way each time
+FAN = ("E_CHECKBOX_Fan_Blend_Edges=1,E_CHECKBOX_Fan_Reverse={rev},E_NOTEBOOK_Fan=Blades,E_SLIDER_Fan_Accel=0,"
+       "E_SLIDER_Fan_Blade_Angle={angle},E_SLIDER_Fan_Blade_Width=45,E_SLIDER_Fan_CenterX=50,E_SLIDER_Fan_CenterY=100,"
+       "E_SLIDER_Fan_Duration=100,E_SLIDER_Fan_Element_Width=100,E_SLIDER_Fan_End_Radius=220,E_CHECKBOX_Fan_Scale=1,E_SLIDER_Fan_Num_Blades=3,"
+       "E_SLIDER_Fan_Num_Elements=1,E_SLIDER_Fan_Revolutions=36,E_SLIDER_Fan_Start_Angle=0,E_SLIDER_Fan_Start_Radius=1"
+       + FADE)
+# red / gold blades: the chorus shaders and Morph sweeps are already green (green blades vanished in the first try)
+CHORUS_FX = [("Fan", FAN.format(rev=1, angle=45), (RED, GOLD)),
+             ("Fan", FAN.format(rev=0, angle=-45), (GOLD, RED)),
+             ("Fan", FAN.format(rev=1, angle=45), (RED, WHITE))]
 PINWHEEL_VARIANTS = [dict(Arms=1, Twist=-56, Thickness=10), dict(Arms=2, Twist=40, Thickness=20),
                      dict(Arms=3, Twist=-20, Thickness=30), dict(Arms=5, Twist=80, Thickness=12)]
 WARP_CHORUS = ["mirror", "ripple", "circular swirl", "banded swirl"]
-
-
-def spiral(v):
-    return (f"B_SLIDER_Blur={v['Blur']},E_CHECKBOX_Spirals_3D={v['D3']},E_CHECKBOX_Spirals_Blend=0,"
-            f"E_CHECKBOX_Spirals_Grow={v['Grow']},E_CHECKBOX_Spirals_Shrink={v['Shrink']},"
-            f"E_SLIDER_Spirals_Count={v['Count']},E_SLIDER_Spirals_Rotation={v['Rotation']},"
-            f"E_SLIDER_Spirals_Thickness={v['Thickness']},E_TEXTCTRL_Spirals_Movement={v['Movement']},"
-            "T_TEXTCTRL_Fadein=0.30,T_TEXTCTRL_Fadeout=0.30")   # user: spirals fade in / out over 0.3 s
 
 
 def pinwheel(v):
@@ -133,9 +147,9 @@ def build(s):
                 for k, t in enumerate(c.beats_in(fa, fb)):
                     if k % 2 == 1:
                         s.ring(t, s.W / 2, s.H, WHITE, r=s.H * 0.9, width=4, dur=0.5, z=22)
-                rot, move = CANDY_TURNS[(i // 2) % 3]
                 c0, c1 = max(fa, h["kiss"]), min(fb, h["stars"])
-                raw(s, "Spirals", c0, c1, CANDY.format(rot=rot, move=move), ((GREEN, RED), (GREEN, GOLD), (GOLD, RED))[min(i // 2, 2)], 30)   # the candy-cane tree
+                name, st, cols = CHORUS_FX[min(i // 2, len(CHORUS_FX) - 1)]
+                raw(s, name, c0, c1, st, cols, 30)
                 w0 = max(fa, h["stars"] + 1.5)
                 raw(s, "Warp", w0, fb, warp(WARP_CHORUS[(i // 2) % len(WARP_CHORUS)]), (WHITE,), 40)
             elif bridge:
@@ -147,10 +161,7 @@ def build(s):
                 pairs = bars[::4]
                 for k, t in enumerate(pairs):
                     t1 = min(t + 4 * (60 / 109) * 2, fb)      # about 2 bars
-                    col = (GOLD, RED, AQUA, GREEN)[k % 4]
                     n = spiral_no[0]
                     spiral_no[0] += 1
-                    st = spiral(SPIRAL_VARIANTS[n % len(SPIRAL_VARIANTS)])
-                    raw(s, "Spirals", t, t1, st, (col,), 20)
-                    raw(s, "Spirals", t, t1, f"B_CHOICE_BufferTransform={PARTNER[n % len(PARTNER)]}," + st,
-                        ((WHITE, GOLD, RED)[n % 3],), 21)
+                    name, st, cols = VERSE_FX[n % len(VERSE_FX)]
+                    raw(s, name, t, t1, st, cols, 20)

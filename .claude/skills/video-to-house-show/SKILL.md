@@ -38,7 +38,12 @@ Sixth example: The Killers "Mr. Brightside" (2026-12-02, video on the garage, ma
 motif (red velvet curtains opening / closing on the matrices, gold-glitter twinkle, the cardinal and its cage), drawn
 face `--look brandon`. Lessons: **Whisper missed most of a fast rock vocal** (lrclib similarity 0.40) - lrclib's synced
 lines were 3.2 s early against the video's audio (find the shift that lines them up with the Whisper phrases), then
-`lrc_to_words.py --offset 3.2` + `--lrclib-id N --redo fix`. **A loud rock song is "one long chorus"** to the loudness
+`lrc_to_words.py --offset 3.2` + `--lrclib-id N --redo fix`. **But check the result against words.whisper.json**: the aligner's held
+last notes overshot the drift check, so every pre-chorus / chorus phrase kept the evenly spread lrclib words - 0.5-1 s
+early at the start, 2-4 s by the end of a chorus (user: faces "not matching the words" at 0:42 and 1:18). Fix on the
+finished song: `realign_tracks.py SEQ <every Lyrics track> --end-slack 6`, then `retext_lyrics.py SEQ --model TV-Right
+--width 150 Lyrics`, blank_repeated_words, and re-run whatever keys off phrase times (add_gnome_eyes, faces_eyes_closed,
+add_end_fade). **A loud rock song is "one long chorus"** to the loudness
 section detector (17-202 s), so the verse colours never showed: pass the real parts with `song_to_package.py --sections
 sections.json` ([[a, b, "intro|verse|pre|chorus|outro", energy]...]; "pre" uses the colour story's "pre" colours).
 User liked a colour ARC over the song (warm red/gold/mint verses -> green creeping in on the pre-choruses -> green
@@ -147,6 +152,14 @@ cuts the main scene out of a span; phone / disco ball, pet-rock wedding / umbrel
 **Effects over the tree shaders**: `opalite_tree_layers.py --overlay` after the tree story (sets `s.windows=[(0,0)]` so
 nothing is cut, stays out of the scene windows): the user's own over-shader moves - Morph sweeps, Shockwaves, Warp
 mirror/wavy (Canvas on), a twisted 1-arm Pinwheel, blurred spiral pairs. **Spirals on the mega tree fade in and out over 0.3 s** (user, Hit The Road Jack); vary each spiral pair (arms, twist, thickness, speed, blur, 3D, grow/shrink) rather than repeating one.
+**Not just spirals** (user 2026-12-03, Mr. Brightside: "change up the simple spiral effects"): give each verse slot its own
+effect and the chorus something with punch - `brightside_tree_layers.py` VERSE_FX / CHORUS_FX (cage Bars, Curtain open,
+Galaxy, Meteors up, star Ripple, Fireworks, Butterfly, 3D Bars; Fan blades in the choruses). The user's older files render
+Galaxy / Fan radii in pixels - in current xLights set `..._Scale=1` and size them as % of the tree (Galaxy End_Radius
+~110, Fan End_Radius ~220); Wave and Spirograph don't read on a 28-wide tree; keep colours off the shader's own colour.
+On a finished song: `story_to_video_layer.py SEQ --unvideo --models <trees>` (drops the video layers, re-enables the
+story), `swap_tree_spirals.py SEQ --model <tree> --plan stories/scenes/<song>_tree_layers.py [--swap-colours]`,
+export the trees (xLights, losslessrgb), check frames, then `story_to_video_layer.py` again.
 **No video = the garage matrices need a story too** (user, Hit The Road Jack): Matrix Garage Left/Right (48x27, Custom
 models - matrix_scenes' stage mode refuses them) get one story drawn on a virtual 96-wide stage, run once per door:
 `hitroad_garage.py` + `hitroad_garage_left.py` / `_right.py` (`--size 48x27`); things cross the gap on a shared path.
@@ -188,7 +201,9 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   Use the gnome that matches the singer; leave the other dark. Re-run add_end_fade.py after (set_faces appends a row).
 - **Gnome eyes while singing** (user 2026-12-03, as in their own sequences): `python scripts/add_gnome_eyes.py SEQ
   [--model "Nellis Gnome" --state eyes]` - a State effect with the gnome's eyes state (Graduate, <ALL>) on a new top
-  layer over each sung stretch, the Faces effect below. Nelly Gnome's state is `Eyes`. Then add_end_fade.py.
+  layer over each sung stretch, the Faces effect below. Nelly Gnome's state is `Eyes`. Then add_end_fade.py `--closed "cant look"` keeps them shut through phrases with those words (user, Mr. Brightside). Same phrases on the other faces: `python scripts/faces_eyes_closed.py
+  SEQ --models "Bulb Red" "Bulb Green" "Bulb Yellow" "Bulb Blue" "Nellis Gnome" --closed "cant look"` (splits each Faces
+  effect, Eyes=Closed through the phrase; the gnome too, or its own Faces eyes show while the State layer is off).
 - Bulb colours: `set_faces.py SEQ --palette "Bulb Red=#FFFFFF,#FFFFFF,#FF0000,#FFC020"` (slots: mouth, eyes, outline,
   socket); vary them per bulb.
 - Flakes/spinners: `python scripts/add_spinners_flakes.py SEQ --chorus "a-b;c-d;..."` (ChromaFlakes, EFlake46, SS Spinner

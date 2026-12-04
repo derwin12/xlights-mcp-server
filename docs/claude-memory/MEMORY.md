@@ -19,3 +19,4 @@
 - [No lyrics in output](no-lyrics.md) — never quote lyric lines; hook words + numbers only
 - [Video files as downloaded](video-files-as-downloaded.md) — no re-encoded/cropped song videos; crop + start offset in the Video effect; 720p
 - [Story video format](story-video-format.md) — 1x uncompressed RGB .mov (zips ~10x smaller than 2x ProRes); iPad must play it
+- [Tree overlay variety](tree-overlay-variety.md) — more than plain spirals on the mega trees; rescale old-file Galaxy/Fan settings; check frames

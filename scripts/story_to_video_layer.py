@@ -14,6 +14,10 @@ user 2026-12-03, like the Pixel Pro Displays packages) as uncompressed RGB: bit-
 layer 2 an Off effect over the whole song - and every original effect below (its layers, submodel and strand layers)
 is render-disabled (X_Effect_RenderDisabled, right-click -> enable to get it back). Nothing is deleted. Re-running
 replaces the two layers and the video. Backs up as .prevideo. Close the sequence in xLights first.
+
+    python scripts/story_to_video_layer.py SEQ.xsq --unvideo --models "AA Mega Tree" ...
+undoes it on those rows (backup .preunvideo): drops the Video + Off layers and turns the story effects back on, so a
+story can be changed and the model exported again; then run the normal command to put the new video back on top.
 """
 import argparse
 import shutil
@@ -35,14 +39,56 @@ MARK = "X_Effect_Description=Story video"
 CODEC = ["-c:v", "rawvideo", "-pix_fmt", "rgb24", "-field_order", "progressive"]
 
 
+def is_video_layer(lay, db):
+    return len(lay) > 0 and all(MARK in (db[int(x.get("ref"))].text or "") or "Hides the render-disabled" in
+                                (db[int(x.get("ref"))].text or "") for x in lay)
+
+
+def unvideo(xsq, models):
+    shutil.copy(xsq, xsq.with_name(xsq.name + ".preunvideo"))
+    tree = ET.parse(xsq)
+    r = tree.getroot()
+    db, eff = r.find("EffectDB"), r.find("ElementEffects")
+    enabled_ref = {}
+    for model in models:
+        el = next((x for x in eff if x.get("type") == "model" and x.get("name") == model), None)
+        if el is None:
+            print(f"{model}: no row in the sequence - skipped")
+            continue
+        gone = [lay for lay in el.findall("EffectLayer") if is_video_layer(lay, db)]
+        for lay in gone:
+            el.remove(lay)
+        n = 0
+        for node in el.iter("Effect"):
+            old = node.get("ref")
+            s = db[int(old)].text or "" if old is not None else ""
+            if "X_Effect_RenderDisabled=True" not in s:
+                continue
+            if old not in enabled_ref:
+                ET.SubElement(db, "Effect").text = ",".join(p for p in s.split(",") if p != "X_Effect_RenderDisabled=True")
+                enabled_ref[old] = str(len(db) - 1)
+            node.set("ref", enabled_ref[old])
+            n += 1
+        print(f"{model}: removed {len(gone)} video layers, re-enabled {n} effects")
+    ET.indent(tree, space="    ")
+    with open(xsq, "w", encoding="utf-8") as fh:
+        fh.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+        tree.write(fh, encoding="unicode", xml_declaration=False)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("xsq", type=Path)
-    ap.add_argument("--export-dir", type=Path, required=True)
+    ap.add_argument("--export-dir", type=Path)
+    ap.add_argument("--unvideo", action="store_true", help="remove the video layers and re-enable the story effects")
     ap.add_argument("--models", nargs="+", required=True)
     ap.add_argument("--scale", type=int, default=1)
     ap.add_argument("--videos-dir", type=Path)
     a = ap.parse_args()
+    if a.unvideo:
+        return unvideo(a.xsq, a.models)
+    if a.export_dir is None:
+        ap.error("--export-dir is required")
     vdir = a.videos_dir or a.xsq.parent / "Videos"
     vdir.mkdir(exist_ok=True)
     shutil.copy(a.xsq, a.xsq.with_name(a.xsq.name + ".prevideo"))
@@ -86,8 +132,7 @@ def main():
             continue
         # drop an earlier run's two layers (they carry the Story video / Off descriptions)
         for lay in list(el.findall("EffectLayer")):
-            if lay and all(MARK in (db[int(x.get("ref"))].text or "") or "Hides the render-disabled" in
-                           (db[int(x.get("ref"))].text or "") for x in lay):
+            if is_video_layer(lay, db):
                 el.remove(lay)
         n = 0
         for node in el.iter("Effect"):                   # everything left on the row, its submodels and strands
