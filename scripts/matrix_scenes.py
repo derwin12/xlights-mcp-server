@@ -1052,10 +1052,20 @@ def write_xsq(stories: dict[str, Story], src: Path, out: Path, overlay: bool = F
     effects = root.find("ElementEffects")
     disp = root.find("DisplayElements")
     counts = {}
+
+    def _add_row(parent, el):
+        """A new model row goes above the '(last group)' end-fade row (it must stay the last model row in the master
+        view - user 2026-12-04); appending put the mini trees after it. No such row: append as before."""
+        for i, e in enumerate(parent):
+            if e.get("type") == "model" and "(last group)" in (e.get("name") or ""):
+                parent.insert(i, el)
+                return
+        parent.append(el)
     for model, story in stories.items():
         elem = next((e for e in effects if e.get("type") == "model" and e.get("name") == model), None)
         if elem is None:
-            elem = ET.SubElement(effects, "Element", type="model", name=model)
+            elem = ET.Element("Element", type="model", name=model)
+            _add_row(effects, elem)
         if overlay:   # the first EffectLayer is the top one: the story goes above the model's own layers
             _cut_windows(elem, scene_windows(story))
         else:
@@ -1073,7 +1083,7 @@ def write_xsq(stories: dict[str, Story], src: Path, out: Path, overlay: bool = F
                     attrs["palette"] = str(ref(pals, pal_idx, "ColorPalette", f.palette))
                 ET.SubElement(le, "Effect", attrs)
         if not any(e.get("name") == model for e in disp):
-            ET.SubElement(disp, "Element", collapsed="false", type="model", name=model, visible="true")
+            _add_row(disp, ET.Element("Element", collapsed="false", type="model", name=model, visible="true"))
         counts[model] = {"layers": len(lays), "effects": len(story.fx)}
 
     # prune this prefix's pictures that no effect uses any more

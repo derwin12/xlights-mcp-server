@@ -247,6 +247,13 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   hand-picked `--bg "Matrix - 1L=#4A0610,#2A0308:#A07818,#605020"` (Brightside: theatre velvet + gold glitter). Keep
   it dark so the face reads. The drawn faces are transparent PNGs (`face_transparent.py` for older folders); the face
   def is `ImagePlacement="Scaled"` (add_face_def), so it fits any matrix size.
+- **House outline variety** (user 2026-12-04: the outline ran one Left-Right / Right-Left chase per bar all song):
+  `python scripts/add_house_hv.py SEQ --chorus "a-b;..." --story STORY.json --seed <song>` - the whole outline takes
+  turns with Group - House Horizontals + Verticals (8-bar phrases in verses, 4-bar blocks in hooks) and each stretch
+  uses another SingleStrand variation from the user's own (call and response by beat, mirrored whole-house sweeps,
+  From/To Middle, Dual Chase, Bounce, Skips, 3-chase Color Mix, Group All verticals). Then add_end_fade.
+- **"99 Whole House w Matrix (last group)" must stay the LAST row in the master view** (user): its Min-blend fade
+  renders last. matrix_scenes now adds new rows above it; any other script that adds a row -> re-run add_end_fade.
 - **No video on a matrix that only shows a face** (user 2026-12-04): Faces + the background are cheap live effects -
   leave them as effects. `story_to_video_layer.py` only for rows that carry a picture story; where a face shares its
   matrix with a story (Text Me 1L / 2R), bake only the story stretches, not the face spans, so lyric retiming or a
