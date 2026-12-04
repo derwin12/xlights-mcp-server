@@ -11,7 +11,8 @@ that with a handful of accents. Each pop is TIME[:STYLE[:SECS]] (default burst, 
   rise   - beams start low and wide, climb to straight up together, a last flash, fade
   fan    - a slow open fan that breathes up and down (for a held final note)
 
-Heads are dark everywhere else. Backs the file up as .premh. Run check_xsq_refs.py afterwards.
+Heads are dark everywhere else; each gap before a pop is a dark linked Moving Head effect (pan / tilt only,
+"Link end position to next" on) that moves the head into the pop's start pose while it is off. Backs the file up as .premh. Run check_xsq_refs.py afterwards.
 """
 import argparse
 import shutil
@@ -71,10 +72,14 @@ def main():
         ET.SubElement(el, "EffectLayer")
         rows[name] = el
 
+    plan = {h: [] for h in range(8)}
+
     def emit(h, s, e, t0, t1, dim, p0=None, p1=None):
         p0 = lean_pan(t0) if p0 is None else p0
         p1 = lean_pan(t1) if p1 is None else p1
-        settings = mh_settings(p0, p1, t0, t1, MH_WHITE, "Dimmer: " + dim)
+        plan[h].append((s, e, p0, p1, t0, t1, dim))
+
+    def put(h, s, e, settings):
         ET.SubElement(rows[MH_MODELS[h]].find("EffectLayer"), "Effect", {
             "name": "Moving Head", "startTime": str(s), "endTime": str(e), "ref": str(sq.ref(settings)),
             "palette": str(pal)})
@@ -99,8 +104,19 @@ def main():
             else:
                 sys.exit(f"unknown style {style}")
         added.append(f"{t:.2f}s {style} {secs:g}s")
+    links = 0
+    for h, pops in plan.items():
+        cursor = 0
+        for s, e, p0, p1, t0, t1, dim in sorted(pops):
+            if s - cursor >= 50:      # dark lead-in: parks the head at the pop's start pose (motors slew - user
+                # 2026-12-04: "they need a link mh effect prior to them to get them into place"); pan / tilt only,
+                # xLights' "Link end position to next Moving Head effect" on
+                put(h, cursor, s, mh_settings(p0, p0, t0, t0, MH_WHITE, "", link=True))
+                links += 1
+            put(h, s, e, mh_settings(p0, p1, t0, t1, MH_WHITE, "Dimmer: " + dim))
+            cursor = e
     sq.tree.write(a.xsq, encoding="UTF-8", xml_declaration=True)
-    print(f"cleared {cleared} moving-head effects; {len(added)} pops: " + "; ".join(added))
+    print(f"cleared {cleared} moving-head effects; {len(added)} pops + {links} linked lead-ins: " + "; ".join(added))
 
 
 if __name__ == "__main__":

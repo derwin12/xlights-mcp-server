@@ -240,7 +240,8 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   effect and fires 4-6 white pops (burst / cross / rise / fan). Pick the first chorus downbeat, the biggest loudness
   lift (mean dB of the 2 s after vs the 2 s before), the last chorus, the last hook word and a slow fan on the held
   final word; snap each to the Beats track. Works on the AI build before mapping or on a finished QA / production
-  copy; a re-run keeps the first `.premh` backup. A new build can skip the heads with `enhance_layout --no-heads`.
+  copy; a re-run keeps the first `.premh` backup. Each gap before a pop is a dark LINKED Moving Head effect (pan/tilt only,
+  "Link end position to next" on) holding the pop's start pose, so the heads are in place before they light (user). A new build can skip the heads with `enhance_layout --no-heads`.
 - **A background behind each singing face** (user 2026-12-04): `python scripts/face_backgrounds.py SEQ --palette
   STORY.json --bg "Matrix - 1L"` (dark wash of the song's verse colours + a dim twinkle under every Faces span), or
   hand-picked `--bg "Matrix - 1L=#4A0610,#2A0308:#A07818,#605020"` (Brightside: theatre velvet + gold glitter). Keep
