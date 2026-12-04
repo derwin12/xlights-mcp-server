@@ -6,7 +6,7 @@
 The theatre motif (brightside_common.py). Scenes key off single hook words (times from the Lyrics track):
   intro      red velvet curtains part on a gold-glitter star backdrop
   'cage'     the gold birdcage at the foot of the tree, the cardinal flies out and up to the top
-  'kiss'     big lips pop, hearts float up; a gold '?' after the last one
+  'kiss'     big lips pop, hearts float up; then a green heart cracks in two (jealousy coming)
   'asleep' / 'cab'  the moon rises over a starry tree, a yellow taxi drives across the bottom
   pre-chorus 1      the curtains swing shut, red
   chorus     JEALOUSY in green with a green heart (chorus 2: the heart cracks), 'sea' a halo sinks into the waves,
@@ -127,26 +127,38 @@ def cage_scene(s, a, b, back=False):
 
 
 def kiss_scene(s, a, b, rain=False):
+    """'kiss': big lips pop and hearts float up (verse 2: hearts rain); on the LAST kiss a green heart pops where the
+    lips would be and cracks in two (user 2026-12-04: replaces a gold '?') - the jealousy of the chorus coming."""
     k = big(s)
     s.wash(a, b, (26, 0, 8), z=1, fade_in=0.3, fade_out=0.3)
     ks = times(s, "kiss", a, b)
     lips = art(s, "lips", k)
     for n, t in enumerate(ks):
+        y = Y(14 + n * 18) if rain else Y(56 - n * 18)
         if rain:          # verse 2: hearts rain from each kiss
             for m in range(3):
                 x = CX + (-8, 0, 8)[m] * k / 2 + (n % 2) * 2
                 s.glide(art(s, "heart", k), [(t + m * 0.12, x, -4), (t + 2.0 + m * 0.12, x, s.H + 4)], z=22)
-            s.show(lips, t, t + 0.9, CX, Y(14 + n * 18), enter="pop", enter_s=0.2, exit="fade", exit_s=0.3, z=24)
+        if n == len(ks) - 1:
+            crack(s, t, b, y)
+            continue
+        if rain:
+            s.show(lips, t, t + 0.9, CX, y, enter="pop", enter_s=0.2, exit="fade", exit_s=0.3, z=24)
         else:
-            s.show(lips, t, min(t + 1.6, b), CX, Y(56 - n * 18), enter="pop", enter_s=0.2, exit="fade",
-                   exit_s=0.3, z=24)
-            s.ring(t, CX, Y(56 - n * 18), RED, r=14 * k, width=2, dur=0.5, z=22)
+            s.show(lips, t, min(t + 1.6, b), CX, y, enter="pop", enter_s=0.2, exit="fade", exit_s=0.3, z=24)
+            s.ring(t, CX, y, RED, r=14 * k, width=2, dur=0.5, z=22)
             s.glide(art(s, "heart", k), [(t + 0.2, CX, Y(50 - n * 18)), (t + 2.0, CX + (-6, 6)[n % 2] * k, Y(4))],
                     z=23)
-    if ks:
-        s.show(art(s, "question", k), ks[-1] + 1.0, b, CX, Y(30), enter="pop", enter_s=0.2, exit="fade",
-               exit_s=0.3, hits=s.cues.beats_in(ks[-1] + 1.3, b), amp=1, z=26)
     return a, b
+
+
+def crack(s, t0, b, y):
+    """A 14-wide green heart pops at t0, cracks along a jagged line and the halves drift apart until b."""
+    tc = t0 + min(0.6, max(0.3, (b - t0) * 0.45))
+    s.show(art(s, "heart_g", 2), t0, tc, CX, y, enter="pop", enter_s=0.2, exit=None, z=26)
+    for half, dx in (("heart_gL", -2), ("heart_gR", 2)):
+        s.glide(art(s, half, 2), [(tc, CX, y), (tc + 0.15, CX + dx, y + 1), (b, CX + dx * 1.5, y + 6)], z=26)
+    s.ring(tc, CX, y, WHITE, r=9, width=2, dur=0.4, z=27)
 
 
 def cab_scene(s, a, b, city=False):

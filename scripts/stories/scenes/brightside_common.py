@@ -76,6 +76,21 @@ GGWGGGG
 .GGGGG.
 ..GGG..
 ...G...""",
+    # the green heart split along a jagged crack (same 7x6 canvas, so both halves line up with heart_g)
+    "heart_gL": """
+.GG....
+GGGG...
+GGW....
+.GGG...
+..G....
+.......""",
+    "heart_gR": """
+....GG.
+....GGG
+...GGGG
+....GG.
+...GG..
+...G...""",
     "lips": """
 ..RR..RR..
 .RRRRRRRR.
