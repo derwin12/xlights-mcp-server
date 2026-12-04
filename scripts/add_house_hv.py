@@ -51,6 +51,9 @@ def ss(chase="Left-Right", buf="Per Model Default", mix=40, n=1, fade="From Head
 
 OL = "Per Model Single Line"
 PP = "Per Model Per Preview"
+# verticals: a short dash travelling along each vertical (user 2026-12-04, 1:46 of Brightside: "the chase size seems
+# too large as now it is a solid color" - a whole-house buffer or a 40-50 % chase lit each one-column vertical solid)
+VMIX = 12
 
 
 def timing(sq, name):
@@ -143,7 +146,7 @@ def main():
         for i, b in enumerate(bs):
             e = nxt(bs, i, t1)
             if i % 2 == 0:
-                put(VERT, b, e, ss("Left-Right", group_all=1, mix=40), c)
+                put(VERT, b, e, ss("Left-Right", group_all=1, mix=VMIX), c)
             else:
                 put(HORIZ, b, e, ss("Right-Left", mix=40), c[::-1])
 
@@ -154,14 +157,14 @@ def main():
             lr = "Left-Right" if i % 2 == 0 else "Right-Left"
             rl = "Right-Left" if i % 2 == 0 else "Left-Right"
             put(HORIZ, b, e, ss(lr, PP, 50), c)
-            put(VERT, b, e, ss(rl, PP, 50), c[::-1])
+            put(VERT, b, e, ss(rl, mix=VMIX), c[::-1])
 
     def hv_mirror(t0, t1, c):                                # every beat, both, mirrored
         bs = beats_in(t0, t1)
         for i, b in enumerate(bs):
             e = nxt(bs, i, t1)
             put(HORIZ, b, e, ss("Left-Right" if i % 2 else "Right-Left", PP, 40), c)
-            put(VERT, b, e, ss("Right-Left" if i % 2 else "Left-Right", PP, 40), c[::-1])
+            put(VERT, b, e, ss("Right-Left" if i % 2 else "Left-Right", mix=VMIX), c[::-1])
 
     def hv_multi(t0, t1, c):                                 # H 3 chases per bar, V Group All per beat
         bs = bars_in(t0, t1)
@@ -169,7 +172,7 @@ def main():
             put(HORIZ, b, nxt(bs, i, t1), ss("Right-Left", n=3, mix=3), c)
         ks = beats_in(t0, t1)
         for i, b in enumerate(ks):
-            put(VERT, b, nxt(ks, i, t1), ss("Left-Right", group_all=1, mix=40), c[::-1])
+            put(VERT, b, nxt(ks, i, t1), ss("Left-Right", group_all=1, mix=VMIX), c[::-1])
 
     def hv_skips(t0, t1, c):
         bs = bars_in(t0, t1)
@@ -184,7 +187,7 @@ def main():
             e = nxt(bs, i, t1)
             a_, b_ = ("Bounce from Left", "Bounce from Right") if i % 2 == 0 else ("Bounce from Right", "Bounce from Left")
             put(HORIZ, b, e, ss(a_, mix=50), c)
-            put(VERT, b, e, ss(b_, mix=50), c[::-1])
+            put(VERT, b, e, ss(b_, mix=VMIX), c[::-1])
 
     def hv_tomiddle(t0, t1, c):                              # H on the beat, V on the off-beat
         bs = beats_in(t0, t1)
@@ -192,7 +195,7 @@ def main():
             e = nxt(bs, i, t1)
             half = b + (e - b) // 2
             put(HORIZ, b, half, ss("To Middle", mix=28, fade="None"), c)
-            put(VERT, half, e, ss("From Middle", mix=28, fade="None"), c[::-1])
+            put(VERT, half, e, ss("From Middle", mix=VMIX, fade="None"), c[::-1])
 
     VERSE = [o_ping, hv_call, o_middle, hv_sweep]
     CHORUS = [hv_mirror, o_beat_middle, hv_multi, hv_skips, hv_bounce, o_dual, hv_tomiddle]
