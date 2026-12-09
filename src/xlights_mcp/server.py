@@ -260,6 +260,165 @@ def list_sequences(folder: str | None = None, name_contains: str | None = None) 
 
 
 @mcp.tool()
+def list_out_of_date(
+    folder: str | None = None,
+    name_contains: str | None = None,
+    include_never_rendered: bool = True,
+) -> dict:
+    """List sequences whose .fseq is older than the .xsq, or missing.
+
+    Uses xLights' rules: the .fseq beside the .xsq, else the show's FSEQ folder;
+    out of date when the .xsq was saved after the .fseq was written. "stale"
+    sequences have an old render; "never_rendered" have none.
+
+    Args:
+        folder: Only sequences in this subfolder (relative to the show) or below it.
+        name_contains: Case-insensitive text the name must contain.
+        include_never_rendered: Include sequences that have no .fseq at all.
+    """
+    from xlights_mcp.xlights.sequences import sequence_statuses
+
+    config = get_config()
+    show_path = config.active_show_path
+    if not show_path or not show_path.exists():
+        return {
+            "error": "No active show folder configured.",
+            "action_required": "Ask the user for the path to their xLights show directory and call add_show_folder.",
+        }
+
+    statuses = sequence_statuses(show_path, folder, name_contains)
+    stale = [s.to_dict() for s in statuses if s.status == "stale"]
+    never = [s.to_dict() for s in statuses if s.status == "never_rendered"]
+    result = {
+        "show": config.active_show,
+        "checked": len(statuses),
+        "up_to_date_count": sum(s.status == "up_to_date" for s in statuses),
+        "stale_count": len(stale),
+        "never_rendered_count": len(never),
+        "stale": stale,
+    }
+    if include_never_rendered:
+        result["never_rendered"] = never
+    return result
+
+
+@mcp.tool()
+def render_sequences(
+    sequence_names: list[str] | None = None,
+    out_of_date: bool = False,
+    include_never_rendered: bool = False,
+    folder: str | None = None,
+    name_contains: str | None = None,
+    dry_run: bool = True,
+) -> dict:
+    """Render sequences to .fseq with xLights' headless renderer, in the background.
+
+    Pick sequences by name (sequence_names), or set out_of_date=True to take
+    every stale sequence (plus never-rendered ones with include_never_rendered),
+    narrowed by folder / name_contains. Each .fseq is written where the xLights
+    app reads it, replacing the old one.
+
+    dry_run defaults to True: it lists what would render and where, and starts
+    nothing. Show that to the user and call again with dry_run=False once they
+    agree. The render then runs in the background; check it with render_status
+    and stop it with cancel_render. One render job runs at a time. Starting and
+    cancelling renders needs macOS or Linux.
+
+    Args:
+        sequence_names: Exact names as list_sequences returns them.
+        out_of_date: Select sequences whose .fseq is older than the .xsq.
+        include_never_rendered: With out_of_date, also select sequences with no .fseq.
+        folder: Only sequences in this subfolder (relative to the show) or below it.
+        name_contains: Case-insensitive text the name must contain.
+        dry_run: Preview only (default). Set False to start rendering.
+    """
+    from xlights_mcp.xlights import headless
+    from xlights_mcp.xlights.sequences import select_for_render
+
+    config = get_config()
+    show_path = config.active_show_path
+    if not show_path or not show_path.exists():
+        return {
+            "error": "No active show folder configured.",
+            "action_required": "Ask the user for the path to their xLights show directory and call add_show_folder.",
+        }
+    chosen = select_for_render(
+        show_path, sequence_names, out_of_date, include_never_rendered, folder, name_contains
+    )
+    if "error" in chosen:
+        return chosen
+    items = chosen["items"]
+    excluded = chosen["never_rendered_excluded"]
+    note = (
+        {
+            "never_rendered_excluded": excluded,
+            "note": f"{excluded} sequence(s) have never been rendered; "
+            "set include_never_rendered=True to render them too.",
+        }
+        if excluded
+        else {}
+    )
+    if not items:
+        return {"show": config.active_show, "message": "Nothing to render.", "count": 0, **note}
+
+    groups = headless.plan_groups(items)
+    binary, checked = headless.find_xlights_binary(config.xlights_binary)
+    media = headless.xlights_media_folder(show_path)
+    plan = {
+        "show": config.active_show,
+        "count": len(items),
+        **note,
+        "sequences": [{"name": i["name"], "writes": i["target"]} for i in items],
+        "headless_runs": len(groups),
+        "media_folder": media,
+        "xlights_binary": binary,
+    }
+    if binary is None:
+        plan["error"] = "xLights executable not found. Checked: " + ", ".join(checked)
+        plan["action_required"] = (
+            'Set "xlights_binary" in ~/.xlights-mcp/config.json to the xLights '
+            "executable, or set the XLIGHTS_BINARY environment variable."
+        )
+        return plan
+    if dry_run:
+        plan["dry_run"] = True
+        plan["next_step"] = "Confirm with the user, then call again with dry_run=False."
+        return plan
+    started = headless.start_job(show_path, groups, binary, media)
+    if "error" in started:
+        return started
+    return {**plan, **started, "next_step": "Check progress with render_status."}
+
+
+@mcp.tool()
+def render_status(job_id: str | None = None) -> dict:
+    """Progress of a render_sequences job: rendered, failed and pending sequences.
+
+    status is running, cancelling, done, failed, cancelled or interrupted (the
+    runner died). Sequences listed under incomplete were cut off mid-write; they
+    now show as stale and need rendering again.
+
+    Args:
+        job_id: The job to check. Defaults to the most recent one.
+    """
+    from xlights_mcp.xlights.headless import job_status
+
+    return job_status(job_id)
+
+
+@mcp.tool()
+def cancel_render(job_id: str | None = None) -> dict:
+    """Stop a running render_sequences job. Finished .fseq files are kept.
+
+    Args:
+        job_id: The job to stop. Defaults to the most recent one.
+    """
+    from xlights_mcp.xlights.headless import cancel_job
+
+    return cancel_job(job_id)
+
+
+@mcp.tool()
 def inspect_sequence(sequence_name: str, model_name: str | None = None) -> dict:
     """Inspect an existing xLights sequence file.
 
