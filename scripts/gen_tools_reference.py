@@ -46,6 +46,12 @@ GROUPS = [
         "list_timing_tracks",
         "list_effects",
     ]),
+    ("Rendering (headless)", "🎞️", [
+        "list_out_of_date",
+        "render_sequences",
+        "render_status",
+        "cancel_render",
+    ]),
     ("Sequence Editing (offline)", "✏️", [
         "add_effect",
         "update_effect",
