@@ -1628,62 +1628,108 @@ async def remap_sequence(
 # ---------------------------------------------------------------------------
 
 
+def _fpp_target(host: str | None):
+    """FPPConfig for the fpp_* tools, or an error dict when the choice is ambiguous."""
+    from xlights_mcp.fpp.hosts import resolve_fpp
+
+    config = get_config()
+    return resolve_fpp(config.fpp, config.active_show_path, host)
+
+
+def _with_host(fpp, result) -> dict:
+    """Tag an FPP reply with the host it came from."""
+    if isinstance(result, dict):
+        return {"host": fpp.host, **result}
+    return {"host": fpp.host, "result": result}
+
+
 @mcp.tool()
-def fpp_status() -> dict:
+def fpp_status(host: str | None = None) -> dict:
     """Check Falcon Pi Player connection status and current state.
 
     Returns FPP version, current playlist, scheduler state, etc.
+
+    Which FPP: the host argument; else a host set in config.json; else the active
+    show's only controller with Vendor "FPP" in xLights' controller setup; else
+    fpp.local. FPP-based boards listed under another vendor are not detected.
+
+    Args:
+        host: IP or hostname of the FPP. Optional; see above.
     """
     from xlights_mcp.fpp.client import get_fpp_status
 
-    config = get_config()
-    return get_fpp_status(config.fpp)
+    fpp = _fpp_target(host)
+    if isinstance(fpp, dict):
+        return fpp
+    return _with_host(fpp, get_fpp_status(fpp))
 
 
 @mcp.tool()
-def fpp_upload_sequence(fseq_path: str, audio_path: str | None = None) -> dict:
+def fpp_upload_sequence(
+    fseq_path: str, audio_path: str | None = None, host: str | None = None
+) -> dict:
     """Upload a sequence (.fseq) and optional audio to Falcon Pi Player.
 
     Args:
         fseq_path: Path to the .fseq file to upload
         audio_path: Optional path to the audio file (.mp3/.ogg)
+        host: IP or hostname of the FPP. Defaults as in fpp_status.
     """
     from xlights_mcp.fpp.upload import upload_sequence
 
-    config = get_config()
-    return upload_sequence(config.fpp, Path(fseq_path), Path(audio_path) if audio_path else None)
+    fpp = _fpp_target(host)
+    if isinstance(fpp, dict):
+        return fpp
+    return _with_host(
+        fpp, upload_sequence(fpp, Path(fseq_path), Path(audio_path) if audio_path else None)
+    )
 
 
 @mcp.tool()
-def fpp_list_playlists() -> dict:
-    """List all playlists on the Falcon Pi Player."""
+def fpp_list_playlists(host: str | None = None) -> dict:
+    """List all playlists on the Falcon Pi Player.
+
+    Args:
+        host: IP or hostname of the FPP. Defaults as in fpp_status.
+    """
     from xlights_mcp.fpp.client import list_playlists
 
-    config = get_config()
-    return list_playlists(config.fpp)
+    fpp = _fpp_target(host)
+    if isinstance(fpp, dict):
+        return fpp
+    return _with_host(fpp, list_playlists(fpp))
 
 
 @mcp.tool()
-def fpp_start_playlist(playlist_name: str, repeat: bool = False) -> dict:
+def fpp_start_playlist(playlist_name: str, repeat: bool = False, host: str | None = None) -> dict:
     """Start a playlist on the Falcon Pi Player.
 
     Args:
         playlist_name: Name of the playlist to start
         repeat: Whether to loop the playlist
+        host: IP or hostname of the FPP. Defaults as in fpp_status.
     """
     from xlights_mcp.fpp.client import start_playlist
 
-    config = get_config()
-    return start_playlist(config.fpp, playlist_name, repeat)
+    fpp = _fpp_target(host)
+    if isinstance(fpp, dict):
+        return fpp
+    return _with_host(fpp, start_playlist(fpp, playlist_name, repeat))
 
 
 @mcp.tool()
-def fpp_stop() -> dict:
-    """Stop current playback on the Falcon Pi Player."""
+def fpp_stop(host: str | None = None) -> dict:
+    """Stop current playback on the Falcon Pi Player.
+
+    Args:
+        host: IP or hostname of the FPP. Defaults as in fpp_status.
+    """
     from xlights_mcp.fpp.client import stop_playback
 
-    config = get_config()
-    return stop_playback(config.fpp)
+    fpp = _fpp_target(host)
+    if isinstance(fpp, dict):
+        return fpp
+    return _with_host(fpp, stop_playback(fpp))
 
 
 # ---------------------------------------------------------------------------
