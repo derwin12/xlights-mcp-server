@@ -3,7 +3,7 @@
 
     python scripts/refresh_story_songs.py [--only "Pitbull - Fireball (2026)" ...] [--skip-props] [--skip-video]
 
-Per song (production copies in E:/2023/ShowFolder3D, the table SONGS below):
+Per song (production copies in $SHOW_PROD, the table SONGS below):
   1. props (the file closed in xLights): add_spinner_submodels.py + add_flake_submodels.py (spinners / ornaments /
      ChromaFlakes / EFlake46 on submodels), add_nsr_trees.py (theme ornaments from the song's story.json, its hook
      word), add_pole_flakes.py (pattern variety), embed_faces.py (every drawn face the song's Faces effects use), then
@@ -14,6 +14,8 @@ Per song (production copies in E:/2023/ShowFolder3D, the table SONGS below):
      .mov videos, Video + Off on top, the story effects render-disabled).
 Prints a line per step. Stops a song (not the run) if xLights refuses to close / open.
 """
+from show_folders import show_path  # role -> path, see docs/show-folders.md
+
 import argparse
 import json
 import subprocess
@@ -25,8 +27,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src"))
 from xlights_mcp.xlights.automation_client import call, export_model_with_render  # noqa: E402
 
-PROD = Path("E:/2023/ShowFolder3D")
-AI = Path("F:/ShowFolderAI")
+PROD = Path(show_path("prod"))
+AI = Path(show_path("ai"))
 EXPORT = PROD / "HousePreviewVideos" / "export"
 # production name -> (story.json stem in ShowFolderAI, hook word for the NSR star bursts)
 SONGS = {

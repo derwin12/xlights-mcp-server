@@ -1,6 +1,6 @@
 """Fast Car - Matrix - 2R (48x32): the road trip, one place per part of the song.
 
-    python matrix_scenes.py stories/scenes/fastcar_2r.py "F:/ShowFolderQA/Luke Combs - Fast Car.xsq" \
+    python matrix_scenes.py stories/scenes/fastcar_2r.py "$SHOW_QA/Luke Combs - Fast Car.xsq" \
         --model "Matrix - 2R" --size 48x32 --out ...
 
 verse 1 a   the highway at night: the car from behind, lane dashes rushing at us, the moon

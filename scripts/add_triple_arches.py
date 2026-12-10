@@ -5,7 +5,7 @@ have triple arches .. we could use something like the arches on them as well. pe
 
 The regular arches (enhance_layout) chase every other bar with a Ripple at section changes. The triple arches use the
 user's own triple-arch moves instead (triple_arch_moves.json: most used settings on Group - Triple Arches in 332
-E:/2023/ShowFolder3D sequences - SingleStrand 18342, On 1564, Color Wash 1520, Morph 1211, Shockwave 959, Bars 570,
+$SHOW_PROD sequences - SingleStrand 18342, On 1564, Color Wash 1520, Morph 1211, Shockwave 959, Bars 570,
 Fill 518), on a different rhythm and in another role's colours:
   verses    a chase every half bar, each arch on its own (Per Model Default, fade from head), direction ping-pong
   choruses  Fill up on beats 1 and 3, a chase on 2 and 4, a Morph rising on every bar (second layer)

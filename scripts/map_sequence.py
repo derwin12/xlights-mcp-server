@@ -1,4 +1,4 @@
-"""Copy a finished sequence onto another show layout (e.g. ShowFolderAI -> ShowFolderQA -> E:/2023/ShowFolder3D).
+"""Copy a finished sequence onto another show layout (e.g. ShowFolderAI -> ShowFolderQA -> $SHOW_PROD).
 
     python scripts/map_sequence.py SRC.xsq DST_SHOW --name "Artist - Title" [--map map.json] [--face-def "ChromaBulb Face"]
         [--video-nocrop] [--os-font-text "TV-Right=150"] [--keep-unmapped]

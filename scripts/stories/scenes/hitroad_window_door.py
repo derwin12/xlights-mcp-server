@@ -1,6 +1,6 @@
 """Hit The Road Jack - left upper window (13x27): her front door.
 
-    python matrix_scenes.py stories/scenes/hitroad_window_door.py F:/ShowFolderQA/2WEI-Hit-The-Road-Jack.xsq \
+    python matrix_scenes.py stories/scenes/hitroad_window_door.py $SHOW_QA/2WEI-Hit-The-Road-Jack.xsq \
         --model "Window Frame-Upper-1 Matrix" --size 13x27 --out ...
 
 Verses: the closed door under a porch light that flickers now and then. On every 'back' ('don't you come back') the

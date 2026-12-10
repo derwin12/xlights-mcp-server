@@ -1,6 +1,6 @@
 """Fast Car - dual story on Matrix-mini-left + Matrix-mini-right (25x24 each, one stage): the couple.
 
-    python matrix_scenes.py stories/scenes/fastcar_minis.py "F:/ShowFolderQA/Luke Combs - Fast Car.xsq" \
+    python matrix_scenes.py stories/scenes/fastcar_minis.py "$SHOW_QA/Luke Combs - Fast Car.xsq" \
         --model "Matrix-mini-left,Matrix-mini-right" --out ...
 
 He (purple cap, guitar) is in the left window, she (red top) in the right; the wall between them is the gap.

@@ -1,5 +1,5 @@
 @echo off
-rem YouTube link -> singing faces + house sequence -> .xsqz in F:\ShowFolderAI (see .claude\skills\song-to-package)
+rem YouTube link -> singing faces + house sequence -> .xsqz in $SHOW_AI (see .claude\skills\song-to-package)
 title Song to Package
 cd /d "%~dp0.."
 

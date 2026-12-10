@@ -5,6 +5,12 @@ timing from another timing track (e.g. "Lyric Main") or from a faster-whisper wo
 and make bars from every 4th beat. Word labels are normalised to lower case without punctuation.
 """
 
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the scripts/ dir
+from show_folders import show_path  # role -> path, see docs/show-folders.md
+
 import json
 import math
 import random
@@ -19,7 +25,7 @@ import matrix_storybook as mb  # noqa: E402
 from matrix_storybook import Scene, icon, kick, sky  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 
-SHOW = Path("E:/2023/ShowFolder3D")
+SHOW = Path(show_path("prod"))
 LYRICS = Path(__file__).resolve().parent / "lyrics"
 W, H = 25, 24
 BOX = (0, 0, W, H)

@@ -1,6 +1,6 @@
 """Opalite - right upper window (17x27): the music video's pet rock on its pedestal in the clouds, with the cactus.
 
-    python matrix_scenes.py stories/scenes/opalite_window_rock.py F:/ShowFolderQA/Taylor-Swift-Opalite.xsq \
+    python matrix_scenes.py stories/scenes/opalite_window_rock.py $SHOW_QA/Taylor-Swift-Opalite.xsq \
         --model "Window Frame-Upper-3 Matrix" --size 17x27 --out ...
 
 Clouds drift past a soft sky; the rock hops on the beats in the choruses. 'lightning' strikes beside it, 'onyx night'

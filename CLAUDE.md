@@ -1,4 +1,3 @@
-
 ## Session State (compact, update after every turn)
 
 Maintain a short JSON block in your working memory. Update it after each turn:
@@ -22,6 +21,14 @@ A `token-counter` MCP is available for tracking live token usage.
 - Before reading a large file: `count_tokens({text: "<content>"})` to check cost first.
 - To show running session cost: `get_session_stats()`
 - To log completed task: `log_usage({input_tokens: N, output_tokens: N, description: "task"})`
+
+## Show Folders Are Roles, Not Paths
+
+Never commit a machine path. Skills and scripts ask for a role and `scripts/show_folders.py` resolves it
+(`ai`, `qa`, `prod`, `studio`, `wiki`, `manual`, `src`). Document a new location as a role plus an
+`XLIGHTS_SHOW_<ROLE>` / `XLIGHTS_PATH_<ROLE>` override, and see `docs/show-folders.md`. In Python:
+`from show_folders import show_path, show_name`. In a skill: `$SHOW_AI` / `$SHOW_AI_NAME` after the
+"Show folders (resolve once per session)" block.
 
 ## After Adding MCP Tools
 

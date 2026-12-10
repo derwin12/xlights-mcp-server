@@ -1,7 +1,7 @@
 """Storybook for 'Christmas Dance' (Ashes Last) on the 25x24 mini matrices, ShowFolder3D.
 
     python matrix_storybook.py stories/christmas_dance_mini.py \
-        "E:/2023/ShowFolder3D/Ashes Last - Christmas Dance.xsq" OUT.mp4 \
+        "$SHOW_PROD/Ashes Last - Christmas Dance.xsq" OUT.mp4 \
         --size 25x24 --k 1 --ss 4 --scale 20 --flat --fps 40 --jobs 10
 
 Instrumental dance track (only "Let's get started!" is spoken, at 28.6 s). Sections from the sequence's

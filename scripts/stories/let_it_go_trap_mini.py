@@ -1,7 +1,7 @@
 """Storybook for 'Let It Go - Trap Mix' on the 25x24 mini matrices, ShowFolder3D.
 
     python matrix_storybook.py stories/let_it_go_trap_mini.py \
-        "E:/2023/ShowFolder3D/Frozen - Let it go - Trap Mix.xsq" OUT.mp4 \
+        "$SHOW_PROD/Frozen - Let it go - Trap Mix.xsq" OUT.mp4 \
         --size 25x24 --k 1 --ss 4 --scale 20 --flat --fps 40 --jobs 10
 
 Instrumental trap remix: the only sung words are "let it go" at ~146.5 s (faster-whisper), shown as LET IT / GO!.

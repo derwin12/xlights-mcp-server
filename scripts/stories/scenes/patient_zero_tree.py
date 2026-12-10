@@ -1,8 +1,8 @@
 """Taylor Swift 'Patient Zero' - a few SuperStar-style scenes on the Mega Tree (20x75, 180 degrees).
 
     cd scripts
-    python matrix_scenes.py stories/scenes/patient_zero_tree.py F:/ShowFolderAI/Taylor-Swift-Patient-Zero.xsq \
-        --model "Mega Tree" --size 20x75 --overlay --out F:/ShowFolderAI/Taylor-Swift-Patient-Zero-MatrixScenes.xsq
+    python matrix_scenes.py stories/scenes/patient_zero_tree.py $SHOW_AI/Taylor-Swift-Patient-Zero.xsq \
+        --model "Mega Tree" --size 20x75 --overlay --out $SHOW_AI/Taylor-Swift-Patient-Zero-MatrixScenes.xsq
 
 Only five short scenes: with --overlay the tree keeps its shaders/tint and lyric pictures everywhere else and goes
 dark under each scene. Colours follow the song's Christmas story (ice blue/white verses, red/gold, red/green).

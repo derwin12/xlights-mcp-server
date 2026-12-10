@@ -1,6 +1,6 @@
 """Hit The Road Jack - the mega tree stars (Mega Super Star / Mega Star): busy all song instead of dark between chorus hits.
 
-    python matrix_scenes.py stories/scenes/hitroad_star.py F:/ShowFolderQA/2WEI-Hit-The-Road-Jack.xsq \
+    python matrix_scenes.py stories/scenes/hitroad_star.py $SHOW_QA/2WEI-Hit-The-Road-Jack.xsq \
         --model "Mega Super Star" --size 30x30 --out ...
 
 Verses / bridge: a slow opal colour wash that breathes per bar (teal -> pink -> lavender -> aqua) under a soft twinkle.

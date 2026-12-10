@@ -1,6 +1,6 @@
 """Opalite - dual story on Matrix-mini-left + Matrix-mini-right (25x24 each, one stage): the dance contest.
 
-    python matrix_scenes.py stories/scenes/opalite_minis.py F:/ShowFolderQA/Taylor-Swift-Opalite.xsq \
+    python matrix_scenes.py stories/scenes/opalite_minis.py $SHOW_QA/Taylor-Swift-Opalite.xsq \
         --model "Matrix-mini-left,Matrix-mini-right" --out ...
 
 From the music video's dance competition: two dancers in teal tracksuits (her with brown hair, him blond) in front of

@@ -1,6 +1,6 @@
 # house_show: a lights video -> xLights sequence, plus drawn matrix art and moving-head choreography
 
-Built for "Christmas Techno Mix 2011" (YouTube `vtZ5pX00MfI`, fixed camera on a house) and the show in `F:\ShowFolderQA`.
+Built for "Christmas Techno Mix 2011" (YouTube `vtZ5pX00MfI`, fixed camera on a house) and the show in `$SHOW_QA`.
 Everything is tuned to that one video and layout (prop boxes, group names, matrix sizes, paths), so treat it as a worked
 example to copy and adapt, not a general tool. Constants to change are at the top of each script or inline in `build_sequence.py`.
 
@@ -9,7 +9,7 @@ example to copy and adapt, not a general tool. Constants to change are at the to
 2. `segment_video.py S` loads every frame at 640x360 into `S/F.npy`, finds the lit regions (`S/seg.pkl`).
 3. `cluster_cells.py S 14` groups cells that flash together (`S/clus.pkl`, `S/cells.npy`).
 4. `roof_mask.py S` accumulates the red roofline mask over time (`S/roofmask.npy`).
-5. Draw the matrix art into `F:\ShowFolderQA\Videos` (all beat-locked via `xlights_mcp.audio.beats`):
+5. Draw the matrix art into `$SHOW_QA/Videos` (all beat-locked via `xlights_mcp.audio.beats`):
    `spectrum_bars.py` (96x16), `abstract_bounce.py` (96x16), `santa_and_minis.py` (Santa 48x27, mini snowflakes 50x12,
    append `mini` to skip Santa), `bells.py` (48x27), `columns.py` (8x40 barber pole / bouncing ornament),
    `garage_snowflake_rings.py` (older 48x27 snowflake and rings, no longer used).

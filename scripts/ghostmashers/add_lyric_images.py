@@ -1,5 +1,11 @@
 r"""Generate lyric-themed images and add them as a top Pictures layer on Mega Tree and Matrix
-in F:\ShowFolderAI\Ghostmashers.xsq (existing layers untouched)."""
+in $SHOW_AI/Ghostmashers.xsq (existing layers untouched)."""
+
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the scripts/ dir
+from show_folders import show_path  # role -> path, see docs/show-folders.md
 import re
 import shutil
 import sys
@@ -7,7 +13,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-SHOW = Path(r"F:\ShowFolderAI")
+SHOW = Path(show_path("ai"))
 XSQ = SHOW / "Ghostmashers.xsq"
 IMG_DIR = SHOW / "Images" / "Ghostmashers"
 S = 1000  # icon canvas (square, stretched later)

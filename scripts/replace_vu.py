@@ -4,7 +4,7 @@ for the flat trees besides repeating the vu meter so much").
     python scripts/replace_vu.py SEQ.xsq [--rows "Group - Flat Trees"] [--style flat|stakes]
 
 enhance_layout puts one VU Meter per Trees block on the tree groups (the chorus Shockwaves sit on the layer above).
-In his own 53 flat-tree sequences (E:/2023/ShowFolder3D, flat_tree_moves.json) the user mostly chases (SingleStrand
+In his own 53 flat-tree sequences ($SHOW_PROD, flat_tree_moves.json) the user mostly chases (SingleStrand
 1482), Shockwaves 650, Spirals 416, Morph 314, Bars 234, Pinwheel 130 - VU Meter only 110. Each VU block keeps its
 time span and palette and is refilled:
   verse blocks   per 2 bars, rotating: Spirals (each tree its own, slow turn) -> Wave (sine, right to left) -> Bars

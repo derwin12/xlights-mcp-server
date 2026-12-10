@@ -1,7 +1,7 @@
 """Generate a "Prop Test" .xsq that exercises every prop in a show folder.
 
 Usage:
-    python scripts/prop_test_sequence.py [--show F:/ShowFolderQA] [--out "Prop Test.xsq"]
+    python scripts/prop_test_sequence.py [--show $SHOW_QA] [--out "Prop Test.xsq"]
                                           [--only-model NAME ...]
 
 Phases (each has its own labelled timing track so you can read what is lit):
@@ -19,6 +19,8 @@ meaningless or unsafe on them).
 """
 
 from __future__ import annotations
+from show_folders import show_path  # role -> path, see docs/show-folders.md
+
 
 import argparse
 import re
@@ -236,10 +238,11 @@ def write(p, total_ms, out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--show", default="F:/ShowFolderQA")
+    ap.add_argument("--show", default=None)
     ap.add_argument("--out", default="Prop Test.xsq")
     ap.add_argument("--only-model", nargs="*")
     a = ap.parse_args()
+    if not a.show: a.show = show_path("qa")
     show = Path(a.show)
     root = ET.parse(show / "xlights_rgbeffects.xml").getroot()
     plan, total = build(root, set(a.only_model) if a.only_model else None)

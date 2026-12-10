@@ -2,10 +2,10 @@
 custom with Top / Right / Left submodels) - dark in every pipeline song before (user 2026-12-01: "do we place any
 effects on the 3d-cubes?" -> yes).
 
-    python matrix_scenes.py stories/scenes/pretty_presents.py F:/ShowFolderQA/Carly-Rae-Jepsen-Its-Not-Christmas-Till-Somebody-Cries.xsq \
+    python matrix_scenes.py stories/scenes/pretty_presents.py $SHOW_QA/Carly-Rae-Jepsen-Its-Not-Christmas-Till-Somebody-Cries.xsq \
         --model "Group - Presents" --size 11x11 --out ...
 
-Settings are the user's own cube / present moves (mined 2026-12-01 from E:/2023/ShowFolder3D: Fan in 14 songs,
+Settings are the user's own cube / present moves (mined 2026-12-01 from $SHOW_PROD: Fan in 14 songs,
 Shockwave, SingleStrand chases Stacked Z Vertically, Bars 3D expand, Spirals 3 arms thick), each prop on its own
 (Per Model Default) except the Per Preview shockwave that rolls across all of them:
   verses   red / white 3-arm Spirals per 2 bars (wrapped gifts), turning the other way each time

@@ -1,6 +1,6 @@
 """Pretty Baby (from Fireball) - sparkle on the Pixie Pole spheres (Group - Pixie Spheres, 6 x 50-node spheres).
 
-    python matrix_scenes.py stories/scenes/hitroad_spheres.py F:/ShowFolderQA/Alex-Sampson-Pretty-Baby.xsq \
+    python matrix_scenes.py stories/scenes/hitroad_spheres.py $SHOW_QA/Alex-Sampson-Pretty-Baby.xsq \
         --model "Group - Pixie Spheres" --size 10x5 --out ...
 
 Twinkle all song in the colour story: a soft slow opal shimmer (teal, aqua, pink, lavender) in verses and the bridge,

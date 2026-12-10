@@ -1,6 +1,6 @@
 """Patient Zero - Matrix Seeds (28x27, middle upper window): a snow globe with a little house inside.
 
-    python matrix_scenes.py stories/scenes/patient_zero_seeds_globe.py F:/ShowFolderQA/Taylor-Swift-Patient-Zero.xsq \
+    python matrix_scenes.py stories/scenes/patient_zero_seeds_globe.py $SHOW_QA/Taylor-Swift-Patient-Zero.xsq \
         --model "Matrix Seeds" --size 28x27 --out ...
 
 Snow drifts all song. In the choruses the globe shakes on the beats with coloured sparkle; 'devil'/'halo' put a trident

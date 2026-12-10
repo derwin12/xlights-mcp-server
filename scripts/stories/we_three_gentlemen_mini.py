@@ -1,7 +1,7 @@
 """Storybook for 'We Three Gentlemen' (Lindsey Stirling) on the 25x24 mini matrices, ShowFolder3D.
 
     python matrix_storybook.py stories/we_three_gentlemen_mini.py \
-        "E:/2023/ShowFolder3D/We Three Gentlemen - Lindsey Stirling.xsq" OUT.mp4 \
+        "$SHOW_PROD/We Three Gentlemen - Lindsey Stirling.xsq" OUT.mp4 \
         --size 25x24 --k 1 --ss 4 --scale 20 --flat --fps 40 --jobs 10
 
 Instrumental violin medley of 'We Three Kings' and 'God Rest Ye Merry Gentlemen'. Scene changes on the sequence's

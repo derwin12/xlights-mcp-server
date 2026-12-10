@@ -10,9 +10,11 @@ Per head the lean timeline is smoothed, split into runs (beam on, same color) an
 into linear segments; each segment becomes one Moving Head effect with Pan/Tilt ramps.
 
 Usage:
-    python scripts/video_beams_to_xsq.py BEAMS.json "Sequence Name" [--show F:/ShowFolderAI]
+    python scripts/video_beams_to_xsq.py BEAMS.json "Sequence Name" [--show $SHOW_AI]
         [--models MH-1,...,MH-8 (default: MH-1..8 for 8 heads, MH-2..7 for 6)] [--tolerance 2.0] [--pan-mode fixed|lean] [--pan-gain 0.8]
 """
+from show_folders import show_path  # role -> path, see docs/show-folders.md
+
 import argparse
 import colorsys
 import json
@@ -468,7 +470,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("beams")
     ap.add_argument("name")
-    ap.add_argument("--show", default="F:/ShowFolderAI")
+    ap.add_argument("--show", default=None)
     ap.add_argument("--models", help="one MH model per detected head, left to right (default: MH-1..MH-8 for 8 heads; "
                     "the middle six, MH-2..MH-7, for 6 heads)")
     ap.add_argument("--audio", help="audio file (video's soundtrack, aligned to video t=0): sets the "
@@ -498,6 +500,7 @@ def main():
     ap.add_argument("--fan-banks", help="heads fanned together, left to right, e.g. 4,4 or 6 or 3,3 (default: 4,4 for 8 "
                                         "heads, otherwise every head in one bank)")
     args = ap.parse_args()
+    if not args.show: args.show = show_path("ai")
     globals().update(STEER_TILT=args.steer_tilt, STEER_PAN_LIMIT=args.steer_pan_limit, HIDDEN_LENS_MODE=args.hidden)
 
     data = json.load(open(args.beams))

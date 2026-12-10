@@ -1,6 +1,6 @@
 """Opalite - Matrix Seeds (28x27 QA, 28x41 production): the living room from the music video, at night.
 
-    python matrix_scenes.py stories/scenes/opalite_seeds_room.py F:/ShowFolderQA/Taylor-Swift-Opalite.xsq \
+    python matrix_scenes.py stories/scenes/opalite_seeds_room.py $SHOW_QA/Taylor-Swift-Opalite.xsq \
         --model "Matrix Seeds" --size 28x27 --out ...
 
 A curtained window at the back, the lamp and the couch, a little Christmas tree in the corner. The window shows the

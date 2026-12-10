@@ -5,6 +5,21 @@ description: Turn a show-preview video of a pixel matrix (e.g. Pixel Pro Display
 
 # Matrix preview video -> gap-free matrix video
 
+## Show folders (resolve once per session)
+
+This repo stores no machine paths. Resolve the roles below first, from the repo root; the commands in this
+skill use the exported variables.
+
+```bash
+export SHOW_AI="$(python scripts/show_folders.py ai)"
+export SHOW_AI_NAME="$(python scripts/show_folders.py ai --name)"
+```
+
+- `SHOW_AI` - role `ai`, AI/dev show folder (sequences are built here); MCP show name in `SHOW_AI_NAME`.
+
+Roles live in `~/.xlights-mcp/roles.json` or in `XLIGHTS_SHOW_<ROLE>` / `XLIGHTS_PATH_<ROLE>` environment
+variables (`python scripts/show_folders.py --init` scaffolds the file, `--list` prints the table). Setup is in
+`docs/show-folders.md`. If a role is unset, ask the user for the path instead of guessing.
 Tool: `scripts/matrix_video_extract.py` (run from the repo root; on Windows Python pass `C:/...` paths, not `/c/...`).
 
 ```
@@ -35,8 +50,8 @@ choosing the best window of exactly 50 positions), dark columns that never light
 edge (missing columns are extrapolated and sampled as black; the CSV note says how many).
 
 ## Source list and progress
-`F:\ShowFolderAI\Videos\pixelpro-matrix-sequences.csv`: the 45 Pixel Pro Displays sequences with "matrix" in the name, filtered
+`$SHOW_AI/Videos/pixelpro-matrix-sequences.csv`: the 45 Pixel Pro Displays sequences with "matrix" in the name, filtered
 from `https://xlights.info/search?query=Pixel%20Pro%20Displays` (a server-rendered table; each product page links its YouTube
 preview). Columns include `status`, `output_prefix`, `note`. **Result (2026-10-17): 44 done, 1 skipped** - `Chris Tomlin ... Noel` is
 a whole-house preview where the matrix is a small scene element, not the two-matrix layout. Outputs (native 50x24 + 800x384 per
-song, ~1.6 GB total) are in `F:\ShowFolderAI\Videos\`. The user confirmed they own/may use these sequences.
+song, ~1.6 GB total) are in `$SHOW_AI/Videos/`. The user confirmed they own/may use these sequences.

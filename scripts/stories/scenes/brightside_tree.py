@@ -1,6 +1,6 @@
 """The Killers 'Mr. Brightside' - storybook scenes on the mega trees (--overlay; 32x75 AAA Super, 28x50 AA Mega Tree).
 
-    python matrix_scenes.py stories/scenes/brightside_tree.py F:/ShowFolderQA/The-Killers-Mr-Brightside.xsq \
+    python matrix_scenes.py stories/scenes/brightside_tree.py $SHOW_QA/The-Killers-Mr-Brightside.xsq \
         --model "AAA Mega Super Tree" --size 32x75 --overlay --out ...
 
 The theatre motif (brightside_common.py). Scenes key off single hook words (times from the Lyrics track):

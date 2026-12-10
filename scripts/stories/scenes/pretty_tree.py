@@ -1,6 +1,6 @@
 """Alex Sampson 'Pretty Baby' - storybook scenes on the mega trees (--overlay; 32x75 AAA Super, 28x50 AA Mega Tree).
 
-    python matrix_scenes.py stories/scenes/pretty_tree.py F:/ShowFolderQA/Alex-Sampson-Pretty-Baby.xsq \
+    python matrix_scenes.py stories/scenes/pretty_tree.py $SHOW_QA/Alex-Sampson-Pretty-Baby.xsq \
         --model "AAA Mega Super Tree" --size 32x75 --overlay --out ...
 
 0. intro 'oh, maybe I've been a fool': a present rises up the tree, its lid pops off on 'oh' and notes /

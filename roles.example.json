@@ -1,0 +1,48 @@
+{
+  "roles": {
+    "ai": {
+      "kind": "show",
+      "path": "",
+      "show": "",
+      "description": "AI/dev show folder: sequences are built here first"
+    },
+    "qa": {
+      "kind": "show",
+      "path": "",
+      "show": "",
+      "description": "QA/test layout the finished sequence is mapped onto"
+    },
+    "prod": {
+      "kind": "show",
+      "path": "",
+      "show": "",
+      "description": "Production layout that drives the real show"
+    },
+    "studio": {
+      "kind": "show",
+      "path": "",
+      "show": "",
+      "description": "Throwaway show folder used for manual screenshots"
+    },
+    "wiki": {
+      "kind": "path",
+      "path": "",
+      "description": "Local clone of the xLights wiki repository"
+    },
+    "manual": {
+      "kind": "path",
+      "path": "",
+      "description": "Local clone of the xLights GitBook manual"
+    },
+    "src": {
+      "kind": "path",
+      "path": "",
+      "description": "Local clone of the xLights source tree"
+    },
+    "wiki-images": {
+      "kind": "path",
+      "path": "",
+      "description": "Wiki screenshots folder (usually <wiki>/images)"
+    }
+  }
+}

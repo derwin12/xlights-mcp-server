@@ -1,6 +1,6 @@
 """Pretty Baby - story scenes on Matrix - 1L while the singing face is on the other matrix (see pretty_sides.py).
 
-    python matrix_scenes.py stories/scenes/pretty_1l.py F:/ShowFolderQA/Alex-Sampson-Pretty-Baby.xsq         --model "Matrix - 1L" --size 48x32 --overlay --out ...
+    python matrix_scenes.py stories/scenes/pretty_1l.py $SHOW_QA/Alex-Sampson-Pretty-Baby.xsq         --model "Matrix - 1L" --size 48x32 --overlay --out ...
 """
 
 import sys

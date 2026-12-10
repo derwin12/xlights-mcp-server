@@ -1,7 +1,7 @@
 """Fast Car - vertical words on the column matrices Matrix - ColL / Matrix - ColR (8x40 QA, ColL 16x20 production).
 
-    python matrix_scenes.py stories/scenes/fastcar_columns.py "F:/ShowFolderQA/Luke Combs - Fast Car.xsq" \
-        --model "Matrix - ColL,Matrix - ColR" --layout F:/ShowFolderQA/xlights_rgbeffects.xml --out ...
+    python matrix_scenes.py stories/scenes/fastcar_columns.py "$SHOW_QA/Luke Combs - Fast Car.xsq" \
+        --model "Matrix - ColL,Matrix - ColR" --layout $SHOW_QA/xlights_rgbeffects.xml --out ...
 
 Key words, one bold letter per row, pairs split across the columns: FAST / CAR, CITY / LIGHTS; DRIVING, SPEED,
 BELONGED, CHECKOUT, SHELTER, PLAN, FLY on both. Long words scroll up the column.

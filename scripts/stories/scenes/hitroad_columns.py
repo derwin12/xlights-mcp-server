@@ -1,7 +1,7 @@
 """Hit The Road Jack - vertical words on the column matrices Matrix - ColL / Matrix - ColR (8x40 QA, ColL 16x20 production).
 
-    python matrix_scenes.py stories/scenes/hitroad_columns.py F:/ShowFolderQA/2WEI-Hit-The-Road-Jack.xsq \
-        --model "Matrix - ColL,Matrix - ColR" --layout F:/ShowFolderQA/xlights_rgbeffects.xml --out ...
+    python matrix_scenes.py stories/scenes/hitroad_columns.py $SHOW_QA/2WEI-Hit-The-Road-Jack.xsq \
+        --model "Matrix - ColL,Matrix - ColR" --layout $SHOW_QA/xlights_rgbeffects.xml --out ...
 
 The hook words, one bold letter per row, pairs split across the columns: WHAT / SAY? then a big '?' on both
 (first claim on the columns), HIT / ROAD, NO / MORE,

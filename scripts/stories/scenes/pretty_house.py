@@ -1,7 +1,7 @@
 """Pretty Baby - display-wide moments on '99 Whole House w Matrix (last group)' instead of the shockwaves of the last
 songs (user 2026-12-01: "change up a few things so this sequence is more unique").
 
-    python matrix_scenes.py stories/scenes/pretty_house.py F:/ShowFolderQA/Alex-Sampson-Pretty-Baby.xsq \
+    python matrix_scenes.py stories/scenes/pretty_house.py $SHOW_QA/Alex-Sampson-Pretty-Baby.xsq \
         --model "99 Whole House w Matrix (last group)" --size 1000x400 --overlay --out ...
     (then re-run add_end_fade.py - that group carries the end fade)
 

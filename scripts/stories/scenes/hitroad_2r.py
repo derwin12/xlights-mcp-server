@@ -1,6 +1,6 @@
 """Hit The Road Jack - Matrix - 2R (48x32): the noir city, one place per part of the song.
 
-    python matrix_scenes.py stories/scenes/hitroad_2r.py F:/ShowFolderQA/2WEI-Hit-The-Road-Jack.xsq \
+    python matrix_scenes.py stories/scenes/hitroad_2r.py $SHOW_QA/2WEI-Hit-The-Road-Jack.xsq \
         --model "Matrix - 2R" --size 48x32 --out ...
 
 intro      her apartment at night: a lit window high in a dark building, the door below SLAMS on 'back'

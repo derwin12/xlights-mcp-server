@@ -5,12 +5,33 @@ description: Move a chapter of the GitBook xLights manual into the xLights GitHu
 
 # Manual → wiki, one chapter at a time
 
+## Show folders (resolve once per session)
+
+This repo stores no machine paths. Resolve the roles below first, from the repo root; the commands in this
+skill use the exported variables.
+
+```bash
+export SHOW_STUDIO="$(python scripts/show_folders.py studio)"
+export PATH_WIKI="$(python scripts/show_folders.py wiki)"
+export PATH_MANUAL="$(python scripts/show_folders.py manual)"
+export PATH_SRC="$(python scripts/show_folders.py src)"
+export SHOW_STUDIO_NAME="$(python scripts/show_folders.py studio --name)"
+```
+
+- `SHOW_STUDIO` - role `studio`, scratch show folder for manual screenshots; MCP show name in `SHOW_STUDIO_NAME`.
+- `PATH_WIKI` - role `wiki`, local xLights wiki clone.
+- `PATH_MANUAL` - role `manual`, local GitBook manual clone.
+- `PATH_SRC` - role `src`, local xLights source tree.
+
+Roles live in `~/.xlights-mcp/roles.json` or in `XLIGHTS_SHOW_<ROLE>` / `XLIGHTS_PATH_<ROLE>` environment
+variables (`python scripts/show_folders.py --init` scaffolds the file, `--list` prints the table). Setup is in
+`docs/show-folders.md`. If a role is unset, ask the user for the path instead of guessing.
 ## Where things are
 | What | Where |
 |---|---|
-| GitBook manual (source text) | `H:\XlightsSourceDir\manual` (fork derwin12/manual; `upstream` = xLightsSequencer/manual) |
-| Wiki working copy | `H:\XlightsSourceDir\xLights.wiki`, branch `manual-import-trial`; remote `staging` = derwin12/manual.wiki (test wiki), `origin` = official wiki |
-| xLights source (ground truth) | `H:\XlightsSourceDir\xLights` (changelog = `README.txt`, effect options = `resources/effectmetadata/`) |
+| GitBook manual (source text) | `$PATH_MANUAL` (fork derwin12/manual; `upstream` = xLightsSequencer/manual) |
+| Wiki working copy | `$PATH_WIKI`, branch `manual-import-trial`; remote `staging` = derwin12/manual.wiki (test wiki), `origin` = official wiki |
+| xLights source (ground truth) | `$PATH_SRC` (changelog = `README.txt`, effect options = `resources/effectmetadata/`) |
 | Tracking | derwin12/manual issues: #10 overview, #1-#9 one per chapter, #19 screenshot to-do (backlog #11, #15-#17 closed 2026-11-11), `wiki-review` issues from the watcher |
 | Watcher | derwin12/manual `.github/workflows/xlights-wiki-watch.yml` + `.github/wiki-watch/watch.py` (every 48 h: syncs derwin12/xLights, opens a review issue) |
 | Tools | `scripts/manual_to_wiki.py` (converter), `scripts/wiki/xl_capture.py` (drive/capture xLights), `scripts/wiki/wiki_issue_tick.py`, `scripts/wiki/wiki_screenshot_ages.py`, `scripts/wiki/wiki_screenshot_todo.py` (refreshes the screenshot to-do issue #19, keeping ticks and *keep* notes; in `wiki_issue_tick.py` covered.json, entries under non-link headings use the key `""`), `scripts/wiki/build_wiki_index.py` (regenerates the A-Z `Index` page) |
@@ -36,8 +57,8 @@ Menus lessons: Sequence Settings has only **Done** (Escape/X do nothing; Done wi
 
 ## Screenshots: driving xLights
 - **Ask first.** It takes over the user's mouse. Get a go-ahead, and have them clear other windows off xLights: grabs include whatever is on top, e.g. a Zoom chat.
-- Use ShowFolderAI. ShowFolderQA has extra model types (Cube, Image, PolyLine, Sphere, Window Frame, Wreath). Switch through the Directories dialog favourites with **select + Switch Temporarily**. Double-clicking a favourite switches PERMANENTLY. When leaving QA, xLights asks to save load-time changes: answer **No**.
-- F:\ShowFolderWiki (throwaway copy with FPPBB/P10Matrix, LOR + E1.31 controllers, Arch 1-4, Sample-LOR.lms) is not a favourite: use File > Recent Show Folders (a PERMANENT switch), switch back to ShowFolderAI the same way and answer **No** to "Save Network Setup changes?". Close its sequence with `automation_client.close_sequence(force=True)`. In the Sequencer, the mouse wheel moves one row at a time: click the scrollbar trough to page.
+- Use the AI show folder. the QA show folder has extra model types (Cube, Image, PolyLine, Sphere, Window Frame, Wreath). Switch through the Directories dialog favourites with **select + Switch Temporarily**. Double-clicking a favourite switches PERMANENTLY. When leaving QA, xLights asks to save load-time changes: answer **No**.
+- $SHOW_STUDIO (throwaway copy with FPPBB/P10Matrix, LOR + E1.31 controllers, Arch 1-4, Sample-LOR.lms) is not a favourite: use File > Recent Show Folders (a PERMANENT switch), switch back to the AI show folder the same way and answer **No** to "Save Network Setup changes?". Close its sequence with `automation_client.close_sequence(force=True)`. In the Sequencer, the mouse wheel moves one row at a time: click the scrollbar trough to page.
 - Effects for shots: add them with `automation_client.add_effect` on an EMPTY model/layer (it happily stacks on an existing effect, and clicks then select the wrong one); move a blocking effect with `set_effect_settings(start_time_ms=..., end_time_ms=...)`. Never type into the sequencer without a shot proving the dialog is open: stray letters fire effect key bindings in the grid (ctrl+a selects all). If that happens, `close_sequence(force=True)` and reopen. Clicking an active value-curve button turns the curve off instead of opening the dialog.
 - Take a full shot first and read coordinates off it. Wait 2-3 s and move the mouse away (tooltips) before every capture. A panel shown for the first time can be captured half-drawn, so recapture before reporting a "display bug".
 - Select a model with: filter box → ctrl+a → type name → **Enter** → click the first row. Scroll the property grid to the top (`scroll 200 750 3000`) or the Name row may be hidden.

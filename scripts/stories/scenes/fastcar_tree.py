@@ -1,6 +1,6 @@
 """Luke Combs 'Fast Car' - storybook scenes on the mega trees (--overlay; 32x75 AAA/AA Super, 28x50 AA Mega Tree).
 
-    python matrix_scenes.py stories/scenes/fastcar_tree.py "F:/ShowFolderQA/Luke Combs - Fast Car.xsq" \
+    python matrix_scenes.py stories/scenes/fastcar_tree.py "$SHOW_QA/Luke Combs - Fast Car.xsq" \
         --model "AAA Mega Super Tree" --size 32x75 --overlay --out ...
 
 1. 'fast car' (the first line): the car drives up the tree, FAST / CAR down the sides

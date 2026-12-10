@@ -12,7 +12,7 @@
 - [Review video: new file, new player](review-video-new-player.md) — never overwrite the video under review; open a new player
 - [TuneTo model effects](tuneto-model-effects.md) — Text 'TITLE - ARTIST - TUNE TO 90.1FM' + Marquee on TuneTo; audio in <show>\Audio
 - [Render tools use MCP active show](render-tools-use-mcp-active-show.md) — switch_show before render_frame or a same-named sequence in another folder renders
-- [Window matrices own story](window-matrices-own-story.md) — ShowFolder3D window matrices + Seeds: their own window scenes, not copies of other matrices
+- [Window matrices own story](window-matrices-own-story.md) — the production show folder window matrices + Seeds: their own window scenes, not copies of other matrices
 - [Storybook imagery + dark props](storybook-imagery.md) — no mic-on-stick / eye sprites (read inappropriately); light canes, presents, 3D cubes; video brightness 100
 - [Face styles rejected](face-styles-rejected.md) � keep the video-drawn Ghibli face; photo faces (any method), cartoon, 8-bit, caricature, photo-based Ghibli redraw all rejected
 - [Spinner submodels](spinner-submodels.md) — single submodels not groups, only some of the 5 props at a time, use fades

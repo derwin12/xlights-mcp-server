@@ -6,9 +6,11 @@ sweeps) so each move is small and the motors' slew limit settles within POSE_MS.
 Render it with render_clip, then pose k is on screen at (k + 0.9) * POSE_MS.
 
 Usage:
-    python scripts/mh_head_templates_sequence.py [--show F:/ShowFolderAI] [--pan-step 20]
+    python scripts/mh_head_templates_sequence.py [--show $SHOW_AI] [--pan-step 20]
         [--tilt-step 15] [--pose-ms 500]
 """
+from show_folders import show_path  # role -> path, see docs/show-folders.md
+
 import argparse
 import json
 import sys
@@ -29,13 +31,14 @@ def dark_settings(pan, tilt):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--show", default="F:/ShowFolderAI")
+    ap.add_argument("--show", default=None)
     ap.add_argument("--name", default="MH Head Templates")
     ap.add_argument("--pan-step", type=int, default=20)
     ap.add_argument("--tilt-step", type=int, default=15)
     ap.add_argument("--pose-ms", type=int, default=500)
     ap.add_argument("--models", default=",".join(f"MH-{i}" for i in range(1, 9)))
     args = ap.parse_args()
+    if not args.show: args.show = show_path("ai")
 
     pans = list(range(-180, 181, args.pan_step))
     tilts = list(range(-90, 91, args.tilt_step))

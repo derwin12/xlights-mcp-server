@@ -1,12 +1,14 @@
-r"""Re-run every Eclipse6 song in F:\ShowFolderAI through song_to_package.py (the 2026-10-25 rollout).
+r"""Re-run every Eclipse6 song in $SHOW_AI through song_to_package.py (the 2026-10-25 rollout).
 
     python scripts/eclipse_rollout.py [--only Hamildolph ...] [--redo words] [--log-dir DIR]
 
 Each song's mp3 is already in the show folder; its official Eclipse 6 video (matched by title and length,
 within 1 s) supplies the lyrics from its manual captions. Covers of originals also get an lrclib title and a
 Genius page for the Sections track. Songs run one after another (xLights exports one video at a time) and a
-failure is logged and skipped. Back up first: F:\ShowFolderAI\Backup\pre-pipeline-20261025 holds the old files.
+failure is logged and skipped. Back up first: $SHOW_AI/Backup\pre-pipeline-20261025 holds the old files.
 """
+
+from show_folders import show_path  # role -> path, see docs/show-folders.md
 
 import argparse
 import subprocess
@@ -15,7 +17,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SHOW = Path(r"F:\ShowFolderAI")
+SHOW = Path(show_path("ai"))
 YT = "https://www.youtube.com/watch?v="
 
 # file suffix -> (YouTube id, title for lrclib and the radio, Genius page or None)

@@ -2,8 +2,8 @@
 hopping, wobbling, rising or dropping on the beats (first verse, about 7.5-34 s).
 
     cd scripts
-    python matrix_scenes.py stories/scenes/hippo_words_demo.py "E:/2023/ShowFolder3D/I Want a Hippopotamus for Christmas SS.xsq" \
-        --model DEMO --size 50x24 --preview demo.mp4 --from 7.5 --to 34 --audio "E:/2023/ShowFolder3D/Audio/I want a Hippopotamus for Christmas.mp3"
+    python matrix_scenes.py stories/scenes/hippo_words_demo.py "$SHOW_PROD/I Want a Hippopotamus for Christmas SS.xsq" \
+        --model DEMO --size 50x24 --preview demo.mp4 --from 7.5 --to 34 --audio "$SHOW_PROD/Audio/I want a Hippopotamus for Christmas.mp3"
 """
 
 import sys

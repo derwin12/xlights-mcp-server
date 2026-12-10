@@ -4,7 +4,7 @@ chromaflakes and the EFlake along with the 2 SS Spinner L and R are empty").
     python scripts/add_spinners_flakes.py SEQ.xsq --chorus "10.1-31.4;64.3-83.4;..." [--palette-row "Group - Arches"]
 
 Moves and their settings come from the user's own sequences (spinner_flake_moves.json: the most used full settings per
-prop/row/effect in F:/ShowFolderQA + E:/2023/ShowFolder3D, 163 ChromaFlake / 110 EFlake / ~210 SS Spinner sequences),
+prop/row/effect in $SHOW_QA + $SHOW_PROD, 163 ChromaFlake / 110 EFlake / ~210 SS Spinner sequences),
 timed to the sequence's Bars/Beats tracks; colours are borrowed per bar from the palette row (the colour story).
 
 ChromaFlakes (L, R ping-pong): verses - Arms chase / Spokes A|B chase on alternate beats; choruses - a centre Shockwave

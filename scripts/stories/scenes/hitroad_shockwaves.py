@@ -2,7 +2,7 @@
 should use shockwaves across the entire display ... adjust the radius and thickness to be appropriate for the entire
 display shockwave").
 
-    python matrix_scenes.py stories/scenes/hitroad_shockwaves.py F:/ShowFolderQA/2WEI-Hit-The-Road-Jack.xsq \
+    python matrix_scenes.py stories/scenes/hitroad_shockwaves.py $SHOW_QA/2WEI-Hit-The-Road-Jack.xsq \
         --model "99 Whole House w Matrix (last group)" --size 1000x400 --overlay --out ...
     (then re-run add_end_fade.py - that group carries the end fade)
 

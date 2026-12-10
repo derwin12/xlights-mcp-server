@@ -1,7 +1,7 @@
 """Ambient story for the '2025 Static Witchs Brew' static sequence on the 25x24 mini matrices, ShowFolder3D.
 
     python matrix_storybook.py stories/static_witchs_brew_mini.py \
-        "E:/2023/ShowFolder3D/2025 Static Witchs Brew.xsq" OUT.mp4 \
+        "$SHOW_PROD/2025 Static Witchs Brew.xsq" OUT.mp4 \
         --size 25x24 --k 1 --ss 4 --scale 20 --flat --fps 40 --jobs 10
 
 No audio: a slow 90 s loop in three parts on the sequence's marks (0, 30.1, 60.2) with a steady 1 s pulse.

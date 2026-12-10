@@ -1,7 +1,7 @@
 """Mine the user's own settings per (prop family, submodel, effect) for the SS Spinners, the Ornaments and the ChromaFlakes / EFlake46 (user
 2026-12-02: "look at using submodels more. they provide more distinction and perhaps not do it on all 3 or 5 every time").
 
-    python scripts/mine_submodel_moves.py [--shows E:/2023/ShowFolder3D F:/ShowFolderQA]
+    python scripts/mine_submodel_moves.py [--shows $SHOW_PROD $SHOW_QA]
         [--out scripts/spinner_submodel_moves.json]
 
 For every sequence in the shows (one count per file name), each Effect on an SS Spinner (L / R / M / Showstopper
@@ -10,6 +10,8 @@ output keeps, per key: the most used full settings string, how many songs used t
 beats (from the song's Beats track) - add_spinner_submodels.py builds its moves from it. Effects that need a timing
 track, a file or a model type (VU Meter, Pictures, Faces ...) are left out.
 """
+from show_folders import show_path  # role -> path, see docs/show-folders.md
+
 import argparse
 import collections
 import glob
@@ -40,9 +42,11 @@ def beat_ms(ee):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--shows", nargs="+", default=["E:/2023/ShowFolder3D", "F:/ShowFolderQA"])
+    ap.add_argument("--shows", nargs="+", default=None)
     ap.add_argument("--out", default=str(Path(__file__).parent / "spinner_submodel_moves.json"))
     a = ap.parse_args()
+    if not a.shows:
+        a.shows = [show_path("prod"), show_path("qa")]
     settings = collections.defaultdict(collections.Counter)
     songs = collections.defaultdict(set)
     beats = collections.defaultdict(list)

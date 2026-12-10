@@ -5,11 +5,26 @@ description: Make a "storybook" video for a pixel matrix in an xLights sequence 
 
 # Matrix storybook video
 
+## Show folders (resolve once per session)
+
+This repo stores no machine paths. Resolve the roles below first, from the repo root; the commands in this
+skill use the exported variables.
+
+```bash
+export SHOW_AI="$(python scripts/show_folders.py ai)"
+export SHOW_AI_NAME="$(python scripts/show_folders.py ai --name)"
+```
+
+- `SHOW_AI` - role `ai`, AI/dev show folder (sequences are built here); MCP show name in `SHOW_AI_NAME`.
+
+Roles live in `~/.xlights-mcp/roles.json` or in `XLIGHTS_SHOW_<ROLE>` / `XLIGHTS_PATH_<ROLE>` environment
+variables (`python scripts/show_folders.py --init` scaffolds the file, `--list` prints the table). Setup is in
+`docs/show-folders.md`. If a role is unset, ask the user for the path instead of guessing.
 Tool: `scripts/matrix_storybook.py` (run from `scripts/`, so stories can `import matrix_storybook`). A story is a Python
 file in `scripts/stories/` with `build(tm) -> list[Scene]`. Examples:
 - `hippopotamus_for_christmas_mini.py`: **the reference.** This is the version the user approved, for a 25x24 mini matrix.
 - `hippopotamus_for_christmas.py`: a 48x27 layout plus the drawn props: stairs, cape, garage, chalkboard, pond, Santa hat, `hatted_hippo`, `toss`, `falling`. The mini story imports these props.
-- `fireflies.py`: 40x30 (Matrix 2 in F:\ShowFolderAI). Not a Christmas song. It has drawn fireflies (blinking dots), a jar,
+- `fireflies.py`: 40x30 (Matrix 2 in $SHOW_AI). Not a Christmas song. It has drawn fireflies (blinking dots), a jar,
   a door opening a crack, sheep jumping a fence, and a `chorus()` function reused for 5 repeats. Its timing comes from a
   vendor `.xsqz` (unzip it; use its `Sequences/*.xsq` as the timing source even when the video goes into another sequence).
 - `shake_the_snow_globe.py`: 30x40. Its sequence's lyric labels have since changed, so it no longer runs as-is.

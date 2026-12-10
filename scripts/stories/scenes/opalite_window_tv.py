@@ -1,6 +1,6 @@
 """Opalite - left upper window (13x27): the old TV set from the music video, on its cabinet.
 
-    python matrix_scenes.py stories/scenes/opalite_window_tv.py F:/ShowFolderQA/Taylor-Swift-Opalite.xsq \
+    python matrix_scenes.py stories/scenes/opalite_window_tv.py $SHOW_QA/Taylor-Swift-Opalite.xsq \
         --model "Window Frame-Upper-1 Matrix" --size 13x27 --out ...
 
 The screen shows static between programmes; in the verses the 'Opalite' spray-bottle infomercial plays (the bottle

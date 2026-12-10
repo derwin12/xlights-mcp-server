@@ -1,7 +1,7 @@
 """Storybook for 'Rudolph the Red-Nosed Reindeer' (Rosemary Clooney) on the 25x24 mini matrices, ShowFolder3D.
 
     python matrix_storybook.py stories/rudolph_rosemary_mini.py \
-        "E:/2023/ShowFolder3D/Rudolph - Rosemary Clooney.xsq" OUT.mp4 \
+        "$SHOW_PROD/Rudolph - Rosemary Clooney.xsq" OUT.mp4 \
         --size 25x24 --k 1 --ss 4 --scale 20 --flat --fps 40 --jobs 10
 
 Words come from the sequence's "Lyric Main" track (capitals). The reindeer names pop up one deer at a time, Rudolph's

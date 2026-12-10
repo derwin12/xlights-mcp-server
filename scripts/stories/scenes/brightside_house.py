@@ -1,6 +1,6 @@
 """Mr. Brightside - display-wide moments on '99 Whole House w Matrix (last group)' (Shape effects, as Pretty Baby).
 
-    python matrix_scenes.py stories/scenes/brightside_house.py F:/ShowFolderQA/The-Killers-Mr-Brightside.xsq \
+    python matrix_scenes.py stories/scenes/brightside_house.py $SHOW_QA/The-Killers-Mr-Brightside.xsq \
         --model "99 Whole House w Matrix (last group)" --size 1000x400 --overlay --out ...
     (then re-run add_end_fade.py - that group carries the end fade)
 

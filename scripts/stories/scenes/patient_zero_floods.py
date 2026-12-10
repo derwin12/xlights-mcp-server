@@ -1,6 +1,6 @@
 """Patient Zero - floods that move with the music (Group - Floods: Flood1-3 + BigBulb 1-5).
 
-    python matrix_scenes.py stories/scenes/patient_zero_floods.py F:/ShowFolderQA/Taylor-Swift-Patient-Zero.xsq \
+    python matrix_scenes.py stories/scenes/patient_zero_floods.py $SHOW_QA/Taylor-Swift-Patient-Zero.xsq \
         --model "Group - Floods" --size 8x1 --out ...
 
 Replaces enhance_layout's one static wash per section (user 2026-11-30: "the floods are always static on").

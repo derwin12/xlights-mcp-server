@@ -1,6 +1,6 @@
 """Fast Car - the mega tree stars (Mega Super Star / Mega Star): busy all song instead of dark between chorus hits.
 
-    python matrix_scenes.py stories/scenes/fastcar_star.py F:/ShowFolderQA/Luke Combs - Fast Car.xsq \
+    python matrix_scenes.py stories/scenes/fastcar_star.py $SHOW_QA/Luke Combs - Fast Car.xsq \
         --model "Mega Super Star" --size 30x30 --out ...
 
 Verses / bridge: a slow opal colour wash that breathes per bar (teal -> pink -> lavender -> aqua) under a soft twinkle.

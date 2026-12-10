@@ -1,13 +1,13 @@
 """Happy Boy - effects layered ON TOP of the mega tree shaders (user 2026-11-30: "try layering a couple effects on top
 of the shaders used on the mega trees").
 
-    python matrix_scenes.py stories/scenes/spin_tree_layers.py F:/ShowFolderQA/Beat-Farmers-Happy-Boy.xsq \
+    python matrix_scenes.py stories/scenes/spin_tree_layers.py $SHOW_QA/Beat-Farmers-Happy-Boy.xsq \
         --model "AAA Mega Super Tree" --size 32x75 --overlay --out ...
 
 Run AFTER spin_tree.py (the storybook scenes): it adds new top layers and cuts nothing (windows = an empty span),
 and it stays out of the storybook scenes' time windows so the pictures keep a dark tree.
 
-What the user does over shaders in his own sequences (109 of the E:/2023/ShowFolder3D sequences, counted 2026-11-30):
+What the user does over shaders in his own sequences (109 of the $SHOW_PROD sequences, counted 2026-11-30):
 Morph 1384, Shockwave 864, Warp 492 (mirror / wavy, Canvas on), Pinwheel 481, Spirals 264. Settings below are his
 most-used ones on the mega trees:
   verses   a pair of blurred spirals every other 2 bars - each pair a different variant (arms, twist, thickness,

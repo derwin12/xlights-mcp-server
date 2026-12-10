@@ -5,6 +5,21 @@ description: Reproduce the moving head (MH) beams of a fixed-camera light show v
 
 # Video -> Moving Head sequence
 
+## Show folders (resolve once per session)
+
+This repo stores no machine paths. Resolve the roles below first, from the repo root; the commands in this
+skill use the exported variables.
+
+```bash
+export SHOW_AI="$(python scripts/show_folders.py ai)"
+export SHOW_AI_NAME="$(python scripts/show_folders.py ai --name)"
+```
+
+- `SHOW_AI` - role `ai`, AI/dev show folder (sequences are built here); MCP show name in `SHOW_AI_NAME`.
+
+Roles live in `~/.xlights-mcp/roles.json` or in `XLIGHTS_SHOW_<ROLE>` / `XLIGHTS_PATH_<ROLE>` environment
+variables (`python scripts/show_folders.py --init` scaffolds the file, `--list` prints the table). Setup is in
+`docs/show-folders.md`. If a role is unset, ask the user for the path instead of guessing.
 Pipeline (all in `scripts/`, run from the repo root):
 
 ```
@@ -14,7 +29,7 @@ fetch_video.py  ->  video_beam_analysis.py  ->  video_head_facing.py  ->  video_
 ```
 
 Keep source videos and analysis JSON in `test_videos/` (git-ignored; `MANIFEST.txt` lists the flags that worked per video).
-Finished sequences go in `F:\ShowFolderAI`; superseded versions get moved to `archive_beam_work\`, never deleted.
+Finished sequences go in `$SHOW_AI`; superseded versions get moved to `archive_beam_work/`, never deleted.
 
 ## Prerequisites
 - xLights running with xFade automation: `xlights_status` must say reachable (`render_clip` needs it).
@@ -110,7 +125,7 @@ per video (1000 vs 1080 high): find the vertical-beam frame, measure beam x, hea
   linked effect with an explicit dark `Dimmer` leaked a stray beam (Halloween 60.75 s). Earlier finals made with colour/dimmer in linked effects may have the same leak.
 - **Viewing**: the source heads are ~21/255 on black: brighten the source half (`lutyuv=y='clip(val*10-80,0,255)'`, not for coloured shows) to see the yokes.
   MH Preview must frame all 8 heads: `mh_frame_check.py write --heads 8`, render, `check VIDEO --heads 8`; head-row crop `crop=1500:110:190:870`.
-- **Package** each approved sequence: `python scripts/package_xsqz.py "EL_Name vN"` -> `F:\ShowFolderAI\packages` (the .xsqz includes the layout, so the colour wheel travels with it).
+- **Package** each approved sequence: `python scripts/package_xsqz.py "EL_Name vN"` -> `$SHOW_AI/packages` (the .xsqz includes the layout, so the colour wheel travels with it).
 
 ### Measuring the heads and sanity-checking the analysis (EasyxLights videos)
 - **Use `scripts/el_pipeline.py`** (`prep ID SLUG`, `reanalyze SLUG`, `build SLUG "EL_Title v1"`, `side SLUG RENDER.mp4 OUT`). The head finder needs a frame whose 8 beams are
@@ -140,7 +155,7 @@ per video (1000 vs 1080 high): find the vertical-beam frame, measure beam x, hea
 - Dropping short path segments left holes that the dark gap-fill turned into flicker; the converter now merges them.
 - Preview `SlewLimit` is a speed cap on how the head is *drawn* (deg/s per motor; not the DMX values). It was 100 and the source sweeps
   reach ~185 deg/s, so fast moves lagged in renders; on 2026-10-03 the user's layout was changed to 250 for all 16 motors (backups in
-  `archive_beam_work\layout_backups`). Do not change it again without asking. **2026-10-04: the user set it to 0 (no limit) on all 16 motors** (`PanMotor`/`TiltMotor` `SlewLimit` in the layout; backup in `layout_backups`, `before_slew0`), because 250 left the render ~0.2 s behind very fast sequences (Jingle Bell Rock 73 s); with 0 it tracks the source frame by frame. xLights' `setModelProperty` automation call only worked for
+  `archive_beam_work/layout_backups`). Do not change it again without asking. **2026-10-04: the user set it to 0 (no limit) on all 16 motors** (`PanMotor`/`TiltMotor` `SlewLimit` in the layout; backup in `layout_backups`, `before_slew0`), because 250 left the render ~0.2 s behind very fast sequences (Jingle Bell Rock 73 s); with 0 it tracks the source frame by frame. xLights' `setModelProperty` automation call only worked for
   MH-1 (other models silently unchanged), so layout edits were made in the file with xLights closed, after a backup, and verified by diff.
 - Replica beams start at the lens, which shifts as heads tilt, so measuring replica angles by casting rays from fixed head positions is
   unreliable in dense fans; judge by eye (head bodies and beams).
@@ -149,6 +164,6 @@ per video (1000 vs 1080 high): find the vertical-beam frame, measure beam x, hea
   a package of such a file (xLights re-saves it with the slot moved to the head's own number but does NOT add the missing keys) imported with MH-2 -> MH-1
   and MH-7 -> MH-8 needed a click on every effect. The same sequence regenerated with the full key set imports with no clicks, whether the package is
   built from the generated file (`.xsqz` = zip of `xlights_rgbeffects.xml`, `xlights_networks.xml`, the `.xsq` with a bare `mediaFile` name and the mp3;
-  see `F:\ShowFolderAI\packages`) or packaged by xLights after a render (verified by the user 2026-10-03). The slot form (slot 1 / `Heads: 1` as
+  see `$SHOW_AI/packages`) or packaged by xLights after a render (verified by the user 2026-10-03). The slot form (slot 1 / `Heads: 1` as
   generated, or slot n as xLights re-saves it) does not matter. Never drop keys from `mh_effect_settings` to "match what xLights saves".
 - `git status` shows unrelated files (CLAUDE.md, other scripts): stage only your own.

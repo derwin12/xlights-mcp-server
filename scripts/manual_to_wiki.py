@@ -17,6 +17,8 @@ wiki links.  Each page ends with a ``<!-- manual-source: ... -->`` comment
 recording the source file and commit, for re-syncing later.
 """
 from __future__ import annotations
+from show_folders import show_path  # role -> path, see docs/show-folders.md
+
 
 import argparse
 import posixpath
@@ -361,12 +363,14 @@ def keep_see_also(existing: Path) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--manual", default="H:/XlightsSourceDir/manual")
-    ap.add_argument("--wiki", default="H:/XlightsSourceDir/xLights.wiki")
+    ap.add_argument("--manual", default=None)
+    ap.add_argument("--wiki", default=None)
     ap.add_argument("--section", required=True, help="manual path prefix, e.g. chapters/chapter-four-set-up/")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--sidebar", action="store_true", help="rebuild _Sidebar.md from SUMMARY.md")
     args = ap.parse_args()
+    if not args.manual: args.manual = show_path("manual")
+    if not args.wiki: args.wiki = show_path("wiki")
 
     manual, wiki = Path(args.manual), Path(args.wiki)
     commit = subprocess.run(["git", "-C", str(manual), "rev-parse", "HEAD"],

@@ -1,6 +1,6 @@
 """Patient Zero - right upper window (17x27): a thermometer and a potion bottle on the sill.
 
-    python matrix_scenes.py stories/scenes/patient_zero_window_fever.py F:/ShowFolderQA/Taylor-Swift-Patient-Zero.xsq \
+    python matrix_scenes.py stories/scenes/patient_zero_window_fever.py $SHOW_QA/Taylor-Swift-Patient-Zero.xsq \
         --model "Window Frame-Upper-3 Matrix" --size 17x27 --out ...
 
 The mercury sits low and blue in the verses and climbs through each chorus, jumping on 'sick'; the potion bubbles on

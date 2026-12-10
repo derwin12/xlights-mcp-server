@@ -2,7 +2,7 @@
 'Holly Jolly Christmas' matrix look). Uses the Hippo song's beats only for timing.
 
     cd scripts
-    python matrix_scenes.py stories/scenes/text_styles_demo.py "E:/2023/ShowFolder3D/I Want a Hippopotamus for Christmas SS.xsq" \
+    python matrix_scenes.py stories/scenes/text_styles_demo.py "$SHOW_PROD/I Want a Hippopotamus for Christmas SS.xsq" \
         --model DEMO --size 50x24 --sheet demo.png --at 6,7,8,9
 """
 
