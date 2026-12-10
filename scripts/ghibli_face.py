@@ -169,6 +169,12 @@ def mouth(im: Image.Image, shape: str):
 
 
 LOOKS = {
+    "nick": {"SKIN": (244, 200, 170), "SKIN_D": (206, 150, 120), "BLUSH": (236, 146, 126),
+             "HAIR": (92, 62, 44), "HAIR_D": (66, 44, 32), "HAIR_L": (130, 92, 64),
+             "LIP": (198, 106, 96), "LIP_D": (148, 70, 62), "IRIS": (120, 90, 60), "LASH": (78, 52, 36)},
+    "joe": {"SKIN": (240, 196, 164), "SKIN_D": (202, 146, 114), "BLUSH": (232, 142, 120),
+            "HAIR": (84, 58, 42), "HAIR_D": (60, 40, 30), "HAIR_L": (124, 88, 62),
+            "LIP": (196, 104, 94), "LIP_D": (146, 68, 60), "IRIS": (110, 84, 58), "LASH": (74, 50, 34)},
     "justin": {"SKIN": (250, 210, 184), "SKIN_D": (216, 164, 138), "BLUSH": (240, 150, 134),
                "HAIR": (240, 214, 140), "HAIR_D": (196, 158, 86), "HAIR_L": (255, 244, 200),
                "LIP": (205, 110, 100), "LIP_D": (155, 72, 66), "IRIS": (90, 140, 175), "LASH": (90, 62, 40)},
@@ -1149,6 +1155,83 @@ def jc_extras(im: Image.Image):
     d.line([(cx - 0.5, 29), (cx - 0.5, 31)], fill=(200, 200, 210))
 
 
+def _short_face(d, cx):
+    """Clear the base's long hair and close the face's sides (as justin/jc)."""
+    d.rectangle([cx - 16, 12, cx - 11, 31], fill=(0, 0, 0))
+    d.rectangle([cx + 10, 12, cx + 15, 31], fill=(0, 0, 0))
+    d.rectangle([cx - 16, 0, cx + 15, 11], fill=(0, 0, 0))
+    d.rectangle([cx - 11, 12, cx - 11, 24], fill=SKIN_D)
+    d.rectangle([cx + 10, 12, cx + 10, 24], fill=SKIN_D)
+    d.rectangle([cx - 11, 8, cx + 10, 12], fill=SKIN)
+    d.rectangle([cx - 10, 13, cx + 9, 14], fill=SKIN)
+    d.rectangle([cx - 10, 12, cx - 10, 24], fill=SKIN)
+    d.rectangle([cx + 9, 12, cx + 9, 24], fill=SKIN)
+
+
+def nick_extras(im: Image.Image):
+    """Jonas Brothers 'Coming Home This Christmas' video: Nick - short dark-brown crop brushed up at the front, a
+    light stubble shadow, the camel double-breasted overcoat over a dark shirt (no black: dark slate)."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    _short_face(d, cx)
+    import random
+    rnd = random.Random(5)
+    d.ellipse([cx - 11, 1, cx + 10, 13], fill=HAIR_D)             # neat short crop, textured not striped
+    d.rectangle([cx - 10, 9, cx + 9, 13], fill=SKIN)              # forehead below the hairline
+    for y in range(1, 9):
+        for x in range(cx - 10, cx + 10):
+            if (x - cx) ** 2 / 110 + (y - 6) ** 2 / 30 <= 1.0 and rnd.random() < 0.45:
+                d.point((x, y), fill=HAIR_L if y < 4 and rnd.random() < 0.5 else HAIR)
+    for x in range(cx - 4, cx + 6):                               # the quiff brushed up at the front
+        d.point((x, 1 if x < cx + 3 else 2), fill=HAIR)
+    d.rectangle([cx - 11, 8, cx - 11, 13], fill=HAIR_D)           # short tidy sides
+    d.rectangle([cx + 10, 8, cx + 10, 13], fill=HAIR_D)
+    d.line([(cx - 7, 11), (cx - 3, 11)], fill=LASH)               # strong straight brows
+    d.line([(cx + 2, 11), (cx + 6, 11)], fill=LASH)
+    stub = tuple(max(0, v - 34) for v in SKIN_D)
+    for x in range(cx - 9, cx + 9, 2):                            # stubble along the jaw
+        d.point((x, 25 + (1 if abs(x - cx) < 5 else 0)), fill=stub)
+    camel, camel_d, shirt = (206, 140, 78), (160, 102, 52), (52, 60, 72)
+    d.polygon([(cx - 4, 27), (cx + 3, 27), (cx, 31)], fill=shirt)          # dark shirt collar
+    d.polygon([(cx - 16, 31), (cx - 5, 26), (cx - 1, 31)], fill=camel)    # coat lapels
+    d.polygon([(cx + 15, 31), (cx + 4, 26), (cx, 31)], fill=camel)
+    d.line([(cx - 5, 26), (cx - 2, 31)], fill=camel_d)
+    d.line([(cx + 4, 26), (cx + 1, 31)], fill=camel_d)
+
+
+def joe_extras(im: Image.Image):
+    """Jonas Brothers 'Coming Home This Christmas' video: Joe - shaggy dark hair with a fringe to the brows and over
+    the ears, moustache and short beard, the brown jacket with the cream shearling collar over a red plaid shirt."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    _short_face(d, cx)
+    import random
+    rnd = random.Random(11)
+    d.ellipse([cx - 13, -1, cx + 12, 12], fill=HAIR_D)            # shaggy mop
+    d.rectangle([cx - 13, 5, cx + 12, 7], fill=HAIR_D)
+    for x in range(cx - 10, cx + 11):                             # fringe swept across to his left: long on the
+        drop = 5 + round(5 * (x - cx + 10) / 20)                  # right brow, forehead showing on the other side
+        d.line([(x, 1), (x, drop + rnd.randint(0, 1))], fill=HAIR if (x // 2) % 2 else HAIR_D)
+    for x in range(cx - 8, cx + 9, 3):
+        d.line([(x, 2), (x + 2, 4)], fill=HAIR_L)                 # sweep strands
+    d.rectangle([cx - 13, 8, cx - 10, 17], fill=HAIR_D)           # over the ears
+    d.rectangle([cx + 9, 8, cx + 12, 17], fill=HAIR_D)
+    d.line([(cx - 7, 11), (cx - 4, 11)], fill=LASH)
+    d.line([(cx + 3, 11), (cx + 6, 11)], fill=LASH)
+    beard = tuple(max(0, v + 14) for v in HAIR)
+    d.line([(cx - 4, 21), (cx + 3, 21)], fill=beard)              # moustache over the mouth row
+    for y in range(24, 28):                                       # short beard round the jaw, mouth left clear
+        w = 9 - (y - 24) * 2
+        for x in range(cx - w, cx + w):
+            if abs(x - cx + 0.5) > 3.5 or y >= 26:
+                d.point((x, y), fill=beard if (x + y) % 3 else HAIR)
+    jacket, fleece, plaid = (128, 82, 48), (236, 222, 196), (190, 40, 40)
+    d.rectangle([cx - 15, 29, cx + 14, 31], fill=jacket)
+    d.polygon([(cx - 15, 29), (cx - 6, 27), (cx - 2, 31)], fill=fleece)   # shearling collar
+    d.polygon([(cx + 14, 29), (cx + 5, 27), (cx + 1, 31)], fill=fleece)
+    d.rectangle([cx - 1, 28, cx, 31], fill=plaid)
+
+
 def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
     im = base(W, H)
     if LOOK == "chipmunk":
@@ -1159,6 +1242,10 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         curly_extras(im)
     elif LOOK == "justin":
         justin_extras(im)
+    elif LOOK == "nick":
+        nick_extras(im)
+    elif LOOK == "joe":
+        joe_extras(im)
     elif LOOK == "jc":
         jc_extras(im)
     elif LOOK == "frosty":
