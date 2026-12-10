@@ -125,6 +125,10 @@ python scripts/show_folders.py --init     # writes ~/.xlights-mcp/roles.json fro
 python scripts/show_folders.py --list     # what this machine resolves
 ```
 
+It works straight after the MCP server's first run: a single auto-detected show folder becomes `ai`, `qa` and
+`prod`. If two or more were detected it refuses to guess and lists them. `--ensure` is the same but only writes the
+file when it is missing (safe to call from a setup script).
+
 | Role | Meaning |
 | --- | --- |
 | `ai` | AI/dev show folder - sequences are built here first |

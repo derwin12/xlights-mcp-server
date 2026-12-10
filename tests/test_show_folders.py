@@ -73,6 +73,34 @@ def test_mcp_config_active_show_fallback(resolver):
     assert resolver.show_path("ai") == "/shows/egret"
 
 
+def test_only_detected_folder_resolves(resolver):
+    """Right after installing the MCP server, only detected_folders is populated."""
+    write_json(
+        resolver.CONFIG_FILE,
+        {"show_folders": {}, "detected_folders": {"egret landing": "/shows/Egret Landing"}},
+    )
+    assert resolver.show_path("ai") == "/shows/Egret Landing"
+    assert resolver.show_name("ai") == "egret landing"
+
+
+def test_two_detected_folders_are_not_guessed(resolver):
+    write_json(
+        resolver.CONFIG_FILE,
+        {"show_folders": {}, "detected_folders": {"christmas": "/shows/c", "halloween": "/shows/h"}},
+    )
+    with pytest.raises(resolver.RoleError) as excinfo:
+        resolver.show_path("ai")
+    assert "/shows/c" in str(excinfo.value)
+
+
+def test_ensure_is_idempotent(resolver, capsys):
+    write_json(resolver.CONFIG_FILE, {"show_folders": {"ai": "/shows/ai"}, "active_show": "ai"})
+    assert resolver.main(["--ensure"]) == 0
+    written = resolver.ROLES_FILE.read_text()
+    assert resolver.main(["--ensure"]) == 0
+    assert resolver.ROLES_FILE.read_text() == written
+
+
 def test_windows_backslashes_become_forward_slashes(resolver):
     write_json(resolver.ROLES_FILE, {"roles": {"ai": {"kind": "show", "path": "F:\\ShowFolderAI\\"}}})
     assert resolver.show_path("ai") == "F:/ShowFolderAI"

@@ -143,15 +143,29 @@ def resolve(role: str) -> Path:
                 return Path(shows[active]).expanduser()
             if len(shows) == 1:
                 return Path(next(iter(shows.values()))).expanduser()
+            # Straight after installing the MCP server nothing is committed yet:
+            # it only records what it auto-detected in detected_folders.
+            detected = cfg.get("detected_folders") or {}
+            if len(detected) == 1:
+                return Path(next(iter(detected.values()))).expanduser()
 
     hint = _env_name(role, kind)
-    raise RoleError(
-        f"Role '{role}' ({kind}) is not configured on this machine.\n"
+    message = f"Role '{role}' ({kind}) is not configured on this machine.\n"
+    detected = mcp_config().get("detected_folders") or {}
+    if kind == "show" and detected:
+        message += "  The xLights MCP server detected these show folders, but did not know which one is this role:\n"
+        for name, folder in detected.items():
+            message += f"    {name}: {folder}\n"
+        message += (
+            f"  Adopt one with the MCP add_show_folder tool, or export {hint}='/one/of/those'.\n"
+        )
+    message += (
         f"  Set it with:  export {hint}='/path/to/folder'   (Windows: $env:{hint}='F:/...')\n"
         f"  or add it to {ROLES_FILE}:\n"
         '    {"roles": {"' + role + '": {"kind": "' + kind + '", "path": "/path/to/folder"}}}\n'
         f"  Run `python scripts/show_folders.py --list` for the roles this repo uses."
     )
+    raise RoleError(message)
 
 
 def show_path(role: str) -> str:
@@ -179,7 +193,7 @@ def show_name(role: str) -> str:
     for name, path in shows.items():
         if path and Path(path).expanduser() == folder:
             return name
-    return DEFAULT_SHOW_NAMES.get(role, folder.name)
+    return folder.name.lower()
 
 
 def all_roles() -> dict[str, dict]:
@@ -204,7 +218,11 @@ def init_roles(force: bool = False) -> Path:
     """Write a starter roles.json from the current MCP show folders."""
     if ROLES_FILE.exists() and not force:
         raise RoleError(f"{ROLES_FILE} already exists (use --force to overwrite)")
-    shows = mcp_config().get("show_folders") or {}
+    cfg = mcp_config()
+    shows = cfg.get("show_folders") or {}
+    if not shows:
+        detected = cfg.get("detected_folders") or {}
+        shows = detected if len(detected) == 1 else {}
     roles: dict[str, dict] = {}
     for role, (kind, desc) in ROLES.items():
         # Only pre-fill the roles every setup has; optional ones (studio) stay empty on purpose.
@@ -236,11 +254,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--list", action="store_true", help="print the role table")
     ap.add_argument("--json", action="store_true", help="print every role as JSON")
     ap.add_argument("--init", action="store_true", help=f"write {ROLES_FILE}")
+    ap.add_argument("--ensure", action="store_true", help="write roles.json only if it is missing")
     ap.add_argument("--force", action="store_true", help="with --init, overwrite")
     args = ap.parse_args(argv)
 
     try:
-        if args.init:
+        if args.init or args.ensure:
+            if args.ensure and ROLES_FILE.exists():
+                return 0
             print(init_roles(force=args.force))
             return 0
         if args.json:
