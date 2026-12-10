@@ -1,7 +1,7 @@
 """Mr. Brightside (from Pretty Baby) (copied from Fireball) - effects layered ON TOP of the mega tree shaders (user 2026-11-30: "try layering a couple effects on top
 of the shaders used on the mega trees").
 
-    python matrix_scenes.py stories/scenes/pretty_tree_layers.py F:/ShowFolderQA/The-Killers-Mr-Brightside.xsq \
+    python matrix_scenes.py stories/scenes/pretty_tree_layers.py $SHOW_QA/The-Killers-Mr-Brightside.xsq \
         --model "AAA Mega Super Tree" --size 32x75 --overlay --out ...
 
 Mr. Brightside: each chorus turns red-and-gold Fan blades from the top of the tree from 'kiss' to 'stars'
@@ -10,7 +10,7 @@ Mr. Brightside: each chorus turns red-and-gold Fan blades from the top of the tr
 Run AFTER pretty_tree.py (the storybook scenes): it adds new top layers and cuts nothing (windows = an empty span),
 and it stays out of the storybook scenes' time windows so the pictures keep a dark tree.
 
-What the user does over shaders in his own sequences (109 of the E:/2023/ShowFolder3D sequences, counted 2026-11-30):
+What the user does over shaders in his own sequences (109 of the $SHOW_PROD sequences, counted 2026-11-30):
 Morph 1384, Shockwave 864, Warp 492 (mirror / wavy, Canvas on), Pinwheel 481, Spirals 264. Settings below are his
 most-used ones on the mega trees:
   verses   one effect every other 2 bars, a different one each time (VERSE_FX: cage bars, curtain opening, galaxy,
@@ -42,7 +42,7 @@ CHORUS_COLS = [(RED, GOLD), (GREEN, WHITE), (GOLD, RED)]
 BLACK = (0, 0, 0)
 FADE = ",T_TEXTCTRL_Fadein=0.30,T_TEXTCTRL_Fadeout=0.30"   # user (Hit The Road Jack): tree overlays fade 0.3 s
 # user 2026-12-03 ("change up the simple spiral effects"): each verse slot gets its own effect instead of a spiral pair,
-# settings from the user's most-used ones on mega trees in E:/2023/ShowFolder3D, resized for a 28x50 / 32x75 tree
+# settings from the user's most-used ones on mega trees in $SHOW_PROD, resized for a 28x50 / 32x75 tree
 # (older files render Galaxy / Fan radii in pixels; current xLights scales them as % of the tree). Wave and Spirograph
 # were tried first and dropped: on a 28-wide tree they read as vertical slats / a faint dot. (effect, settings, colours)
 VERSE_FX = [

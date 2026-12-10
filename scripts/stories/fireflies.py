@@ -1,4 +1,4 @@
-"""Storybook for Owl City 'Fireflies' on Matrix 2 (40x30) in F:/ShowFolderAI.
+"""Storybook for Owl City 'Fireflies' on Matrix 2 (40x30) in $SHOW_AI.
 
 One LED per story pixel, blown up 20x so the xLights Video effect samples one colour per LED:
     python matrix_storybook.py stories/fireflies.py "<Fireflies.xsq from the vendor .xsqz>" OUT.mp4 \

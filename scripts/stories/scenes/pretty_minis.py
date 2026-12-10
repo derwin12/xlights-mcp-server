@@ -1,6 +1,6 @@
 """Pretty Baby - Matrix-mini-left,Matrix-mini-right story (see pretty_props.py for what it shows).
 
-    python matrix_scenes.py stories/scenes/pretty_minis.py F:/ShowFolderQA/Alex-Sampson-Pretty-Baby.xsq         --model "Matrix-mini-left,Matrix-mini-right"  --out ...
+    python matrix_scenes.py stories/scenes/pretty_minis.py $SHOW_QA/Alex-Sampson-Pretty-Baby.xsq         --model "Matrix-mini-left,Matrix-mini-right"  --out ...
 """
 
 import sys

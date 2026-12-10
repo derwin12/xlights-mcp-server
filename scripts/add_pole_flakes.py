@@ -3,7 +3,7 @@ map our snowflake effects to our Pixel Pole 1 thru 5 as they are groups of snowf
 
     python scripts/add_pole_flakes.py SEQ.xsq --chorus "104.8-128.5;..." [--palette-row "Eaves - Icicles"]
 
-The user's own pole moves (pole_flake_moves.json, 137 E:/2023/ShowFolder3D sequences): Shockwaves on the single
+The user's own pole moves (pole_flake_moves.json, 137 $SHOW_PROD sequences): Shockwaves on the single
 snowflakes 7798 (about 0.3 s), on the stars 3286, On flashes on flakes 3171 / stars 2607. Written on the single models,
 like his:
   every 2 bars a pattern UP / DOWN the pole (climb bottom -> star, fall star -> bottom, bounce, middle out, sparkle)

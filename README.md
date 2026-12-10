@@ -2,9 +2,11 @@
 
 # xLights MCP Server
 
-An MCP (Model Context Protocol) server that analyzes music and generates [xLights](https://xlights.org/) light show sequences. Works with any MCP-compatible AI tool — [GitHub Copilot CLI](https://docs.github.com/en/copilot/github-copilot-in-the-cli), [Claude Desktop](https://claude.ai/download), [Cursor](https://cursor.sh), [VS Code + Copilot Chat](https://code.visualstudio.com/), [Windsurf](https://codeium.com/windsurf), [Cline](https://github.com/cline/cline), and more.
+An MCP (Model Context Protocol) server that analyzes music and generates [xLights](https://xlights.org/) light show sequences. Works with any MCP-compatible AI tool — [GitHub Copilot CLI](https://docs.github.com/en/copilot/github-copilot-in-the-cli), [Claude Desktop](https://claude.ai/download), [OpenCode](https://opencode.ai), [Cursor](https://cursor.sh), [VS Code + Copilot Chat](https://code.visualstudio.com/), [Windsurf](https://codeium.com/windsurf), [Cline](https://github.com/cline/cline), and more.
 
 Give it an `.mp3`, and it will analyze the beats, song structure, and energy — then generate a valid `.xsq` sequence file with effects placed across all of your light models, synced to the music.
+
+It also ships **skills** - reusable playbooks for the AI tool in `.claude/skills/` ([OpenCode setup](#step-4-connect-to-your-ai-tool)) - for end-to-end jobs like "YouTube video to house show", "song to sellable `.xsqz` package", matrix storybook scenes, and moving-head sequences. They address show folders by **role** (`ai`, `qa`, `prod`, ...), so the same playbook runs on any machine - see [Step 3b](#step-3b-show-folder-roles-for-the-skills-and-helper-scripts).
 
 ---
 
@@ -113,6 +115,30 @@ It looks for directories containing `xlights_rgbeffects.xml` (the file xLights c
 }
 ```
 
+### Step 3b: Show folder roles (for the skills and helper scripts)
+
+The skills in `.claude/skills/` and most scripts in `scripts/` never hard-code a show path. They ask
+`scripts/show_folders.py` for a **role**, so the same text works on every machine:
+
+```bash
+python scripts/show_folders.py --init     # writes ~/.xlights-mcp/roles.json from your MCP config
+python scripts/show_folders.py --list     # what this machine resolves
+```
+
+It works straight after the MCP server's first run: a single auto-detected show folder becomes `ai`, `qa` and
+`prod`. If two or more were detected it refuses to guess and lists them. `--ensure` is the same but only writes the
+file when it is missing (safe to call from a setup script).
+
+| Role | Meaning |
+| --- | --- |
+| `ai` | AI/dev show folder - sequences are built here first |
+| `qa` | QA/test layout the sequence is mapped onto |
+| `prod` | Production layout that drives the real show |
+| `wiki`, `manual`, `src` | Local wiki clone, GitBook manual clone, xLights source tree |
+
+Fill in only the roles you use. Each role can also be overridden per shell with `XLIGHTS_SHOW_<ROLE>` /
+`XLIGHTS_PATH_<ROLE>`. Details, aliases and resolution order: [`docs/show-folders.md`](docs/show-folders.md).
+
 ### Step 4: Connect to your AI tool
 
 The server uses **stdio transport** — your AI tool launches it as a subprocess.
@@ -182,6 +208,34 @@ Add to Cursor MCP settings (Settings → MCP Servers → Add):
 - **Name:** xlights
 - **Command:** `uv`
 - **Args:** `run --directory /path/to/xlights-mcp-server xlights-mcp-server`
+</details>
+
+<details>
+<summary><strong>OpenCode</strong></summary>
+
+Project config (`opencode.json` in the show folder, or `.opencode/opencode.json`):
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "xlights": {
+        "type": "local",
+        "command": ["uv", "run", "--directory", "/path/to/xlights-mcp-server", "xlights-mcp-server"]
+      }
+    }
+  }
+}
+```
+
+OpenCode reads skills from `.opencode/skills/<name>/SKILL.md`, not `.claude/skills`. Link or copy them once:
+
+```bash
+ln -s "$PWD/.claude/skills" .opencode/skills          # macOS / Linux
+# Windows (PowerShell, run as admin or with Developer Mode):
+# New-Item -ItemType SymbolicLink -Path .opencode\skills -Target .claude\skills
+```
 </details>
 
 <details>

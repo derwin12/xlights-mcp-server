@@ -1,6 +1,6 @@
 """Patient Zero - sparkle on the Pixie Pole spheres (Group - Pixie Spheres, 6 x 50-node spheres).
 
-    python matrix_scenes.py stories/scenes/patient_zero_spheres.py F:/ShowFolderQA/Taylor-Swift-Patient-Zero.xsq \
+    python matrix_scenes.py stories/scenes/patient_zero_spheres.py $SHOW_QA/Taylor-Swift-Patient-Zero.xsq \
         --model "Group - Pixie Spheres" --size 10x5 --out ...
 
 Twinkle all song in the colour story: soft slow ice-blue/white in verses and the bridge, a dense fast sparkle in each

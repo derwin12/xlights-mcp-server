@@ -1,6 +1,6 @@
 """Patient Zero - dual story on Matrix-mini-left + Matrix-mini-right (25x24 each, one stage).
 
-    python matrix_scenes.py stories/scenes/patient_zero_minis.py F:/ShowFolderQA/Taylor-Swift-Patient-Zero.xsq \
+    python matrix_scenes.py stories/scenes/patient_zero_minis.py $SHOW_QA/Taylor-Swift-Patient-Zero.xsq \
         --model "Matrix-mini-left,Matrix-mini-right" --out ...
 
 She (red coat, blonde bangs) stands in the left window, he (green coat) in the right; the wall between them is the

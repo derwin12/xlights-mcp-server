@@ -1,6 +1,6 @@
 """Happy Boy - the mega tree stars (Mega Super Star / Mega Star): busy all song instead of dark between chorus hits.
 
-    python matrix_scenes.py stories/scenes/hitroad_star.py F:/ShowFolderQA/Beat-Farmers-Happy-Boy.xsq \
+    python matrix_scenes.py stories/scenes/hitroad_star.py $SHOW_QA/Beat-Farmers-Happy-Boy.xsq \
         --model "Mega Super Star" --size 30x30 --out ...
 
 Verses / bridge: a slow opal colour wash that breathes per bar (teal -> pink -> lavender -> aqua) under a soft twinkle.

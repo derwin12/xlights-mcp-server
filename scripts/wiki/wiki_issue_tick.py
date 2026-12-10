@@ -13,6 +13,12 @@ Bodies are sent to gh as bytes: text-mode stdin on Windows doubles the \\r in
 every line ending.
 """
 from __future__ import annotations
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the scripts/ dir
+from show_folders import show_path  # role -> path, see docs/show-folders.md
+
 
 import argparse
 import json
@@ -45,12 +51,13 @@ def finished(wiki: Path, page: str) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--repo", default="derwin12/manual")
-    ap.add_argument("--wiki", default="H:/XlightsSourceDir/xLights.wiki")
+    ap.add_argument("--wiki", default=None)
     ap.add_argument("--chapter-issue", type=int)
     ap.add_argument("--covered", help="JSON {page: [substrings]} of backlog entries now documented")
     ap.add_argument("--backlog-issues", default="15,16,17")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+    if not args.wiki: args.wiki = show_path("wiki")
     sys.stdout.reconfigure(encoding="utf-8")
     wiki = Path(args.wiki)
 

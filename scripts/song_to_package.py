@@ -2,7 +2,7 @@ r"""YouTube song -> singing-faces sequence -> .xsqz package, in one go.
 
 Usage:
     python scripts/song_to_package.py URL [--name "Artist - Title"] [--track T] [--artist A]
-        [--show F:\ShowFolderAI] [--faces-only] [--with-media] [--cues cues.json] [--lrclib-id N] [--redo STEP]
+        [--show $SHOW_AI] [--faces-only] [--with-media] [--cues cues.json] [--lrclib-id N] [--redo STEP]
 
 Steps (each skipped when its output exists, so a re-run resumes; --redo words|fix|xsq|sections|preview|package from there on):
   audio    fetch_video.py            -> <show>\<name>.mp3   (and the video, cached by id)
@@ -20,13 +20,15 @@ Steps (each skipped when its output exists, so a re-run resumes; --redo words|fi
 
 --name defaults to "<artist> - <track>" from YouTube's music tags, else the cleaned video title.
 URL can also be an mp3 already in the show folder, to redo an older song with this pipeline, e.g.
-    song_to_package.py F:\ShowFolderAI\Eclipse6-This-Christmas.mp3 --track "This Christmas" --radio-artist "Eclipse 6"
+    song_to_package.py $SHOW_AI/Eclipse6-This-Christmas.mp3 --track "This Christmas" --radio-artist "Eclipse 6"
         --genius-url https://genius.com/Donny-hathaway-this-christmas-lyrics
 --track/--artist are what lrclib is searched for; for a cover give the original artist or leave it out.
 Needs the karaokeer container (NUSAutoLyrixAlign) in Docker; without it use --redo with lyrics_align --no-align by hand.
 """
 
 from __future__ import annotations
+
+from show_folders import show_path  # role -> path, see docs/show-folders.md
 
 import argparse
 import os
@@ -167,7 +169,7 @@ def main() -> None:
     ap.add_argument("--name", help='sequence name (default "<artist> - <track>")')
     ap.add_argument("--track", help="song title for lrclib (default from YouTube)")
     ap.add_argument("--artist", help="artist for lrclib (default from YouTube; for a cover the original artist)")
-    ap.add_argument("--show", default=r"F:\ShowFolderAI")
+    ap.add_argument("--show", default=None)
     ap.add_argument("--faces-only", action="store_true", help="skip the Eclipse6 house layout effects")
     ap.add_argument("--with-media", action="store_true", help="put the mp3 in the package")
     ap.add_argument("--cues", help="voice cues for song_to_singing_props.py")
@@ -195,6 +197,7 @@ def main() -> None:
     ap.add_argument("--port", type=int, default=int(os.environ.get("XLIGHTS_AUTOMATION_PORT", 49914)),
                     help="xLights automation port (49914 on this machine)")
     a = ap.parse_args()
+    if not a.show: a.show = show_path("ai")
 
     local = None if fetch_video.is_url(a.url) else Path(a.url)
     if local:       # an mp3 already on disk (e.g. re-doing an Eclipse6 song): name/track come from flags

@@ -15,6 +15,12 @@ disappear).
     python scripts/wiki/wiki_screenshot_todo.py --create           # open the issue
     python scripts/wiki/wiki_screenshot_todo.py --issue 18         # refresh it
 """
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the scripts/ dir
+from show_folders import show_path  # role -> path, see docs/show-folders.md
+
 import argparse
 import json
 import re
@@ -103,14 +109,16 @@ def build(repo: str, items: dict[str, list[str]], old_body: str = "") -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--manual", default="H:/XlightsSourceDir/manual")
-    ap.add_argument("--wiki", default="H:/XlightsSourceDir/xLights.wiki")
+    ap.add_argument("--manual", default=None)
+    ap.add_argument("--wiki", default=None)
     ap.add_argument("--repo", default="derwin12/manual")
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--create", action="store_true")
     g.add_argument("--issue", type=int)
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+    if not args.manual: args.manual = show_path("manual")
+    if not args.wiki: args.wiki = show_path("wiki")
     sys.stdout.reconfigure(encoding="utf-8")
 
     items = page_items(Path(args.manual), Path(args.wiki))

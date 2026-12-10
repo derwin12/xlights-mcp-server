@@ -1,6 +1,6 @@
 """Pretty Baby - Window Frame-Upper-3 Matrix story (see pretty_props.py for what it shows).
 
-    python matrix_scenes.py stories/scenes/pretty_window_scale.py F:/ShowFolderQA/Alex-Sampson-Pretty-Baby.xsq         --model "Window Frame-Upper-3 Matrix" --size 17x27 --out ...
+    python matrix_scenes.py stories/scenes/pretty_window_scale.py $SHOW_QA/Alex-Sampson-Pretty-Baby.xsq         --model "Window Frame-Upper-3 Matrix" --size 17x27 --out ...
 """
 
 import sys

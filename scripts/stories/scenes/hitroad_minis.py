@@ -1,6 +1,6 @@
 """Hit The Road Jack - dual story on Matrix-mini-left + Matrix-mini-right (25x24 each, one stage): the break-up.
 
-    python matrix_scenes.py stories/scenes/hitroad_minis.py F:/ShowFolderQA/2WEI-Hit-The-Road-Jack.xsq \
+    python matrix_scenes.py stories/scenes/hitroad_minis.py $SHOW_QA/2WEI-Hit-The-Road-Jack.xsq \
         --model "Matrix-mini-left,Matrix-mini-right" --out ...
 
 She (black finger waves, rose, red dress) is in the left window, Jack (hat, coat, suitcase) in the right; the wall

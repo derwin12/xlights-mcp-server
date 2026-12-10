@@ -2,7 +2,7 @@
 
 Render (96x54 pixel art blown up 5x to 480x270; black backgrounds, flat colours, words only in the title and finale):
     python scripts/matrix_storybook.py scripts/stories/hippopotamus_for_christmas.py \
-        "E:/2023/ShowFolder3D/I Want a Hippopotamus for Christmas SS.xsq" OUT.mp4 \
+        "$SHOW_PROD/I Want a Hippopotamus for Christmas SS.xsq" OUT.mp4 \
         --size 48x27 --k 2 --ss 4 --scale 5 --flat --fps 40 --jobs 10
 
 The story follows the lyrics: a child wishing for a hippo, no dolls or toys, playing ball with a hippo, the gift that

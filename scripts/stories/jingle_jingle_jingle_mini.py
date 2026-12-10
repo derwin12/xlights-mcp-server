@@ -1,7 +1,7 @@
 """Storybook for 'Jingle, Jingle, Jingle' (Rudolph the Red-Nosed Reindeer special) on the 25x24 mini matrices.
 
     python matrix_storybook.py stories/jingle_jingle_jingle_mini.py \
-        "E:/2023/ShowFolder3D/Rudolph the Red Nosed Reindeer - Jingle Jingle Jingle.xsq" OUT.mp4 \
+        "$SHOW_PROD/Rudolph the Red Nosed Reindeer - Jingle Jingle Jingle.xsq" OUT.mp4 \
         --size 25x24 --k 1 --ss 4 --scale 20 --flat --fps 40 --jobs 10
 
 The sequence has no Lyrics track: word times come from faster-whisper (stories/lyrics/jingle_jingle_jingle.json;

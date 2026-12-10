@@ -1,7 +1,7 @@
 """Jason Mraz 'Snow in San Diego' - vertical words on Matrix - ColL / Matrix - ColR (8x40 QA, ColL 16x20 prod).
 
     python matrix_scenes.py stories/scenes/sandiego_columns.py SEQ --model "Matrix - ColL,Matrix - ColR" \
-        --layout F:/ShowFolderQA/xlights_rgbeffects.xml --out SEQ
+        --layout $SHOW_QA/xlights_rgbeffects.xml --out SEQ
 
 Hook words, one bold letter per row, split across the columns: SNOW / DIEGO on the hook, LOVE / YOU, BRR / BRR,
 JACK / FROST, DARK, 619 / 760, ACAPULCO ping-pong on the outro (long words scroll).

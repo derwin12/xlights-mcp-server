@@ -1,6 +1,6 @@
 """Fast Car - right upper window (17x27): the city skyline at night.
 
-    python matrix_scenes.py stories/scenes/fastcar_window_city.py "F:/ShowFolderQA/Luke Combs - Fast Car.xsq" \
+    python matrix_scenes.py stories/scenes/fastcar_window_city.py "$SHOW_QA/Luke Combs - Fast Car.xsq" \
         --model "Window Frame-Upper-3 Matrix" --size 17x27 --out ...
 
 Towers with windows that switch on and off; in the choruses every window lights on 'city lights' with a gold ring,

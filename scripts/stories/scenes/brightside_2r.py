@@ -1,6 +1,6 @@
 """Mr. Brightside - Matrix - 2R (48x32) story, echoing the video section by section (the singing face is on 1L).
 
-    python matrix_scenes.py stories/scenes/brightside_2r.py F:/ShowFolderQA/The-Killers-Mr-Brightside.xsq \
+    python matrix_scenes.py stories/scenes/brightside_2r.py $SHOW_QA/The-Killers-Mr-Brightside.xsq \
         --model "Matrix - 2R" --size 48x32 --out ...
 
   intro      the curtains part on the gold-glitter stage

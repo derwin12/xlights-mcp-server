@@ -407,7 +407,7 @@ def add_radio(sq: Seq, bars, bar_kind, bar_peak, bar_pal, tree_blocks, title: st
     print(f"radio: '{text}'")
 
 
-# Showstopper props, sequenced the way the user drives SS Spinner L/M/R in E:/2023/ShowFolder3D (196 songs, mostly
+# Showstopper props, sequenced the way the user drives SS Spinner L/M/R in $SHOW_PROD (196 songs, mostly
 # ~1 s SingleStrand chases on one or two submodels, short Shockwaves on the rings, On flashes on the Starburst, Pinwheels).
 # Submodels per job, the user's most used first: chase = lines that read as motion, ring = round shapes for shockwaves,
 # flash = centre pieces for a quick On.
@@ -479,7 +479,7 @@ MH_CHORUS = ("pingpong", "cross", "chase", "pump", "scissor", "spin", "wave")
 # chorus burst = pairs fire from the centre outward and back in per eighth note; stutter = wide fan, dimmer strobing per beat.
 MH_VERSE_MORE = ("cascade", "seesaw")
 MH_CHORUS_MORE = ("burst", "stutter")
-# Pan patterns, copied from the user's own MH sequences in E:/2023/ShowFolder3D (Beautiful People, The Hockey Song):
+# Pan patterns, copied from the user's own MH sequences in $SHOW_PROD (Beautiful People, The Hockey Song):
 # tilt held at 45, pan swept -50 <-> +50 around pan 0 (facing the audience) once per beat (300-500 ms), or a full turn
 # -180 <-> +180 in 600-1300 ms, the direction alternating.
 MH_PAN_TILT = 45.0

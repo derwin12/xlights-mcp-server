@@ -1,6 +1,6 @@
 """2WEI 'Hit The Road Jack' - storybook scenes on the mega trees (--overlay; 32x75 AAA Super, 28x50 AA Mega Tree).
 
-    python matrix_scenes.py stories/scenes/hitroad_tree.py F:/ShowFolderQA/2WEI-Hit-The-Road-Jack.xsq \
+    python matrix_scenes.py stories/scenes/hitroad_tree.py $SHOW_QA/2WEI-Hit-The-Road-Jack.xsq \
         --model "AAA Mega Super Tree" --size 32x75 --overlay --out ...
 
 1. intro 'don't you come back no more': a lit doorway (narrow door, 14x40 / 7x20 - user: half as wide); it SLAMS shut on 'back' (white flash, the door shakes),

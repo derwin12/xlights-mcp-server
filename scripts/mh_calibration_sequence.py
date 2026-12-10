@@ -4,8 +4,10 @@ Each pose lasts 1 s. Render a frame mid-pose and measure the beam's screen angle
 learn how pan/tilt map to what a fixed camera sees (see video_beam_analysis.py).
 
 Usage:
-    python scripts/mh_calibration_sequence.py [--show F:/ShowFolderAI] [--model MH-1]
+    python scripts/mh_calibration_sequence.py [--show $SHOW_AI] [--model MH-1]
 """
+from show_folders import show_path  # role -> path, see docs/show-folders.md
+
 import argparse
 import json
 import sys
@@ -32,10 +34,11 @@ def mh_settings(pan, tilt, head=1, rgb_hsv="0.000000&comma;0.000000&comma;1.0000
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--show", default="F:/ShowFolderAI")
+    ap.add_argument("--show", default=None)
     ap.add_argument("--model", default="MH-1")
     ap.add_argument("--name", default="MH Calibration")
     args = ap.parse_args()
+    if not args.show: args.show = show_path("ai")
 
     p = pts.Plan()
     poses = []

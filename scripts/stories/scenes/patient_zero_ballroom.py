@@ -1,6 +1,6 @@
 """Patient Zero - Matrix - 2R (48x32): a candlelit ballroom, after the music video's ballroom scenes.
 
-    python matrix_scenes.py stories/scenes/patient_zero_ballroom.py F:/ShowFolderQA/Taylor-Swift-Patient-Zero.xsq \
+    python matrix_scenes.py stories/scenes/patient_zero_ballroom.py $SHOW_QA/Taylor-Swift-Patient-Zero.xsq \
         --model "Matrix - 2R" --size 48x32 --out ...
 
 A chandelier glows over a couple (gold gown, tux). In the choruses they twirl - each turns on every beat - under

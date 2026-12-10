@@ -1,7 +1,7 @@
 """Patient Zero - vertical words on the column matrices Matrix - ColL / Matrix - ColR (8x40 each).
 
-    python matrix_scenes.py stories/scenes/patient_zero_columns.py F:/ShowFolderQA/Taylor-Swift-Patient-Zero.xsq \
-        --model "Matrix - ColL,Matrix - ColR" --layout F:/ShowFolderQA/xlights_rgbeffects.xml --out ...
+    python matrix_scenes.py stories/scenes/patient_zero_columns.py $SHOW_QA/Taylor-Swift-Patient-Zero.xsq \
+        --model "Matrix - ColL,Matrix - ColR" --layout $SHOW_QA/xlights_rgbeffects.xml --out ...
 
 Key words only, one bold letter per row (user 2026-11-30: vertical text at key moments). DEVIL on the left column and
 HALO on the right (the shoulder pair); PATIENT scrolls up the left column while ZERO pops on the right; PARTY, TOXIN,

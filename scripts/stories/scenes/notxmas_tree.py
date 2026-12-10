@@ -1,7 +1,7 @@
 """Carly Rae Jepsen 'It's Not Christmas Till Somebody Cries' - storybook scenes on the mega trees (--overlay; 32x75 AAA
 Super, 28x50 AA Mega Tree). The SNOW GLOBE motif (notxmas_common.py); scenes key off single hook words.
 
-    python matrix_scenes.py stories/scenes/notxmas_tree.py F:/ShowFolderQA/<name>.xsq --model "AAA Mega Super Tree" \
+    python matrix_scenes.py stories/scenes/notxmas_tree.py $SHOW_QA/<name>.xsq --model "AAA Mega Super Tree" \
         --size 32x75 --overlay --out ...
 
   intro     Carly in a snow globe at the foot of the tree; it shakes and the snow bursts on each 'christmas', a tear

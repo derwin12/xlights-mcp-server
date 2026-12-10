@@ -16,5 +16,5 @@ videos; 1x raw RGB = ~17 MB zipped and bit-exact. iPad support is required (AVFo
 lossless H.264 RGB / FFV1 / mkv; HEVC/H.264 4:2:0 smeared LED colours in tests.
 
 **How to apply:** keep --scale 1 raw RGB for story videos; the user rebuilds the .xsqz package themselves in xLights.
-Old 2x ProRes copies of Snow in San Diego are in E:\2023\ShowFolder3D\Videos\_prores2x_backup. iPad playback of raw
+Old 2x ProRes copies of Snow in San Diego are in $SHOW_PROD/Videos\_prores2x_backup. iPad playback of raw
 .mov was not yet confirmed on a device.

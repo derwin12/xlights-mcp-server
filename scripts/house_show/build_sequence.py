@@ -1,3 +1,9 @@
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the scripts/ dir
+from show_folders import show_path  # role -> path, see docs/show-folders.md
+
 import cv2, numpy as np, pickle, sys
 from scipy import ndimage as ndi
 sys.path.insert(0,str(__import__("pathlib").Path(__file__).resolve().parents[1]))
@@ -147,7 +153,7 @@ for m,lst in by.items():
     fixed+=out
 print("overlaps trimmed:",len(plan.effects)-len(fixed) if len(fixed)<len(plan.effects) else 0,"dropped")
 plan.effects=fixed
-VIDEOS=r"F:\ShowFolderQA\Videos"          # show-folder video directory (Windows path stored in the .xsq)
+VIDEOS=f"{show_path('qa')}/Videos"          # show-folder video directory (Windows path stored in the .xsq)
 VID=VIDEOS+"\\Christmas Techno Mix 2011.mp4"
 vend=int(tot//25*25)
 plan.add("TV-Right","Video",0,vend,
@@ -175,7 +181,7 @@ _MH=v2x.mh_settings(0.0,0.0,15.0,15.0,(0.0,0.0,1.0),"Dimmer: 0.000000&comma;1.00
 _LINK=v2x.mh_settings(0.0,0.0,15.0,15.0,(0.0,0.0,1.0),"",False,True)    # linked: holds the lit pose (pan 0, tilt +15); end position follows the next effect
 PRE=2000                                                                 # lead-in for a head's first beat (nothing before it to hold from)
 _last_end={}
-_GH,_GS=v2x.snap_to_wheel(1.0/3.0,r"F:/ShowFolderQA")                         # the colour wheel's green
+_GH,_GS=v2x.snap_to_wheel(1.0/3.0,show_path("qa"))                         # the colour wheel's green
 _KICK=v2x.mh_settings(0.0,0.0,15.0,40.0,(_GH,_GS,1.0),"Dimmer: 0.000000&comma;1.000000&comma;1.000000&comma;1.000000",True,False)   # flick: tilt 15 -> 40, all heads lit
 _FLICK={a:b for (l,a,b) in plan.tracks["MH Accents"] if l.startswith("flick")}
 def _mh(_lab,_a,_b,_set,_pal="#FFFFFF"):
@@ -187,7 +193,7 @@ def _sine(axis,centre,amp,cycles):
     # Sine value curve on the effect's +-180 deg scale (same encoding as mh_fan.sine_vc): P1 phase %, P2 amplitude, P3 cycles x 10, P4 centre
     return (f"{axis} VC: Active=TRUE|Id=ID_VALUECURVE_MH{axis}|Type=Sine|Min=-1800.00|Max=1800.00|"
             f"P1=0.0000|P2={20.0*amp-1800.0:.4f}|P3={cycles*10.0:.4f}|P4={5.0*centre:.4f}|RV=TRUE|")
-_BH,_BS=v2x.snap_to_wheel(2.0/3.0,r"F:/ShowFolderQA")                         # the colour wheel's blue (the sweep is blue so it reads apart from the white chase and green flicks)
+_BH,_BS=v2x.snap_to_wheel(2.0/3.0,show_path("qa"))                         # the colour wheel's blue (the sweep is blue so it reads apart from the white chase and green flicks)
 def _sweep_settings(pan_amp,pan_cycles,tilt_amp,tilt_cycles):
     dim="Dimmer: 0.000000&comma;0.000000&comma;0.080000&comma;0.600000&comma;0.920000&comma;0.600000&comma;1.000000&comma;0.000000"   # fade in, hold 60%, fade out
     slot=(f"Color: {_BH:.6f}&comma;{_BS:.6f}&comma;1.000000;{dim};{_sine('Pan',0.0,pan_amp,pan_cycles)};{_sine('Tilt',15.0,tilt_amp,tilt_cycles)};"

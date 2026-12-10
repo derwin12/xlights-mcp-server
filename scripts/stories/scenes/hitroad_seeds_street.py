@@ -1,6 +1,6 @@
 """Hit The Road Jack - Matrix Seeds (28x27 QA, 28x41 production): the street corner under the lamppost.
 
-    python matrix_scenes.py stories/scenes/hitroad_seeds_street.py F:/ShowFolderQA/2WEI-Hit-The-Road-Jack.xsq \
+    python matrix_scenes.py stories/scenes/hitroad_seeds_street.py $SHOW_QA/2WEI-Hit-The-Road-Jack.xsq \
         --model "Matrix Seeds" --size 28x27 --out ...
 
 He keeps coming back. Verses: night street, rooftops, the lamppost's warm pool of light, rain falling; Jack waits under

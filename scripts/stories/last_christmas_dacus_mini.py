@@ -1,7 +1,7 @@
 """Storybook for 'Last Christmas' (Lucy Dacus) on the 25x24 mini matrices, ShowFolder3D.
 
     python matrix_storybook.py stories/last_christmas_dacus_mini.py \
-        "E:/2023/ShowFolder3D/Last Christmas - Lucy Dacus.xsq" OUT.mp4 \
+        "$SHOW_PROD/Last Christmas - Lucy Dacus.xsq" OUT.mp4 \
         --size 25x24 --k 1 --ss 4 --scale 20 --flat --fps 40 --jobs 10
 
 No Lyrics track in the sequence: word times from faster-whisper (stories/lyrics/last_christmas_lucy_dacus.json).

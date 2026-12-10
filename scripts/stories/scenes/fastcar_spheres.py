@@ -1,6 +1,6 @@
 """Fast Car - sparkle on the Pixie Pole spheres (Group - Pixie Spheres, 6 x 50-node spheres).
 
-    python matrix_scenes.py stories/scenes/fastcar_spheres.py F:/ShowFolderQA/Luke Combs - Fast Car.xsq \
+    python matrix_scenes.py stories/scenes/fastcar_spheres.py $SHOW_QA/Luke Combs - Fast Car.xsq \
         --model "Group - Pixie Spheres" --size 10x5 --out ...
 
 Twinkle all song in the colour story: a soft slow opal shimmer (teal, aqua, pink, lavender) in verses and the bridge,

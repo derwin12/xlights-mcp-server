@@ -9,6 +9,12 @@ and writes them, grouped by first letter, to Index.md.
 Usage:  python scripts/wiki/build_wiki_index.py [--wiki H:\\XlightsSourceDir\\xLights.wiki] [--check]
 --check exits 1 if Index.md would change (no write).
 """
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the scripts/ dir
+from show_folders import show_path  # role -> path, see docs/show-folders.md
+
 import argparse
 import re
 import sys
@@ -163,9 +169,10 @@ def render(entries):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wiki", default=r"H:\XlightsSourceDir\xLights.wiki")
+    ap.add_argument("--wiki", default=None)
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
+    if not a.wiki: a.wiki = show_path("wiki")
     wiki = Path(a.wiki)
     entries = collect(wiki)
     text = render(entries)

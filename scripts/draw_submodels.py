@@ -1,12 +1,14 @@
 """Draw a custom model's submodels as contact sheets - one panel per submodel, each line in its own colour, the rest of
 the model as grey dots (user 2026-12-02: see the ornament / Showstopper spinner submodels to come up with effects).
 
-    python scripts/draw_submodels.py "SS Spinner L" OUT_PREFIX [--layout E:/2023/ShowFolder3D/xlights_rgbeffects.xml]
+    python scripts/draw_submodels.py "SS Spinner L" OUT_PREFIX [--layout $SHOW_PROD/xlights_rgbeffects.xml]
         [--per-page 40] [--cols 8] [--scale 4]
 
 Writes OUT_PREFIX_1.png, _2.png ... The first panel is the whole model in node order (blue -> orange). Panel titles
 give the submodel name, line count and buffer direction (h = each line is a row, v = each line is a column).
 """
+from show_folders import show_path  # role -> path, see docs/show-folders.md
+
 import argparse
 import re
 import xml.etree.ElementTree as ET
@@ -50,13 +52,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("model")
     ap.add_argument("out_prefix")
-    ap.add_argument("--layout", default="E:/2023/ShowFolder3D/xlights_rgbeffects.xml")
+    ap.add_argument("--layout", default=None)
     ap.add_argument("--per-page", type=int, default=40)
     ap.add_argument("--cols", type=int, default=8)
     ap.add_argument("--scale", type=float, default=4)
     ap.add_argument("--match", help="only submodels whose name matches this regex")
     ap.add_argument("--skip", help="leave out submodels whose name matches this regex")
     a = ap.parse_args()
+    if not a.layout:
+        a.layout = f"{show_path('prod')}/xlights_rgbeffects.xml"
     r = ET.parse(a.layout).getroot()
     m = next(x for x in r.find("models") if x.get("name") == a.model)
     pos = model_positions(m)

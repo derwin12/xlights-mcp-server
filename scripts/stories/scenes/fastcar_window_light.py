@@ -1,6 +1,6 @@
 """Fast Car - left upper window (13x27): a traffic light on the road out of town.
 
-    python matrix_scenes.py stories/scenes/fastcar_window_light.py "F:/ShowFolderQA/Luke Combs - Fast Car.xsq" \
+    python matrix_scenes.py stories/scenes/fastcar_window_light.py "$SHOW_QA/Luke Combs - Fast Car.xsq" \
         --model "Window Frame-Upper-1 Matrix" --size 13x27 --out ...
 
 Verses: the light cycles red -> amber -> green, one step per bar (red waits longest). Choruses: it turns green on

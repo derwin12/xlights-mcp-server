@@ -1,7 +1,7 @@
 """Ambient story for the 'Static 2024 Winter Whisper' static sequence on the 25x24 mini matrices, ShowFolder3D.
 
     python matrix_storybook.py stories/static_winter_whisper_mini.py \
-        "E:/2023/ShowFolder3D/Static 2024 Winter Whisper.xsq" OUT.mp4 \
+        "$SHOW_PROD/Static 2024 Winter Whisper.xsq" OUT.mp4 \
         --size 25x24 --k 1 --ss 4 --scale 20 --flat --fps 40 --jobs 10
 
 No audio: a slow 90 s loop in three parts on the sequence's marks (0, 30.0, 60.1). Icy whites and blues: a big

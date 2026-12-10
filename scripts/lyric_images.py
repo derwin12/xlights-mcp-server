@@ -1,7 +1,7 @@
 r"""Put pictures of sung words on the Mega Tree and matrices: COWBOY -> a cowboy face, CRYSTAL BALL -> a crystal ball.
 
 Usage:
-    python scripts/lyric_images.py SONG.xsq fixed.json [--show F:\ShowFolderAI] [--icons scripts/lyric_icons.json]
+    python scripts/lyric_images.py SONG.xsq fixed.json [--show $SHOW_AI] [--icons scripts/lyric_icons.json]
         [--hold 2.4] [--models "Mega Tree" Matrix "Matrix 2"]
 
 fixed.json is lyrics_align.py's output (timed words). Words and phrases listed in lyric_icons.json (word -> emoji)
@@ -19,6 +19,8 @@ the referenced pictures. Re-running replaces the layers it made before.
 """
 
 from __future__ import annotations
+
+from show_folders import show_path  # role -> path, see docs/show-folders.md
 
 import argparse
 import hashlib
@@ -216,12 +218,13 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("xsq")
     ap.add_argument("phrases", help="fixed.json from lyrics_align.py")
-    ap.add_argument("--show", default=r"F:\ShowFolderAI")
+    ap.add_argument("--show", default=None)
     ap.add_argument("--icons", nargs="+", default=[str(HERE / "lyric_icons.json")],
                     help="icon lists, later ones win; a value ending .png is a picture file (relative to its list)")
     ap.add_argument("--hold", type=float, default=2.4, help="seconds each picture stays up")
     ap.add_argument("--models", nargs="+", default=list(SIZES))
     a = ap.parse_args()
+    if not a.show: a.show = show_path("ai")
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # emoji in the report on a cp1252 console
 
     show = Path(a.show)

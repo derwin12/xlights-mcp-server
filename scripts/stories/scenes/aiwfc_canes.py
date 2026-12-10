@@ -1,11 +1,11 @@
 """All I Want for Christmas Is You (from Not Christmas Till Somebody Cries) - the candy canes (Group - Candy Canes: Cane-1..4, 51x100 custom), dark in every pipeline song before
 (user 2026-12-01: "make this sequence more unique ... perhaps add some candy cane effects").
 
-    python matrix_scenes.py stories/scenes/pretty_canes.py F:/ShowFolderQA/Mariah-Carey-All-I-Want-For-Christmas-Is-You.xsq \
+    python matrix_scenes.py stories/scenes/pretty_canes.py $SHOW_QA/Mariah-Carey-All-I-Want-For-Christmas-Is-You.xsq \
         --model "Group - Candy Canes" --size 51x100 --out ...
 
 Settings are the user's own most-used cane moves (mined 2026-12-01 from Group - Candy Canes in 213 sequences of
-E:/2023/ShowFolder3D: SingleStrand 6647, Spirals 1887, Bars 895, Morph 1428, Pinwheel 1182, Shockwave 1100, Fill 1101,
+$SHOW_PROD: SingleStrand 6647, Spirals 1887, Bars 895, Morph 1428, Pinwheel 1182, Shockwave 1100, Fill 1101,
 Marquee 219), in candy-cane red / white with the song's rose / gold:
   verses / bridge  red-white candy-stripe Spirals per 2 bars, twisting the other way each time (the canes look like
                    real candy canes, slowly turning); a white chase bounces along them every 4th bar

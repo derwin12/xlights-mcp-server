@@ -1,6 +1,6 @@
 """Fast Car - Matrix Seeds (28x27 QA, 28x41 production): the fast car driving through the night.
 
-    python matrix_scenes.py stories/scenes/fastcar_seeds_drive.py "F:/ShowFolderQA/Luke Combs - Fast Car.xsq" \
+    python matrix_scenes.py stories/scenes/fastcar_seeds_drive.py "$SHOW_QA/Luke Combs - Fast Car.xsq" \
         --model "Matrix Seeds" --size 28x27 --out ...
 
 The car (side view) bobs along the road on the beats while dashes rush past, streetlamps sweep by every 2 bars and the

@@ -1,6 +1,6 @@
 """Mr. Brightside (from Pretty Baby) (from Fireball) - the mega tree stars (Mega Super Star / Mega Star): busy all song instead of dark between chorus hits.
 
-    python matrix_scenes.py stories/scenes/hitroad_star.py F:/ShowFolderQA/The-Killers-Mr-Brightside.xsq \
+    python matrix_scenes.py stories/scenes/hitroad_star.py $SHOW_QA/The-Killers-Mr-Brightside.xsq \
         --model "Mega Super Star" --size 30x30 --out ...
 
 Verses / bridge: a slow opal colour wash that breathes per bar (teal -> pink -> lavender -> aqua) under a soft twinkle.

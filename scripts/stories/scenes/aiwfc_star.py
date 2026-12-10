@@ -1,6 +1,6 @@
 """All I Want for Christmas Is You (from Not Christmas Till Somebody Cries) (from Fireball) - the mega tree stars (Mega Super Star / Mega Star): busy all song instead of dark between chorus hits.
 
-    python matrix_scenes.py stories/scenes/hitroad_star.py F:/ShowFolderQA/Mariah-Carey-All-I-Want-For-Christmas-Is-You.xsq \
+    python matrix_scenes.py stories/scenes/hitroad_star.py $SHOW_QA/Mariah-Carey-All-I-Want-For-Christmas-Is-You.xsq \
         --model "Mega Super Star" --size 30x30 --out ...
 
 Verses / bridge: a slow opal colour wash that breathes per bar (teal -> pink -> lavender -> aqua) under a soft twinkle.

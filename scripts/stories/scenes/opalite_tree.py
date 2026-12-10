@@ -1,6 +1,6 @@
 """Taylor Swift 'Opalite' - five short storybook scenes on the mega trees (32x75 QA, 28x50 production), --overlay.
 
-    python matrix_scenes.py stories/scenes/opalite_tree.py F:/ShowFolderQA/Taylor-Swift-Opalite.xsq \
+    python matrix_scenes.py stories/scenes/opalite_tree.py $SHOW_QA/Taylor-Swift-Opalite.xsq \
         --model "AAA Mega Super Tree" --size 32x75 --overlay --out ...
 
 The tree keeps its shaders everywhere else and goes dark under each scene:

@@ -1,6 +1,6 @@
 """Patient Zero - left upper window (13x27): a candle on the sill on a snowy night.
 
-    python matrix_scenes.py stories/scenes/patient_zero_window_candle.py F:/ShowFolderQA/Taylor-Swift-Patient-Zero.xsq \
+    python matrix_scenes.py stories/scenes/patient_zero_window_candle.py $SHOW_QA/Taylor-Swift-Patient-Zero.xsq \
         --model "Window Frame-Upper-1 Matrix" --size 13x27 --out ...
 
 The flame flickers every other beat all song. Its colour follows the words: red with a trident shadow on 'devil', a gold

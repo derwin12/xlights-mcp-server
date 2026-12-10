@@ -1,6 +1,6 @@
 """Opalite - Matrix - 2R (48x32): the music video's places, one per part of the song.
 
-    python matrix_scenes.py stories/scenes/opalite_2r.py F:/ShowFolderQA/Taylor-Swift-Opalite.xsq \
+    python matrix_scenes.py stories/scenes/opalite_2r.py $SHOW_QA/Taylor-Swift-Opalite.xsq \
         --model "Matrix - 2R" --size 48x32 --out ...
 
 verse 1    the cocktail bar: neon COCKTAILS sign, drinks slide along the counter on the beats

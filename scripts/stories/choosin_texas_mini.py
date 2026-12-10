@@ -1,7 +1,7 @@
 """Storybook for Ella Langley 'Choosin Texas' on the 25x24 mini matrices (Matrix-mini-left/right) in ShowFolder3D.
 
     python matrix_storybook.py stories/choosin_texas_mini.py \
-        "E:/2023/ShowFolder3D/Ella Langley - Choosin Texas.xsq" OUT.mp4 \
+        "$SHOW_PROD/Ella Langley - Choosin Texas.xsq" OUT.mp4 \
         --size 25x24 --k 1 --ss 4 --scale 20 --flat --fps 40 --jobs 10
 
 Christmas version: snow in most scenes, Santa-red hats on the line dancers, a Santa hat on the smiling cowboy,

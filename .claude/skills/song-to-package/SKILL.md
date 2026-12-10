@@ -1,38 +1,53 @@
 ---
 name: song-to-package
-description: Turn a YouTube song link into a singing-faces xLights sequence in F:\ShowFolderAI and a .xsqz package ready to sell - Whisper words checked against lrclib.net lyrics, word timing from NUSAutoLyrixAlign (karaokeer Docker container), Faces on the 4 singing props. Use when the user gives a YouTube link to sequence/package for sale or for xlightsseq.com, asks to re-run lyrics/alignment for such a song, or asks about the Vimeo / Google Drive / xlightsseq.com upload steps.
+description: Turn a YouTube song link into a singing-faces xLights sequence in the AI show folder and a .xsqz package ready to sell - Whisper words checked against lrclib.net lyrics, word timing from NUSAutoLyrixAlign (karaokeer Docker container), Faces on the 4 singing props. Use when the user gives a YouTube link to sequence/package for sale or for xlightsseq.com, asks to re-run lyrics/alignment for such a song, or asks about the Vimeo / Google Drive / xlightsseq.com upload steps.
 ---
 
 # YouTube link -> singing faces sequence -> .xsqz (-> Vimeo, Drive, xlightsseq.com)
 
+## Show folders (resolve once per session)
+
+This repo stores no machine paths. Resolve the roles below first, from the repo root; the commands in this
+skill use the exported variables.
+
+```bash
+export SHOW_AI="$(python scripts/show_folders.py ai)"
+export SHOW_AI_NAME="$(python scripts/show_folders.py ai --name)"
+```
+
+- `SHOW_AI` - role `ai`, AI/dev show folder (sequences are built here); MCP show name in `SHOW_AI_NAME`.
+
+Roles live in `~/.xlights-mcp/roles.json` or in `XLIGHTS_SHOW_<ROLE>` / `XLIGHTS_PATH_<ROLE>` environment
+variables (`python scripts/show_folders.py --init` scaffolds the file, `--list` prints the table). Setup is in
+`docs/show-folders.md`. If a role is unset, ask the user for the path instead of guessing.
 One command from the repo root:
 ```
 python scripts/song_to_package.py "https://www.youtube.com/watch?v=..." [--name "Artist - Title"] [--track T] [--artist A] [--faces-only] [--with-media] [--cues cues.json] [--lrclib-id N] [--redo words|fix|xsq|package]
 ```
-About 2.5 min for a 2-4 min song. Writes into `F:\ShowFolderAI` (the user's chosen layout):
+About 2.5 min for a 2-4 min song. Writes into `$SHOW_AI` (the user's chosen layout):
 - `<name>.mp3`, `<name>.xsq` - 4 lyric timing tracks + one Faces effect per singing prop (Singing Tree Male/Female,
   Singing bulb Red (Left)/Green (Right)); the trees split phrases by pitch, both bulbs sing everything.
-- `SongWork\<name>\words.json` (Whisper), `fixed.json` (corrected + aligned), `song16k.wav`.
-- `packages\<name>.xsqz` - rgbeffects, networks, the .xsq; **no audio** unless `--with-media` (for sale, buyers supply the song).
+- `SongWork/<name>/words.json` (Whisper), `fixed.json` (corrected + aligned), `song16k.wav`.
+- `packages/<name>.xsqz` - rgbeffects, networks, the .xsq; **no audio** unless `--with-media` (for sale, buyers supply the song).
 Each step is skipped when its output exists; `--redo STEP` re-runs from that step on (e.g. `--redo fix` after changing lyrics).
 The Eclipse6 house effects are on by default (enhance_layout.py, see the eclipse-song-pipeline skill: moving heads, Radio_EFL,
 Mega Tree/matrix shaders, Lyrics Matrix words, Trees/Stars/Arches/Outline...). The user wants this for every song ("the basic
 sequencing we did with the Eclipse videos"); `--faces-only` leaves just the singing props. The radio shows the real artist.
 For validating in xLights the user imports the .xsqz, so it needs the audio: use `--with-media` for review builds.
 **Music video on a matrix** (`--video-model "Matrix 2" --video-crop-x 12`; Matrix is 2:1 -> `--video-crop 6`): the YouTube
-video is copied to `<show>\Videos\<name>.mp4` and plays full length on that matrix instead of its shaders and lyric pictures;
+video is copied to `<show>/Videos/<name>.mp4` and plays full length on that matrix instead of its shaders and lyric pictures;
 the .xsqz carries it only with `--with-media`. First used on Stella Lefty - Boston (2026-10-26).
-**Local video instead of a link** (2026-11-30): extract the mp3 (`ffmpeg -i video.mp4 -vn -c:a libmp3lame -q:a 2 <show>\<name>.mp3`)
+**Local video instead of a link** (2026-11-30): extract the mp3 (`ffmpeg -i video.mp4 -vn -c:a libmp3lame -q:a 2 <show>/<name>.mp3`)
 and pass the mp3 with `--look-video video.mp4`: the video's hues set the colour story and `--video-model` copies it to
-`Videos\<name>.mp4`. For the full house version (ShowFolderQA / production) see the video-to-house-show skill.
+`Videos/<name>.mp4`. For the full house version (the QA show folder, then production) see the video-to-house-show skill.
 **Line-dance dancer** (`--dancer`, scripts/shuffle_dancer.py): a 14x23 ASCII-art pixel dancer (red shirt, pink heart,
 jeans) on the Mega Tree and Matrix doing the sung calls - "to the right/left" steps across, "now kick" kicks, "walk it by
 yourself" walks and turns - each pose on its word. Frames are full-model PNGs in Images/Dancer. First used on Cupid Shuffle (2026-10-28).
 **Text-speak lyrics**: an uploader's description can use u/ur/im/id/idk - they replace Whisper's correct words and land on the
-Lyrics Matrix. Clean SongWork\<name>\lyrics.txt to normal spelling and `--redo fix` (Boston: 28 swaps -> 11 real ones).
+Lyrics Matrix. Clean SongWork/<name>/lyrics.txt to normal spelling and `--redo fix` (Boston: 28 swaps -> 11 real ones).
 **Paragraph lyrics are missed**: `description_lyrics` skips lines over 80 chars, so Eclipse 6 descriptions written as
 paragraphs give no lyrics.txt and the log says "lrclib: no close match". Check the log; if so, type the lyrics into
-SongWork\<name>\lyrics.txt one sung line per row and `--redo words` (2015 Hits Santa Style: 22 phrases fixed). Words the
+SongWork/<name>/lyrics.txt one sung line per row and `--redo words` (2015 Hits Santa Style: 22 phrases fixed). Words the
 aligner still gets wrong: edit fixed.json directly (keep each word's s/e, spread new words over the old span) and `--redo xsq`.
 **Trimming silence / ending early** (2015 Hits Santa Style, 2026-11-03): re-encode from the untouched original mp3 in one
 pass (`ffmpeg -ss <start> -t <len> ... -c:a libmp3lame -b:a 128k -ar <source rate>`, back up the original first), then
@@ -69,7 +84,7 @@ Cut where the audio decays to digital silence, not mid-note.
   the chant or the ending of This Christmas; a fixed ctranslate2 seed did not make retries repeatable; Silero VAD cut singing.
   The 16 kHz wav kept in SongWork is the vocal stem (better for the male/female pitch split).
 - **Uploader lyrics first**: the video's manual English captions (`fetch_video.captions`, never auto-captions), else lyrics
-  pasted in its description (`description_lyrics`), are saved as SongWork\<name>\lyrics.txt and used instead of lrclib
+  pasted in its description (`description_lyrics`), are saved as SongWork/<name>/lyrics.txt and used instead of lrclib
   (`--lyrics-file`; `--lyrics` to pass your own). Eclipse 6 uploads manual captions = their parody lyrics: Mean Grinch went
   from no lyric source to 0.79 similarity and 29 real fixes (CRINGIFICATION->GRINCHIFICATION, Mount CRUMPIT). For an mp3 on
   disk pass `--source-url` (Mean Grinch: https://www.youtube.com/watch?v=eu0PrA10i1I).
@@ -102,7 +117,7 @@ Cut where the audio decays to digital silence, not mid-note.
 "Sections" (first timing row) with Verse 1 / Chorus 1 / Bridge / Intro / Instrumental / Ending.
 - Labels come from the Genius page's `[Verse 1]`/`[Chorus]` headers. Genius has **no lyrics API** (api.genius.com is metadata
   only) and gives scripted requests 403, so headless Chromium (Python Playwright, installed) reads `[data-lyrics-container]`.
-  URL guessed as genius.com/<Artist-title>-lyrics; `--genius-url` when wrong. Text is cached in SongWork\<name>\genius.txt.
+  URL guessed as genius.com/<Artist-title>-lyrics; `--genius-url` when wrong. Text is cached in SongWork/<name>/genius.txt.
   If the page is missing, the step is skipped with a message and the sequence is still fine.
 - Phrases walk the sections in order (may skip ahead - the Choosin Texas remix drops the Bridge); a phrase matching the
   current section's *next* line stays in it even when sung differently (remix chorus ending "cause she's from Texas" had
@@ -125,9 +140,9 @@ crystal ball, cowboy, drinkin', mountain, tunes, sing, morning).
 **House preview** (step `preview`, before package): `render_preview` in song_to_package.py drives the running xLights over
 automation (port 49914 here, `--port`): closeSequence (never forced - unsaved work makes it skip), loadSequence, renderAll,
 exportVideoPreview at 1280x706 (user wants lower-res review videos; was 1920x1058) to
-`F:\ShowFolderAI\HousePreviewVideos\<name>.mp4`; takes about real time or less (Choosin Texas ~2 min, Mean Grinch 9:09 ~6 min),
+`$SHOW_AI/HousePreviewVideos/<name>.mp4`; takes about real time or less (Choosin Texas ~2 min, Mean Grinch 9:09 ~6 min),
 not the 30 min quoted from one stalled medley, ffprobe check, one retry on a short or
-truncated file. The user must have xLights on the F:\ShowFolderAI show folder with the normal house preview selected (not MH
+truncated file. The user must have xLights on `$SHOW_AI` with the normal house preview selected (not MH
 Preview); if xLights is not reachable the step is skipped and `--redo preview` renders it later. Two xLights instances can be
 open (e.g. one on an imported .xsqz's temp folder) - only the one with automation on the port is used; check which one that is
 before rendering, and don't render into the user's validation session.

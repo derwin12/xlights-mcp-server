@@ -4,7 +4,7 @@
     python scripts/add_ornaments.py SEQ.xsq --chorus "52.2-87.2;133.0-165.2;..." [--palette-row "Group - Arches"]
 
 Moves and settings are the user's own (ornament_moves.json: the most used full settings per row/effect on the
-ornaments in 156 E:/2023/ShowFolder3D sequences - whole-prop Shockwave 1953, SingleStrand chases on SpiralsCCW 1296 /
+ornaments in 156 $SHOW_PROD sequences - whole-prop Shockwave 1953, SingleStrand chases on SpiralsCCW 1296 /
 Arms 1253 / SpiralsCW 811 / Spinner 794 / Petals 724, Pinwheel 891, Large Fireworks Shockwave 648, OuterDiamonds On 484),
 timed like the SS Spinners in add_spinners_flakes.py:
   every bar   two chase submodels per section (beats 1-2 / 3-4), mirrored L/R (SpiralsCCW on one = SpiralsCW on the other)

@@ -1,9 +1,9 @@
 """Mr. Brightside (from Pretty Baby) (from Fireball) - the Pixie Poles (Group - Pixie Poles, 6 poles): real moves instead of colour washes, never a VU Meter.
 
-    python matrix_scenes.py stories/scenes/hitroad_poles.py F:/ShowFolderQA/The-Killers-Mr-Brightside.xsq \
+    python matrix_scenes.py stories/scenes/hitroad_poles.py $SHOW_QA/The-Killers-Mr-Brightside.xsq \
         --model "Group - Pixie Poles" --size 6x50 --out ...
 
-Settings are the user's own most-used Pixie Pole moves, mined from 338 sequences in E:/2023/ShowFolder3D (2026-11-30:
+Settings are the user's own most-used Pixie Pole moves, mined from 338 sequences in $SHOW_PROD (2026-11-30:
 SingleStrand chases 8862, Shockwave 4209, Morph 1783, Spirals 1433, Fill 1108, Bars 741, Pinwheel 661, Garlands 241),
 each pole rendering on its own (Per Model Default):
   verses / bridge  Spirals (2 spirals, slow) per 2 bars, turning the other way each time, in the opal colours;

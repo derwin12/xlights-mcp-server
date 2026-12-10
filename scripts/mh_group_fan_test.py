@@ -10,8 +10,10 @@ o(t) as a sine. Pan stays at 90 so tilt equals the on-screen lean (see mh_calibr
 
 Usage:
     python scripts/mh_group_fan_test.py BEAMS.json "Sequence Name" --start 35.7 --end 49.6
-        [--group "Moving Heads Group"] [--show F:/ShowFolderAI] [--audio FILE]
+        [--group "Moving Heads Group"] [--show $SHOW_AI] [--audio FILE]
 """
+from show_folders import show_path  # role -> path, see docs/show-folders.md
+
 import argparse
 import json
 import sys
@@ -98,10 +100,11 @@ def main():
     ap.add_argument("--start", type=float, required=True)
     ap.add_argument("--end", type=float, required=True)
     ap.add_argument("--group", default="Moving Heads Group")
-    ap.add_argument("--show", default="F:/ShowFolderAI")
+    ap.add_argument("--show", default=None)
     ap.add_argument("--audio")
     ap.add_argument("--lead", type=float, default=2.0, help="seconds of dark pre-position before the fan")
     args = ap.parse_args()
+    if not args.show: args.show = show_path("ai")
 
     data = json.load(open(args.beams))
     frames = [f for f in data["frames"] if args.start - 0.5 <= f["t"] <= args.end + 0.5]

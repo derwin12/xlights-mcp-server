@@ -1,7 +1,7 @@
 r"""Sky Shooter (Christmas formation shooter) on the matrices, playing along with the song.
 
 Usage:
-    python scripts/sky_shooter.py SONG.xsq [--show F:\ShowFolderAI] [--models Matrix] [--colours "#DC1E28" green blue]
+    python scripts/sky_shooter.py SONG.xsq [--show $SHOW_AI] [--models Matrix] [--colours "#DC1E28" green blue]
         [--section-colours "Chorus=#FFD700/#FF0000/#00FF00"] [--off "Ending"] [--energy 1.0]
         [--start 88] [--end 120] [--over-pictures] [--over-video]
 
@@ -14,6 +14,8 @@ replaces the layer it made before.
 
 from __future__ import annotations
 
+from show_folders import show_path  # role -> path, see docs/show-folders.md
+
 import argparse
 from pathlib import Path
 
@@ -24,7 +26,7 @@ from xlights_mcp.sprites.shooter_place import place_shooter
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("xsq")
-    ap.add_argument("--show", default=r"F:\ShowFolderAI")
+    ap.add_argument("--show", default=None)
     ap.add_argument("--models", nargs="+", default=["Matrix"])
     ap.add_argument("--colours", nargs="+", help="ornament colours (3): names or #RRGGBB")
     ap.add_argument("--section-colours", help='ornament colours per section, e.g. "Chorus=#FFD700/#FF0000/#00FF00"')
@@ -36,6 +38,7 @@ def main() -> None:
     ap.add_argument("--over-pictures", action="store_true", help="keep playing while the matrix shows its pictures")
     ap.add_argument("--over-video", action="store_true", help="also use matrices that show a Video effect")
     a = ap.parse_args()
+    if not a.show: a.show = show_path("ai")
 
     off = [s.strip() for s in a.off.split(",") if s.strip()]
     cols = {k: v.split("/") for k, v in parse_section_map(a.section_colours).items()}

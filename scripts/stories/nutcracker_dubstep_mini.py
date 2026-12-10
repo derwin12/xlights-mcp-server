@@ -1,7 +1,7 @@
 """Storybook for 'Nutcracker Dubstep' (Trapcity) on the 25x24 mini matrices, ShowFolder3D.
 
     python matrix_storybook.py stories/nutcracker_dubstep_mini.py \
-        "E:/2023/ShowFolder3D/Nutcracker Dubstep - Trapcity.xsq" OUT.mp4 \
+        "$SHOW_PROD/Nutcracker Dubstep - Trapcity.xsq" OUT.mp4 \
         --size 25x24 --k 1 --ss 4 --scale 20 --flat --fps 40 --jobs 10
 
 Instrumental. The sequence has no Beats track: beats are its "Arch" marks (about one per bar) split in four.

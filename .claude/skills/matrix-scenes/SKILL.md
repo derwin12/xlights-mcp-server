@@ -5,6 +5,20 @@ description: Make a SuperStar-style picture story for a pixel matrix in an xLigh
 
 # Matrix scenes (effects, not video)
 
+## Show folders (resolve once per session)
+
+This repo stores no machine paths. Resolve the roles below first, from the repo root; the commands in this
+skill use the exported variables.
+
+```bash
+export SHOW_AI="$(python scripts/show_folders.py ai)"
+```
+
+- `SHOW_AI` - role `ai`, AI/dev show folder (sequences are built here).
+
+Roles live in `~/.xlights-mcp/roles.json` or in `XLIGHTS_SHOW_<ROLE>` / `XLIGHTS_PATH_<ROLE>` environment
+variables. `python scripts/show_folders.py --list` shows what this machine resolves and `docs/show-folders.md`
+explains setup. If a role is unset, ask the user for the path instead of guessing.
 Tool: `scripts/matrix_scenes.py` (run from `scripts/`). A story is a Python file in `scripts/stories/scenes/` with
 `build(s: Story)`, plus optional `cues(xsq)` and `PREFIX`. **Reference (approved 2026-11-25):**
 `stories/scenes/hippopotamus_window.py`, Hippo on a 40x48 window matrix.

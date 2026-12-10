@@ -1,7 +1,7 @@
 r"""Pixel skeleton dance crew on the matrices, a pose on every beat.
 
 Usage:
-    python scripts/dance_crew.py SONG.xsq [--show F:\ShowFolderAI] [--models "Matrix 2" "Lyrics Matrix"]
+    python scripts/dance_crew.py SONG.xsq [--show $SHOW_AI] [--models "Matrix 2" "Lyrics Matrix"]
         [--routine thriller|party|wave] [--style unison|mirror|canon] [--dancers 3] [--scale 1]
         [--figure male|female|mixed] [--bounce] [--start 30] [--end 60]
         [--sections "Intro=wave,Verse=robot,Chorus=shuffle,Ending=none"] [--section-shirts "Chorus=teal/pink"]
@@ -19,6 +19,8 @@ the layer it made before. --preview just writes an enlarged looping GIF and a po
 """
 
 from __future__ import annotations
+
+from show_folders import show_path  # role -> path, see docs/show-folders.md
 
 import argparse
 from pathlib import Path
@@ -49,7 +51,7 @@ def preview(out: Path, routine: str, style: str, n: int, bounce: bool, figure: s
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("xsq", nargs="?")
-    ap.add_argument("--show", default=r"F:\ShowFolderAI")
+    ap.add_argument("--show", default=None)
     ap.add_argument("--models", nargs="+", default=["Matrix 2"])
     ap.add_argument("--routine", default="thriller", choices=sorted(d.ROUTINES))
     ap.add_argument("--style", default="unison", choices=["unison", "mirror", "canon"])
@@ -82,6 +84,7 @@ def main() -> None:
     ap.add_argument("--remove", action="store_true",
                     help="take the crew layer off --models instead (a model left empty leaves the sequence)")
     a = ap.parse_args()
+    if not a.show: a.show = show_path("ai")
 
     if a.preview:
         preview(Path(a.preview), a.routine, a.style, a.dancers or 3, a.bounce, a.figure)

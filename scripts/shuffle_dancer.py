@@ -1,7 +1,7 @@
 r"""A pixel dancer doing the Cupid Shuffle on the Mega Tree and Matrix, in time with the sung calls.
 
 Usage:
-    python scripts/shuffle_dancer.py SONG.xsq fixed.json [--show F:\ShowFolderAI] [--models "Mega Tree" Matrix]
+    python scripts/shuffle_dancer.py SONG.xsq fixed.json [--show $SHOW_AI] [--models "Mega Tree" Matrix]
 
 The dancer is drawn as ASCII art below (one letter per colour). Every sung call in fixed.json moves it:
 "to the right" x4 -> four steps right, "to the left" x4 -> four steps left, "now kick" x4 -> kicks right/left,
@@ -15,6 +15,8 @@ One Pictures layer goes on top of each model; re-running replaces it.
 """
 
 from __future__ import annotations
+
+from show_folders import show_path  # role -> path, see docs/show-folders.md
 
 import argparse
 import json
@@ -226,9 +228,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("xsq")
     ap.add_argument("phrases", help="fixed.json from lyrics_align.py")
-    ap.add_argument("--show", default=r"F:\ShowFolderAI")
+    ap.add_argument("--show", default=None)
     ap.add_argument("--models", nargs="+", default=list(MODELS))
     a = ap.parse_args()
+    if not a.show: a.show = show_path("ai")
 
     show = Path(a.show)
     calls = moves([p for p in json.load(open(a.phrases, encoding="utf-8")) if p["words"]])

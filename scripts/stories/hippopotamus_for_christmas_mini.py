@@ -2,7 +2,7 @@
 
 One LED per story pixel, blown up 20x so the xLights Video effect samples one colour per LED:
     python scripts/matrix_storybook.py scripts/stories/hippopotamus_for_christmas_mini.py \
-        "E:/2023/ShowFolder3D/I Want a Hippopotamus for Christmas SS.xsq" OUT.mp4 \
+        "$SHOW_PROD/I Want a Hippopotamus for Christmas SS.xsq" OUT.mp4 \
         --size 25x24 --k 1 --ss 4 --scale 20 --flat --fps 40 --jobs 10
 
 Same story as hippopotamus_for_christmas.py (the 48x27 Garage layout), re-staged for a small square matrix: one big

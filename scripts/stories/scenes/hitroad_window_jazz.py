@@ -1,6 +1,6 @@
 """Hit The Road Jack - right upper window (17x27): the jazz club.
 
-    python matrix_scenes.py stories/scenes/hitroad_window_jazz.py F:/ShowFolderQA/2WEI-Hit-The-Road-Jack.xsq \
+    python matrix_scenes.py stories/scenes/hitroad_window_jazz.py $SHOW_QA/2WEI-Hit-The-Road-Jack.xsq \
         --model "Window Frame-Upper-3 Matrix" --size 17x27 --out ...
 
 Verses: a gold saxophone under a warm spotlight, music notes floating up on the beats. Hook runs: a vinyl record
