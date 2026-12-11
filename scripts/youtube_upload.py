@@ -170,10 +170,17 @@ def fill(yt, folder: Path) -> None:
                 continue
             found += 1
             meta = parse_txt(txt)
-            cur = yt.videos().list(part="snippet", id=vid).execute()["items"][0]["snippet"]
-            yt.videos().update(part="snippet", body={"id": vid, "snippet": {
-                "title": meta["title"], "description": meta["description"], "tags": meta["tags"],
-                "categoryId": cur.get("categoryId", "24")}}).execute()
+            try:
+                cur = yt.videos().list(part="snippet", id=vid).execute()["items"][0]["snippet"]
+                yt.videos().update(part="snippet", body={"id": vid, "snippet": {
+                    "title": meta["title"], "description": meta["description"], "tags": meta["tags"],
+                    "categoryId": cur.get("categoryId", "24")}}).execute()
+            except HttpError as e:
+                if "quota" in str(e).lower():
+                    print(f"Daily API quota used up at '{txt.stem}'. Run --fill again after midnight "
+                          "Pacific; it picks up the videos still titled with their file name.")
+                    return
+                raise
             print(f"{txt.stem}\n  https://youtu.be/{vid}: title, description, tags set")
             if meta["playlist"]:
                 add_to_playlist(yt, vid, meta["playlist"])
