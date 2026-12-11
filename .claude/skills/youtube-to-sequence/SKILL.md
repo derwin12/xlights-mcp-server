@@ -87,6 +87,13 @@ voices; her drawn face (`--look kristen`, KristenDoll) on 1L and his (`--look sn
 Gnome on the female track, Nellis on the male. Moving heads cut to a few pops, the mini trees lit and a background
 under each face started here - now standard steps in section 4. yt-dlp gave AV1 (xLights can't play it): ask for
 `vcodec^=avc1`.
+Ninth example: Justin Bieber "Megamix" (2026-12-11, YouTube, the video is a title card, `bieber_*.py`): a MEGAMIX -
+user chose **a scene set per song** and **no video, both garage doors carry the story**. `bieber_common.PARTS` names
+the parts, `SONG` maps each part to its song (wdym / waun / aatw / bab / bf / hook / stl) and every story and prop plan
+looks a part up by part name -> song -> kind; 2R is a DJ deck (each song's title flipping in, a record, an
+equalizer). Genius had no page (sections by hand, one per song); Whisper looped on one song and went silent on
+another - re-run medium.en on the vocal stem for just those spans. All prop moves in one file (`bieber_props.py`,
+plan picked by --model). The music ended 4 s before the file: trim before the stories go on.
 Second example: Taylor Swift "Opalite" (2026-11-30, video cut to start at 46.963 s, song trimmed to 3:59);
 stories `scripts/stories/scenes/opalite_*.py` (shared art + `choruses()` hook finder in opalite_common.py).
 
@@ -209,7 +216,11 @@ the user noticed. Make each window/matrix its own story - never copies of each o
 ## 4. Faces and the rest of the props
 - Drawn singing face: `python scripts/ghibli_face.py SHOW/Faces/<Name> --name <Name> --size WxH` (Ghibli-style, 10 mouths x
   eyes open/closed); `add_face_def.py SHOW --images SHOW/Faces/<Name> --name <Name> --models "Matrix - 1L"` (xLights must
-  not have that show open); `set_faces.py SEQ --face "Matrix - 1L=<Name>:Auto:Lyrics"`. The user preferred the drawn face
+  not have that show open); `set_faces.py SEQ --face "Matrix - 1L=<Name>:Auto:Lyrics"`. **xLights has TARGET open?**
+  (Bieber Megamix 2026-12-11) don't juggle show folders (it can lose the House Preview viewpoint): copy
+  `TARGET/xlights_rgbeffects.xml` to a temp folder, run add_face_def on that folder (image paths are absolute), then
+  `embed_faces.py SEQ --face <Name> --layout TMP/xlights_rgbeffects.xml --model "Matrix - 1L"` - the sequence carries the
+  face; add it to the real layout later with xLights closed. The user preferred the drawn face
   over the photo "Taylor" face (photo faces have no eyes-closed images: use `:Open` for them or they flash red).
   **Match the face to the video** (user, Opalite): `--look opalite --name OpaliteTaylor` draws her look in that video
   (wavy chestnut hair, bangs, opal hair clip, red dress neckline); add another entry to `LOOKS` in ghibli_face.py for a
@@ -229,18 +240,13 @@ the user noticed. Make each window/matrix its own story - never copies of each o
 - **Face name collision** (Mariah Carey, 2026-12-02): the user may already own a face def with the singer's name
   (production 'Mariah' -> E:/2023/ShowFolder3D/Faces/Mariah). add_face_def then says "already has X" and keeps
   THEIRS - name ours `<Name>Drawn` and never write into an existing Faces/<Name> folder.
-- **Nelly Gnome = the female singer** (user): `set_faces.py SEQ --face "Nelly Gnome=Nelly Gnome:Auto:Lyrics:Static" --palette "Nelly Gnome="`
-  (Faces effect with "Use State as outline" = Static, no palette colours checked - as in the user's Choosin Texas sequence).
+- **Gnomes** (Nelly = female singer, Nellis = male): everything - faces, eyes, song colours, brims, duets - is in the
+  **singing-gnomes** skill. Use the gnome that matches the singer; leave the other dark.
 - **No male singer but a call-and-response?** (Hit The Road Jack, user chose a duet) measure each phrase's pitch
   (librosa.pyin on the vocal stem: lead ~230-330 Hz, answers ~400+ Hz), split the Lyrics track into "Lyrics - Lead" /
   "Lyrics - Backing" (phrase, word and phoneme layers by phrase), Nelly Gnome sings Lead, Nellis Gnome sings Backing.
-- **Nellis Gnome = the male singer** (user): `--face "Nellis Gnome=Nellis Gnome w eyes:Auto:Lyrics:Static" --palette "Nellis Gnome="`.
-  Use the gnome that matches the singer; leave the other dark. Re-run add_end_fade.py after (set_faces appends a row).
-- **Gnome eyes while singing** (user 2026-12-03, as in their own sequences): `python scripts/add_gnome_eyes.py SEQ
-  [--model "Nellis Gnome" --state eyes]` - a State effect with the gnome's eyes state (Graduate, <ALL>) on a new top
-  layer over each sung stretch, the Faces effect below. Nelly Gnome's state is `Eyes`. Then add_end_fade.py `--closed "cant look"` keeps them shut through phrases with those words (user, Mr. Brightside). Same phrases on the other faces: `python scripts/faces_eyes_closed.py
-  SEQ --models "Bulb Red" "Bulb Green" "Bulb Yellow" "Bulb Blue" "Nellis Gnome" --closed "cant look"` (splits each Faces
-  effect, Eyes=Closed through the phrase; the gnome too, or its own Faces eyes show while the State layer is off).
+- **Eyes shut through some words** (user, Mr. Brightside): `python scripts/faces_eyes_closed.py SEQ --models "Bulb Red" "Bulb Green"
+  "Bulb Yellow" "Bulb Blue" --closed "cant look"` (splits each Faces effect, Eyes=Closed through the phrase).
 - Bulb colours: `set_faces.py SEQ --palette "Bulb Red=#FFFFFF,#FFFFFF,#FF0000,#FFC020"` (slots: mouth, eyes, outline,
   socket); vary them per bulb.
 - Flakes/spinners: `python scripts/add_spinners_flakes.py SEQ --chorus "a-b;c-d;..."` (ChromaFlakes, EFlake46, SS Spinner

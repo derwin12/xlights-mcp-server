@@ -190,6 +190,9 @@ LOOKS = {
     "rescue": {"SKIN": (226, 176, 140), "SKIN_D": (190, 136, 104), "BLUSH": (235, 140, 120),
               "HAIR": (62, 40, 30), "HAIR_D": (40, 26, 20), "HAIR_L": (100, 68, 50),
               "LIP": (205, 105, 95), "LIP_D": (150, 70, 65), "IRIS": (70, 160, 90), "LASH": (40, 26, 18)},
+    "bieber": {"SKIN": (248, 208, 182), "SKIN_D": (212, 162, 134), "BLUSH": (238, 150, 132),
+               "HAIR": (236, 210, 150), "HAIR_D": (190, 150, 90), "HAIR_L": (255, 246, 214),
+               "LIP": (205, 112, 104), "LIP_D": (155, 74, 68), "IRIS": (120, 92, 60), "LASH": (96, 70, 44)},
     "luke": {"HAIR": (70, 45, 30), "HAIR_D": (50, 32, 22), "HAIR_L": (105, 70, 45), "BLUSH": (240, 150, 130),
              "LIP": (200, 90, 90), "LIP_D": (150, 60, 60), "IRIS": (90, 120, 160)},
     "2wei_blond": {"HAIR": (245, 235, 200), "HAIR_D": (200, 185, 140), "HAIR_L": (255, 255, 240), "BLUSH": (245, 150, 130),
@@ -1159,6 +1162,34 @@ def jc_extras(im: Image.Image):
     d.line([(cx - 0.5, 29), (cx - 0.5, 31)], fill=(200, 200, 210))
 
 
+def bieber_extras(im: Image.Image):
+    """Justin Bieber megamix title card: short bleached-blond hair swept up into a quiff, clean-shaven, a teal suit
+    jacket over a white open-neck shirt."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    _short_face(d, cx)
+    d.ellipse([cx - 12, 2, cx + 11, 12], fill=HAIR_D)              # short faded crop, crown lower on the left
+    d.rectangle([cx - 12, 7, cx + 11, 8], fill=HAIR_D)
+    d.polygon([(cx - 10, 8), (cx - 9, 4), (cx - 5, 2), (cx + 1, 0), (cx + 7, 0), (cx + 10, 2), (cx + 10, 6),
+               (cx + 6, 8)], fill=HAIR)                           # the quiff, lifting to the right
+    for k, x in enumerate(range(cx - 8, cx + 7, 2)):              # strands combed up and over to the right
+        y0 = 7 if x < cx + 6 else 6
+        d.line([(x, y0), (x + 3, max(0, 3 - (x - cx + 8) // 5))], fill=HAIR_L if k % 2 else HAIR)
+    d.line([(cx + 1, 0), (cx + 7, 0)], fill=HAIR_L)
+    d.line([(cx - 10, 8), (cx + 6, 8)], fill=HAIR_D)               # shadow under the quiff
+    d.rectangle([cx - 9, 9, cx + 8, 12], fill=SKIN)                # open forehead
+    d.rectangle([cx - 11, 8, cx - 10, 13], fill=HAIR_D)           # faded sides
+    d.rectangle([cx + 9, 8, cx + 10, 13], fill=HAIR_D)
+    d.line([(cx - 7, 11), (cx - 4, 11)], fill=(150, 120, 70))      # light brows
+    d.line([(cx + 3, 11), (cx + 6, 11)], fill=(150, 120, 70))
+    suit, suit_d, shirt = (4, 120, 140), (2, 80, 96), (245, 245, 250)
+    d.polygon([(cx - 16, 31), (cx - 9, 26), (cx - 2, 31)], fill=suit)       # jacket lapels
+    d.polygon([(cx + 15, 31), (cx + 8, 26), (cx + 1, 31)], fill=suit)
+    d.line([(cx - 9, 26), (cx - 3, 31)], fill=suit_d)
+    d.line([(cx + 8, 26), (cx + 2, 31)], fill=suit_d)
+    d.polygon([(cx - 5, 28), (cx - 1, 31), (cx, 31), (cx + 4, 28), (cx, 30)], fill=shirt)  # open shirt collar
+
+
 def _short_face(d, cx):
     """Clear the base's long hair and close the face's sides (as justin/jc)."""
     d.rectangle([cx - 16, 12, cx - 11, 31], fill=(0, 0, 0))
@@ -1341,6 +1372,8 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         man_extras(im, beard=(200, 160, 110), quiff=1, collar=(190, 165, 120))       # beige sweater
     elif LOOK == "2wei_dark":
         man_extras(im, beard=(60, 42, 34), quiff=0, collar=(20, 20, 24), collar2=(60, 60, 70))  # leather jacket
+    elif LOOK == "bieber":
+        bieber_extras(im)
     eyes(im, closed)
     mouth(im, shape)
     if LOOK == "chipmunk":                                             # buck teeth under the nose, always showing

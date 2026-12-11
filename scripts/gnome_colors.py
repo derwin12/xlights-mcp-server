@@ -34,6 +34,7 @@ def main():
     ap.add_argument("--sing-track", default="", help="lyric track the gnome sings (brims swap on it)")
     ap.add_argument("--sing-gap", type=float, default=2.0)
     ap.add_argument("--brims", default="Hi Brim,Lo Brim", help="'SINGING,NOT_SINGING' submodels")
+    ap.add_argument("--eyes-state", default="", help="time the brims by this state's State effects (add_gnome_eyes)")
     a = ap.parse_args()
     shutil.copy(a.xsq, a.xsq.with_name(a.xsq.name + ".pregnomecolors"))
     w = Writer(a.xsq)
@@ -68,6 +69,12 @@ def main():
                 sing[-1][1] = max(sing[-1][1], s1)
             else:
                 sing.append([s0 - 100, s1 + 200])
+    if a.eyes_state:
+        # brims follow the eyes State effects exactly (add_gnome_eyes pads the sung stretches its own way; a Hi Brim
+        # ending 0.2 s before the eyes let Nellis's red raised-brim state row show - user, Bieber Megamix 25.5 s)
+        sing = sorted([int(e.get("startTime")), int(e.get("endTime"))] for e in el.iter("Effect")
+                      if e.get("name") == "State" and
+                      f"E_CHOICE_State_StateDefinition={a.eyes_state}," in (db[int(e.get("ref"))].text or "") + ",")
     hi, lo = (a.brims.split(",") + [""])[:2] if a.sing_track else ("", "")
 
     def pieces(t0, t1, want_sing):
@@ -89,7 +96,8 @@ def main():
             parts = (pieces(t0, t1, True) if sub == hi else pieces(t0, t1, False) if sub == lo else [(t0, t1)])
             for p, q in parts:
                 if q - p >= 150:
-                    w.add(el, sub, "On", p, q, on(fi=0.15, fo=0.15) if sub in (hi, lo) else st, palette(w, col))
+                    brim = on(fi=0.15, fo=0 if a.eyes_state and sub == hi else 0.15)  # Hi Brim holds to the end
+                    w.add(el, sub, "On", p, q, brim if sub in (hi, lo) else st, palette(w, col))
                     n += 1
     w.save()
     print(f"{a.model}: {n} submodel colour effects on {', '.join(subs)} over {len(spans)} spans (Faces state outline off)")
