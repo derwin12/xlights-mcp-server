@@ -1,14 +1,14 @@
 # Session Context
 
 ## Current Task
-Made storybook videos for Matrix-mini-left/right in the 9 totally dark ShowFolder3D sequences, wired them in, and committed everything (9fa7af0) with the Claude memory copied to `docs/claude-memory/` for the Mac.
+Boney M "Rivers of Babylon" built straight into production (first song with no QA stage): `E:\2023\ShowFolder3D\Boney M - Rivers of Babylon (2026).xsq`, review render v6 in HousePreviewVideos. Skill renamed video-to-house-show -> youtube-to-sequence and made single-target-show.
 
 ## Key Decisions
-- The same 25x24 video goes on both minis; videos are in `E:\2023\ShowFolder3D\Videos\* Storybook Mini.mp4`, and each sequence has a `.xsq.storybook.bak` backup.
-- Sequences with no lyric track got word timing from faster-whisper (`scripts/stories/lyrics/*.json`; ffmpeg decode, VAD off).
-- Excluded: PSA, radio sample, TuneTo, _template, shader showcase, ComeBackLater.
+- Rebuild everything with `F:\ShowFolderAI\SongWork\Boney-M-Rivers-Of-Babylon\build_prod.sh` (map -> stories `rob_*.py` -> side VU, Kaleidoscope Jewels, sphere cycles, lead/backing split, gnome submodel colours).
+- Video now goes on Matrix Garage Left (maps_ai_to_production.json swapped); no wave looks on the icicles; gnome colours via submodels (gnome_colors.py), no layout states.
+- New tools: put_shader, add_sphere_cycles, add_side_vu, split_lead_backing, mark_backing_lyrics, set_faces --track, lyric_edit --hold WORD@T.
 
 ## Next Steps
-- The user reviews the minis in xLights; retime or restage any scenes they flag.
-- About 40 sequences show the minis only through whole-house groups; they could get their own stories.
-- Re-sync `docs/claude-memory/` when new memories are added; resume the manual → wiki migration and the in-flight shader work.
+- YouTube: Boney M uploaded by hand (2026-12-11). Future uploads: right-click the .mp4 > Send to > YouTube upload (`scripts/youtube_upload.py`, reads the .txt beside it); needs `%APPDATA%\xlights-youtube\client_secret.json` once.
+- Optional: retime the bridge's first line (sung from ~105 s, our words start ~109.8 s).
+- User to review the gnome colours / lead-vs-backing singing; all work is uncommitted (commit when asked).

@@ -24,7 +24,7 @@ video is copied to `<show>\Videos\<name>.mp4` and plays full length on that matr
 the .xsqz carries it only with `--with-media`. First used on Stella Lefty - Boston (2026-10-26).
 **Local video instead of a link** (2026-11-30): extract the mp3 (`ffmpeg -i video.mp4 -vn -c:a libmp3lame -q:a 2 <show>\<name>.mp3`)
 and pass the mp3 with `--look-video video.mp4`: the video's hues set the colour story and `--video-model` copies it to
-`Videos\<name>.mp4`. For the full house version (ShowFolderQA / production) see the video-to-house-show skill.
+`Videos\<name>.mp4`. For the full house version (ShowFolderQA / production) see the youtube-to-sequence skill.
 **Line-dance dancer** (`--dancer`, scripts/shuffle_dancer.py): a 14x23 ASCII-art pixel dancer (red shirt, pink heart,
 jeans) on the Mega Tree and Matrix doing the sung calls - "to the right/left" steps across, "now kick" kicks, "walk it by
 yourself" walks and turns - each pose on its word. Frames are full-model PNGs in Images/Dancer. First used on Cupid Shuffle (2026-10-28).

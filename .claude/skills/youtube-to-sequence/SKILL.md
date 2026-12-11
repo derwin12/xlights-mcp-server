@@ -1,9 +1,21 @@
 ---
-name: video-to-house-show
-description: Turn a music video (YouTube link or a local mp4 in a show's Videos folder) into a full xLights sequence for the user's house - built in F:\ShowFolderAI, mapped onto the F:\ShowFolderQA test layout, dressed with pixel-art storybook scenes on every matrix/window, a drawn singing face, flakes/spinners, moving floods, a radio edit of swear words, then copied to the production layout E:\2023\ShowFolder3D. Use when asked to sequence a song/video "for my house", "on ShowFolderQA" or "on production/ShowFolder3D", to map a ShowFolderAI sequence to another layout, to add storybook scenes for the window/seed/mini/column matrices, to scrub a bad word from lyrics and audio, or to hold/stretch a sung word.
+name: youtube-to-sequence
+description: Turn a music video (YouTube link or a local mp4) into a full xLights sequence for the user's house, built and finished in the production show E:\2023\ShowFolder3D (or a show folder the user names) - pixel-art storybook scenes on every matrix/window, a drawn singing face, flakes/spinners, moving floods, a radio edit of swear words. Use when asked to sequence a song/video "for my house" or "on ShowFolder3D", to add storybook scenes for the window/seed/mini/column matrices, to scrub a bad word from lyrics and audio, or to hold/stretch a sung word.
 ---
 
-# Music video -> house show (AI build -> QA layout -> production)
+# Music video -> house show (base build -> target show, all work done there)
+
+## Target show (decide first)
+Everything after the base build happens in ONE target show folder - by default the production layout
+**E:\2023\ShowFolder3D** (MCP show name "ShowFolder3D"). There is no QA stage any more (user 2026-12-11).
+- Check `E:/2023/ShowFolder3D/xlights_rgbeffects.xml` exists. If it doesn't (drive missing, another machine), or the
+  user names another show, **ask which show folder to use** (list_shows gives the registered ones) - never fall back
+  to ShowFolderQA on your own.
+- The map `scripts/maps_ai_to_production.json` is for ShowFolder3D's model names. A different target needs its own
+  map: check every name in it against that layout's xlights_rgbeffects.xml and make `maps_ai_to_<show>.json`.
+- ShowFolderAI is only the generator's scratch layout (song_to_package / enhance_layout write its model names: Mega
+  Tree, Lyrics Matrix, Matrix 2 ...). Nothing is reviewed or finished there.
+- Below, **TARGET** = the target show folder, **SEQ** = `TARGET/<Artist> - <Title>.xsq`.
 
 Worked example: Taylor Swift "Patient Zero" (2026-11-30, local mp4, 312 s). Production result:
 `E:\2023\ShowFolder3D\Taylor Swift - Patient Zero.xsq`; its stories are `scripts/stories/scenes/patient_zero_*.py`.
@@ -28,7 +40,7 @@ Face: `ghibli_face.py --look alex` (the user rejected every alternative - a Ghib
 **Prop colours come from the song's story.json** (user 2026-12-04: every hook looked red / green / gold): the shared prop scripts (star, poles, spheres, canes, presents, tree_layers, shockwaves) take their colours from `song_palette.py` - `<song>_common.py` sets `PALETTE = load("F:/ShowFolderAI/<name>.story.json")` and the scripts use `P.verse4 / verse_pairs / chorus_sets / chorus_pairs / burst / glow / sig / twinkle(sec)`. Copy the textme_* versions (the first ones done this way), never a script with hard-coded TEAL / PINK / LAV / RED / GREEN / GOLD. `python stories/scenes/song_palette.py STORY.json` prints what the props will get. Candy-cane stripes stay red / white.
 **Light the props the pipeline leaves dark** (user, Pretty Baby): Group - Candy Canes (`pretty_canes.py`) and Group -
 Presents = MediumPresent-1..4 + 3D Cube-1..4 (`pretty_presents.py`: the user's Fan / Stacked-Z chase / Per Preview
-Shockwave / Bars-expand / thick 3-arm Spirals). Neither is in maps_ai_to_qa.json - copy those scripts for every song,
+Shockwave / Bars-expand / thick 3-arm Spirals). Neither is in maps_ai_to_production.json - copy those scripts for every song,
 and check the layout for other groups with no row in the sequence before the review render.
 **Pictures that can read the wrong way** (user, Pretty Baby): no microphone (round head on a stick) on the mega trees
 - the tree intro became a present that opens; no eye / smile sprites - 'light brown eyes / perfect smile' became her
@@ -79,25 +91,26 @@ Second example: Taylor Swift "Opalite" (2026-11-30, video cut to start at 46.963
 stories `scripts/stories/scenes/opalite_*.py` (shared art + `choruses()` hook finder in opalite_common.py).
 
 ```
-song_to_package (AI build) -> map_sequence (-> QA) -> stories + faces + props (QA) -> lyric/audio fixes
-   -> render + review (QA) -> map_sequence (-> production) -> re-stage size differences -> render (production)
+song_to_package (base build, ShowFolderAI) -> map_sequence (-> TARGET) -> stories + faces + props (TARGET)
+   -> lyric/audio fixes -> fit_story_pictures + end fade -> render + review (TARGET)
 ```
+The worked examples below were built the old way (AI -> QA -> production); their scripts run the same on TARGET.
 Run from the repo root with `PYTHONPATH=src`. xLights automation is on port **49913**. After EVERY edit of an .xsq run
 `python scripts/check_xsq_refs.py SEQ.xsq` (must say "mismatched: none").
 
 ## 0. Cut the source video (when the song starts late)
 **Keep the downloaded video file exactly as downloaded** (user 2026-12-02: no re-encoding / cropping of the file).
 Black bars and the matrix's shape are handled in the Video effect: `python scripts/fit_video_crop.py SEQ [--model
-"Matrix Garage Right"]` finds the bars (ffmpeg cropdetect) and sets a centred crop with the model's aspect (production
-Garage Right is 66x44 = 3:2 since 2026-12-02; QA's is still 48x27). A late song start is the Video effect's
+"Matrix Garage Left"]` finds the bars (ffmpeg cropdetect) and sets a centred crop with the model's aspect. **The video
+goes on Matrix Garage Left (48x27) since 2026-12-11** (user: "place the video on the left garage going forward");
+Garage Right (66x44) gets the garage story + the shader-replacement effects instead. A late song start is the Video effect's
 `E_TEXTCTRL_Video_Starttime` (seconds into the file, e.g. Opalite 46.963), not a cut file. The audio mp3 is still
 made from the Opus stream as below. (The text below describes the old cut-file way - don't cut new files.)
 Music videos often open with a skit. Find the exact first frame the user wants (`ffmpeg -ss A -t 4 -i V -vf
 "select='gt(scene,0.2)',showinfo" -f null -` lists shot cuts; tile frames around it to check), then cut once and use
 that file everywhere: `ffmpeg -ss <t> -i V -vf crop=<pillarbox> -c:v libx264 -crf 16 -c:a aac -b:a 256k
 F:/ShowFolderAI/Videos/<Artist>-<Title>.mp4` (`cropdetect` finds black side bars; Opalite: 640x360 with 4:3 content ->
-`crop=480:360:80:0`), mp3 from that cut, open it for the user to check. Copy the cut mp4 into F:/ShowFolderQA/Videos and
-E:/2023/ShowFolder3D/Videos too. The original stays in Downloads (user: not needed going forward).
+`crop=480:360:80:0`), mp3 from that cut, open it for the user to check. Copy the video into TARGET/Videos too. The original stays in Downloads (user: not needed going forward).
 
 ## 1. Base build in ShowFolderAI
 - **Audio quality** (user, Fireball: "is the audio muffled?"): the mp4's AAC 128k track cuts off at ~16 kHz. Take the
@@ -116,26 +129,32 @@ E:/2023/ShowFolder3D/Videos too. The original stays in Downloads (user: not need
   shot change, and `trim_sequence.py --end` at the time they hear the music end (step 5).
 - `--no-images`: the shared lyric_icons.json uses emoji faces; the user wants **drawn pixel art, never emoji faces**.
 - Check the shader rotation: a shader that draws one big object (Fire World's planet) looks bad on the tree; it was
-  dropped from shader_pool.json. Tie Die.fs dropped too (user 2026-12-04: "lets not use the Tie Die.fs"). Swap such a shader on the tree by pointing its effects at another shader's ref.
+  dropped from shader_pool.json. Tie Die.fs dropped too (user 2026-12-04: "lets not use the Tie Die.fs"). Great Ball of Fire.fs dropped 2026-12-07 (user, Frosty: not needed on the tree). Swap such a shader on the tree by pointing its effects at another shader's ref.
 
-## 2. Map onto ShowFolderQA
-`python scripts/map_sequence.py F:/ShowFolderAI/<name>.xsq F:/ShowFolderQA --name <name> --map scripts/maps_ai_to_qa.json --face-def "ChromaBulb Face" --video-nocrop --os-font-text "TV-Right=150"`
-(`--video-nocrop` only for a 16:9 video. A 4:3 video on the 16:9 garage matrix: leave it off and set the Video effect's
-`E_TEXTCTRL_Video_CropBottom=12` / `CropTop=88` - percents from the bottom - so it fills the matrix.) xLights' show
-name for F:/ShowFolderQA in the MCP is **"main"** (`switch_show("main")`).
-- maps_ai_to_qa.json: Matrix 2 (video) -> Matrix Garage Right (48x27, 16:9: no crop); Lyrics Matrix -> TV-Right (150x100,
-  bold Arial sized per word); Matrix -> Matrix Garage Left; Mega Tree -> AAA Mega Super Tree; Mega Topper -> Mega Super
+## 2. Map onto the target show
+**Check the name first**: the user may already own a sequence of that song in TARGET (Opalite: a 2025 album version
+`Taylor Swift - Opalite.xsq` with .m4a) - never overwrite it. Name ours `<Artist> - <Title> (2026)` (year in the title
+always, even with no older version; not "(Video)"), never refer to another version or its vendor (e.g. PPD) in our
+names or notes. **No apostrophes** in sequence / audio names ("It's" -> `Its`; map_sequence strips them).
+`python scripts/map_sequence.py F:/ShowFolderAI/<name>.xsq E:/2023/ShowFolder3D --name "<Artist> - <Title> (2026)" --map scripts/maps_ai_to_production.json --face-def "ChromaBulb Face" --video-nocrop --os-font-text "TV-Right=150"`
+(`--video-nocrop` only for a 16:9 video. A 4:3 video on the garage matrix: leave it off and fit it with
+`fit_video_crop.py`, step 0.) map_sequence never overwrites: move an old copy aside before a re-map.
+- maps_ai_to_production.json: Matrix 2 (video) -> Matrix Garage Left (48x27, since 2026-12-11); Lyrics Matrix -> TV-Right
+  (150x100, bold Arial sized per word); Matrix -> Matrix Garage Right (66x44); Mega Tree -> AA Mega Super Tree; Mega Topper -> Mega Super
   Star; Trees/Trees Stars -> Flat Trees/Flat Tree Stars; Pixel Forest -> PixStakes; Arches -> Arches + Yard Boarders;
-  House Outline -> House Outline + Spiral Trees; FloodLights -> Floods; SS Spinner -> Showstopper Spinner; the four
-  singing props -> Bulb Red/Green/Blue (male)/Yellow (female). SS Snowflake has no QA match (dropped).
-- `copy_rows.py SEQ "AAA Mega Super Tree=>AA Mega Tree:20" "Mega Super Star=>Mega Star" "Group - Flat Trees=>Group - Column Matrices" "Group - Flat Trees=>Group - Pixel Tree" "Eaves - Icicles=>Group - Pixie Poles"`
+  House Outline -> House Outline + Spiral Trees; FloodLights -> Floods; SS Spinner -> SS Spinner M; the four
+  singing props -> Bulb Red/Green/Blue (male)/Yellow (female). SS Snowflake has no match (dropped).
+- `copy_rows.py SEQ "AA Mega Super Tree=>AA Mega Tree:20" "Mega Super Star=>Mega Star" "Group - Flat Trees=>Group - Column Matrices" "Group - Flat Trees=>Group - Pixel Tree" "Eaves - Icicles=>Group - Pixie Poles"`
   (`:20` drops the tree's story layers; rebuild the tree story at the AA tree's size - **AA Mega Tree is 28x50**, not
-  32x75: run the tree story on it with `--size 28x50`; with the story already on AAA use `:27` (its 27 story layers)). With no story layers on the AAA tree
-  yet (stories not built), `:20` copies nothing - leave it off and run the tree story `--overlay` on both trees.
+  32x75: run the tree story on it with `--size 28x50`). Right after mapping there are no story layers yet, so `:20`
+  copies nothing - leave it off and run the tree story `--overlay` on both trees.
+- Production sizes to stage the stories at: Matrix Seeds 28x41 (`--size 28x41`), Matrix - ColL 16x20 (run the columns
+  story with `--layout E:/2023/ShowFolder3D/xlights_rgbeffects.xml`), Matrix Garage Right 66x44 (the story door), Matrix
+  Garage Left 48x27 (the video door). replace_shaders `--rows` takes "Matrix Garage Right" now.
 - Then the flakes/spinners and the faces (step 4) - they don't depend on the stories.
 
 ## 3. Storybook scenes (matrix-scenes skill; all drawn pixel art, one story per prop, each different)
-| Prop (QA / production size) | Patient Zero story file | idea |
+| Prop (size; production sizes in step 2) | Patient Zero story file | idea |
 |---|---|---|
 | AAA/AA Mega Super Tree 32x75, AA Mega Tree 28x50 (both layouts) | patient_zero_tree.py (`--overlay`) | 5 short hook scenes over the shaders; rows scale with tree height |
 | Window Frame-Upper-1 Matrix 13x27 | patient_zero_window_candle.py | candle; flame colour per hook word, smoke at the end |
@@ -173,9 +192,9 @@ effect and the chorus something with punch - `brightside_tree_layers.py` VERSE_F
 Galaxy, Meteors up, star Ripple, Fireworks, Butterfly, 3D Bars; Fan blades in the choruses). The user's older files render
 Galaxy / Fan radii in pixels - in current xLights set `..._Scale=1` and size them as % of the tree (Galaxy End_Radius
 ~110, Fan End_Radius ~220); Wave and Spirograph don't read on a 28-wide tree; keep colours off the shader's own colour.
-On a finished song: `story_to_video_layer.py SEQ --unvideo --models <trees>` (drops the video layers, re-enables the
-story), `swap_tree_spirals.py SEQ --model <tree> --plan stories/scenes/<song>_tree_layers.py [--swap-colours]`,
-export the trees (xLights, losslessrgb), check frames, then `story_to_video_layer.py` again.
+On a finished song: `swap_tree_spirals.py SEQ --model <tree> --plan stories/scenes/<song>_tree_layers.py
+[--swap-colours]`, then `fit_story_pictures.py SEQ` again (an older song still on story videos: run fit_story_pictures
+first - it takes the video layers off).
 **No video = the garage matrices need a story too** (user, Hit The Road Jack): Matrix Garage Left/Right (48x27, Custom
 models - matrix_scenes' stage mode refuses them) get one story drawn on a virtual 96-wide stage, run once per door:
 `hitroad_garage.py` + `hitroad_garage_left.py` / `_right.py` (`--size 48x27`); things cross the gap on a shared path.
@@ -198,10 +217,10 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   the lines the aligner gives up on keep lrclib's time (9 lines 1-3.6 s off). After `--redo fix`, run
   `python scripts/whisper_anchor_words.py SongWork/<name>/fixed.json` (shifts each off line by its median offset to
   the same words in Whisper, anchors words to Whisper's word times, spreads the rest by letter count; counts only),
-  `--redo xsq`, then for copies that already have stories: `copy_timing_tracks.py AI.xsq QA.xsq PROD.xsq` (lyric
+  `--redo xsq`, then for copies that already have stories: `copy_timing_tracks.py AI.xsq SEQ` (lyric
   tracks by name) + `retext_lyrics.py SEQ --model TV-Right --width 150 Lyrics`, and re-run the word-timed stories
   (strip the house group's moments first - it is an --overlay row).
-- **Embed the face in the sequence** (user 2026-12-02; Sequence Settings > Faces): after set_faces, on QA and production
+- **Embed the face in the sequence** (user 2026-12-02; Sequence Settings > Faces): after set_faces, on TARGET
   `python scripts/embed_faces.py SEQ --face <Name>` - the 20 images go into <SequenceMedia> (Faces/<Name>/...) and the
   definition into <FaceDefinitions> (must follow SequenceMedia). The Faces effect uses the model's face of that name
   first, then the sequence's, so the song plays its face on any layout / from a package.
@@ -224,12 +243,12 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   socket); vary them per bulb.
 - Flakes/spinners: `python scripts/add_spinners_flakes.py SEQ --chorus "a-b;c-d;..."` (ChromaFlakes, EFlake46, SS Spinner
   L/R from the user's own moves in spinner_flake_moves.json), then ALWAYS the submodel passes (user 2026-12-02, "great
-  improvements" - the standard for every new song, QA and production; they detect Showstopper Spinner vs SS Spinner M):
+  improvements" - the standard for every new song; they detect Showstopper Spinner vs SS Spinner M):
   `add_ornaments.py`, then `add_spinner_submodels.py SEQ --chorus ...` (SS L/M/R + ornaments) and
   `add_flake_submodels.py SEQ --chorus ...` (ChromaFlakes + EFlake46) - details in step 5. Re-run them on the
-  production copy after mapping (or check its spinner/flake rows came across), then add_end_fade.
-- **Spiral X NSR trees** (user 2026-12-02; dark in every pipeline song before - not in maps_ai_to_qa.json):
-  `python scripts/add_nsr_trees.py SEQ --chorus "a-b;..." --hook <word>` on QA and production. Verses DECORATE the
+  TARGET copy after mapping (or check its spinner/flake rows came across), then add_end_fade.
+- **Spiral X NSR trees** (user 2026-12-02; dark in every pipeline song before - not in maps_ai_to_production.json):
+  `python scripts/add_nsr_trees.py SEQ --chorus "a-b;..." --hook <word>` on TARGET. Verses DECORATE the
   tree (green body, the 12 balls light one per bar from the top and stay, slow spiral climbs taking turns); choruses
   a stage per 2 bars (both climb to the star / ball cascade + front swoosh / outline fall / a ball-per-beat race /
   call and response); both stars burst together only on the hook word (Brightside 'brightside', Carly 'cries',
@@ -245,7 +264,7 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   `python scripts/mh_pops.py SEQ --pops "61.43:burst:2,113.33:cross:2.5,...,211.38:fan:4.5"` clears every MH-1..8
   effect and fires 4-6 white pops (burst / cross / rise / fan). Pick the first chorus downbeat, the biggest loudness
   lift (mean dB of the 2 s after vs the 2 s before), the last chorus, the last hook word and a slow fan on the held
-  final word; snap each to the Beats track. Works on the AI build before mapping or on a finished QA / production
+  final word; snap each to the Beats track. Works on the AI build before mapping or on a finished TARGET
   copy; a re-run keeps the first `.premh` backup. Each gap before a pop is a dark LINKED Moving Head effect (pan/tilt only,
   "Link end position to next" on) holding the pop's start pose, so the heads are in place before they light (user). A new build can skip the heads with `enhance_layout --no-heads`.
 - **Whole-show Shockwaves on single hits** (user 2026-12-04, Brightside's two intro cymbals): find stand-alone crashes
@@ -264,12 +283,14 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   From/To Middle, Dual Chase, Bounce, Skips, 3-chase Color Mix, Group All verticals). Then add_end_fade.
 - **"99 Whole House w Matrix (last group)" must stay the LAST row in the master view** (user): its Min-blend fade
   renders last. matrix_scenes now adds new rows above it; any other script that adds a row -> re-run add_end_fade.
-- **No video on a matrix that only shows a face** (user 2026-12-04): Faces + the background are cheap live effects -
-  leave them as effects. `story_to_video_layer.py` only for rows that carry a picture story; where a face shares its
-  matrix with a story (Text Me 1L / 2R), bake only the story stretches, not the face spans, so lyric retiming or a
-  redrawn face never needs a re-export.
+- **Singing-face matrices stay live effects** (user 2026-12-04): Faces + the background are never baked. Since
+  2026-12-07 nothing is baked at all - fit_story_pictures.py converts the pictures on a singing matrix (Matrix - 1L)
+  too and leaves its Faces effects alone (Garth 1L: bit-exact vs before).
 
 ## 5. Lyrics and audio fixes
+- **Eaves - Icicles: no `wave` / `wave2` looks** in add_icicle_looks plans (user 2026-12-11, Rivers of Babylon at 3:10:
+  "that squiggle ... looks wrong" - the mined Wave ran up and down the 16-row icicles; even run lengthwise it reads as
+  chain links). Use drip / drip2 / sparkle / twinkle / garlands / comets / fireworks / chase / marquee.
 - Flat trees: `python scripts/replace_vu.py SEQ` swaps enhance_layout's VU Meter blocks on Group - Flat Trees for the
   user's own moves (spirals / wave / bars in verses, climbing chases + fills + a pinwheel in choruses; user: too much VU).
   `--rows ... --style stakes` does another group with a different order.
@@ -279,8 +300,7 @@ the user noticed. Make each window/matrix its own story - never copies of each o
 - Pixel pole snowflakes (Pole 1..5 = Pole N Sflake 1-3 + Pole N Star): `python scripts/add_pole_flakes.py SEQ --chorus ...`
   - shockwaves on the flakes in a pattern per 2 bars (user: not always the same direction): up / down the pole (climb,
   fall, bounce, middle out, sparkle - Sflake 1 is the TOP flake in the layout) x along the row (waves both ways,
-  odd / even, outside in, centre out, together); stars flash on chorus downbeats. `--seed <song>` keeps QA and
-  production the same.
+  odd / even, outside in, centre out, together); stars flash on chorus downbeats. `--seed <song>` keeps re-runs the same.
 - Triple arches (Group - Triple Arches): `python scripts/add_triple_arches.py SEQ --chorus "a-b;..."` - a variation on the
   arches from the user's own triple-arch moves (half-bar ping-pong chases, chorus fill/chase per beat + Morph per bar,
   Bars opening each chorus, a Shockwave after it), in the house outline's colours.
@@ -313,7 +333,7 @@ the user noticed. Make each window/matrix its own story - never copies of each o
 - Swear word: `python scripts/lyric_edit.py SEQ.xsq --scrub <word> --json F:/ShowFolderAI/SongWork/<name>/fixed.json --json .../words.json`
   and `python scripts/radio_edit.py <show>/Audio/<name>.mp3 --cut START-END` (demucs: drops only the vocal for the span,
   music continues; original kept as .explicit.mp3). Tighten START-END on the printed vocal levels. Do it for every
-  copy of the audio/sequence (AI, QA, production).
+  copy of the audio/sequence (AI build and TARGET).
 - Where does the song end? Music videos run on (Patient Zero: music ends 4:52, file 5:12 of room tone). Check the
   level, then `python scripts/trim_sequence.py SEQ.xsq --end 295` (audio cut + 1.5 s fade, duration, effects trimmed)
   and re-run every matrix_scenes story - their endings (candle out, waltz out, globe star) count back from the end.
@@ -332,7 +352,7 @@ the user noticed. Make each window/matrix its own story - never copies of each o
 - **Instrumental 'pops' from the melody stem** (EON Popcorn, user: "when do the pop words show - they seem somewhat
   random" - full-mix onsets left 6-12 s gaps in the drops): demucs htdemucs 'other' stem, then
   `python scripts/melody_pops.py stems/other.wav SEQ.xsq SongWork/<name>/fixed.json --rel 0.5` (onsets snapped to
-  the Beats track's eighths, one threshold for the whole song), then `--redo xsq` and the QA chain again.
+  the Beats track's eighths, one threshold for the whole song), then `--redo xsq` and the TARGET chain again.
   Spiral X balls pop with them: `add_nsr_trees.py ... --pops Lyrics` (a ball bursts white -> its colour with sparks
   on each pop, the trees taking turns; the ball's own effect is cut around the burst - submodel rows have one layer).
   Pictures that are just a blob of colour (Popcorn's big yellow kernel on 1L) don't read - draw a recognisable
@@ -348,55 +368,59 @@ group)" over the last 0.65 s, black, layer blend Min, On end 0, 0.2 s fade out; 
 the master view (the script moves it). Hit The Road Jack (user): the fade starts ~5 s sooner - `--secs 5.65`; the script keeps the group's other layers (display-wide shockwaves, `hitroad_shockwaves.py`: bass-band onset peaks, radius 0->135, width 6->16 with Scale on for a whole-display buffer). **Dance tracks** (Fireball, user: 67 were too many): the bass-hit rule fires every few seconds on a constant kick - put the display-wide shockwaves on the title hook word only (`fireball_shockwaves.py`: the 8 sung 'fireball's). Props outside that group (singing bulbs, gnomes) need `--also "Bulb Red" ... "Nelly Gnome" "Nellis Gnome"` (user: they stayed lit through the fade). Re-run it after any trim (it keys off sequenceDuration), after map_sequence and after any script that adds rows
 (add_ornaments / add_spinners_flakes / add_spinner_submodels / add_flake_submodels append rows below it) - it must be the very last step.
 
-## 6. Render and review (QA), then production
-- **Last production step - story videos** (user 2026-12-02: someone importing the song onto a different-size matrix
-  got small, misplaced pictures - our story Pictures are 'No Scaling' + 'Offsets In Pixels', i.e. pixel-exact for OUR
-  sizes): with the production sequence open, export every story model (Pictures with MatrixScenes images: both mega
-  trees, windows, Seeds, minis, columns, 2R, garage matrices when they carry a story) via render_model_clip
-  format `losslessrgb` (xLights writes .mov: raw RGB when width%8==0, else ProRes 4444), close it, then
-  `python scripts/story_to_video_layer.py SEQ --export-dir DIR --models ...` -> `Videos/<sequence> - <model>.mov`,
-  1x, uncompressed RGB .mov (user 2026-12-03: zips ~10x smaller than 2x ProRes, bit-exact; must play on Mac + iPad); on the
-  row a NEW top layer Video + a layer Off under it, every original effect below render-disabled (X_Effect_RenderDisabled,
-  nothing deleted - user's design). Checked: played back through the Video effect it matches the original render
-  within 1-3 levels. `scripts/refresh_story_songs.py` does all of it (plus the current prop passes) for finished songs.
+## 6. Render and review (TARGET)
+- **Last step before the render - fit the story pictures** (user 2026-12-07; replaces the story .mov videos of 2026-12-02,
+  made because someone importing a song onto a different-size matrix got small, misplaced pictures - our story Pictures
+  are 'No Scaling' + 'Offsets In Pixels', pixel-exact for OUR sizes). With the sequence closed in xLights:
+  `python scripts/fit_story_pictures.py SEQ.xsq` then `check_xsq_refs.py`. It finds every story row (pixel-exact
+  MatrixScenes pictures, or a leftover story video layer, which it removes first), reads each row's buffer size from the
+  layout (Matrix / Tree / Custom; `--size "MODEL=WxH"` overrides) and redraws each Pictures effect on a full-matrix
+  transparent canvas with 'Scale To Fit', offsets 0: a still = one PNG; a slide / hop / pop-zoom = an embedded frame
+  series (`<Image><Frame time="25">`, xLights 2026.21+), one frame per sequence frame - Scale To Fit ignores Start/End
+  Scale and % offsets step 1%, so the motion is drawn in. Unused video entries and replaced sprites are pruned, so
+  map_sequence / packaging carry no .mov. Checked on Garth (Friends In Low Places v2): own layout bit-exact except
+  0.1-0.3 s pop zooms (1-px resampler differences); on QA sizes the scenes scale into place, but a different aspect
+  (ColL 16x20 -> 8x40) squashes them, as the Video effect did. Re-running is safe. `scripts/refresh_story_songs.py`
+  does it (plus the current prop passes) for finished songs. story_to_video_layer.py is no longer part of the pipeline.
 - `switch_show`, close/open the sequence via automation, `render_clip(..., port=49913)` (no width/height: the user does not need HD review renders) to
   `<show>/HousePreviewVideos/<name> vN.mp4` - a NEW vN each time (the user may be watching the last one).
+- **YouTube (after the user approves the review render):** render once more with `width=1920, height=1080` to
+  `<name> vN HD.mp4` on the SAME xLights instance (its House Preview viewpoint is the right one), copy it to
+  `HousePreviewVideos/YouTube Uploads/<Artist> - <Title> - House Preview.mp4` and write the `.txt` beside it
+  (TITLE / DESCRIPTION / TAGS / SETTINGS with `Playlist: House Previews 2026`, `Audience: Not made for kids`; copy
+  an earlier one). Let the user watch it, then run `python scripts/youtube_upload.py "<mp4>"` only when they say so
+  (or they right-click > Send to > YouTube upload). Uploads are private (unverified API project); the user makes them
+  public in Studio. OAuth files live in `%APPDATA%\xlights-youtube\`, never in the repo. Not the browser: Claude in
+  Chrome's file upload stops at 10 MB.
 - **Let a render finish.** Cancelling render_clip does not stop xLights' export; a new request then leaves xLights deaf
   (restart it). Several xLights copies may be open: use the one listening on 49913.
 - **Never render_model_frame an odd-sized model** (48x27, 13x27, 25x24, ChromaBulbs...): xLights' libx265 fallback crashes.
   Check those in the full house render.
-- Production: `python scripts/map_sequence.py "<QA file>" E:/2023/ShowFolder3D --name "<Artist> - <Title>" --map scripts/maps_qa_to_production.json`,
-  then re-stage what differs: Matrix Seeds is 28x41 there (`--size 28x41`), Matrix - ColL is 16x20 (re-run the columns
-  story with `--layout E:/2023/ShowFolder3D/xlights_rgbeffects.xml`), add the drawn face def to production Matrix - 1L.
-  **No apostrophes in sequence / audio names** (user: "It's" -> `Its`; map_sequence.py now strips them).
-  **Check the production name first**: the user may already own a sequence of that song (Opalite: a 2025 album
-  version `Taylor Swift - Opalite.xsq` with .m4a) - never overwrite it; name ours `<Artist> - <Title> (2026)` (user: Fireball and Mariah Carey - the year, not "(Video)"), and never refer to the other version or its vendor (e.g. PPD) in our names or notes.
-  Re-run add_end_fade.py on the production copy (with the song's `--secs` / `--also`). Before rendering production:
-  `changeShowFolder` to E:/2023/ShowFolder3D AND `switch_show("ShowFolder3D")`, openSequence by full path, check
-  getOpenSequence. Hit The Road Jack production: Seeds 28x41, ColL 16x20, garage story, 2WEISinger face def on 1L.
-  After the copy the production file is the working copy (the user renames the QA one); later changes go there.
+- Before rendering: xLights must have TARGET open - `changeShowFolder` to TARGET (sent ALONE, read the result) AND
+  `switch_show("ShowFolder3D")` (or the target's MCP name), openSequence by full path, check getOpenSequence.
+  Other sessions may be driving xLights on 49913/49914: check before switching folders.
 
 ## Lessons (2026-11-30)
 - **Whisper mishears a repetitive cover** (Hit The Road Jack: 'hit the road' -> 'check me out' / 'check your arms',
   a 90-word loop in 2 s) and lyrics_align only fixes phrases already >= 0.5 similar. If lrclib has synced lyrics whose
   times match the vocals, build words.json from the lrclib lines (backup words.whisper.json), `--lrclib-id N --redo fix`,
   then check the 'missed lines filled' - drop a filled line stretched over silence from fixed.json and `--redo xsq`.
-- **Face def on the QA layout while xLights has QA open**: close the sequence, `changeShowFolder` (automation command,
+- **Face def on TARGET while xLights has TARGET open**: close the sequence, `changeShowFolder` (automation command,
   force=false) to F:/ShowFolderAI, add_face_def, change back, openSequence by FULL path. Never call the MCP's
   `switch_show` for this: it changes the show the render tools resolve `sequence_name` in, so render_clip then opened
-  the AI copy of the song into the QA layout - a dark house with only moving heads lit (v1-v4 of Hit The Road Jack).
-  After any show juggling: `switch_show("main")` and check `getOpenSequence` shows the QA path before rendering.
+  the AI copy of the song into the target layout - a dark house with only moving heads lit (v1-v4 of Hit The Road Jack).
+  After any show juggling: `switch_show` back to the target show and check `getOpenSequence` shows the TARGET path before rendering.
 - **changeShowFolder can be refused** ("Layout has unsaved changes", Mr. Brightside 2026-12-02): send it ALONE, read the
   result, and only then switch_show / openSequence / render. Sent in one batch, the production sequence opened in the
-  QA layout and rendered there (deleted). Never force it - the unsaved layout changes may be the user's; ask.
+  wrong layout and rendered there (deleted). Never force it - the unsaved layout changes may be the user's; ask.
 - **Solid red tree = a missing embedded picture.** matrix_scenes used to drop all of a prefix's pictures on every run,
   so running a story on the second tree deleted the first tree's size-specific pictures (Fast Car's road32x75). Fixed
   (only re-added pictures are replaced, unused ones pruned); check_xsq_refs.py now reports missing pictures too.
 - **Colour story: give each role a different hue within a section** (user on Opalite v1: "very monotonic, each section
   pretty much one color" - every role had the same pair). Spread the palette across props (e.g. verse: teal outline, pink
   trees, lavender arches, purple floods) and mix Christmas red/green with the video's colours in choruses.
-- Re-running song_to_package `--redo xsq` after a trim rebuilds at the untrimmed length: trim again, then redo the QA
-  chain (move the old QA .xsq aside - map_sequence never overwrites).
+- Re-running song_to_package `--redo xsq` after a trim rebuilds at the untrimmed length: trim again, then redo the TARGET
+  chain (move the old TARGET .xsq aside - map_sequence never overwrites).
 - matrix_scenes refs: new EffectDB/palette entries must index by table position (files from map_sequence contain
   duplicate entries); a wrong ref showed solid red windows and missing pictures. Fixed - but always run check_xsq_refs.
 - The copied "Lyrics" track used to upper-case phonemes: "ETC" matches no mouth and flashes red. Fixed in enhance_layout;

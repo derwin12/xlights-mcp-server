@@ -268,6 +268,10 @@ LOOKS = {
               "HAIR": (78, 58, 54), "HAIR_D": (52, 38, 36), "HAIR_L": (140, 112, 104),
               "LIP": (175, 62, 52), "LIP_D": (125, 40, 36), "MOUTH": (112, 26, 32), "TONGUE": (236, 112, 122),
               "EYE": (150, 128, 112), "IRIS": (70, 44, 30), "LASH": (60, 44, 40)},
+    "babylon": {"SKIN": (176, 108, 64), "SKIN_D": (132, 78, 44), "BLUSH": (204, 112, 80),
+                "HAIR": (110, 70, 50), "HAIR_D": (74, 46, 34), "HAIR_L": (168, 120, 84),
+                "LIP": (196, 70, 70), "LIP_D": (140, 44, 44), "MOUTH": (112, 26, 32), "TONGUE": (236, 112, 122),
+                "EYE": (150, 128, 112), "IRIS": (70, 44, 30), "LASH": (96, 60, 44)},
 }
 LOOK = "classic"
 
@@ -1232,6 +1236,41 @@ def joe_extras(im: Image.Image):
     d.rectangle([cx - 1, 28, cx, 31], fill=plaid)
 
 
+def babylon_extras(im: Image.Image):
+    """Boney M. 'Rivers of Babylon' (the 1978 video): the lead singer before the blue stage backdrop - long thin
+    braids with gold beads falling past the shoulders, gold glitter on the cheekbones, a gold sequin neckline. Skin
+    and braids are kept bright enough to light (black = an unlit LED)."""
+    d = ImageDraw.Draw(im)
+    W = im.width
+    cx = W // 2
+    gold, gold_d = (240, 200, 60), (180, 140, 30)
+    d.rectangle([0, 0, W - 1, im.height - 1], fill=(0, 0, 0))
+    d.ellipse([cx - 13, -1, cx + 12, 20], fill=HAIR_D)                 # crown, braids pulled back
+    for k, x in enumerate(range(cx - 16, cx + 16)):                    # the braids: thin strands to the bottom
+        if cx - 10 <= x <= cx + 9:
+            continue
+        top = 6 if abs(x - cx) < 14 else 9
+        col = HAIR_L if k % 2 else HAIR
+        d.line([(x, top), (x, 30)], fill=col)
+        if k % 2 == 0:
+            d.point((x, 31 - (k % 3)), fill=gold)                      # a bead at the end of each braid
+    for x in range(cx - 11, cx + 11, 2):                               # parted rows across the crown
+        d.line([(x, 1), (cx + (x - cx) // 2, 6)], fill=HAIR_L)
+    d.ellipse([cx - 10, 5, cx + 9, 31], fill=SKIN_D)                   # face
+    d.ellipse([cx - 10, 4, cx + 9, 29], fill=SKIN)
+    d.ellipse([cx - 9, 3, cx + 8, 8], fill=HAIR_D)                     # hairline
+    d.line([(cx - 8, 12), (cx - 4, 11)], fill=LASH)                    # brows
+    d.line([(cx + 3, 11), (cx + 7, 12)], fill=LASH)
+    for x, y in ((cx - 9, 18), (cx - 8, 20), (cx + 7, 18), (cx + 6, 20), (cx - 7, 17), (cx + 5, 17)):
+        d.point((x, y), fill=gold)                                     # gold glitter on the cheekbones
+    d.point((cx, 20), fill=SKIN_D)                                     # nose
+    d.point((cx - 1, 21), fill=SKIN_D)
+    d.rectangle([cx - 3, 29, cx + 2, 31], fill=SKIN_D)                 # neck
+    d.polygon([(cx - 12, 31), (cx - 5, 29), (cx + 4, 29), (cx + 11, 31)], fill=gold)   # sequin neckline
+    for x in range(cx - 10, cx + 10, 3):
+        d.point((x, 31), fill=gold_d)
+
+
 def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
     im = base(W, H)
     if LOOK == "chipmunk":
@@ -1240,6 +1279,8 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         santa_extras(im)
     elif LOOK == "curly":
         curly_extras(im)
+    elif LOOK == "babylon":
+        babylon_extras(im)
     elif LOOK == "justin":
         justin_extras(im)
     elif LOOK == "nick":

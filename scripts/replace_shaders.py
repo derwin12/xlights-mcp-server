@@ -206,6 +206,37 @@ def r_snowstorm(t0, t1, bars, k):
             [("Twinkle", t0, t1, TWINKLE.format(n=10), "white")])
 
 
+TENDRIL = ("E_CHOICE_Tendril_Movement={mv},E_TEXTCTRL_Tendril_Dampening=10,E_TEXTCTRL_Tendril_Friction=10,"
+           "E_TEXTCTRL_Tendril_Length={ln},E_TEXTCTRL_Tendril_Speed={sp},E_TEXTCTRL_Tendril_Tension=20,"
+           "E_TEXTCTRL_Tendril_Thickness=2,E_TEXTCTRL_Tendril_Trails={tr},E_TEXTCTRL_Tendril_TuneMovement=15,"
+           "E_TEXTCTRL_Tendril_XOffset=0,E_TEXTCTRL_Tendril_YOffset=0," + FADE)
+SPIRO = ("E_SLIDER_Spirograph_R={R},E_SLIDER_Spirograph_d={d},E_SLIDER_Spirograph_r={r},"
+         "E_TEXTCTRL_Spirograph_Animate={an},E_TEXTCTRL_Spirograph_Length={ln},E_TEXTCTRL_Spirograph_Speed={sp},"
+         + FADE)
+
+
+def r_ripple(t0, t1, bars, k):
+    """Water rings: a 3D Ripple circle opening on every bar (rain on a river), a light twinkle over it."""
+    base = [("Ripple", b, b1, RIPPLE.format(mv=("Explode", "Implode")[k % 2], obj="Circle"), "base")
+            for b, b1 in zip([t0] + [x for x in bars if t0 < x < t1], [x for x in bars if t0 < x < t1] + [t1])
+            if b1 - b >= 300]
+    return base, [("Twinkle", t0, t1, TWINKLE.format(n=8), "white")]
+
+
+def r_tendril(t0, t1, bars, k):
+    """A tendril winding round the tree (reeds in a current), a second, thinner one in the accent colour."""
+    return ([("Tendril", t0, t1, TENDRIL.format(mv=("Horizontal Zig Zag", "Vertical Zig Zag")[k % 2], ln=60,
+                                                 sp=(10, 14)[k % 2], tr=1), "base")],
+            [("Tendril", t0, t1, TENDRIL.format(mv="Circle", ln=30, sp=8, tr=2), "acc")])
+
+
+def r_spirograph(t0, t1, bars, k):
+    """A turning Spirograph flower (the user's own settings), white twinkle over it."""
+    st = (dict(R=63, d=40, r=10, an=-8, ln=25, sp=10), dict(R=100, d=76, r=16, an=-16, ln=18, sp=18))[k % 2]
+    return ([("Spirograph", t0, t1, SPIRO.format(**st), "base")],
+            [("Twinkle", t0, t1, TWINKLE.format(n=6), "white")])
+
+
 RECIPES = {
     "verse": [r_snowwash, r_galaxy, r_spirals, r_wave, r_bars],
     "pre": [r_galaxy, r_wave, r_snowwash, r_bars],

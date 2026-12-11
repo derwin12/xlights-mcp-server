@@ -7,7 +7,7 @@ display shockwave").
     (then re-run add_end_fade.py - that group carries the end fade)
 
 Fireball: only the sung 'fireball' words (user: 67 bass hits were too many). Hit The Road Jack used the bass band (25-120 Hz) onset peaks of the song, the strongest 20 % (heavy.json beside this file, from
-librosa; see video-to-house-show), at least MIN_GAP apart so the drum break doesn't become a constant pulse.
+librosa; see youtube-to-sequence), at least MIN_GAP apart so the drum break doesn't become a constant pulse.
 Sizes for a whole-display buffer (group GridSize 1000, 'Scale' on): radius is percent of half the buffer's larger side,
 width percent of the larger side (ShockwaveEffect.cpp) - start 0 -> end 135 from low centre (50, 25) passes the top
 corners; width 6 -> 16 % lights whole props as it rolls over them. Colours follow the song part: ember / white in the

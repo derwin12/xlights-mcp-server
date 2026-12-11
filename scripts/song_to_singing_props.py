@@ -85,6 +85,8 @@ def word_phonemes(word: str) -> list[tuple[str, int]]:
     w = re.sub(r"[^a-z']", "", word.lower())
     if not w:
         return [("etc", 1)]
+    if re.fullmatch(r"h?m+", w):    # a hum (mmm / hmm): lips closed all through
+        return [("MBP", 1)]
     prons = _cmu.get(w) or (_cmu.get(w.rstrip("'") + "g") if w.rstrip("'").endswith("in") else None)
     if not prons:   # sung spellings like NOTHIN/DRINKIN' fall back to NOTHING/DRINKING above
         return [("etc", 1)]
@@ -211,6 +213,7 @@ def main() -> None:
     ap.add_argument("--show", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--title", default="")
+    ap.add_argument("--artist", default="", help="the singer / artist, written to the sequence head like the title")
     ap.add_argument("--cues")
     ap.add_argument("--layout-effects", action="store_true",
                     help="also add a House Outline chase and Trees VU meter from the beat map")
@@ -231,7 +234,7 @@ def main() -> None:
                       int(max(p["end"] for p in phrases) * 1000) + 2000)
 
     spec = SequenceSpec(
-        song_title=args.title, media_file=str(Path(args.audio).resolve()),
+        song_title=args.title, artist=args.artist, media_file=str(Path(args.audio).resolve()),
         duration_ms=duration_ms,
     )
     palette = ColorPalette(colors=["#FFFFFF"], active_colors=[1])

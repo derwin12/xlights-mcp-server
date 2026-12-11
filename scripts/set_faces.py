@@ -8,6 +8,7 @@ effect in the file). EYES is Auto (blinks; needs eyes-closed images) or Open (ph
 when they blink). TRACK defaults to "Lyrics". STATE turns on "Use State as outline" with that state definition - the
 Nelly Gnome (female singer): "Nelly Gnome=Nelly Gnome:Auto:Lyrics:Static", with an empty palette (--palette "Nelly Gnome=")
 so the face/state's own colours show (as in the user's Choosin Texas sequence).
+--track MODEL=TRACK repoints MODEL's existing Faces effects at another lyric track (keeps every other setting).
 --palette MODEL=c1,c2,c3,c4 sets the palette of MODEL's Faces effects. For node-range faces xLights takes the checked
 slots in order: mouth, eyes, outline (FaceOutline), socket/outline 2 (FaceOutline2) - FacesEffect.cpp.
 Backs the file up as .prefaces.
@@ -30,6 +31,9 @@ def main():
     ap.add_argument("xsq")
     ap.add_argument("--face", action="append", default=[])
     ap.add_argument("--palette", action="append", default=[])
+    ap.add_argument("--track", action="append", default=[],
+                    help="MODEL=TRACK: point MODEL's existing Faces effects at another lyric track, nothing else "
+                         "changed (the bulbs: lead vs backing singers, split_lead_backing.py)")
     ap.add_argument("--spans", action="append", default=[],
                     help='MODEL=a-b;c-d (seconds): the face only in those spans, 0.25 s fades - a face that hops '
                          'between matrices (Pretty Baby: 1L <-> 2R per song part); the story fills the gaps (--overlay)')
@@ -72,6 +76,20 @@ def main():
         if not any(d.get("name") == model for d in disp):
             ET.SubElement(disp, "Element", collapsed="0", type="model", name=model, visible="1", active="1")
         print(f"{model}: Faces {face} (eyes {eyes}, track {track}{', state outline ' + state if state else ''})")
+    for spec in a.track:
+        model, track = spec.split("=", 1)
+        if not any(e.get("type") == "timing" and e.get("name") == track for e in eff):
+            raise SystemExit(f"no timing track {track!r}")
+        n = 0
+        for el in eff:
+            if el.get("name") == model:
+                for f in el.iter("Effect"):
+                    if f.get("name") == "Faces":
+                        st = re.sub(r"E_CHOICE_Faces_TimingTrack=[^,]*", f"E_CHOICE_Faces_TimingTrack={track}",
+                                    db[int(f.get("ref"))].text or "")
+                        f.set("ref", add(db, "Effect", st))
+                        n += 1
+        print(f"{model}: {n} Faces effects sing {track}")
     for spec in a.palette:
         model, cols = spec.split("=", 1)
         for el in eff:

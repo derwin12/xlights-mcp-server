@@ -22,7 +22,7 @@ python matrix_scenes.py stories/scenes/NAME.py "SHOW/SONG.xsq" --model MODEL --s
 python matrix_scenes.py stories/scenes/NAME.py "SHOW/SONG.xsq" --model MODEL --size WxH --out "SHOW/SONG-MatrixScenes.xsq"
 ```
 
-## Lessons from Patient Zero (2026-11-30; stories/scenes/patient_zero_*.py, see the video-to-house-show skill)
+## Lessons from Patient Zero (2026-11-30; stories/scenes/patient_zero_*.py, see the youtube-to-sequence skill)
 - **Drawn pixel art only** (user: no emoji faces). Sprites are ASCII maps (`ART` + `art()` in patient_zero_common.py);
   preview new sprites enlarged before using them.
 - One story per prop, each different, timed to the song's hook words (`runs()` finds the chorus runs from them).
