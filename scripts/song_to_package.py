@@ -255,6 +255,8 @@ def main() -> None:
     if todo("xsq", xsq):
         cmd = [str(HERE / "song_to_singing_props.py"), "--audio", str(mp3), "--wav16k", str(wav),
                "--words", str(fixed), "--show", str(show), "--out", str(xsq), "--title", track]
+        if artist:
+            cmd += ["--artist", artist]          # user 2026-12-07: artist in the head like the title
         if a.cues:
             cmd += ["--cues", a.cues]
         run(*cmd)

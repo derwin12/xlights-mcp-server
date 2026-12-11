@@ -9,9 +9,16 @@ that with a handful of accents. Each pop is TIME[:STYLE[:SECS]] (default burst, 
   burst  - all heads straight up on a hard flash, the fan bursts outward and fades (a bass-drop style hit)
   cross  - beams lean out to the sides, then sweep in and cross over the middle, fading
   rise   - beams start low and wide, climb to straight up together, a last flash, fade
+  fall   - the mirror of rise: beams start straight up and come down low and wide (user 2026-12-06, The Thunder
+           Rolls: the heads rise on one 'and the thunder rolls' and "come back down" when the line repeats)
   fan    - a slow open fan that breathes up and down (for a held final note)
+  pairN  - only heads 2N+1 and 2N+2 (pair0 = MH-1&2 .. pair3 = MH-7&8): the two beams lean out in a V and flash,
+           fading over SECS (user 2026-12-08, Meet Me Next Christmas: MH1&2 -> 3&4 -> 5&6 -> 7&8 across each title
+           line, one pair per word)
+  blast  - a hard white flash in a fixed open fan, no pan / tilt movement (signature hits like Frozen's door knocks -
+           user 2026-12-04: the moving bursts on the knocks read as the heads "on as they move")
 
-Heads are dark everywhere else; each gap before a pop is a dark linked Moving Head effect (pan / tilt only,
+Heads are dark everywhere else (a dark effect also runs from the last pop to the end of the sequence); each gap before a pop is a dark linked Moving Head effect (pan / tilt only,
 "Link end position to next" on) that moves the head into the pop's start pose while it is off. Backs the file up as .premh. Run check_xsq_refs.py afterwards.
 """
 import argparse
@@ -33,6 +40,8 @@ BURST_DIM = curve((0, 1), (0.08, 0.15), (0.16, 1), (0.6, 0.7), (1, 0))
 CROSS_DIM = curve((0, 0), (0.15, 1), (0.75, 0.9), (1, 0))
 RISE_DIM = curve((0, 0), (0.2, 0.8), (0.75, 1), (0.82, 0.2), (0.9, 1), (1, 0))
 FAN_DIM = curve((0, 0), (0.3, 0.8), (0.7, 0.8), (1, 0))
+BLAST_DIM = curve((0, 1), (0.35, 0.8), (1, 0))
+PAIR_DIM = curve((0, 1), (0.25, 0.85), (0.8, 0.6), (1, 0))
 
 
 def fan(i):  # -1 (leftmost head) .. +1 (rightmost)
@@ -103,20 +112,32 @@ def main():
         style = parts[1] if len(parts) > 1 and parts[1] else "burst"
         secs = float(parts[2]) if len(parts) > 2 else 2.0
         s, e = int(round(t * 1000)), int(round((t + secs) * 1000))
-        for h in range(8):
+        heads = range(8)
+        if style.startswith("pair"):
+            k = int(style[4:])
+            heads = (2 * k, 2 * k + 1)
+        for h in heads:
             f = fan(h)
-            if style == "burst":
+            if style.startswith("pair"):
+                lean = (-1 if h % 2 == 0 else 1) * 22
+                emit(h, s, e, lean * 0.6, lean, PAIR_DIM)
+            elif style == "burst":
                 emit(h, s, e, 0.0, f * 45, BURST_DIM, MH_PAN, lean_pan(f))
             elif style == "cross":
                 emit(h, s, e, f * 40, -f * 25, CROSS_DIM)
             elif style == "rise":
                 emit(h, s, e, f * 60, f * 3, RISE_DIM)
+            elif style == "fall":
+                emit(h, s, e, f * 3, f * 60, RISE_DIM)
+            elif style == "blast":
+                emit(h, s, e, f * 30, f * 30, BLAST_DIM)
             elif style == "fan":
                 emit(h, s, e, f * 15, f * 35, FAN_DIM)
             else:
                 sys.exit(f"unknown style {style}")
         added.append(f"{t:.2f}s {style} {secs:g}s")
     links = 0
+    end_ms = int(round(float(sq.root.findtext("head/sequenceDuration")) * 1000 / 25) * 25)
     for h, pops in plan.items():
         cursor = 0
         for s, e, p0, p1, t0, t1, dim in sorted(pops):
@@ -126,7 +147,11 @@ def main():
                 put(h, cursor, s, mh_settings(p0, p0, t0, t0, MH_WHITE, "", link=True))
                 links += 1
             put(h, s, e, mh_settings(p0, p1, t0, t1, MH_WHITE, "Dimmer: " + dim))
-            cursor = e
+            cursor, last = e, (p1, t1)
+        # close out dark to the end of the sequence, holding the last pop's end pose (user 2026-12-07, Frosty: the
+        # heads "ended the sequence in the ON" - with no effect after the last pop the heads' lenses showed lit)
+        if pops and end_ms - cursor >= 50:
+            put(h, cursor, end_ms, mh_settings(last[0], last[0], last[1], last[1], MH_WHITE, "", link=False))
     sq.tree.write(a.xsq, encoding="UTF-8", xml_declaration=True)
     print(f"cleared {cleared} moving-head effects; {len(added)} pops + {links} linked lead-ins: " + "; ".join(added))
 

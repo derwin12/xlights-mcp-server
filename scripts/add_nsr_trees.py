@@ -8,8 +8,8 @@ Replaces the rows of Spiral X NSR (Tree) 1 and 2 (the two trees stand one behind
 designed from the parts (spinner_designs.py NSR): climb (light up the spiral to the star, the star bursts),
 climb_fast, ball_cascade (ornaments light row by row from the top), front_swoosh, outline_fall, twinkle.
 
-  verses    DECORATING: a tree body (Green Tree, a soft wash in a theme colour that changes per section); the 12 balls light one by one, top row
-            first, and stay lit to the end of the section - the tree gets decorated as the verse goes; a slow climb
+  verses    DECORATING: a tree body (Green Tree, a soft wash in a theme colour that changes per section); the 12 balls light one by one in a random order per tree (user 2026-12-04; was top row
+            first), and stay lit to the end of the section - the tree gets decorated as the verse goes; a slow climb
             every 2 bars, the two trees taking turns (call and response)
   choruses  per 2-bar block a stage: both trees climb fast / ball cascade on one, swoosh on the other / outline fall /
             a decorating race (a ball per beat) / call and response; the tree sitting a part out keeps the green body
@@ -186,6 +186,9 @@ def main():
             # DECORATING: green body all section, a ball per bar (both trees, tree 2 half a bar behind), slow climbs
             for key in TREES:
                 body(key, s0, s1)
+            # user 2026-12-04 (Frozen): "we place the balls always from the top to the bottom, lets populate them
+            # more randomly" - each tree hangs its balls in its own shuffled order, new per section
+            order = {key: rng.sample(range(len(BALLS)), len(BALLS)) for key in TREES}
             for k in range(len(sb) - 1):
                 b0, b1 = sb[k], sb[k + 1]
                 beat = (b1 - b0) / 4
@@ -193,11 +196,12 @@ def main():
                 if k < len(BALLS):
                     for j, key in enumerate(TREES):
                         t = b0 + j * 2 * beat
-                        col = ORNAMENT[(k + j * 3) % len(ORNAMENT)]      # each ball its own colour, trees offset
+                        n = order[key][k]
+                        col = ORNAMENT[(n + j * 3) % len(ORNAMENT)]      # each ball its own colour, trees offset
                         # user: once lit, each ball fades off and on at its own random pace - not all on at once
                         while t < s1 - 300:
                             on = rng.uniform(1500, 4000)
-                            put(key, "bed", BALLS[k], "On", t, min(t + on, s1), col,
+                            put(key, "bed", BALLS[n], "On", t, min(t + on, s1), col,
                                 "E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100")
                             t += on + rng.uniform(400, 1400)
                 if k % 2 == 0:
@@ -225,10 +229,11 @@ def main():
                 elif stage == "outline":
                     design("T1", "outline_fall", t0, beat, p)
                     busy.add("T1")
-                elif stage == "race":                       # a ball per beat, the trees racing
+                elif stage == "race":                       # a ball per beat, the trees racing (random balls)
                     for j, key in enumerate(TREES):
+                        race = rng.sample(range(len(BALLS)), 4)
                         for q in range(4):
-                            n = ((i - k) * 4 + q + j * 2) % len(BALLS)
+                            n = race[q]
                             put(key, "hit", BALLS[n], "On", t0 + q * beat, t0 + (q + 1) * beat,
                                 ORNAMENT[(n + j * 3) % len(ORNAMENT)], ON_DECAY)
                     busy |= {"T1", "T2"}
