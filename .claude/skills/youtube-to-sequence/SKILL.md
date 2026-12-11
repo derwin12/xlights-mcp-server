@@ -384,14 +384,6 @@ the master view (the script moves it). Hit The Road Jack (user): the fade starts
   does it (plus the current prop passes) for finished songs. story_to_video_layer.py is no longer part of the pipeline.
 - `switch_show`, close/open the sequence via automation, `render_clip(..., port=49913)` (no width/height: the user does not need HD review renders) to
   `<show>/HousePreviewVideos/<name> vN.mp4` - a NEW vN each time (the user may be watching the last one).
-- **YouTube (after the user approves the review render):** render once more with `width=1920, height=1080` to
-  `<name> vN HD.mp4` on the SAME xLights instance (its House Preview viewpoint is the right one), copy it to
-  `HousePreviewVideos/YouTube Uploads/<Artist> - <Title> - House Preview.mp4` and write the `.txt` beside it
-  (TITLE / DESCRIPTION / TAGS / SETTINGS with `Playlist: House Previews 2026`, `Audience: Not made for kids`; copy
-  an earlier one). Let the user watch it, then run `python scripts/youtube_upload.py "<mp4>"` only when they say so
-  (or they right-click > Send to > YouTube upload). Uploads are private (unverified API project); the user makes them
-  public in Studio. OAuth files live in `%APPDATA%\xlights-youtube\`, never in the repo. Not the browser: Claude in
-  Chrome's file upload stops at 10 MB.
 - **Let a render finish.** Cancelling render_clip does not stop xLights' export; a new request then leaves xLights deaf
   (restart it). Several xLights copies may be open: use the one listening on 49913.
 - **Never render_model_frame an odd-sized model** (48x27, 13x27, 25x24, ChromaBulbs...): xLights' libx265 fallback crashes.
@@ -399,6 +391,22 @@ the master view (the script moves it). Hit The Road Jack (user): the fade starts
 - Before rendering: xLights must have TARGET open - `changeShowFolder` to TARGET (sent ALONE, read the result) AND
   `switch_show("ShowFolder3D")` (or the target's MCP name), openSequence by full path, check getOpenSequence.
   Other sessions may be driving xLights on 49913/49914: check before switching folders.
+
+## 7. YouTube upload (optional, last - only once the user approves the review render; ask if they want it)
+- Render once more with `width=1920, height=1080` to `<name> vN HD.mp4` on the SAME xLights instance as the review
+  renders (its House Preview viewpoint is the right one), check a mid frame, and copy it to
+  `HousePreviewVideos/YouTube Uploads/<Artist> - <Title> - House Preview.mp4`.
+- Write the `.txt` beside it (TITLE / DESCRIPTION / TAGS / SETTINGS with `Playlist: House Previews 2026`,
+  `Audience: Not made for kids`; copy an earlier one). "What to watch for" comes from the song's story scripts;
+  **check which matrix carries the music video** (Video effect rows in the .xsq: Garage Right before 2026-12-11,
+  Garage Left from Boney M on) - a Jonas description said "left" and had to be fixed.
+- Let the user watch it, then `python scripts/youtube_upload.py "<mp4>"` only when they say so (or they right-click >
+  Send to > YouTube upload). Private by default (unverified API project); the user makes it public in Studio.
+- **Quota: ~6 uploads/day** (10,000 units; an upload is 1,600). For more, the user uploads the .mp4s in YouTube Studio
+  (no API quota) and we set title / description / tags from the .txt with `videos().update` + add to the playlist
+  (~100 units each). A fresh update can read back stale for ~20 s.
+- OAuth files live in `%APPDATA%\xlights-youtube\` (channel "xLights Sequence Previews"), never in the repo. Not the
+  browser: Claude in Chrome's file upload stops at 10 MB.
 
 ## Lessons (2026-11-30)
 - **Whisper mishears a repetitive cover** (Hit The Road Jack: 'hit the road' -> 'check me out' / 'check your arms',
