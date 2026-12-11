@@ -14,9 +14,11 @@
 - [Render tools use MCP active show](render-tools-use-mcp-active-show.md) — switch_show before render_frame or a same-named sequence in another folder renders
 - [Window matrices own story](window-matrices-own-story.md) — ShowFolder3D window matrices + Seeds: their own window scenes, not copies of other matrices
 - [Storybook imagery + dark props](storybook-imagery.md) — no mic-on-stick / eye sprites (read inappropriately); light canes, presents, 3D cubes; video brightness 100
-- [Face styles rejected](face-styles-rejected.md) � keep the video-drawn Ghibli face; photo faces (any method), cartoon, 8-bit, caricature, photo-based Ghibli redraw all rejected
+- [Face styles rejected](face-styles-rejected.md) — keep the video-drawn Ghibli face; photo faces (any method), cartoon, 8-bit, caricature, photo-based Ghibli redraw all rejected
 - [Spinner submodels](spinner-submodels.md) — single submodels not groups, only some of the 5 props at a time, use fades
 - [No lyrics in output](no-lyrics.md) — never quote lyric lines; hook words + numbers only
 - [Video files as downloaded](video-files-as-downloaded.md) — no re-encoded/cropped song videos; crop + start offset in the Video effect; 720p
-- [Story video format](story-video-format.md) — 1x uncompressed RGB .mov (zips ~10x smaller than 2x ProRes); iPad must play it
+- [Story video format](story-video-format.md) — SUPERSEDED by fit_story_pictures (no story .mov); old notes on 1x raw RGB
+- [Fit story pictures](fit-story-pictures.md) — story rows: full-matrix Scale To Fit pictures + frame series instead of .mov videos
 - [Tree overlay variety](tree-overlay-variety.md) — more than plain spirals on the mega trees; rescale old-file Galaxy/Fan settings; check frames
+- [YouTube upload via API](youtube-upload-api.md) — scripts/youtube_upload.py + Send To / --fill; ~15 uploads/day channel cap; not the browser (10 MB limit)

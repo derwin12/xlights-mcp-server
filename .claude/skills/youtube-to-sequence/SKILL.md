@@ -406,7 +406,9 @@ the master view (the script moves it). Hit The Road Jack (user): the fade starts
   Send to > YouTube upload). Private by default (unverified API project); the user makes it public in Studio.
 - **Quota: ~6 uploads/day** (10,000 units; an upload is 1,600). For more, the user uploads the .mp4s in YouTube Studio
   (no API quota) and we set title / description / tags from the .txt with `videos().update` + add to the playlist
-  (~100 units each). A fresh update can read back stale for ~20 s.
+  (~100 units each; `--fill` stops cleanly at the quota and re-running finishes the rest). A fresh update can read back
+  stale for ~20 s. **The channel also caps uploads at ~15/day** (Studio and API together - hit on 2026-12-11), so a
+  big batch is rendered and staged at once but uploaded over several days.
 - OAuth files live in `%APPDATA%\xlights-youtube\` (channel "xLights Sequence Previews"), never in the repo. Not the
   browser: Claude in Chrome's file upload stops at 10 MB.
 
