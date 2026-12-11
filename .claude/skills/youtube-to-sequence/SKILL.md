@@ -113,13 +113,15 @@ F:/ShowFolderAI/Videos/<Artist>-<Title>.mp4` (`cropdetect` finds black side bars
 `crop=480:360:80:0`), mp3 from that cut, open it for the user to check. Copy the video into TARGET/Videos too. The original stays in Downloads (user: not needed going forward).
 
 ## 1. Base build in ShowFolderAI
+Flags, `--redo` steps, lyrics troubleshooting, enhance_layout options, colour-story roles and packaging: see
+`base-build.md` in this skill's folder (it replaces the retired song-to-package and eclipse-song-pipeline skills).
 - **Audio quality** (user, Fireball: "is the audio muffled?"): the mp4's AAC 128k track cuts off at ~16 kHz. Take the
   audio from YouTube's Opus stream instead: `yt_dlp -f 251` (opus 134k, 20 kHz), check its offset against the mp4's
   audio (Fireball: 35 ms early -> `adelay=35:all=1`), `-ar 44100 -c:a libmp3lame -b:a 320k`.
 - Local video: `ffmpeg -i Videos/<file>.mp4 -vn -c:a libmp3lame -q:a 2 F:/ShowFolderAI/<Artist>-<Title>.mp3`, then
   `python scripts/song_to_package.py F:/ShowFolderAI/<Artist>-<Title>.mp3 --track "<Title>" --artist "<Artist>" --name <Artist>-<Title> --show F:/ShowFolderAI --look-video <mp4> --palettes <name>.story.json --video-model "Matrix 2" --video-crop-x 12 --no-images --no-preview --port 49913`
   (`--look-video` = a video on disk sets the colour story and feeds `--video-model`; YouTube links work as before).
-- Colour story (`<name>.story.json`, roles per section, see eclipse-song-pipeline): look at a contact sheet of the video
+- Colour story (`<name>.story.json`, roles per section, see base-build.md): look at a contact sheet of the video
   (`ffmpeg -vf "fps=1/26,scale=160:90,tile=4x3"`) and blend its look with Christmas colours. Patient Zero: icy blue/white
   verses (snow scenes), red/gold and red/green choruses (candlelit ballroom), white/gold peak, ice outro.
 - Matrix 2 is 40x30 (4:3): a 4:3 video needs no `--video-crop-x`; a 16:9 one takes `--video-crop-x 12`.

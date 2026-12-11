@@ -184,7 +184,7 @@ def main() -> None:
     ap.add_argument("--dancer", action="store_true", help="pixel dancer doing the Cupid Shuffle calls (to the right / "
                     "left / kick / walk it by yourself) on the Mega Tree and Matrix (shuffle_dancer.py)")
     ap.add_argument("--classic-look", action="store_true", help="old fixed colours/shaders (songs built before 2026-10-26)")
-    ap.add_argument("--palettes", help="colour story JSON for enhance_layout.py (roles per section, see eclipse-song-pipeline skill)")
+    ap.add_argument("--palettes", help="colour story JSON for enhance_layout.py (roles per section, see youtube-to-sequence skill base-build.md)")
     ap.add_argument("--sections", help="song parts JSON for enhance_layout.py (overrides its loudness-based detection): "
                                        "[[start_s, end_s, \"verse|pre|chorus|outro|intro\", energy], ...]")
     ap.add_argument("--video-model", help='matrix that plays the YouTube video (e.g. "Matrix 2") instead of shaders and '

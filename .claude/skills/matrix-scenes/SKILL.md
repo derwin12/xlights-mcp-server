@@ -9,8 +9,8 @@ Tool: `scripts/matrix_scenes.py` (run from `scripts/`). A story is a Python file
 `build(s: Story)`, plus optional `cues(xsq)` and `PREFIX`. **Reference (approved 2026-11-25):**
 `stories/scenes/hippopotamus_window.py`, Hippo on a 40x48 window matrix.
 
-Use this rather than matrix-storybook when the sequence has SuperStar imports on the tree, or when the user wants
-fast renders and editable effects. matrix-storybook makes one full-length MP4 for a Video effect.
+This is the only way stories are made now: the older matrix-storybook skill (one rendered MP4 per matrix on a Video
+effect) was retired 2026-12-11. `scripts/matrix_storybook.py` stays because its picture helpers are used here.
 
 ```
 cd scripts
