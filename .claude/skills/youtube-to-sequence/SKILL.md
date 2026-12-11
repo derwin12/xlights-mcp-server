@@ -397,7 +397,9 @@ the master view (the script moves it). Hit The Road Jack (user): the fade starts
   renders (its House Preview viewpoint is the right one), check a mid frame, and copy it to
   `HousePreviewVideos/YouTube Uploads/<Artist> - <Title> - House Preview.mp4`.
 - Write the `.txt` beside it (TITLE / DESCRIPTION / TAGS / SETTINGS with `Playlist: House Previews 2026`,
-  `Audience: Not made for kids`; copy an earlier one). "What to watch for" comes from the song's story scripts;
+  `Audience: Not made for kids`; copy an earlier one). The description ends with the user's line (2026-12-11):
+  "Want this sequence for your own display? Find it at https://xlightsseq.com. If you enjoyed the show, you can leave
+  a tip at https://buymeacoffee.com/DarylE - thank you!". "What to watch for" comes from the song's story scripts;
   **check which matrix carries the music video** (Video effect rows in the .xsq: Garage Right before 2026-12-11,
   Garage Left from Boney M on) - a Jonas description said "left" and had to be fixed.
 - Let the user watch it, then `python scripts/youtube_upload.py "<mp4>"` only when they say so (or they right-click >
