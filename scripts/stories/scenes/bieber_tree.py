@@ -12,7 +12,7 @@ backgrounds go all the way round.
          hook: a map pin drops on each 'where'; dolphins leap round the cone over the waves in the drop
   aatw   the globe turning, the plane flying round the cone on each 'around'
   bab    the disco ball comes down and spins; a beach ball bounces on the beats; the sun in shades over the pool,
-         balloons rising; the boombox hopping on 'beauty' / 'beat'
+         balloons rising; a little Justin dancing a pose per beat (8 s); the boombox hopping on 'beauty' / 'beat'
   bf     the ring on 'boyfriend', shopping bags on 'money', the fireplace on 'fire', mistletoe over a heart
   hook   winged hearts on 'alive', the rocket launching on 'fly', the stopwatch on 'second', the growing star
   stl    hearts rising, the love letter on 'need', cupid's arrow round the cone and a heart on 'love', a heart
@@ -232,7 +232,24 @@ def build(s):
             s.glide(big("balloon", 0.4, recolor={"P": col}), [(t, x, G), (t + 2.5, x + (2 if j % 2 else -2), -8)],
                     z=20)
     scene(a + 0.1, a + 8.5, pool)
-    bt = [t for t in times(s, "beaut", a, b)] + [t for t in times(s, "beat", a, b)]
+
+    def dancer(p, q):
+        """The little Justin dancing (user 2026-12-11): a pose per beat from BC.ROUTINE, bobbing on the off-beats."""
+        beats = c.beats_in(p, q)
+        for k, t in enumerate(beats):
+            t1 = beats[k + 1] if k + 1 < len(beats) else q
+            name, flip = BC.ROUTINE[k % len(BC.ROUTINE)]
+            key = fit(s, name, FW * 0.75, fmax=1.6, fy=FY, flip=flip)
+            h = s.size(key)[1]
+            bob = 1 if k % 2 else 0
+            s.pic(key, t, t1, X, G - h / 2 + bob, fade_out=0.4 if t1 >= q else 0, z=21)
+        s.ring(p, X, G - 6, PINK, r=W * 0.6, width=1, dur=0.6)
+        s.twinkle(p, q, (PINK, CYAN, WHITE), count=10, z=12)
+    for st in c.beats_in(a + 8.6, b - 8.5):
+        if free(st - 0.1, st + 8.2):
+            scene(st - 0.1, st + 8.2, dancer)
+            break
+    bt =[t for t in times(s, "beaut", a, b)] + [t for t in times(s, "beat", a, b)]
     if bt:
         t = min(bt)
         scene(t - 0.2, t + 4.6, lambda p, q: (s.show(big("boombox", 0.8), p, q, X, Y(0.45), enter="pop",
@@ -298,15 +315,17 @@ def build(s):
             x = X + ((j * 5) % 11 - 5)
             s.glide(big("heart", 0.35, recolor={"P": "PR"[j % 2]}), [(t, x, G), (t + 1.8, x, -6)], z=20)
     scene(max([a + 0.2] + [q for p, q in wins if p < a < q]) + 0.1, a + 5.6, rise)
+    # letter + cupid's heart enlarged (user 2026-12-11 at 4:10: "can that be 50% bigger"; the heart stops at the
+    # tree's street-side width, ~1x FW, or it wraps round the cone)
     for t in times(s, "need", a, b)[:1]:
-        scene(t - 0.1, t + 1.9, lambda p, q: s.show(big("letter", 0.6), p, q, X, Y(0.42), enter="bottom",
+        scene(t - 0.1, t + 1.9, lambda p, q: s.show(big("letter", 0.9), p, q, X, Y(0.42), enter="bottom",
                                                     exit="fade", z=20))
     for t in times(s, "love", a, b)[:1]:
         def cupid(p, q):
             ar = big("arrow", 0.9)
             aw, ah = s.size(ar)
             s.pic(ar, p, p + 0.9, -aw / 2, Y(0.42), to=(X, Y(0.42)), z=22)
-            s.show(big("heart", 0.75, recolor={"P": "R"}), p + 0.8, q, X, Y(0.42), enter="pop", exit="fade",
+            s.show(big("heart", 1.0, recolor={"P": "R"}), p + 0.8, q, X, Y(0.42), enter="pop", exit="fade",
                    hits=c.beats_in(p + 1.2, q - 0.3), amp=2, z=20)
             burst(p + 0.85, Y(0.42), (PINK, WHITE))
         scene(t - 0.3, t + 3.0, cupid)

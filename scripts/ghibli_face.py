@@ -1163,8 +1163,8 @@ def jc_extras(im: Image.Image):
 
 
 def bieber_extras(im: Image.Image):
-    """Justin Bieber megamix title card: short bleached-blond hair swept up into a quiff, clean-shaven, a teal suit
-    jacket over a white open-neck shirt."""
+    """Justin Bieber megamix: short bleached-blond hair swept up into a quiff, clean-shaven, a teal hoodie (hood down,
+    white drawstrings) - the title card's teal suit became his usual hoodie (user 2026-12-11)."""
     d = ImageDraw.Draw(im)
     cx = im.width // 2
     _short_face(d, cx)
@@ -1182,12 +1182,18 @@ def bieber_extras(im: Image.Image):
     d.rectangle([cx + 9, 8, cx + 10, 13], fill=HAIR_D)
     d.line([(cx - 7, 11), (cx - 4, 11)], fill=(150, 120, 70))      # light brows
     d.line([(cx + 3, 11), (cx + 6, 11)], fill=(150, 120, 70))
-    suit, suit_d, shirt = (4, 120, 140), (2, 80, 96), (245, 245, 250)
-    d.polygon([(cx - 16, 31), (cx - 9, 26), (cx - 2, 31)], fill=suit)       # jacket lapels
-    d.polygon([(cx + 15, 31), (cx + 8, 26), (cx + 1, 31)], fill=suit)
-    d.line([(cx - 9, 26), (cx - 3, 31)], fill=suit_d)
-    d.line([(cx + 8, 26), (cx + 2, 31)], fill=suit_d)
-    d.polygon([(cx - 5, 28), (cx - 1, 31), (cx, 31), (cx + 4, 28), (cx, 30)], fill=shirt)  # open shirt collar
+    # a hoodie, hood down (user 2026-12-11: "justin is usually wearing a hoodie"): the body across the shoulders, the
+    # hood bunched up round the neck as a thick darker collar, two white drawstrings with aglets
+    hood, hood_d, hood_l, string = (4, 120, 140), (2, 80, 96), (40, 160, 180), (245, 245, 250)
+    d.polygon([(cx - 16, 31), (cx - 14, 28), (cx - 8, 26), (cx + 7, 26), (cx + 13, 28), (cx + 15, 31)], fill=hood)
+    d.polygon([(cx - 11, 28), (cx - 8, 26), (cx - 4, 27), (cx, 28), (cx + 3, 27), (cx + 7, 26), (cx + 10, 28),
+               (cx + 6, 30), (cx, 31), (cx - 7, 30)], fill=hood_d)          # the hood rolled round the neck
+    d.line([(cx - 8, 26), (cx - 4, 28), (cx, 29), (cx + 3, 28), (cx + 7, 26)], fill=hood_l)  # its rim
+    for x in (cx - 3, cx + 2):                                       # drawstrings
+        d.line([(x, 29), (x, 30)], fill=string)
+        d.point((x, 31), fill=(200, 200, 210))
+    d.line([(cx - 14, 31), (cx - 13, 29)], fill=hood_d)              # shoulder seams
+    d.line([(cx + 13, 31), (cx + 12, 29)], fill=hood_d)
 
 
 def _short_face(d, cx):
