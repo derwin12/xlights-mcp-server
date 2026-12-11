@@ -1189,6 +1189,20 @@ def bieber_extras(im: Image.Image):
     d.polygon([(cx - 11, 28), (cx - 8, 26), (cx - 4, 27), (cx, 28), (cx + 3, 27), (cx + 7, 26), (cx + 10, 28),
                (cx + 6, 30), (cx, 31), (cx - 7, 30)], fill=hood_d)          # the hood rolled round the neck
     d.line([(cx - 8, 26), (cx - 4, 28), (cx, 29), (cx + 3, 28), (cx + 7, 26)], fill=hood_l)  # its rim
+    # hood UP (user 2026-12-11: "put the hoodie with the hood up"): a cap over the quiff and sides framing the face;
+    # a blond fringe still peeks out under the hood's rim so it reads as him
+    d.rounded_rectangle([cx - 15, -1, cx + 14, 7], radius=5, fill=hood)          # over the top of the head
+    d.rectangle([cx - 16, 4, cx - 12, 31], fill=hood)                          # sides down to the shoulders
+    d.rectangle([cx + 11, 4, cx + 15, 31], fill=hood)
+    d.rectangle([cx - 14, 2, cx - 12, 29], fill=hood_d)                        # shadowed inside of the hood
+    d.rectangle([cx + 11, 2, cx + 13, 29], fill=hood_d)
+    d.line([(cx - 11, 5), (cx - 8, 3), (cx + 7, 3), (cx + 10, 5)], fill=hood_l)   # the hood's rim
+    d.line([(cx - 11, 5), (cx - 11, 8)], fill=hood_l)
+    d.line([(cx + 10, 5), (cx + 10, 8)], fill=hood_l)
+    d.rectangle([cx - 10, 4, cx + 9, 7], fill=HAIR)                            # fringe under the rim
+    for k, x in enumerate(range(cx - 9, cx + 9, 2)):
+        d.line([(x, 4), (x + 1, 7)], fill=HAIR_L if k % 2 else HAIR_D)
+    d.line([(cx - 10, 8), (cx + 9, 8)], fill=HAIR_D)
     for x in (cx - 3, cx + 2):                                       # drawstrings
         d.line([(x, 29), (x, 30)], fill=string)
         d.point((x, 31), fill=(200, 200, 210))
