@@ -7,8 +7,9 @@ backgrounds go all the way round.
     python matrix_scenes.py stories/scenes/bieber_tree.py SEQ --model "AA Mega Tree" --size 28x50 --overlay --out SEQ
 
   intro  a stopwatch sweeps on 'second'; a star grows on 'bigger' / 'better' / 'stronger' and bursts
-  wdym   the clock ticks on the beats (alternate bars); a big question mark pops on every 'mean'
-  waun   verse: the moon, marker-doodle stars drawn in one per beat, the phone glowing on 'now';
+  wdym   the clock ticks on the beats (alternate bars); the crossroads signpost flips on every 'mean'
+  waun   verse: the key floats to the door, the door opens on 'open', a flame of hope grows on 'faith' / 'hoping',
+         the door shuts on 'alone', a rain cloud on 'moping';
          hook: a map pin drops on each 'where'; dolphins leap round the cone over the waves in the drop
   aatw   the globe turning, the plane flying round the cone on each 'around'
   bab    the disco ball comes down and spins; a beach ball bounces on the beats; the sun in shades over the pool,
@@ -111,11 +112,12 @@ def build(s):
                   X, H - (H - G + round(Y(0.12))) / 2, z=14)
     scene(ia, ib, eq_foot)
 
-    # ---------------- wdym: '?' on every 'mean', the ticking clock on alternate bars
+    # ---------------- wdym: the crossroads signpost flipping on every 'mean', the ticking clock on alternate bars
+    door0 = BC.door_times(s, *dict(BC.PARTS)["v1"])["key"] - 0.4   # the last 'mean' runs into the key line
     for t in times(s, "mean"):
-        scene(t - 0.1, t + 1.9, lambda p, q: (s.show(big("qmark", 0.7, recolor={"W": "B"}), p, q, X, Y(0.42),
-                                                     enter="pop", exit="fade", hits=c.beats_in(p + 0.4, q - 0.3),
-                                                     amp=2, z=20), burst(p + 0.1, Y(0.42), (CYAN, WHITE))))
+        sw = round(W * 0.47)
+        scene(t - 0.1, min(t + 1.9, door0) if t < door0 else t + 1.9, lambda p, q: (BC.sign_flips(s, p + 0.05, sw, round(sw * 1.4), X, Y(0.42), dur=q - p,
+                                                            z=20), burst(p + 0.1, Y(0.42), (CYAN, WHITE))))
     a, b = dict(BC.PARTS)["ch1"]
     bars = c.bars_in(a + 0.1, b)
     for j, (p, q) in enumerate(zip(bars, bars[1:])):
@@ -134,21 +136,14 @@ def build(s):
     # ---------------- waun
     a, b = dict(BC.PARTS)["v1"]
 
-    def doodles(p, q):
-        s.show(big("moon", 0.45), p, q, X + 3, Y(0.14), enter="fade", exit="fade", z=18)
-        beats = c.beats_in(p + 0.3, q - 0.8)
-        for j, t in enumerate(beats[:10]):
-            name = "dstar" if j % 3 else "dheart"
-            x = X + ((j * 5) % 13 - 6)
-            y = Y(0.3 + (j * 0.13) % 0.5)
-            s.show(big(name, 0.45, recolor={"W": "M" if j % 2 else "W"}), t, q, x, y, enter="pop", exit="fade",
-                   z=17 + j % 3)
-    scene(a + 2.1, a + 12.5, doodles)
-    for t in times(s, "now", a, b):
-        scene(t - 0.1, t + 2.4, lambda p, q: (s.show(big("phone", 0.55), p, q, X, Y(0.45), enter="bottom",
-                                                     exit="fade", hits=c.beats_in(p + 0.4, q - 0.2), amp=1, z=20),
-                                              s.ring(p + 0.4, X, Y(0.36), CYAN, r=W * 0.6, width=1, dur=0.6),
-                                              s.ring(p + 1.0, X, Y(0.36), CYAN, r=W * 0.6, width=1, dur=0.6)))
+    # the verse as a story (user: the key line had stars): the key, the door opening, the flame of hope, the door
+    # shutting on 'alone' and the rain cloud on 'moping'
+    T = BC.door_times(s, a, b)
+    dw = round(FW * 0.75)
+    dh = round(dw * 1.6 * FY)
+    scene(T["key"] - 0.4, b - 0.1, lambda p, q: (s.show(big("moon", 0.45), p, q, X + 3, Y(0.1), enter="fade",
+                                                         exit="fade", z=16),
+                                                  BC.door_story(s, T, q, X, G - dh / 2, dw, dh, z=20, fy=FY)))
     a, b = dict(BC.PARTS)["ch2"]
     for t in times(s, "where", a, b):
         def drop(p, q):

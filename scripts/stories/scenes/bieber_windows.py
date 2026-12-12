@@ -191,8 +191,7 @@ def u3_hook(s, a, b):
 def u3_wdym(s, a, b):
     beat_frames(s, a, b, lambda k: art(s, "tick" if k % 2 == 0 else "cross", 1), s.W / 2, s.H / 2, z=10)
     for t in times(s, "mean", a, b):
-        s.show(art(s, "qmark", 1, recolor={"W": "B"}), t - 0.05, t + 1.2, s.W / 2, s.H / 2, enter="pop",
-               exit="fade", z=14)
+        BC.sign_flips(s, t, s.W - 2, round((s.W - 2) * 1.4), s.W / 2, s.H / 2, dur=1.2, z=14)
 
 
 def u3_waun(s, a, b):

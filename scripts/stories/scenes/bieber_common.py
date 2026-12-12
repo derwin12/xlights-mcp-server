@@ -4,7 +4,7 @@ A megamix: each song in it gets its own scene set (user 2026-12-11: "a scene set
 video on the garage (the video is a title card) - both garage doors carry a story.
   hook   the intro / 3:15 hook (every second, bigger / better / stronger, alive, fly): stopwatch, growing star,
          rocket, winged heart
-  wdym   'What Do You Mean?': the ticking clock, question marks, yes / no (tick and cross), the hourglass
+  wdym   'What Do You Mean?': the ticking clock, the crossroads signpost + two-colour title on 'mean', yes / no (tick and cross), the hourglass
   waun   'Where Are U Now': night city, the phone, the map pin, marker doodles, the dolphin (the song's flute drop)
   aatw   'All Around the World': the spinning globe, the plane flying round, the hot-air balloon
   bab    'Beauty and a Beat': the pool party - disco ball, beach ball, boombox, balloons, the sun in shades
@@ -805,3 +805,197 @@ def hourglass(s, w, h, frac, flip=False):
         if 0 < frac < 1:
             d.line([(w // 2 - 1, mid - 1), (w // 2 - 1, h - 3)], fill=sand)
     return s.drawn(f"jb_hg{w}x{h}_{round(frac * 20)}", w, h, draw)
+
+
+# ---------------------------------------------------------------- What Do You Mean? on 'mean' (user 2026-12-11:
+# "something better than '?'" -> the crossroads signpost on the narrow props, the two-colour title on the wide ones)
+POST = (150, 110, 70)                      # a light wood post: never black (black = unlit)
+
+
+def signpost(s, w, h, left_top=True):
+    """A crossroads signpost w x h: the top board points one way (teal), the lower board the other (blond).
+    left_top=False is the flipped sign - "first you wanna go to the left, then you wanna turn right"."""
+    bh = max(3, round(h * 0.27))                     # board height
+    pw = max(1, round(w / 8))                        # post width
+    y1, y2 = max(1, round(h * 0.12)), max(1, round(h * 0.12)) + bh + max(1, round(h * 0.08))
+
+    def board(d, y, left, col):
+        """A board with a pointed end: each row starts further in the further it is from the middle row."""
+        mid, tip = (bh - 1) / 2, max(2, bh - 1)
+        for r in range(bh):
+            inset = round(abs(r - mid) / max(mid, 0.5) * tip)
+            x0, x1 = (inset, w - 1) if left else (0, w - 1 - inset)
+            d.line([(x0, y + r), (x1, y + r)], fill=col + (255,))
+
+    def draw(d, im):
+        x0 = (w - pw) // 2
+        d.rectangle([x0, 0, x0 + pw - 1, h - 1], fill=POST + (255,))
+        board(d, y1, left_top, CYAN)
+        board(d, y2, not left_top, BLOND)
+    return s.drawn(f"jb_sign{w}x{h}{'L' if left_top else 'R'}", w, h, draw)
+
+
+def sign_flips(st, t, w, h, x, y, dur=1.4, z=20, flips=4):
+    """The signpost on 'mean': pops in, then can't make up its mind - the boards swap `flips` times."""
+    step = dur / flips
+    for k in range(flips):
+        key = signpost(st, w, h, left_top=(k % 2 == 0))
+        if k == 0:
+            st.show(key, t - 0.05, t + step, x, y, enter="pop", z=z)
+        else:
+            st.pic(key, t + k * step, t + (k + 1) * step, x, y, fade_out=0.2 if k == flips - 1 else 0, z=z)
+
+
+def wdym_title(s, maxw):
+    """[(key, w, h)] for 'WHAT DO' / 'YOU MEAN?' in two colours (white and blond faces on a teal shade), the
+    DJ-deck title style; the bold font at the biggest scale that fits maxw."""
+    WHITE_ = (255, 255, 255)
+    for font, sc in ((6, 2), (5, 2), (6, 1), (5, 1)):
+        l1, l2 = ("WHAT DO", "YOU MEAN?") if font == 6 else ("WHAT DO", "YOU MEAN")
+        keys = [s.word(l1, WHITE_, sc, shade=CYAN, font=font), s.word(l2, BLOND, sc, shade=CYAN, font=font)]
+        sizes = [s.size(k) for k in keys]
+        if max(w for w, _ in sizes) <= maxw or (font, sc) == (5, 1):
+            return [(k, *sz) for k, sz in zip(keys, sizes)]
+
+
+# ---------------------------------------------------------------- Where Are U Now verse: the key and the door
+# (user 2026-12-11: "why stars for the phrase 'key when the door wasn't open'" -> the verse as a story: the key floats
+# in, the door opens on 'open' with warm light, a flame of hope grows on 'faith' / 'hoping', pulses on 'deny', the
+# door shuts on 'alone' and a rain cloud drifts over it on 'moping')
+WOOD, WOOD_D = (176, 96, 44), (120, 60, 30)
+WARM, GLOW_LO = (255, 196, 96), (24, 12, 34)
+GOLD = (255, 200, 40)
+CLOUD = (120, 112, 150)                     # grey-lavender, never black
+DROP = (90, 160, 255)
+
+
+def mix(c0, c1, k):
+    return tuple(round(a + (b - a) * k) for a, b in zip(c0, c1))
+
+
+def door_times(s, a, b):
+    """The verse's story words (fallbacks keep the story whole if a word is missing)."""
+    t = {"key": first(s, "key", a, b, a + 1.0)}
+    t["open"] = first(s, "open", t["key"], b, t["key"] + 1.9)
+    t["faith"] = first(s, "faith", t["open"], b, t["open"] + 5.7)
+    t["hope"] = first(s, "hop", t["faith"], b, t["faith"] + 2.8)
+    t["deny"] = first(s, "deny", t["hope"], b, t["hope"] + 1.5)
+    t["alone"] = first(s, "alone", t["deny"], b, t["deny"] + 3.3)
+    t["mope"] = first(s, "mop", t["alone"], b, t["alone"] + 2.6)
+    return t
+
+
+def door_pic(s, w, h, k_open, glow):
+    """A door in its frame, hinged on the left: k_open 0 shut .. 1 swung wide; glow 0..1 warm light inside."""
+    k_open, glow = round(k_open, 2), round(glow, 2)
+
+    def draw(d, im):
+        d.rectangle([0, 0, w - 1, h - 1], fill=POST + (255,))                    # the frame
+        d.rectangle([1, 1, w - 2, h - 1], fill=mix(GLOW_LO, WARM, glow ** 0.5) + (255,))  # the doorway
+        if glow > 0.3:                                                             # light spilling on the floor
+            d.line([(1, h - 1), (w - 2, h - 1)], fill=mix(WARM, (255, 240, 200), glow) + (255,))
+        pw = max(1, round((w - 2) * (1 - 0.82 * k_open)))                          # the panel, foreshortened
+        if k_open < 0.99:
+            col = mix(WOOD, WOOD_D, k_open * 0.6)
+            d.rectangle([1, 1, pw, h - 1], fill=col + (255,))
+            if pw >= 4:                                                            # two panels + the knob
+                inset = max(1, pw // 5)
+                d.rectangle([1 + inset, 2 + h // 12, pw - inset, h // 2 - 1], outline=WOOD_D + (255,))
+                d.rectangle([1 + inset, h // 2 + 1, pw - inset, h - 3], outline=WOOD_D + (255,))
+                d.point((pw - max(1, pw // 6), h // 2), fill=GOLD + (255,))
+        else:
+            d.line([(1, 1), (1, h - 1)], fill=WOOD_D + (255,))
+    return s.drawn(f"jb_door{w}x{h}_{round(k_open * 100)}_{round(glow * 100)}", w, h, draw)
+
+
+def key_pic(s, w, h):
+    """A gold key lying flat, bow on the left."""
+    def draw(d, im):
+        r = max(1, h // 2)
+        d.ellipse([0, 0, 2 * r, h - 1], outline=GOLD + (255,), width=1)
+        sy = (h - 1) // 2
+        d.line([(2 * r, sy), (w - 1, sy)], fill=GOLD + (255,))
+        for tx in (w - 1, w - 3):
+            if tx > 2 * r + 1:
+                d.line([(tx, sy), (tx, min(h - 1, sy + max(1, h // 3)))], fill=GOLD + (255,))
+    return s.drawn(f"jb_key{w}x{h}", w, h, draw)
+
+
+def flame_pic(s, w, h, k=1.0):
+    """The little flame of hope: white heart, yellow, orange edge; k scales it inside a w x h box."""
+    k = round(k, 2)
+
+    def draw(d, im):
+        fw, fh = max(1, round(w * k)), max(2, round(h * k))
+        x0, y0 = (w - fw) / 2, h - fh
+        d.ellipse([x0, y0 + fh * 0.35, x0 + fw - 1, h - 1], fill=(255, 140, 30, 255))
+        d.polygon([(w / 2, y0), (x0, y0 + fh * 0.6), (x0 + fw - 1, y0 + fh * 0.6)], fill=(255, 140, 30, 255))
+        d.ellipse([x0 + fw * 0.25, y0 + fh * 0.45, x0 + fw * 0.75 - 1, h - 1], fill=YELLOW + (255,))
+        if fw >= 3:
+            d.point((round(w / 2 - 0.5), h - max(1, fh // 4)), fill=(255, 255, 230, 255))
+    return s.drawn(f"jb_flame{w}x{h}_{round(k * 100)}", w, h, draw)
+
+
+def rain_pic(s, w, h, phase):
+    """A rain cloud (top third) with drops falling under it; phase 0..3 moves the drops down."""
+    def draw(d, im):
+        ch = max(3, h // 3)
+        d.ellipse([0, ch // 3, w // 2, ch], fill=CLOUD + (255,))
+        d.ellipse([w // 4, 0, w * 3 // 4, ch - 1], fill=CLOUD + (255,))
+        d.ellipse([w // 2 - 1, ch // 4, w - 1, ch], fill=CLOUD + (255,))
+        for j, x in enumerate(range(1, w - 1, 3)):
+            y = ch + 1 + ((phase + j * 2) % 4) * max(1, (h - ch - 2) // 4)
+            if y < h:
+                d.line([(x, y), (x, min(h - 1, y + 1))], fill=DROP + (255,))
+    return s.drawn(f"jb_rain{w}x{h}_{phase}", w, h, draw)
+
+
+def door_story(st, T, end, x, y, w, h, z=20, fy=1.0):
+    """The whole verse on one canvas: a door w x h centred at (x, y), the key from the left edge, the flame in the
+    doorway, the rain cloud above. T = door_times(); the story runs T['key'] - 0.4 .. end."""
+    t0 = T["key"] - 0.4
+    # the shut door, until 'open'
+    st.pic(door_pic(st, w, h, 0, 0), t0, T["open"], x, y, fade_in=0.3, z=z)
+    # the key floats in from the left to the lock, turns (flips upright) on 'open', fades
+    kw = max(4, round(w * 0.6))
+    kh = max(3, round(kw * 0.45 * fy))
+    kk = key_pic(st, kw, kh)
+    lock = (x - w / 2 + max(2, w * 0.18) + kw / 2, y)
+    st.pic(kk, T["key"], T["key"] + 0.9, -kw / 2, y - h * 0.3, to=lock, z=z + 2)
+    st.hold(kk, T["key"] + 0.9, T["open"] + 0.35, lock[0], lock[1], fade_out=0.3, z=z + 2)
+    st.ring(T["open"], lock[0], lock[1], GOLD, r=max(4, w * 0.5), width=1, dur=0.4, z=z + 3)
+    # the door swings open, the light coming up
+    n, dur = 8, 0.8
+    for k in range(n):
+        st.pic(door_pic(st, w, h, (k + 1) / n, 0.6 * (k + 1) / n), T["open"] + k * dur / n,
+               T["open"] + (k + 1) * dur / n, x, y, z=z)
+    # open + glowing; the flame of hope grows from 'faith' to 'hoping', beats on 'deny'
+    t_open_end = T["open"] + dur
+    st.pic(door_pic(st, w, h, 1, 0.6), t_open_end, T["faith"], x, y, z=z)
+    fw, fh = max(3, round(w * 0.45)), max(4, round(w * 0.6 * fy))
+    fx, fyy = x + w * 0.1, y + h / 2 - 1 - fh / 2
+    steps = 6
+    for k in range(steps):
+        a_ = T["faith"] + k * (T["hope"] + 0.6 - T["faith"]) / steps
+        b_ = T["faith"] + (k + 1) * (T["hope"] + 0.6 - T["faith"]) / steps
+        st.pic(door_pic(st, w, h, 1, 0.6 + 0.4 * (k + 1) / steps), a_, b_, x, y, z=z)
+        st.pic(flame_pic(st, fw, fh, 0.35 + 0.65 * (k + 1) / steps), a_, b_, fx, fyy, z=z + 1)
+    t_full = T["hope"] + 0.6
+    st.pic(door_pic(st, w, h, 1, 1.0), t_full, T["alone"], x, y, z=z)
+    st.pic(flame_pic(st, fw, fh, 1.0), t_full, T["alone"], fx, fyy, z=z + 1)
+    for t in (T["deny"], T["deny"] + 0.5):
+        st.ring(t, fx, fyy, WARM, r=max(4, w * 0.6), width=1, dur=0.45, z=z + 2)
+    # 'alone': the door shuts, the light goes out
+    for k in range(n):
+        kk_ = 1 - (k + 1) / n
+        st.pic(door_pic(st, w, h, kk_, kk_), T["alone"] + k * dur / n, T["alone"] + (k + 1) * dur / n, x, y, z=z)
+    st.pic(door_pic(st, w, h, 0, 0), T["alone"] + dur, end, x, y, fade_out=0.4, z=z)
+    # 'moping': the rain cloud drifts in over the shut door and rains till the chorus
+    rw, rh = max(6, round(w * 1.1)), max(6, round(h * 0.55))
+    ry = y - h / 2 - rh / 2 + 1
+    st.pic(rain_pic(st, rw, rh, 0), T["alone"] + dur, T["mope"], -rw / 2, ry, to=(x, ry), z=z + 3)
+    t, k = T["mope"], 0
+    while t < end - 0.05:
+        t1 = min(end, t + 0.18)
+        st.pic(rain_pic(st, rw, rh, k % 4), t, t1, x, ry, fade_out=0.3 if t1 >= end else 0, z=z + 3)
+        t, k = t1, k + 1

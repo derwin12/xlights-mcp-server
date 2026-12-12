@@ -6,8 +6,9 @@ at the right door's left edge.
     python matrix_scenes.py stories/scenes/bieber_garage.py SEQ --model "Matrix Garage Right" --size 66x44 --out SEQ
 
   intro  neon MEGA (left) / MIX (right) over an equalizer; the stopwatch on 'second', the star growing on the right
-  wdym   left: the clock ticking on every beat; right: tick / cross trading on the bars; a '?' on both on 'mean'
-  waun   the night city across both doors, doodle stars drawn in the sky, the phone on 'now'; map pins drop on
+  wdym   left: the clock ticking on every beat; right: tick / cross trading on the bars; 'WHAT DO / YOU MEAN?' in two colours on both on 'mean'
+  waun   verse: wooden doors shut over the night city, the key to the lock, the doors slide apart on 'open' onto
+         warm light and a flame of hope, shut again on 'alone' under a rain cloud; chorus: the city, map pins drop on
          'where'; in the drop the sea comes in and the dolphin leaps from door to door
   aatw   a day sky with clouds, the globe turning on the left, the hot-air balloon on the right; the plane flies
          across both doors on each 'around'
@@ -104,9 +105,16 @@ def build(s):
         for j, (p, q) in enumerate(zip(bars, bars[1:] + [b])):
             s.show(spr("tick" if j % 2 == 0 else "cross"), p + 0.05, q - 0.05, X, H / 2, enter="pop",
                    exit="fade", exit_s=0.2, z=20)
+    # the title in two colours on every 'mean' (user: better than a '?'), line 2 a beat behind line 1
+    lines = BC.wdym_title(s, W - 2)
+    gap = 2 if SC == 1 else 4
+    th = sum(h for _, _, h in lines) + gap
     for t in times(s, "mean", a, b + 0.3):
-        s.show(spr("qmark", recolor={"W": "B" if L else "C"}), t - 0.05, t + 1.4, X,
-               H / 2, enter="pop", exit="fade", z=26)
+        y = H / 2 - th / 2
+        for j, (key, w, h) in enumerate(lines):
+            s.show(key, t - 0.05 + 0.12 * j, t + 1.4, X, y + h / 2, enter="left" if j == 0 else "right",
+                   exit="fade", exit_s=0.25, z=26)
+            y += h + gap
         s.ring(t, X, H / 2, WHITE, r=W * 0.7, width=1, dur=0.6, z=25)
 
     # ---------------- waun: night city, doodles, phone, pins, the dolphin across the gap
@@ -116,21 +124,68 @@ def build(s):
     s.pic(skyline(s, W, ch, seed=5 if L else 9, lit=0.45), a, b, X, H - ch / 2, fade_in=0.5, fade_out=0.5, z=4)
     if not L:
         s.pic(spr("moon"), a, b, W - 7 * SC, 6 * SC, fade_in=0.5, fade_out=0.5, z=3)
+    # the verse as a story (user: the key line had stars): two wooden doors shut over the city, the key floats to
+    # the lock (left door), the doors slide apart on 'open' onto warm light, a flame of hope grows in each doorway on
+    # 'faith' / 'hoping' and pulses on 'deny', the doors slide shut on 'alone', a rain cloud on 'moping'
     va, vb = P["v1"]
-    dbeats = c.beats_in(va + 0.5, vb - 1.0)[(0 if L else 1)::2]
-    now = times(s, "now", va, vb)
-    d_end = (now[0] - 0.2) if (L and now) else vb
-    spots = [(0.14, 0.2), (0.5, 0.14), (0.86, 0.22), (0.32, 0.4), (0.68, 0.38), (0.12, 0.55)]
-    for j, t in enumerate([x for x in dbeats if x < d_end - 0.5][:len(spots)]):
-        name = "dstar" if j % 3 else "dheart"
-        fx_, fy_ = spots[j]
-        s.show(art(s, name, 1, recolor={"W": "MPC"[j % 3]}), t, d_end, W * fx_, H * fy_, enter="pop",
-               exit="fade", z=6)
-    if L:
-        for t in times(s, "now", va, vb):
-            s.show(spr("phone"), t - 0.1, t + 2.6, X, H * 0.45, enter="bottom", exit="fade",
-                   hits=c.beats_in(t + 0.4, t + 2.4), amp=1, z=20)
-            s.ring(t + 0.4, X, H * 0.4, CYAN, r=W * 0.5, width=1, dur=0.6, z=21)
+    T = BC.door_times(s, va, vb)
+    slat = 3 * SC
+
+    def slab_draw(d, im):
+        d.rectangle([0, 0, W - 1, H - 1], fill=BC.WOOD + (255,))
+        for yy in range(slat, H, slat):
+            d.line([(0, yy), (W - 1, yy)], fill=BC.WOOD_D + (255,))
+        ex = W - 1 if L else 0                                     # the meeting edge
+        d.line([(ex, 0), (ex, H - 1)], fill=BC.WOOD_D + (255,))
+        if L:
+            hx = W - 3 * SC
+            d.rectangle([hx, H // 2 - SC, hx + SC - 1, H // 2 + SC], fill=BC.GOLD + (255,))
+    slab = s.drawn(f"jb_slab{W}x{H}{SIDE}", W, H, slab_draw)
+
+    def warm(g):
+        g = round(g, 2)
+
+        def draw(d, im):
+            for yy in range(H):
+                d.line([(0, yy), (W - 1, yy)], fill=BC.mix(BC.GLOW_LO, BC.WARM, g * (0.55 + 0.45 * yy / H)) + (255,))
+        return s.drawn(f"jb_warm{W}x{H}_{round(g * 100)}", W, H, draw)
+
+    t0, dur = T["key"] - 0.4, 1.0
+    out_x = -W / 2 if L else W + W / 2                             # where each door slides to
+    s.pic(slab, t0, T["open"], X, H / 2, fade_in=0.3, z=18)
+    s.pic(slab, T["open"], T["open"] + dur, X, H / 2, to=(out_x, H / 2), z=18)
+    s.pic(slab, T["alone"], T["alone"] + dur, out_x, H / 2, to=(X, H / 2), z=18)
+    s.pic(slab, T["alone"] + dur, vb, X, H / 2, fade_out=0.4, z=18)
+    for k in range(6):                                             # the light behind, up then full on 'hoping'
+        p = T["open"] + k * (T["hope"] + 0.6 - T["open"]) / 6
+        q = T["open"] + (k + 1) * (T["hope"] + 0.6 - T["open"]) / 6
+        s.pic(warm(0.5 + 0.5 * (k + 1) / 6), p, q, X, H / 2, z=16)
+    s.pic(warm(1.0), T["hope"] + 0.6, T["alone"] + dur, X, H / 2, fade_out=0.5, z=16)
+    fw, fh = 5 * SC + 2, 7 * SC + 2
+    fx_, fy_ = X, H - fh / 2 - 1
+    for k in range(6):
+        p = T["faith"] + k * (T["hope"] + 0.6 - T["faith"]) / 6
+        q = T["faith"] + (k + 1) * (T["hope"] + 0.6 - T["faith"]) / 6
+        s.pic(BC.flame_pic(s, fw, fh, 0.35 + 0.65 * (k + 1) / 6), p, q, fx_, fy_, z=17)
+    s.pic(BC.flame_pic(s, fw, fh, 1.0), T["hope"] + 0.6, T["alone"] + dur * 0.6, fx_, fy_, fade_out=0.3, z=17)
+    for t in (T["deny"], T["deny"] + 0.5):
+        s.ring(t, fx_, fy_, BC.WARM, r=W * 0.35, width=1, dur=0.45, z=19)
+    if L:                                                          # the key floats in to the lock
+        kw, kh = 7 * SC, 3 * SC + 1
+        kk = BC.key_pic(s, kw, kh)
+        lock = (W - 3 * SC - kw / 2 - 1, H / 2)
+        s.pic(kk, T["key"], T["key"] + 0.9, -kw / 2, H * 0.25, to=lock, z=22)
+        s.hold(kk, T["key"] + 0.9, T["open"] + 0.35, lock[0], lock[1], fade_out=0.3, z=22)
+        s.ring(T["open"], lock[0], lock[1], BC.GOLD, r=8 * SC, width=1, dur=0.4, z=23)
+    rw, rh = 16 * SC, 12 * SC                                      # the rain cloud over each door
+    ry = rh / 2
+    rx0 = -rw / 2 if L else W + rw / 2
+    s.pic(BC.rain_pic(s, rw, rh, 0), T["alone"] + dur, T["mope"], rx0, ry, to=(X, ry), z=24)
+    t, k = T["mope"], 0
+    while t < vb - 0.05:
+        t1 = min(vb, t + 0.18)
+        s.pic(BC.rain_pic(s, rw, rh, k % 4), t, t1, X, ry, fade_out=0.3 if t1 >= vb else 0, z=24)
+        t, k = t1, k + 1
     ha, hb = P["ch2"]
     for j, t in enumerate(times(s, "where", ha, hb)):
         if (j % 2 == 0) == L:

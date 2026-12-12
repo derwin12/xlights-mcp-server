@@ -83,14 +83,13 @@ def build(s):
             for t in [x for j, x in enumerate(al) if j == 0 or x - al[j - 1] > 4]:
                 s.pic(wh, t - 0.1, t + 2.6, -ww / 2, y0 + H / 2, to=(SW + ww / 2, y0 + H / 2 - 4), z=12)
         elif sg == "wdym":
-            qm = art(s, "qmark", 1, recolor={"W": "B"})
             beats = c.beats_in(a + 0.1, b - 0.2)
             means = times(s, "mean", a, b + 0.3)
+            sw = W - 1 if W % 2 else W - 2
+            sh = min(H - 1, round(sw * 1.4))
             for k, (p, q) in enumerate(zip(beats, beats[1:])):
-                x0, x1 = (xl, xr) if k % 2 == 0 else (xr, xl)
-                high = any(p - 0.3 <= m < q for m in means)
-                peak = y0 + (2 if high else 9)
-                s.glide(qm, [(p, x0, y0 + H - 6), ((p + q) / 2, (x0 + x1) / 2, peak), (q, x1, y0 + H - 6)], z=12)
+                for j, st in enumerate(both):
+                    st.pic(BC.signpost(st, sw, sh, left_top=(k + j) % 2 == 0), p, q, W / 2, H / 2 + 0.5, z=12)
             for m in means:
                 for st in both:
                     st.ring(m, W / 2, H / 2, BLOND, r=14, width=1, dur=0.5, z=14)
