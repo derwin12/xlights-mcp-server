@@ -428,11 +428,11 @@ def render_frame(
         seconds = time_ms / 1000.0
         result = subprocess.run(
             [
-                "ffmpeg", "-y", "-i", str(video_path),
+                "ffmpeg", "-nostdin", "-y", "-i", str(video_path),
                 "-ss", f"{seconds:.3f}", "-frames:v", "1",
                 str(output_path),
             ],
-            capture_output=True, text=True,
+            capture_output=True, text=True, stdin=subprocess.DEVNULL,
         )
         if result.returncode != 0:
             raise AutomationError(f"ffmpeg failed to extract frame: {result.stderr}")
@@ -475,14 +475,14 @@ def render_clip(
         duration_s = (end_ms - start_ms) / 1000.0
         result = subprocess.run(
             [
-                "ffmpeg", "-y",
+                "ffmpeg", "-nostdin", "-y",
                 "-ss", f"{start_s:.3f}",
                 "-i", str(video_path),
                 "-t", f"{duration_s:.3f}",
                 "-c", "copy",
                 str(output_path),
             ],
-            capture_output=True, text=True,
+            capture_output=True, text=True, stdin=subprocess.DEVNULL,
         )
         if result.returncode != 0:
             raise AutomationError(f"ffmpeg failed to trim clip: {result.stderr}")
@@ -555,11 +555,11 @@ def render_model_frame(
         seconds = time_ms / 1000.0
         result = subprocess.run(
             [
-                "ffmpeg", "-y", "-i", str(video_path),
+                "ffmpeg", "-nostdin", "-y", "-i", str(video_path),
                 "-ss", f"{seconds:.3f}", "-frames:v", "1",
                 str(output_path),
             ],
-            capture_output=True, text=True,
+            capture_output=True, text=True, stdin=subprocess.DEVNULL,
         )
         if result.returncode != 0:
             raise AutomationError(f"ffmpeg failed to extract frame: {result.stderr}")

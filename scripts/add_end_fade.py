@@ -32,6 +32,12 @@ WHITE = ("C_BUTTON_Palette1=#FFFFFF,C_BUTTON_Palette2=#FFFFFF,C_BUTTON_Palette3=
          "C_CHECKBOX_Palette6=0,C_CHECKBOX_Palette7=0,C_CHECKBOX_Palette8=0,C_SLIDER_SparkleFrequency=0")
 
 
+# --ramp (user 2026-12-03, Mr. Brightside: a 10 s fade with the music): the black On cuts to black at its start - fine for
+# 0.65 s, a hard cut for a long fade. A WHITE On whose level ramps 100 -> 0 (Min blend) dims everything gradually.
+FADE_OUT_SETTINGS = ("E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_CHECKBOX_Canvas=0,T_CHECKBOX_LayerMorph=0,"
+                     "T_CHOICE_LayerMethod=Min,T_SLIDER_EffectLayerMix=0")
+
+
 def move_last_model(parent, el):
     """Move `el` right after the last non-timing child of `parent`."""
     parent.remove(el)
@@ -51,6 +57,8 @@ def main():
     ap.add_argument("--fade-in", type=float, default=0.0,
                     help="seconds from the start over which the whole house comes up from black (e.g. up to the "
                          "first sung word); re-running replaces it")
+    ap.add_argument("--ramp", action="store_true",
+                    help="a gradual fade (white On ramping 100 -> 0) instead of the black cut - for a long --secs")
     a = ap.parse_args()
     shutil.copyfile(a.xsq, a.xsq + ".preendfade")
     tree = ET.parse(a.xsq)
@@ -68,7 +76,7 @@ def main():
     el = next((x for x in eff if x.get("name") == a.group), None)
     if el is None:
         el = ET.SubElement(eff, "Element", type="model", name=a.group)
-    ref, pal = add(db, "Effect", SETTINGS), add(pals, "ColorPalette", PALETTE)
+    ref, pal = (add(db, "Effect", FADE_OUT_SETTINGS), add(pals, "ColorPalette", WHITE)) if a.ramp else         (add(db, "Effect", SETTINGS), add(pals, "ColorPalette", PALETTE))
     fin = int(round(a.fade_in * 1000)) // 25 * 25
     if fin:
         fref, fpal = add(db, "Effect", FADE_IN_SETTINGS), add(pals, "ColorPalette", WHITE)
@@ -108,7 +116,7 @@ def main():
     with open(a.xsq, "w", encoding="utf-8") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n')
         tree.write(fh, encoding="unicode", xml_declaration=False)
-    print(f"{a.group}: black Min-blend On {start / 1000:.3f}-{end / 1000:.3f} s, last model row"
+    print(f"{a.group}: {'white ramp' if a.ramp else 'black'} Min-blend On {start / 1000:.3f}-{end / 1000:.3f} s, last model row"
           + (f"; fade-in from black 0-{fin / 1000:.2f} s" if fin else "")
           + (f"; also on {', '.join(also)}" if also else ""))
 

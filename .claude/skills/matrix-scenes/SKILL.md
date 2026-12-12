@@ -9,8 +9,8 @@ Tool: `scripts/matrix_scenes.py` (run from `scripts/`). A story is a Python file
 `build(s: Story)`, plus optional `cues(xsq)` and `PREFIX`. **Reference (approved 2026-11-25):**
 `stories/scenes/hippopotamus_window.py`, Hippo on a 40x48 window matrix.
 
-Use this rather than matrix-storybook when the sequence has SuperStar imports on the tree, or when the user wants
-fast renders and editable effects. matrix-storybook makes one full-length MP4 for a Video effect.
+This is the only way stories are made now: the older matrix-storybook skill (one rendered MP4 per matrix on a Video
+effect) was retired 2026-12-11. `scripts/matrix_storybook.py` stays because its picture helpers are used here.
 
 ```
 cd scripts
@@ -22,7 +22,7 @@ python matrix_scenes.py stories/scenes/NAME.py "SHOW/SONG.xsq" --model MODEL --s
 python matrix_scenes.py stories/scenes/NAME.py "SHOW/SONG.xsq" --model MODEL --size WxH --out "SHOW/SONG-MatrixScenes.xsq"
 ```
 
-## Lessons from Patient Zero (2026-11-30; stories/scenes/patient_zero_*.py, see the video-to-house-show skill)
+## Lessons from Patient Zero (2026-11-30; stories/scenes/patient_zero_*.py, see the youtube-to-sequence skill)
 - **Drawn pixel art only** (user: no emoji faces). Sprites are ASCII maps (`ART` + `art()` in patient_zero_common.py);
   preview new sprites enlarged before using them.
 - One story per prop, each different, timed to the song's hook words (`runs()` finds the chorus runs from them).

@@ -76,6 +76,21 @@ GGWGGGG
 .GGGGG.
 ..GGG..
 ...G...""",
+    # the green heart split along a jagged crack (same 7x6 canvas, so both halves line up with heart_g)
+    "heart_gL": """
+.GG....
+GGGG...
+GGW....
+.GGG...
+..G....
+.......""",
+    "heart_gR": """
+....GG.
+....GGG
+...GGGG
+....GG.
+...GG..
+...G...""",
     "lips": """
 ..RR..RR..
 .RRRRRRRR.
@@ -112,15 +127,18 @@ FFF....
 .FFF...
 ..FFF..""",
     # a yellow taxi cab (faces right)
+    # side view facing right (user 2026-12-04: the old one had its wheels below the tree's edge and read as a UFO):
+    # white roof sign, lit windows, black / white checker stripe, round wheels with silver hubs, headlight, tail light
     "cab": """
-.....KYK.....
-....YYYYY....
-...YwwYwwY...
-.YYYYYYYYYYY.
-YKYKYKYKYKYYO
-YYYYYYYYYYYYY
-.KK.......KK.
-.kk.......kk.""",
+......WWW......
+....YYYYYYY....
+...YwwYYwwYY...
+.YYYwwYYwwYYYY.
+YYYYYYYYYYYYYYF
+RKWKWKWKWKWKWKY
+YYYYYYYYYYYYYYY
+.YKKKYYYYYKKKY.
+..KSK.....KSK..""",
     # a gold Christmas bell
     "bell": """
 ....y....

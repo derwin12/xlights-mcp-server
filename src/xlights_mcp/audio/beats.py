@@ -54,6 +54,10 @@ def detect_beats(audio_path: Path, sr: int = 22050) -> BeatMap:
     # Extract scalar tempo
     tempo_val = float(tempo) if np.isscalar(tempo) else float(tempo[0])
 
+    # librosa can stop tracking long before the music ends (Jonas Brothers 'Coming Home This Christmas': no beats
+    # after 72 s of 110 - a video edit shifted the beat phase). Track each untracked stretch on its own and append.
+    beat_times = _fill_tail(y, sr, beat_times, tempo_val)
+
     # Onset detection
     onset_frames = librosa.onset.onset_detect(onset_envelope=onset_env, sr=sr)
     onset_times = librosa.frames_to_time(onset_frames, sr=sr).tolist()
@@ -82,6 +86,28 @@ def detect_beats(audio_path: Path, sr: int = 22050) -> BeatMap:
         downbeat_times=downbeat_times,
         onset_times=onset_times,
     )
+
+
+def _fill_tail(y: np.ndarray, sr: int, beat_times: list[float], tempo: float) -> list[float]:
+    """Append beats for a loud stretch after the last tracked beat (beat_track on that stretch alone)."""
+    dur = len(y) / sr
+    out = list(beat_times)
+    period = 60.0 / tempo if tempo > 0 else 0.5
+    for _ in range(4):
+        last = out[-1] if out else 0.0
+        if dur - last < 8 * period:
+            break
+        seg = y[int(last * sr):]
+        rms = librosa.feature.rms(y=seg)[0]
+        if rms.size == 0 or float(np.median(rms)) < 0.01:
+            break                                          # silence / room tone, not music
+        _, frames = librosa.beat.beat_track(y=seg, sr=sr, start_bpm=tempo, tightness=300)
+        new = [last + t for t in librosa.frames_to_time(frames, sr=sr) if t > 0.6 * period]
+        if not new:
+            break
+        logger.info(f"beat tracking stopped at {last:.1f}s; tracked {len(new)} more beats to {new[-1]:.1f}s")
+        out += new
+    return out
 
 
 def _try_madmom_downbeats(audio_path: Path) -> list[float]:

@@ -286,7 +286,8 @@ RADIO_TEXT = ("E_CHECKBOX_Text_Color_PerWord=0,E_CHECKBOX_Text_PixelOffsets=0,E_
               "E_CHOICE_Text_Effect=normal,E_CHOICE_Text_Font=5-5x5 Mono,E_FILEPICKERCTRL_Text_File=,"
               "E_FONTPICKER_Text_Font='segoe ui',E_NOTEBOOK=Start Position,E_SLIDER_Text_XEnd=0,E_SLIDER_Text_XStart=0,"
               "E_SLIDER_Text_YEnd=0,E_SLIDER_Text_YStart=0,E_TEXTCTRL_Text={t},E_TEXTCTRL_Text_Speed=10,"
-              "T_CHECKBOX_LayerMorph=0,T_CHOICE_LayerMethod=Normal,T_SLIDER_EffectLayerMix=0")
+              "T_CHECKBOX_LayerMorph=0,T_CHOICE_LayerMethod=Normal,T_SLIDER_EffectLayerMix=0,"
+              "T_TEXTCTRL_Fadeout=3.00")       # user 2026-12-06: fade the radio's text out at the end of the song
 RADIO_VU = ("B_CHOICE_BufferStyle=Default,E_CHECKBOX_Regex=0,E_CHOICE_VUMeter_Type={t},E_SLIDER_VUMeter_Bars=20,"
             "E_SLIDER_VUMeter_Gain=0,E_SLIDER_VUMeter_Sensitivity=70,E_TEXTCTRL_Filter=")
 STROBE = "E_CHECKBOX_Strobe_Music=1,E_SLIDER_Number_Strobes=2,E_SLIDER_Strobe_Duration=8,E_SLIDER_Strobe_Type=1"
@@ -863,7 +864,7 @@ def main() -> None:
     ap.add_argument("--classic-look", action="store_true", help="old fixed colour story and shader rotation for every song")
     ap.add_argument("--half-time", action="store_true",
                     help="tempo was detected double: keep every other downbeat (the parity with the stronger kick)")
-    ap.add_argument("--sections", help="JSON list overriding the detected sections: [[start_s, end_s, 'verse|pre|chorus|outro|intro', energy], ...] ('pre' = a pre-chorus: verse effects, the colour story's 'pre' colours)")
+    ap.add_argument("--sections", help="JSON list overriding the detected sections: [[start_s, end_s, 'verse|pre|chorus|peak|outro|intro', energy], ...] ('pre' = a pre-chorus: verse effects, the colour story's 'pre' colours; 'peak' = chorus effects in the 'peak' colours)")
     ap.add_argument("--drops", help='whole-house shockwaves + moving-head burst on bass drops: "auto" or seconds, e.g. "22.5,67.3"')
     ap.add_argument("--mh-hits", action="store_true",
                     help="moving heads flash/snap on the detected drum accents in verses and choruses (heavy-beat songs)")
@@ -947,7 +948,10 @@ def main() -> None:
     for i in range(len(bars) - 1):
         s = sec_at(bars[i])
         kind = s[2]
-        if kind == "chorus":
+        if kind == "peak":          # --sections label "peak" (Frozen's storm): chorus effects, the peak colours
+            kind = "chorus"
+            pk = "peak"
+        elif kind == "chorus":
             pk = "chorusA" if (chorus_bar // 8) % 2 == 0 else "chorusB"
             chorus_bar += 1
         elif kind == "outro":
@@ -1028,7 +1032,7 @@ def main() -> None:
     # only when the Trees VU meter does, and the tint is the Trees' first colour so the two trees match.
     used = collections.Counter()
     # shader "peak" = only the song's loudest choruses (the absolute 0.9 cut-off marks most choruses on some songs)
-    top = 0.97 * max([x[3] for x in secs if x[2] == "chorus"] or [1.0])
+    top = 0.97 * max([x[3] for x in secs if x[2] in ("chorus", "peak")] or [1.0])
     for b0, b1, pk in tree_blocks:
         story = "peak" if bar_kind[b0] == "chorus" and sec_at(bars[b0])[3] >= top else pk
         pick = SHADER_PICK.get(story) or SHADER_PICK["verse"]   # a "pre" block uses the verse shaders

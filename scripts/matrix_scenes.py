@@ -978,6 +978,30 @@ def scene_windows(story: Story, gap: float = 1.0) -> list[tuple[int, int]]:
     return [(a, b) for a, b in out]
 
 
+def _display_as(layout: Path, name: str) -> str | None:
+    m = next((m for m in ET.parse(layout).getroot().iter("model") if m.get("name") == name), None)
+    return m.get("DisplayAs") if m is not None else None
+
+
+def _warn_tree_width(story, model: str) -> None:
+    """A 360 tree shows the street only about half its strings: a picture wider than that wraps round the cone and
+    can't be read (user 2026-12-04, Brightside: the 30-wide taxi was 'the yellow thing on the bottom', and "we need to
+    keep the width in mind when we place text on the tree"). Full-width pictures (curtains, waves, skylines) are
+    meant to wrap and are not listed. Put words on a tree as a vertical stack of letters, or short words only."""
+    front = story.W // 2 + 1
+    wide = {}
+    for f in story.fx:
+        key = f.settings.get("E_TEXTCTRL_Pictures_Filename") if f.name == "Pictures" else None
+        if key and key in story.images:
+            w = story.size(key)[0]
+            word = key.rsplit("/", 1)[1].startswith(("w_", "w6_"))     # words are never meant to wrap
+            if w > front and (w < story.W or word):
+                wide.setdefault(key, (w, f.t0 / 1000))
+    for key, (w, t) in sorted(wide.items(), key=lambda kv: kv[1][1]):
+        print(f"  WARNING {model}: {key.rsplit('/', 1)[1]} is {w} wide (front of the tree ~{front}) at {t:.1f}s "
+              "- it wraps round the cone")
+
+
 def _cut_windows(elem, wins):
     """Clear the windows on every existing layer of a model: drop effects inside, trim or split those across."""
     for le in elem.findall("EffectLayer"):
@@ -1052,10 +1076,20 @@ def write_xsq(stories: dict[str, Story], src: Path, out: Path, overlay: bool = F
     effects = root.find("ElementEffects")
     disp = root.find("DisplayElements")
     counts = {}
+
+    def _add_row(parent, el):
+        """A new model row goes above the '(last group)' end-fade row (it must stay the last model row in the master
+        view - user 2026-12-04); appending put the mini trees after it. No such row: append as before."""
+        for i, e in enumerate(parent):
+            if e.get("type") == "model" and "(last group)" in (e.get("name") or ""):
+                parent.insert(i, el)
+                return
+        parent.append(el)
     for model, story in stories.items():
         elem = next((e for e in effects if e.get("type") == "model" and e.get("name") == model), None)
         if elem is None:
-            elem = ET.SubElement(effects, "Element", type="model", name=model)
+            elem = ET.Element("Element", type="model", name=model)
+            _add_row(effects, elem)
         if overlay:   # the first EffectLayer is the top one: the story goes above the model's own layers
             _cut_windows(elem, scene_windows(story))
         else:
@@ -1073,7 +1107,7 @@ def write_xsq(stories: dict[str, Story], src: Path, out: Path, overlay: bool = F
                     attrs["palette"] = str(ref(pals, pal_idx, "ColorPalette", f.palette))
                 ET.SubElement(le, "Effect", attrs)
         if not any(e.get("name") == model for e in disp):
-            ET.SubElement(disp, "Element", collapsed="false", type="model", name=model, visible="true")
+            _add_row(disp, ET.Element("Element", collapsed="false", type="model", name=model, visible="true"))
         counts[model] = {"layers": len(lays), "effects": len(story.fx)}
 
     # prune this prefix's pictures that no effect uses any more
@@ -1362,6 +1396,8 @@ def main():
     stories = story.stories() if isinstance(story, Stage) else {models[0]: story}
     for m, st in stories.items():
         print(f"{m}: {len(st.fx)} effects, {len(st.layers())} layers")
+    if len(models) == 1 and layout.exists() and _display_as(layout, models[0]) == "Tree":
+        _warn_tree_width(story, models[0])
     print(f"{len(story.images)} pictures")
     if a.sheet:
         times = [float(v) for v in a.at.split(",") if v]

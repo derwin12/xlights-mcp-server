@@ -8,11 +8,12 @@ Replaces the rows of Spiral X NSR (Tree) 1 and 2 (the two trees stand one behind
 designed from the parts (spinner_designs.py NSR): climb (light up the spiral to the star, the star bursts),
 climb_fast, ball_cascade (ornaments light row by row from the top), front_swoosh, outline_fall, twinkle.
 
-  verses    DECORATING: a tree body (Green Tree, a soft wash in a theme colour that changes per section); the 12 balls light one by one, top row
-            first, and stay lit to the end of the section - the tree gets decorated as the verse goes; a slow climb
+  verses    DECORATING: a tree body (Green Tree, a soft wash in a theme colour that changes per section); the 12 balls light one by one in a random order per tree (user 2026-12-04; was top row
+            first), and stay lit to the end of the section - the tree gets decorated as the verse goes; a slow climb
             every 2 bars, the two trees taking turns (call and response)
   choruses  per 2-bar block a stage: both trees climb fast / ball cascade on one, swoosh on the other / outline fall /
             a decorating race (a ball per beat) / call and response; the tree sitting a part out keeps the green body
+  --pops    on each word of that track (an instrumental's notes) one ball bursts: white -> its colour with sparks
   --hook    on each hook word both stars burst together (Star + Spiral and Star flash, the only moment the two trees
             do exactly the same thing)
 Colours: the spiral and outline take the song's colours per bar from the palette row; the tree body changes colour per section (--body, default the theme ornament colours; the two trees differ), the star
@@ -48,14 +49,74 @@ def palette_text(*cols, brightness=100, music_sparkle=False):
     return ",".join(parts)
 
 
+POP_FX = ("E_CHECKBOX_ColorWash_CircularPalette=0,E_CHECKBOX_ColorWash_HFade=0,E_CHECKBOX_ColorWash_VFade=0,"
+          "E_TEXTCTRL_ColorWash_Cycles=1.0,T_TEXTCTRL_Fadein=0.00,T_TEXTCTRL_Fadeout=0.35")
+POP_MS = 500
+
+
+def ORNAMENT_HEX(a):
+    return a.ornaments.split(",") if a.ornaments else ORNAMENT_COLOURS
+
+
+def pop_balls(w, els, track, colours, rng, fixed_pal):
+    """User (EON Popcorn): "make the balls on the spiral x pop as well .. a little explosion effect on the balls".
+    On each word of TRACK one ball bursts: a Color Wash from white into its ornament colour with sparkles, fading
+    out over POP_MS. Submodel rows hold one layer, so the ball's own effect is cut around the burst (the part
+    before ends at it, the part after starts again behind it). Trees take turns; a tree never bursts the same ball
+    as its last three."""
+    tr = next((e for e in w.eff if e.get("type") == "timing" and e.get("name") == track), None)
+    if tr is None:
+        return 0
+    L = tr.findall("EffectLayer")
+    words = sorted(int(e.get("startTime")) for e in (L[1] if len(L) > 1 else L[0]).iter("Effect"))
+    pals = [fixed_pal("#FFFFFF", c) for c in colours]
+    for i in range(len(pals)):     # sparkles = the sparks of the burst
+        el = w.r.find("ColorPalettes")[int(pals[i])]
+        el.text += ",C_SLIDER_SparkleFrequency=200,C_COLOURPICKERCTRL_SparklesColour=#FFFFFF"
+    recent = {k: [] for k in els}
+    n = 0
+    for i, t0 in enumerate(words):
+        key = list(els)[i % len(els)]
+        choices = [b for b in BALLS if b not in recent[key]]
+        ball = rng.choice(choices)
+        recent[key] = (recent[key] + [ball])[-3:]
+        t1 = t0 + POP_MS
+        el = els[key]
+        lay = next((l for l in el.findall("SubModelEffectLayer") if l.get("name") == ball), None)
+        if lay is None:
+            lay = ET.SubElement(el, "SubModelEffectLayer", {"name": ball})
+        for f in list(lay):
+            a0, a1 = int(f.get("startTime")), int(f.get("endTime"))
+            if a1 <= t0 or a0 >= t1:
+                continue
+            if a1 > t1 and a1 - t1 >= 50:          # the rest of the effect resumes after the burst
+                tail = ET.SubElement(lay, "Effect", dict(f.attrib))
+                tail.set("startTime", str(t1))
+            if a0 < t0 and t0 - a0 >= 50:
+                f.set("endTime", str(t0))
+            else:
+                lay.remove(f)
+        k = BALLS.index(ball) + (3 if key == "T2" else 0)
+        ET.SubElement(lay, "Effect", {"ref": w.ref(POP_FX), "name": "Color Wash", "startTime": str(t0),
+                                      "endTime": str(t1), "palette": pals[k % len(pals)]})
+        lay[:] = sorted(lay, key=lambda f: int(f.get("startTime")))
+        n += 1
+    w.count += n
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("xsq")
     ap.add_argument("--chorus", required=True)
     ap.add_argument("--hook", help="hook word (prefix): both stars burst together on each")
+    ap.add_argument("--hook-times", help="burst times in seconds 'a,b,...' instead of a hook word (instrumentals: "
+                    "Popcorn 2k18 bursts on each drop and 8-bar phrase, not on its 366 'pop' notes)")
     ap.add_argument("--palette-row", default="Group - Arches")
     ap.add_argument("--seed")
     ap.add_argument("--body", help="tree-body colours '#hex,...' (default: the --ornaments colours), one per section")
+    ap.add_argument("--pops", help="timing track whose words pop the balls (EON Popcorn: 'Lyrics' = the melody's "
+                    "notes): on each word one ball explodes, the trees taking turns")
     ap.add_argument("--ornaments", help="ball colours from the song's theme, '#hex,#hex,...' (repeats are fine; user: "
                                          "'the colors should go with the theme of the song')")
     a = ap.parse_args()
@@ -125,6 +186,9 @@ def main():
             # DECORATING: green body all section, a ball per bar (both trees, tree 2 half a bar behind), slow climbs
             for key in TREES:
                 body(key, s0, s1)
+            # user 2026-12-04 (Frozen): "we place the balls always from the top to the bottom, lets populate them
+            # more randomly" - each tree hangs its balls in its own shuffled order, new per section
+            order = {key: rng.sample(range(len(BALLS)), len(BALLS)) for key in TREES}
             for k in range(len(sb) - 1):
                 b0, b1 = sb[k], sb[k + 1]
                 beat = (b1 - b0) / 4
@@ -132,11 +196,12 @@ def main():
                 if k < len(BALLS):
                     for j, key in enumerate(TREES):
                         t = b0 + j * 2 * beat
-                        col = ORNAMENT[(k + j * 3) % len(ORNAMENT)]      # each ball its own colour, trees offset
+                        n = order[key][k]
+                        col = ORNAMENT[(n + j * 3) % len(ORNAMENT)]      # each ball its own colour, trees offset
                         # user: once lit, each ball fades off and on at its own random pace - not all on at once
                         while t < s1 - 300:
                             on = rng.uniform(1500, 4000)
-                            put(key, "bed", BALLS[k], "On", t, min(t + on, s1), col,
+                            put(key, "bed", BALLS[n], "On", t, min(t + on, s1), col,
                                 "E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100")
                             t += on + rng.uniform(400, 1400)
                 if k % 2 == 0:
@@ -164,10 +229,11 @@ def main():
                 elif stage == "outline":
                     design("T1", "outline_fall", t0, beat, p)
                     busy.add("T1")
-                elif stage == "race":                       # a ball per beat, the trees racing
+                elif stage == "race":                       # a ball per beat, the trees racing (random balls)
                     for j, key in enumerate(TREES):
+                        race = rng.sample(range(len(BALLS)), 4)
                         for q in range(4):
-                            n = ((i - k) * 4 + q + j * 2) % len(BALLS)
+                            n = race[q]
                             put(key, "hit", BALLS[n], "On", t0 + q * beat, t0 + (q + 1) * beat,
                                 ORNAMENT[(n + j * 3) % len(ORNAMENT)], ON_DECAY)
                     busy |= {"T1", "T2"}
@@ -178,7 +244,13 @@ def main():
                 if key not in busy:
                     body(key, b0, b1)
                     design(key, "twinkle", b0, (b1 - b0) / 8, pal(b0))
-    if a.hook:
+    if a.hook_times:
+        hooks = [int(float(v) * 1000) for v in a.hook_times.split(",") if v.strip()]
+        for t in hooks:
+            for key in TREES:
+                put(key, "hit", "Spiral and Star", "On", t, t + 900, pal(t), ON_DECAY)
+        log["hook bursts"] = len(hooks)
+    elif a.hook:
         words = next((e for e in w.eff if e.get("type") == "timing" and e.get("name") == "Lyrics"), None)
         hooks = []
         if words is not None:
@@ -189,6 +261,8 @@ def main():
             for key in TREES:
                 put(key, "hit", "Spiral and Star", "On", t, t + 900, pal(t), ON_DECAY)
         log["hook bursts"] = len(hooks)
+    if a.pops:
+        log["ball pops"] = pop_balls(w, els, a.pops, ORNAMENT_HEX(a), rng, fixed_pal)
     w.save()
     print(f"{w.count} effects on {', '.join(TREES.values())}: {dict(log)}")
 

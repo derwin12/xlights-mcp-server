@@ -60,6 +60,10 @@ def main():
     ap.add_argument("--palette-row", default="Eaves - Icicles")
     ap.add_argument("--poles", type=int, default=5)
     ap.add_argument("--seed", help="random seed name (default: the file stem)")
+    ap.add_argument("--rain", action="store_true",
+                    help="drops like rain all song: each drop runs top -> middle -> bottom flake in ~0.35 s, the "
+                         "poles staggered at random (user 2026-12-06, The Thunder Rolls: the flakes 'should start at "
+                         "the top and drop down like rain', not blink one per beat)")
     a = ap.parse_args()
     w = Writer(a.xsq)
     bars = timing(w.r, "Bars")
@@ -93,6 +97,33 @@ def main():
         m = height[n][level]
         w.add(els[m], "(whole)", "Shockwave", t0, t0 + min(325 if level < 3 else 500, beat),
               STAR_SHOCK if level == 3 else FLAKE_SHOCK, p)
+
+    if a.rain:
+        STEP = 110                                       # ms between flakes in one drop
+        last = None
+        for j in range(len(beats) - 1):
+            t0, t1 = beats[j], beats[j + 1]
+            beat = t1 - t0
+            ch = in_chorus(t0 + 10)
+            p = pal(t0)
+            # verses: a drop on 1-2 poles per beat; choruses heavier: a drop every half beat on 2-3 poles
+            subs = (0, beat // 2) if ch is not None else (0,)
+            for sub in subs:
+                k = rng.choice((2, 3)) if ch is not None else rng.choice((1, 1, 2))
+                pick = [n for n in rng.sample(range(npole), npole) if n != last][:k]
+                for i, n in enumerate(pick):
+                    start = t0 + sub + i * rng.randrange(40, 120)
+                    for d, level in enumerate((2, 1, 0)):          # top flake -> middle -> bottom
+                        fire(n, level, start + d * STEP, 400, p)
+                last = pick[-1] if pick else None
+                log["rain"] += len(pick)
+            if ch is not None and (j % 4 == 0):                    # the stars flash on the chorus downbeats
+                for pole in poles:
+                    w.add(els[pole[3]], "(whole)", "On", t0, t0 + min(200, beat), STAR_ON, p, layer=1)
+        print("  rain drops:", dict(log))
+        w.save()
+        print(f"{w.count} effects on {len(els)} pole flake/star rows")
+        return
 
     # 2-bar blocks (8 beats), each with a pattern up / down the pole and one along the row of poles
     for blk in range(0, len(beats) - 1, 8):
