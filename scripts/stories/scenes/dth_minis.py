@@ -103,7 +103,7 @@ def build(s):
     sl.show(art(sl, "fire1", 2), a + 0.2, t_frost, W / 2, H - 8, enter="bottom", exit="fade", z=8)
     for st in both:
         st.snow(t_frost, end, count=3, speed=8, z=4)
-    ig = art(sr, "igloo", 2)
+    ig = DC.art_big(sr, "igloo", 1.3)
     iw, ih = sr.size(ig)
     sr.show(ig, t_esk, end, W / 2, H - ih / 2 - 1, enter="bottom", exit="fade", z=10)
     sl.show(art(sl, "candle", 2), t_esk + 0.2, end, W / 2, H / 2 + 2, enter="pop", exit="fade", z=10)

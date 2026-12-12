@@ -182,7 +182,7 @@ def build(s):
         for t in times(s, "eskimo", a, b):
             ig = spr("igloo")
             iw, ih = s.size(ig)
-            s.show(ig, t - 0.05, b, W * 0.7, H - ih / 2, enter="bottom", exit="fade", z=18)
+            s.show(ig, t - 0.05, b, W - iw / 2 - 2, H - ih / 2, enter="bottom", exit="fade", z=18)
         for t in times(s, "nose", a, b):
             s.ring(t, W * 0.72, H * 0.35, WHITE, r=W * 0.3, width=1, dur=0.5, z=21)
     cn = spr("candle")

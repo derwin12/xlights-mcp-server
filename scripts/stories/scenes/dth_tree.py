@@ -181,7 +181,7 @@ def build(s):
         scene(t - 0.2, t + 1.6, choir)
     for t in times(s, "eskimo", a, b):
         scene(t - 0.1, b, lambda p, q: (
-            s.show(big("igloo", 0.8), p, q, X, G - s.size(big("igloo", 0.8))[1] / 2, enter="bottom", exit="fade",
+            s.show(big("igloo", 1.0), p, q, X, G - s.size(big("igloo", 1.0))[1] / 2, enter="bottom", exit="fade",
                    z=20),
             s.snow(p, q, count=10, speed=10, z=12)))
 

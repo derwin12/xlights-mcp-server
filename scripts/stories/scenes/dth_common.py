@@ -142,12 +142,19 @@ CCWWWCC
 ...C...
 """,
     "igloo": """
-....WWWW....
-..WWwWWwWW..
-.WwWWwWWwWW.
-WWWwWWwWWwWW
-wWWwWWXXwWWw
-WWwWWXXXXwWW
+.......WWWWWW.......
+.....WWwWWWWwWW.....
+....WwWWWwWWWWwWW...
+...WWWWwWWWWwWWWWW..
+..wWWWWWwWWWWwWWWWw.
+..WWwWWWWWwWWWWwWWW.
+.WWWWWwWWWWWwWWWWWWW
+.WwWWWWWwwwwwWwWWWWW
+WWWWWWwwWXXWwwWWwWWW
+WWwWWWwWXXXXWwWWWWwW
+WWWWWwWXXXXXXWwWWWWW
+wWWWWWWXXXXXXWWWWwWW
+wwwwwwwXXXXXXwwwwwww
 """,
     "note": """
 ..WWWW
