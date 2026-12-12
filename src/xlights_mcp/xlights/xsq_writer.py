@@ -64,6 +64,9 @@ class SequenceSpec(BaseModel):
     alt_audio_tracks: list[AltAudioTrack] = Field(default_factory=list)
 
 
+AUTHOR = "DarylE"
+AUTHOR_WEBSITE = "buymeacoffee.com/DarylE"
+
 def write_xsq(
     spec: SequenceSpec,
     show_config: ShowConfig,
@@ -89,9 +92,10 @@ def write_xsq(
     # <head> section
     head = ET.SubElement(root, "head")
     _add_text_elem(head, "version", "2025.13")
-    _add_text_elem(head, "author", "")
+    # user 2026-12-12: every generated sequence is credited to DarylE
+    _add_text_elem(head, "author", AUTHOR)
     _add_text_elem(head, "author-email", "")
-    _add_text_elem(head, "author-website", "")
+    _add_text_elem(head, "author-website", AUTHOR_WEBSITE)
     _add_text_elem(head, "song", spec.song_title)
     _add_text_elem(head, "artist", spec.artist)
     _add_text_elem(head, "album", spec.album)
