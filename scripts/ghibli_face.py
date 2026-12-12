@@ -64,7 +64,7 @@ def base(W=48, H=32) -> Image.Image:
 def eyes(im: Image.Image, closed: bool):
     d = ImageDraw.Draw(im)
     cx = im.width // 2
-    if globals().get("LOOK") == "gene":        # a man's smiling eyes: brown, a catch light, no lashes
+    if globals().get("LOOK") in ("gene", "metal"):        # a man's smiling eyes: brown, a catch light, no lashes
         for x0 in (cx - 8, cx + 4):
             if closed:
                 d.line([(x0 - 1, 16), (x0, 15), (x0 + 3, 15), (x0 + 4, 16)], fill=LASH)
@@ -186,6 +186,9 @@ LOOKS = {
                "LIP": (206, 54, 84), "LIP_D": (150, 30, 56), "MOUTH": (120, 24, 44), "TEETH": (240, 120, 140),
                "TONGUE": (240, 120, 140)},     # user 2026-12-07: black coal mouth / hat read as a scary skull on LEDs
     "classic": {},
+    "metal": {"SKIN": (240, 200, 172), "SKIN_D": (200, 150, 122), "BLUSH": (232, 146, 128),
+              "HAIR": (44, 36, 40), "HAIR_D": (24, 20, 24), "HAIR_L": (96, 84, 96),
+              "LIP": (190, 100, 96), "LIP_D": (140, 66, 62), "IRIS": (110, 80, 140), "LASH": (30, 24, 28)},
     "opalite": {"HAIR": (150, 85, 45), "HAIR_D": (95, 50, 25), "HAIR_L": (205, 135, 80)},
     "rescue": {"SKIN": (226, 176, 140), "SKIN_D": (190, 136, 104), "BLUSH": (235, 140, 120),
               "HAIR": (62, 40, 30), "HAIR_D": (40, 26, 20), "HAIR_L": (100, 68, 50),
@@ -1322,6 +1325,41 @@ def babylon_extras(im: Image.Image):
         d.point((x, 31), fill=gold_d)
 
 
+def metal_extras(im: Image.Image):
+    """There I Ruined It 'Deck the Halls (War Pigs)': a doom-metal singer - long straight dark hair parted in the
+    middle (no bangs), a black collar, a small Santa hat for the Christmas half of the mashup."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.ellipse([cx - 12, 2, cx + 11, 16], fill=HAIR)                 # crown
+    d.polygon([(cx - 1, 5), (cx - 8, 10), (cx + 7, 10), (cx, 5)], fill=SKIN)   # forehead under the centre part
+    d.rectangle([cx - 8, 10, cx + 7, 13], fill=SKIN)
+    d.rectangle([cx - 11, 9, cx - 9, 27], fill=HAIR)                # straight hair hanging past the cheeks
+    d.rectangle([cx + 8, 9, cx + 10, 27], fill=HAIR)
+    d.line([(cx - 9, 10), (cx - 9, 26)], fill=HAIR_L)
+    d.line([(cx + 8, 10), (cx + 8, 26)], fill=HAIR_L)
+    for x in (cx - 13, cx + 12):
+        d.line([(x, 12), (x, 31)], fill=HAIR)
+    d.line([(cx - 7, 12), (cx - 4, 12)], fill=HAIR_D)               # brows
+    d.line([(cx + 3, 12), (cx + 6, 12)], fill=HAIR_D)
+    d.rectangle([cx - 13, 31, cx + 12, 31], fill=(20, 20, 26))       # black shirt
+    red, white = (210, 24, 36), (245, 245, 245)                     # Santa hat, tipped over to one side
+    d.polygon([(cx - 9, 3), (cx + 8, 3), (cx + 14, 1), (cx + 3, 0)], fill=red)
+    d.rectangle([cx - 10, 3, cx + 9, 4], fill=white)
+    d.rectangle([cx + 14, 0, cx + 16, 2], fill=white)
+
+
+def metal_glasses(im: Image.Image):
+    """Round violet glasses over the eyes (drawn after them, so the eyes show through)."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    rim = (176, 32, 232)
+    for x0 in (cx - 8, cx + 4):
+        d.ellipse([x0 - 2, 12, x0 + 5, 20], outline=rim)
+    d.line([(cx - 2, 15), (cx + 1, 15)], fill=rim)
+    d.line([(cx - 11, 15), (cx - 10, 15)], fill=rim)
+    d.line([(cx + 9, 15), (cx + 10, 15)], fill=rim)
+
+
 def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
     im = base(W, H)
     if LOOK == "chipmunk":
@@ -1394,7 +1432,11 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         man_extras(im, beard=(60, 42, 34), quiff=0, collar=(20, 20, 24), collar2=(60, 60, 70))  # leather jacket
     elif LOOK == "bieber":
         bieber_extras(im)
+    elif LOOK == "metal":
+        metal_extras(im)
     eyes(im, closed)
+    if LOOK == "metal":
+        metal_glasses(im)
     mouth(im, shape)
     if LOOK == "chipmunk":                                             # buck teeth under the nose, always showing
         d = ImageDraw.Draw(im)
