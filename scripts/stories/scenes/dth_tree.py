@@ -5,8 +5,8 @@ tree wide (a 360 tree shows ~16 of 32 strings to the street); lightning and back
     python matrix_scenes.py stories/scenes/dth_tree.py SEQ --model "AA Mega Super Tree" --size 32x75 --overlay --out SEQ
     python matrix_scenes.py stories/scenes/dth_tree.py SEQ --model "AA Mega Tree" --size 28x50 --overlay --out SEQ
 
-  intro  three jingle bells swinging on the beats, gold sparkle, lightning + a ring on each riff hit; D-E-C-K drops
-         in stacked on the pick-up hits
+  intro  two hoops of sleigh bells shaken on the beats, gold sparkle, lightning + a ring on each riff hit; D-E-C-K drops
+         in stacked as 'deck' is sung
   jolly  the bells ring again
   v1     a holly sprig grows on 'holly'; the Santa hat lands on the tree's top on 'apparel'; notes rise on 'carol'
   hey    lightning round the cone on every shouted word
@@ -61,30 +61,44 @@ def build(s):
 
     # ---------------- intro
     a, b = part("intro")
-    def bells(p, q, ys=(0.24, 0.5, 0.76), riff=True):
-        """Jingle bells hanging down the tree, swinging on the beats (alternate bells swing opposite ways),
-        gold sparkle round them; on the riff hits lightning strikes and the bells flash out a ring."""
-        keys = {n: big(n, 0.6) for n in ("bell", "bell_l", "bell_r")}
-        bw, bh = s.size(keys["bell"])
+    def bells(p, q, ys=(0.27, 0.69), riff=True):
+        """Sleigh bells: hoops of small jingle bells shaken on the beats (the two hoops shake opposite ways, the
+        bells turning round the hoop), gold sparkle; on the riff hits lightning strikes and the hoops ring out."""
+        d = 13 if W >= 30 else 10
         beats = [t for t in c.beats_in(p, q) if t < 7.0 or not riff] or [p]
+        if riff:                                          # the drum pick-up hits shake them again
+            beats += [t for t in DC.FILL if p < t < q]
+        stop = min(q, 7.0) if riff else q
         for i, yf in enumerate(ys):
-            x = X + (-3, 3, -2)[i % 3]
-            ts = [p + 0.08 * i] + [t for t in beats if t > p + 0.08 * i]
-            sw = [keys["bell_l" if (k + i) % 2 else "bell_r"] for k in range(len(ts))]
-            stop = min(q, 7.0) if riff else q
-            for k, (a, b) in enumerate(zip(ts, ts[1:] + [stop])):
-                s.pic(sw[k], a, b, x, Y(yf), fade_in=0.3 if k == 0 else 0, z=20)
-            if stop < q:                                  # the quiet before the pick-up: still, then fade
-                s.pic(keys["bell"], stop, q, x, Y(yf), fade_out=0.6, z=20)
+            x = X + (-2, 2)[i % 2]
+            ts = [p + 0.06 * i] + [t for t in beats if t > p + 0.06 * i]
+            ts = [u for u in ts if u < stop]
+            for k, (a0, b0) in enumerate(zip(ts, ts[1:] + [stop])):
+                sh = 1 if (k + i) % 2 else -1
+                mid = a0 + min(0.12, (b0 - a0) / 2)          # a quick shake on the beat, then it settles
+                s.pic(DC.sleighbells(s, d, 20 * k + 15 * sh, FY, sh), a0, mid, x + sh, Y(yf),
+                      fade_in=0.3 if k == 0 else 0, z=20)
+                s.pic(DC.sleighbells(s, d, 20 * k, FY, 0), mid, b0, x, Y(yf), z=20)
+            if stop < q:                                  # the quiet: hanging still, shaken on the pick-ups
+                marks = [stop] + [t for t in DC.FILL if stop < t < q] + [q]
+                for k, (a0, b0) in enumerate(zip(marks, marks[1:])):
+                    sh = 0 if k == 0 else (1 if (k + i) % 2 else -1)
+                    if sh:
+                        s.pic(DC.sleighbells(s, d, 20 * k + 15 * sh, FY, sh), a0, a0 + 0.12, x + sh, Y(yf), z=20)
+                        a0 += 0.12
+                    s.pic(DC.sleighbells(s, d, 20 * k, FY, 0), a0, b0, x, Y(yf),
+                          fade_out=0.5 if b0 == q else 0, z=20)
         s.twinkle(p, q, (BRASS, WHITE, DC.YELLOW), count=10, z=12, fade=0.3)
         if riff:
             for j, t in enumerate(DC.RIFF):
                 strike(t, 5 + j, x=X + (8 if j % 2 else -8))
-                s.ring(t + 0.05, X, Y(0.5), BRASS, r=W, width=2, dur=0.6, z=21)
+                for yf in ys:
+                    s.ring(t + 0.05, X, Y(yf), BRASS, r=W * 0.7, width=2, dur=0.6, z=21)
                 s.wash(t, t + 0.1, VIOLET, z=2, fade_out=0.08)
-    scene(DC.RIFF[0], DC.FILL[0] - 0.05, bells)
-    scene(DC.FILL[0], b, lambda p, q: (s.wash(p, q, NIGHT, z=1, fade_in=0.2),
-                                       stack("DECK", p, q, WHITE, VIOLET)))
+    t_deck = DC.first(s, "deck", 0, 20, b)               # DECK stacks up as the word is sung (user: was too soon)
+    scene(DC.RIFF[0], t_deck - 0.1, bells)
+    scene(t_deck - 0.05, DC.first(s, "holl", t_deck, 30, t_deck + 2.6) - 0.3,
+          lambda p, q: (s.wash(p, q, NIGHT, z=1, fade_in=0.15), stack("DECK", p, q, WHITE, VIOLET)))
 
     # ---------------- v1
     a, b = part("v1")
@@ -94,7 +108,7 @@ def build(s):
                    amp=2, z=20),
             s.twinkle(p, q, (HOLLY, DC.RED), count=8, z=10)))
     for t in times(s, "jolly", a, b):                     # the bells ring again on 'jolly'
-        scene(t - 0.1, t + 2.4, lambda p, q: bells(p, q, ys=(0.35, 0.65), riff=False))
+        scene(t - 0.1, t + 2.4, lambda p, q: bells(p, q, ys=(0.27, 0.69), riff=False))
     for t in times(s, "apparel", a, b):
         def hat(p, q):
             h = big("hat", 0.7)

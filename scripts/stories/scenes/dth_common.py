@@ -386,3 +386,29 @@ def choruses(s):
         out.append(dict(a=a, z=z, kiss=h0, stars=h1, arms=h0, lightning=h0, onyx=h1, opal1=h1, sky2=h1, opal2=h0,
                         sunshine=h0, hook=hook))
     return out
+
+
+def sleighbells(s, d, ang, fy=1.0, shake=0):
+    """Sleigh bells: a hoop of small round jingle bells (gold ball, dark slit, bright glint) on a red leather ring
+    with a handle at the bottom. d = hoop width in LEDs, ang = the hoop's turn (degrees, so the bells move round
+    as it shakes), fy = drawn taller (mega-tree rows sit closer), shake = which way the bells hang (-1 / 0 / 1)."""
+    import math
+    W = d + 4
+    H = round((d + 6) * fy)
+
+    def draw(dr, im):
+        cx, cy = (W - 1) / 2, (d / 2 + 1) * fy
+        rx, ry = d / 2 - 1, (d / 2 - 1) * fy
+        dr.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], outline=(150, 20, 30, 255), width=max(1, round(fy)))
+        hy = cy + ry                                        # the handle under the hoop
+        dr.rectangle([cx - 1, hy, cx, min(H - 1, hy + 4 * fy)], fill=(110, 60, 24, 255))
+        n = 6
+        for k in range(n):
+            a = math.radians(ang + k * 360 / n)
+            bx = cx + rx * math.cos(a) + shake
+            by = cy + ry * math.sin(a)
+            r = 1.3
+            dr.ellipse([bx - r, by - r * fy, bx + r, by + r * fy], fill=BRASS + (255,))
+            dr.point((round(bx), round(by + r * fy * 0.5)), fill=(70, 50, 10, 255))     # the slit
+            dr.point((round(bx - 1), round(by - r * fy * 0.5)), fill=(255, 240, 160, 255))  # glint
+    return s.drawn(f"dth_sleigh{d}_{round(ang) % 360}_{round(fy * 100)}_{shake}", W, H, draw)
