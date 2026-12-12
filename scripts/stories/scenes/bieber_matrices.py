@@ -25,7 +25,7 @@ PREFIX = "jb_mx1l" if ONE_L else "jb_mx2r"
 FONT5 = set(" !'ABCDEFGHIJKLMNOPRSTUVWXY")
 
 # the song's sprite and the words that pop it, per song (2R)
-POPS = {"hook": ("star", ("strong", "fly", "alive")), "wdym": ("qmark", ("mean",)), "waun": ("pin", ("where", "now")),
+POPS = {"hook": ("star", ("strong", "fly", "alive")), "wdym": ("sign", ("mean",)), "waun": ("pin", ("where", "now")),
         "aatw": ("plane", ("world", "around")), "bab": ("balloon", ("beaut", "beat", "go")),
         "bf": ("ring", ("boyfriend", "money", "fire")), "stl": ("heart", ("love", "need", "somebody"))}
 LABEL = {"hook": PINK, "wdym": BLOND, "waun": CYAN, "aatw": (40, 208, 48), "bab": (255, 148, 108), "bf": XRED,
@@ -99,9 +99,10 @@ def deck(s):
                 if t - last < 1.6:
                     continue
                 last = t
-                rc = {"W": "B"} if name == "qmark" else None
-                s.show(art(s, name, 1, recolor=rc), t - 0.05, t + 1.3, 26, 18, enter="pop", exit="fade", exit_s=0.2,
-                       z=14)
+                if name == "sign":
+                    BC.sign_flips(s, t, 13, 18, 26, 23, dur=1.3, z=14)
+                    continue
+                s.show(art(s, name, 1), t - 0.05, t + 1.3, 26, 18, enter="pop", exit="fade", exit_s=0.2, z=14)
     s.windows = [(0.0, c.duration)]
 
 
