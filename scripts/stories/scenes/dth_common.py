@@ -223,6 +223,8 @@ SPANS = [(32.3, 43.6), (43.6, 64.0)]
 RIFF = [0.15, 2.11, 4.27, 6.13]
 # the drum pick-up hits in the quiet before the first word
 FILL = [9.31, 10.31]
+# the sleigh bells, heard alone from 6.97 s until the first word (high-band peaks, ~every 0.33 s)
+JINGLE = [6.97, 7.27, 7.63, 7.97, 8.29, 8.63, 8.97, 9.3, 9.64, 9.97, 10.3, 10.64, 10.98, 11.33]
 
 
 def part(name):
