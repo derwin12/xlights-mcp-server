@@ -138,9 +138,11 @@ def two_r(s):
 
     # outro: the guitar on 'yeah'
     a, b = part("outro")
-    s.pic(sky(s, "r_out", NIGHT, (50, 6, 70)), a, end, X, H / 2, fade_out=0.6, z=1)
-    s.show(DC.art_big(s, "guitar", 1.45), DC.first(s, "yeah", a, b, a), end, X, H / 2, enter="pop", exit="fade", exit_s=0.6,
-           z=12)
+    s.pic(sky(s, "r_out", NIGHT, (50, 6, 70)), a, end, X, H / 2, fade_out=0.2, z=1)
+    s.show(DC.art_big(s, "guitar", 1.45), DC.first(s, "yeah", a, b, a), DC.FINAL, X, H / 2, enter="pop", exit=None,
+           hits=[h for h in DC.HITS if h < DC.FINAL - 0.2][::2], amp=1, z=12)
+    DC.smash(s, "guitar", DC.FINAL, X, H / 2, f=1.45, spread=30, dur=end - DC.FINAL)
+    DC.sparks(s, DC.FINAL, X, H / 2, n=16, spread=20, dur=end - DC.FINAL, seed=6)
     s.pic(lightning_pic(s, 16, H, 99), DC.first(s, "yeah", a, b, a), DC.first(s, "yeah", a, b, a) + 0.5, X + 14,
           H / 2, fade_out=0.15, z=20)
     _ = (STEEL,)

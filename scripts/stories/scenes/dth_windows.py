@@ -38,14 +38,14 @@ def candle(s):
     c = s.cues
     W, H = s.W, s.H
     X, end = W / 2, c.duration - 0.2
-    s.pic(sky(s, "wc", NIGHT, (30, 8, 40)), 0.15, end, X, H / 2, fade_in=0.4, fade_out=0.8, z=1)
+    s.pic(sky(s, "wc", NIGHT, (30, 8, 40)), 0.15, end, X, H / 2, fade_in=0.4, fade_out=0.2, z=1)
 
     def body(d, im):
         d.rectangle([4, 10, 8, 22], fill=(235, 230, 215, 255))
         d.rectangle([2, 23, 10, 24], fill=(60, 60, 70, 255))
         d.rectangle([5, 25, 7, 26], fill=(60, 60, 70, 255))
     cb = s.drawn("dth_wc_body", W, H, body)
-    s.pic(cb, 0.15, end, X, H / 2, fade_in=0.4, fade_out=0.8, z=10)
+    s.pic(cb, 0.15, end, X, H / 2, fade_in=0.4, fade_out=0.2, z=10)
 
     def flame(col, k):
         def draw(d, im):
@@ -59,7 +59,7 @@ def candle(s):
             "outro": VIOLET}
     for name, (a, b) in DC.PARTS:
         a = max(a, DC.RIFF[0])
-        b = min(b, end - 1.0)
+        b = min(b, DC.FINAL)
         t, k = a, 0
         flare = times(s, "fire", a, b) + times(s, "lord", a, b)
         while t < b - 0.05:
@@ -68,9 +68,9 @@ def candle(s):
             s.pic(flame(cols[name], (k % 2) + (3 if big else 0)), t, t1, X, 6.5 - (1.5 if big else 0), z=12)
             t, k = t1, k + 1
     sm = s.drawn("dth_wc_smoke", 1, 1, lambda d, im: d.point((0, 0), fill=(150, 150, 160, 255)))
-    for k in range(5):
-        t = end - 1.0 + k * 0.15
-        s.glide(sm, [(t, X + (k % 2), 8), (t + 0.8, X - 1 + (k % 3), -1)], z=12)
+    for k in range(5):                                    # blown out on the last hit: a wisp of smoke
+        t = DC.FINAL + k * 0.05
+        s.glide(sm, [(t, X + (k % 2), 8), (t + 0.4, X - 1 + (k % 3), 2)], z=12)
     for j, t in enumerate(DC.RIFF + times(s, "oh", *part("hey")) + times(s, "lord", *part("hey"))
                           + times(s, "yeah", *part("hey"))):
         s.pic(lightning_pic(s, 9, H, 60 + j), t, t + 0.3, X + (3 if j % 2 else -3), H / 2, fade_out=0.12, z=5)
@@ -81,13 +81,15 @@ def guitar(s):
     c = s.cues
     W, H = s.W, s.H
     X, end = W / 2, c.duration - 0.2
-    s.pic(sky(s, "wg", (16, 4, 30), (50, 10, 60)), 0.15, end, X, H / 2, fade_in=0.4, fade_out=0.8, z=1)
+    s.pic(sky(s, "wg", (16, 4, 30), (50, 10, 60)), 0.15, end, X, H / 2, fade_in=0.4, fade_out=0.2, z=1)
     g = art(s, "guitar")
     gw, gh = s.size(g)
     stand = s.drawn("dth_wg_stand", 7, 3, lambda d, im: (d.line([(0, 2), (3, 0), (6, 2)], fill=(90, 90, 100, 255))))
-    s.pic(stand, 0.15, end, X, H - 2, fade_in=0.4, fade_out=0.8, z=9)
-    s.show(g, 0.15, end, X, H - 3 - gh / 2, enter="fade", exit="fade", exit_s=0.8,
-           hits=c.beats_in(0.6, end - 1.0)[::2], amp=1, z=10)
+    s.pic(stand, 0.15, end, X, H - 2, fade_in=0.4, fade_out=0.2, z=9)
+    s.show(g, 0.15, DC.FINAL, X, H - 3 - gh / 2, enter="fade", exit=None,
+           hits=c.beats_in(0.6, DC.HITS[0])[::2] + DC.HITS[::2], amp=1, z=10)
+    DC.smash(s, "guitar", DC.FINAL, X, H - 3 - gh / 2, spread=13, dur=end - DC.FINAL)
+    DC.sparks(s, DC.FINAL, X, H - 3 - gh / 2, n=8, spread=8, dur=end - DC.FINAL, seed=8)
     nt = art(s, "note")
     for t in times(s, "carol", 0, 99) + times(s, "fa", 0, 99):
         s.glide(nt, [(t, X + 2, H * 0.45), (t + 1.4, X + 5, -4)], z=14)

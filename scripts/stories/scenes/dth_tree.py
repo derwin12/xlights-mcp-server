@@ -173,9 +173,15 @@ def build(s):
     t = DC.first(s, "yeah", a, b, a + 0.1)
 
     def outro(p, q):
-        s.show(big("guitar", 1.0), t, q, X, Y(0.5), enter="pop", exit="fade", exit_s=0.8,
-               hits=c.beats_in(t + 0.4, q - 1.0), amp=2, z=20)
+        F = DC.FINAL
+        s.show(big("guitar", 1.0), t, F, X, Y(0.5), enter="pop", exit=None,
+               hits=[h for h in DC.HITS if h < F - 0.2][::2], amp=2, z=20)
+        f = max(1.0, min(3.0, FW / len(DC.rows_of("guitar")[0])))
+        DC.smash(s, "guitar", F, X, Y(0.5), f=f, fy=FY, spread=20, dur=q - F)
+        DC.sparks(s, F, X, Y(0.5), n=14, spread=14, dur=q - F, seed=7)
+        for j, h in enumerate(DC.HITS):                   # the hammered ending: a ring per hit, growing
+            s.ring(h, X, Y(0.5), (BRASS, VIOLET)[j % 2], r=6 + j * 1.5, width=1, dur=0.2, z=18)
         strike(t, 99)
-        s.wash(p, q, (20, 4, 34), z=1, fade_out=0.6)
+        s.wash(p, q, (20, 4, 34), z=1, fade_out=0.2)
     scene(a, end, outro)
     s.windows = wins

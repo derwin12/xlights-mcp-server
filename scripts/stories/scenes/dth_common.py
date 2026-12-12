@@ -421,3 +421,62 @@ def sleighbells(s, d, ang, fy=1.0, shake=0):
             dr.point((round(bx), round(by + r * fy * 0.5)), fill=(70, 50, 10, 255))     # the slit
             dr.point((round(bx - 1), round(by - r * fy * 0.5)), fill=(255, 240, 160, 255))  # glint
     return s.drawn(f"dth_sleigh{d}_{round(ang) % 360}_{round(fy * 100)}_{shake}", W, H, draw)
+
+
+# the ending: the band hammers out hits from the last 'yeah' and stops dead on FINAL (high-band / onset peaks)
+HITS = [64.32, 64.48, 64.65, 64.81, 64.97, 65.11, 65.27, 65.44, 65.62, 65.95, 66.13, 66.27, 66.44, 66.6, 66.74,
+        66.97]
+FINAL = 67.34
+# guitar pieces for the smash: (rows, cols) of the "guitar" ART - headstock, neck, left wing, right wing
+GUITAR_PIECES = [((0, 4), (0, 13)), ((4, 11), (0, 13)), ((11, 21), (0, 7)), ((11, 21), (7, 13))]
+
+
+def art_piece(s, name, f, fy, rows, cols):
+    """Part of an ART sprite drawn f times larger (fy taller), and where its centre sits relative to the whole
+    sprite's centre: (key, dx, dy)."""
+    from PIL import Image, ImageDraw
+    full = rows_of(name)
+    w, h = len(full[0]), len(full)
+    W, H = max(1, round(w * f)), max(1, round(h * f * fy))
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    g = f * fy
+    for y in range(*rows):
+        for x in range(*cols):
+            ch = full[y][x]
+            if ch in PAL:
+                x0, y0 = round(x * f), round(y * g)
+                d.rectangle([x0, y0, max(x0, round((x + 1) * f) - 1), max(y0, round((y + 1) * g) - 1)],
+                            fill=PAL[ch] + (255,))
+    bb = im.getchannel("A").getbbox()
+    if not bb:
+        return None
+    key = s.image(f"dth_{name}_p{rows[0]}{cols[0]}x{round(f * 100)}t{round(fy * 100)}", im)
+    return key, (bb[0] + bb[2]) / 2 - W / 2, (bb[1] + bb[3]) / 2 - H / 2
+
+
+def smash(s, name, t, x, y, f=1.0, fy=1.0, spread=None, dur=0.45, z=22):
+    """The sprite breaks into its pieces at t: each flies out from where it sat (and a little down), fading."""
+    spread = spread or max(6, 14 * f)
+    pieces = GUITAR_PIECES if name == "guitar" else [((0, 99), (0, 99))]
+    outs = [(0, -1.0), (0, -0.3), (-1.0, 0.6), (1.0, 0.6)]
+    for (rows, cols), (ox, oy) in zip(pieces, outs):
+        p = art_piece(s, name, f, fy, rows, cols)
+        if not p:
+            continue
+        key, dx, dy = p
+        x0, y0 = x + dx, y + dy
+        s.pic(key, t, t + dur, x0, y0, to=(x0 + ox * spread, y0 + oy * spread * fy), fade_out=dur * 0.6, z=z)
+
+
+def sparks(s, t, x, y, n=10, spread=12, dur=0.4, seed=1, z=24):
+    """A burst of single-LED sparks flying out from (x, y)."""
+    import math
+    rnd = random.Random(seed)
+    for k in range(n):
+        col = (YELLOW, WHITE, FLAME)[k % 3]
+        key = s.drawn(f"dth_spark_{col[0]}_{col[1]}", 1, 1, lambda d, im, col=col: d.point((0, 0), fill=col + (255,)))
+        a = 2 * math.pi * k / n + rnd.uniform(-0.3, 0.3)
+        r = spread * rnd.uniform(0.6, 1.0)
+        s.pic(key, t, t + dur * rnd.uniform(0.7, 1.0), x, y, to=(x + r * math.cos(a), y + r * math.sin(a)),
+              fade_out=dur * 0.5, z=z)

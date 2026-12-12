@@ -200,15 +200,21 @@ def build(s):
 
     # ---------------- outro: the flying-V, the amp, a last strike
     a, b = part("outro")
-    bg("gout", a, end, NIGHT, (50, 6, 70), fi=0.1, fo=0.6)
+    bg("gout", a, end, NIGHT, (50, 6, 70), fi=0.1, fo=0.2)
     if L:
         am = spr("amp")
         ah2 = s.size(am)[1]
         s.show(am, a, end, X, H - ah2 / 2, enter="bottom", exit="fade", z=10)
         s.show(am, a + 0.15, end, X, H - ah2 * 1.5, enter="top", exit="fade", z=10)
+        for j, h in enumerate(DC.HITS[::2]):              # the amps pump on the hammered hits
+            s.ring(h, X, H - ah2, (BRASS, VIOLET)[j % 2], r=ah2 + j, width=SC, dur=0.2, z=11)
+        DC.sparks(s, DC.FINAL, X, H - ah2 * 1.5, n=14, spread=W * 0.4, dur=end - DC.FINAL, seed=3)
+        DC.sparks(s, DC.FINAL, X, H - ah2 / 2, n=12, spread=W * 0.35, dur=end - DC.FINAL, seed=4)
     else:
         gt = spr("guitar")
-        s.show(gt, DC.first(s, "yeah", a, b, a + 0.1), end, X, H / 2, enter="pop", exit="fade",
-               hits=c.beats_in(a + 0.5, end - 0.5), amp=SC, z=20)
+        s.show(gt, DC.first(s, "yeah", a, b, a + 0.1), DC.FINAL, X, H / 2, enter="pop", exit=None,
+               hits=[h for h in DC.HITS if h < DC.FINAL - 0.2][::2], amp=SC, z=20)
+        DC.smash(s, "guitar", DC.FINAL, X, H / 2, f=SC, spread=W * 0.55, dur=end - DC.FINAL)
+        DC.sparks(s, DC.FINAL, X, H / 2, n=16, spread=W * 0.4, dur=end - DC.FINAL, seed=5)
     strike(DC.first(s, "yeah", a, b, a + 0.1), 77 if L else 78, dur=0.5)
     s.ring(DC.first(s, "yeah", a, b, a + 0.1) + 0.1, X, H / 2, VIOLET, r=W * 0.8, width=SC, dur=0.8, z=25)
