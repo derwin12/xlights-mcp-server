@@ -398,6 +398,44 @@ def clock(s, d, minute, hour, rim=GOLD):
     return s.drawn(f"sia_clock{d}_{round(minute * 10)}_{round(hour * 10)}", d, d, draw)
 
 
+def xmas_tree(s, w, h):
+    """A big Christmas tree (w x h): three green tiers with lighter edges, a gold garland swag on each tier, a brown
+    trunk. Returns (key, ornament spots [(x, y)] in the picture, star tip (x, y))."""
+    trunk = max(2, round(h * 0.08))
+    body = h - trunk
+    tiers = 3
+    spots = []
+
+    def draw(dr, im):
+        cx = (w - 1) / 2
+        for k in range(tiers):
+            y0 = round(body * k / (tiers + 0.6))
+            y1 = round(body * (k + 1.6) / (tiers + 0.6))
+            hw0 = w * (0.06 + 0.1 * k)
+            hw1 = w * (0.3 + 0.1 * k)
+            for y in range(y0, min(body, y1)):
+                u = (y - y0) / max(1, y1 - y0)
+                hw = hw0 + (hw1 - hw0) * u
+                dr.line([(cx - hw, y), (cx + hw, y)], fill=(16, 120, 40, 255))
+                dr.point((round(cx - hw), y), fill=(60, 190, 80, 255))
+                dr.point((round(cx + hw), y), fill=(60, 190, 80, 255))
+            gy = y0 + (y1 - y0) * 0.55                               # garland swag across the tier
+            ghw = hw0 + (hw1 - hw0) * 0.55
+            for x in range(round(cx - ghw) + 1, round(cx + ghw)):
+                yy = round(gy + 1.5 * (1 - ((x - cx) / ghw) ** 2))
+                dr.point((x, yy), fill=GOLD + (255,))
+            for j in range(4 + k):                                  # ornament spots on the tier
+                ux = (j + 0.5) / (4 + k)
+                hwm = hw0 + (hw1 - hw0) * 0.85
+                spots.append((round(cx - hwm * 0.85 + 2 * hwm * 0.85 * ux), round(y0 + (y1 - y0) * (0.3 + 0.5 * (j % 2)))))
+        dr.rectangle([round(cx) - 1, body, round(cx) + 1, h - 1], fill=BROWN + (255,))
+    key = s.drawn(f"sia_xtree{w}x{h}", w, h, draw)
+    if not spots:                                                   # cached picture: recompute the spots
+        s.images.pop(key, None)
+        key = s.drawn(f"sia_xtree{w}x{h}", w, h, draw)
+    return key, spots, ((w - 1) / 2, 0)
+
+
 def clock_hand(s, d, pos, n, length, col):
     """One clock hand on a transparent d x d canvas: position pos of n round the dial."""
     def draw(dr, im):

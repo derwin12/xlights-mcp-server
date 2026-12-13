@@ -80,6 +80,33 @@ def build(s):
             cols = [(RED, WHITE), (GREEN, WHITE), (PINK, WHITE), (RED, GREEN, WHITE)][j % 4]
             scene(t - 0.15, t + 1.6, lambda p, q, cols=cols: mint(p, q, cols))
 
+    # ~17 s (user 2026-12-13): a colourful Christmas tree over the shader, its ornaments twinkling
+    def xtree(p, q):
+        tw, th = (16 if W >= 30 else 14), round(H * 0.78)
+        key, spots, (sx, sy) = C.xmas_tree(s, tw, th)
+        x0, y0 = X - tw / 2, H * 0.92 - th
+        s.show(key, p, q, X, y0 + th / 2, enter="bottom", enter_s=0.5, exit="fade", exit_s=0.4, z=20)
+        cols = (RED, GOLD, PINK, WHITE, (48, 112, 255), MINT)
+        o = 2 if H >= 60 else 1
+        bt = c.beats_in(p + 0.5, q - 0.3)
+        for i, (ox, oy) in enumerate(spots):
+            t, k = p + 0.5 + 0.05 * i, i
+            while t < q - 0.3:                         # each ornament blinks through the colours, off between
+                col = cols[k % len(cols)]
+                dot = s.drawn(f"sia_orn{o}_{col[0]}{col[1]}{col[2]}", o, o,
+                              lambda d, im, col=col: d.rectangle([0, 0, o - 1, o - 1], fill=col + (255,)))
+                on = 0.3 + 0.1 * (i % 3)
+                s.pic(dot, t, min(q - 0.3, t + on), x0 + ox + 0.5, y0 + oy + 0.5, z=22)
+                t += on + 0.12
+                k += 1
+        star = big("star", 0.45)
+        for j, b0 in enumerate([p + 0.5] + bt):
+            b1 = bt[j] if j < len(bt) else q - 0.1
+            s.pic(star, b0, b0 + 0.15, X, y0 + 2, scale=(100, 140), z=23)
+            s.pic(star, b0 + 0.15, max(b0 + 0.16, b1), X, y0 + 2, z=23)
+        s.twinkle(p, q, (GOLD, WHITE), count=6, z=19, fade=0.3)
+    scene(16.0, 19.6, xtree)
+
     # hearts
     for t in times(s, "heart"):
         scene(t - 0.1, t + 1.5, lambda p, q: (
