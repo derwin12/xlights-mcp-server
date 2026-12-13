@@ -35,12 +35,15 @@ def build(s):
     big = lambda name, k=1.0, **kw: fit(s, name, FW * k, fmax=3.0, fy=FY, **kw)   # noqa: E731
     end = c.duration - 0.25
     wins = []
+    on_top = []     # scenes that play over the running shader (not cut out of it)
 
-    def scene(a, b, fn):
+    def scene(a, b, fn, over=False):
         b = min(b, end)
         if b - a < 0.3 or not all(b <= p or a >= q for p, q in wins):
             return
         wins.append((a, b))
+        if over:
+            on_top.append((a, b))
         fn(a, b)
 
     def stack(word, t0, t1, col, shade):
@@ -54,10 +57,11 @@ def build(s):
         d = FW
         C.spinner(s, lambda k: C.peppermint(s, d, k * 30, cols, fy=FY), p, q, X, Y(0.5), step=0.07, steps=12,
                   fade_out=0.25, z=20)
-        s.wash(p, q, (20, 4, 16), z=1, fade_in=0.1, fade_out=0.2)
+        # no backdrop wash (user 2026-12-13, v5 at 1:27: the peppermint looked stuck on top of something else) -
+        # the peppermint scenes spin over the shader instead
 
     # intro
-    scene(0.3, 3.4, lambda p, q: (mint(p, q), s.twinkle(p, q, (WHITE, PINK), count=8, z=10)))
+    scene(0.3, 3.4, lambda p, q: (mint(p, q), s.twinkle(p, q, (WHITE, PINK), count=8, z=10)), over=True)
 
     # 'wheel': a Ferris wheel turning
     for t in times(s, "wheel"):
@@ -77,8 +81,9 @@ def build(s):
                 s.wash(p, q, (40, 4, 20), z=1, fade_in=0.1, fade_out=0.2)
             scene(t - 0.2, t + 1.8, rnd)
         else:
-            cols = [(RED, WHITE), (GREEN, WHITE), (PINK, WHITE), (RED, GREEN, WHITE)][j % 4]
-            scene(t - 0.15, t + 1.6, lambda p, q, cols=cols: mint(p, q, cols))
+            # no green: they spin over the mint / green verse shaders (v6)
+            cols = [(RED, WHITE), (PINK, WHITE), (RED, GOLD), (RED, PINK, WHITE)][j % 4]
+            scene(t - 0.15, t + 1.6, lambda p, q, cols=cols: mint(p, q, cols), over=True)
 
     # ~17 s (user 2026-12-13): a colourful Christmas tree over the shader, its ornaments twinkling
     def xtree(p, q):
@@ -174,4 +179,4 @@ def build(s):
         s.twinkle(p, q, (GOLD, PINK, WHITE), count=14, z=10),
         s.wash(p, q, (30, 4, 20), z=1, fade_in=0.2, fade_out=1.0)))
     _ = (MINT,)
-    s.windows = wins
+    s.windows = [w for w in wins if w not in on_top]
