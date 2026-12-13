@@ -274,6 +274,9 @@ LOOKS = {
               "HAIR": (78, 58, 54), "HAIR_D": (52, 38, 36), "HAIR_L": (140, 112, 104),
               "LIP": (175, 62, 52), "LIP_D": (125, 40, 36), "MOUTH": (112, 26, 32), "TONGUE": (236, 112, 122),
               "EYE": (150, 128, 112), "IRIS": (70, 44, 30), "LASH": (60, 44, 40)},
+    "sia": {"SKIN": (250, 212, 190), "SKIN_D": (218, 166, 142), "BLUSH": (245, 145, 150),
+            "HAIR": (250, 244, 222), "HAIR_D": (205, 196, 170), "HAIR_L": (255, 255, 248),
+            "LIP": (215, 30, 55), "LIP_D": (150, 15, 35), "IRIS": (90, 130, 170), "LASH": (40, 28, 24)},
     "babylon": {"SKIN": (176, 108, 64), "SKIN_D": (132, 78, 44), "BLUSH": (204, 112, 80),
                 "HAIR": (110, 70, 50), "HAIR_D": (74, 46, 34), "HAIR_L": (168, 120, 84),
                 "LIP": (196, 70, 70), "LIP_D": (140, 44, 44), "MOUTH": (112, 26, 32), "TONGUE": (236, 112, 122),
@@ -316,6 +319,36 @@ def mariah_extras(im: Image.Image):
     d.rectangle([cx - 8, 30, cx + 7, 30], fill=fur)       # white fur collar
     d.point((cx - 9, 31), fill=fur)
     d.point((cx + 8, 31), fill=fur)
+
+
+def sia_extras(im: Image.Image):
+    """Sia, 'Round and Round' (2018, Target holiday campaign; the YouTube video is one still of her in Christmas
+    wrapping paper): her two-tone wig - a platinum bob cut at the jaw with the black half on her left, blunt bangs - a
+    big red-and-white striped bow on top, and a red wrapping-paper neckline."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    blk, blk_l = (28, 24, 30), (80, 74, 86)
+    for y in range(25, 32):                                # bob: the long hair stops at the jaw
+        for x in list(range(cx - 16, cx - 9)) + list(range(cx + 9, cx + 16)):
+            if 0 <= x < im.width:
+                d.point((x, y), fill=(0, 0, 0))
+    d.rectangle([cx - 12, 23, cx - 10, 24], fill=HAIR_D)   # the bob's ends curl in under the jaw
+    d.rectangle([cx + 9, 23, cx + 11, 24], fill=HAIR_D)
+    for y in range(0, 25):                                 # black half of the wig (her left = image right)
+        for x in range(cx + 1, cx + 16):
+            if 0 <= x < im.width and im.getpixel((x, y)) in (HAIR, HAIR_D, HAIR_L):
+                d.point((x, y), fill=blk if im.getpixel((x, y)) != HAIR_L else blk_l)
+    d.line([(cx + 4, 2), (cx + 7, 5)], fill=blk_l)          # sheen on the black side
+    red, white, dark = (220, 20, 40), (255, 255, 255), (140, 8, 24)
+    bx = cx - 6                                                         # big bow, perched on the blonde side
+    d.polygon([(bx - 1, 3), (bx - 7, 0), (bx - 7, 6)], fill=red)
+    d.polygon([(bx + 1, 3), (bx + 7, 0), (bx + 7, 6)], fill=red)
+    for x in (bx - 5, bx - 3, bx + 3, bx + 5):                          # wrapping-paper stripes
+        d.line([(x, 1), (x, 5)], fill=white)
+    d.rectangle([bx - 1, 2, bx + 1, 4], fill=dark)                       # knot
+    d.rectangle([cx - 9, 31, cx + 8, 31], fill=red)                      # red wrapping-paper neckline
+    for x in range(cx - 8, cx + 8, 3):
+        d.point((x, 31), fill=white)
 
 
 def kristen_extras(im: Image.Image):
@@ -1404,6 +1437,8 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         decor_extras(im)
     elif LOOK == "kristen":
         kristen_extras(im)
+    elif LOOK == "sia":
+        sia_extras(im)
     elif LOOK == "kirstin":
         kirstin_extras(im)
     elif LOOK == "scott":
