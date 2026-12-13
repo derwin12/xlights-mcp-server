@@ -13,7 +13,9 @@ import re
 import shutil
 from pathlib import Path
 
-EFFECT = re.compile(r'<Effect name="Text" startTime="(\d+)" endTime="(\d+)" ref="(\d+)"[^>]*/>')
+# any attribute order (map_sequence writes name/start/end/ref, retext_lyrics writes ref/name/start/end)
+EFFECT = re.compile(r'<Effect (?=[^>]*\bname="Text")(?=[^>]*\bstartTime="(\d+)")(?=[^>]*\bendTime="(\d+)")'
+                    r'(?=[^>]*\bref="(\d+)")[^>]*/>')
 
 
 def main():
