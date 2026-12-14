@@ -43,6 +43,7 @@ class ServerConfig(BaseModel):
     fpp: FPPConfig = Field(default_factory=FPPConfig)
     audio: AudioConfig = Field(default_factory=AudioConfig)
     wiki_path: str = ""  # local clone of xLightsSequencer/xLights.wiki
+    xlights_binary: str = ""  # xLights executable for headless renders; found automatically when empty
 
     @property
     def active_show_path(self) -> Path | None:
