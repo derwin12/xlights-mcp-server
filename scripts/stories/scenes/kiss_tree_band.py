@@ -15,6 +15,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from PIL import Image  # noqa: E402
+
 import kiss_common as C  # noqa: E402
 from kiss_common import GOLD, GREEN, ICE, RED, SILVER, WHITE, fit  # noqa: E402
 
@@ -29,20 +31,28 @@ def build(s):
     X = W / 2
     FW = 16 if W >= 30 else 14
     FY = round(0.7 * H / W, 2)
-    big = lambda name, k=0.85: fit(s, name, FW * k, fmax=3.0, fy=FY)   # noqa: E731
+    big0 = lambda name, k=0.85: fit(s, name, FW * k, fmax=3.0, fy=FY)   # noqa: E731
     bars = [b for b in c.bars_in(6.5, 15.2)]                 # 6.733 8.382 10.054 11.702 13.374 15.023
     s.windows = [(0.0, 0.0)]                                 # cut nothing: the fire / pinwheel stay underneath
+    big = lambda name, k=0.85: halo(big0(name, k))           # noqa: E731
 
-    def panel(w, h):
-        """A dark stage panel behind a member: the fire around it, the member readable on it (v6: lost in the fire)."""
-        w, h = round(w), round(h)
-        return s.drawn(f"kiss_panel{w}x{h}", w, h, lambda d, im: d.rectangle([0, 0, w - 1, h - 1],
-                                                                             fill=(14, 4, 10, 255)))
+    def halo(key):
+        """The sprite with a 1-LED dark outline: readable over the bright fire, the fire still showing all round
+        (v7's dark panels read as a lost transparent background - user)."""
+        im = s.images[key]
+        w, h = im.size
+        out = Image.new("RGBA", (w + 2, h + 2), (0, 0, 0, 0))
+        a = im.getchannel("A")
+        grown = Image.new("L", (w + 2, h + 2), 0)
+        for dx in (0, 1, 2):
+            for dy in (0, 1, 2):
+                grown.paste(255, (dx, dy), a)
+        out.paste(Image.new("RGBA", (w + 2, h + 2), (12, 4, 8, 255)), (0, 0), grown)
+        out.paste(im, (1, 1), im)
+        return s.image(key.rsplit("/", 1)[1][:-4] + "_halo", out)
 
     # bar 1: the gold guitar flies up and spins on the beats
     g = big("guitar", 0.9)
-    gw, gh = s.size(g)
-    s.pic(panel(gw + 6, gh + 8), bars[0], bars[1], X, H * 0.5, fade_in=0.15, fade_out=0.2, z=12)
     s.show(g, bars[0] + 0.05, bars[1], X, H * 0.5, enter="bottom", enter_s=0.35, exit="top", exit_s=0.25,
            hits=c.beats_in(bars[0] + 0.5, bars[1] - 0.3), amp=3, z=20)
 
@@ -54,7 +64,6 @@ def build(s):
         base = big(C.POSES[who][0])
         bw, bh = s.size(base)
         y = H * 0.62
-        s.pic(panel(bw + 6, bh * 1.35), a, b, X, y - bh * 0.1, fade_in=0.15, fade_out=0.2 if last else 0, z=12)
         s.ring(a, X, y, col, r=W * 0.9, width=2, dur=0.5, z=18)
         s.ring(a + 0.15, X, y, WHITE, r=W * 0.7, width=1, dur=0.45, z=18)
         # base frame with the poses on the beats (beats 2 and 4: pose 1, beat 3: pose 2)
