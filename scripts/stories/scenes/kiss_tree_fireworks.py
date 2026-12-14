@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+import kiss_common as C  # noqa: E402
 from kiss_common import GOLD, GREEN, RED, WHITE, times  # noqa: E402
 from matrix_scenes import Fx, palette, snap  # noqa: E402
 
@@ -25,9 +26,12 @@ FIREWORKS = ("E_CHECKBOX_FIRETIMING=0,E_CHECKBOX_Fireworks_Gravity=1,E_CHECKBOX_
 
 def build(s):
     s.windows = [(0.0, 0.0)]
+    # the last 'party' of each chorus: fireworks all through the balloons' rise (kiss_tree_extras, pt + 0.1 .. + 2.6;
+    # user: "add fireworks with the balloon images")
+    last = {times(s, "party", a, z)[-1] for a, z in C.SPANS if times(s, "party", a, z)}
     spans = []
     for t in times(s, "party"):
-        p, q = t - 0.05, t + 1.6
+        p, q = t - 0.05, t + (2.8 if t in last else 1.6)
         if spans and p <= spans[-1][1]:
             spans[-1][1] = q
         else:

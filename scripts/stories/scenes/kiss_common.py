@@ -620,3 +620,47 @@ def choruses(s):
         out.append(dict(a=a, z=z, kiss=h0, stars=h1, arms=h0, lightning=h0, onyx=h1, opal1=h1, sky2=h1, opal2=h0,
                         sunshine=h0, hook=hook))
     return out
+
+
+def car(s, w, fy, phase):
+    """An original red hot rod taking a Christmas tree home (tree tied on the roof), facing right, w LEDs wide;
+    rows stretched by fy (tree buffers). phase 0..3 turns the wheels."""
+    h = max(8, round(w * 0.72 * fy))
+
+    def draw(d, im):
+        X = lambda f: round(f * (w - 1))                       # noqa: E731
+        Yp = lambda f: round(f * (h - 1))                      # noqa: E731
+        RED_, DARK = (230, 20, 20), (120, 0, 10)
+        # the tree on the roof
+        top, base = Yp(0.02), Yp(0.38)
+        for y in range(top, base + 1):
+            u = (y - top) / max(1, base - top)
+            hw = 0.03 * w + u * 0.2 * w
+            for x in range(w):
+                if abs(x - 0.43 * (w - 1)) <= hw:
+                    d.point((x, y), fill=(0, 150, 30, 255) if (x + y) % 5 else (0, 90, 20, 255))
+        for fx, fyy, col in ((0.36, 0.25, (255, 40, 40)), (0.5, 0.31, (255, 200, 40)), (0.44, 0.17, (80, 140, 255))):
+            d.point((X(fx), Yp(fyy)), fill=col + (255,))
+        d.point((X(0.43), top), fill=(255, 210, 40, 255))
+        # cab with two windows
+        d.polygon([(X(0.18), Yp(0.6)), (X(0.26), Yp(0.39)), (X(0.62), Yp(0.39)), (X(0.72), Yp(0.6))], fill=RED_ + (255,))
+        d.line([(X(0.2), Yp(0.39)), (X(0.66), Yp(0.39))], fill=(150, 75, 20, 255))      # the rope
+        wy0, wy1 = Yp(0.43), Yp(0.56)
+        d.rectangle([X(0.28), wy0, X(0.43), wy1], fill=(170, 220, 255, 255))
+        d.rectangle([X(0.47), wy0, X(0.63), wy1], fill=(170, 220, 255, 255))
+        # body
+        d.rectangle([X(0.0), Yp(0.6), X(1.0), Yp(0.84)], fill=RED_ + (255,))
+        d.line([(X(0.04), Yp(0.71)), (X(0.9), Yp(0.71))], fill=(255, 190, 0, 255))         # gold stripe
+        d.rectangle([X(0.94), Yp(0.62), X(1.0), Yp(0.69)], fill=(255, 255, 150, 255))      # headlight
+        d.rectangle([X(0.0), Yp(0.62), X(0.03), Yp(0.69)], fill=(255, 80, 0, 255))         # tail light
+        d.line([(X(0.0), Yp(0.84)), (X(1.0), Yp(0.84))], fill=DARK + (255,))
+        # wheels: black tyres, silver hubs, a white spoke going round
+        r = max(2, round(0.11 * w))
+        ry = max(2, round(r * fy))
+        for cx in (X(0.22), X(0.78)):
+            cy = h - 1 - ry
+            d.ellipse([cx - r, cy - ry, cx + r, cy + ry], fill=(25, 25, 25, 255))
+            d.ellipse([cx - r // 2, cy - ry // 2, cx + r // 2, cy + ry // 2], fill=(170, 170, 185, 255))
+            ang = phase * math.pi / 2
+            d.point((round(cx + math.cos(ang) * r * 0.75), round(cy + math.sin(ang) * ry * 0.75)), fill=(255, 255, 255, 255))
+    return s.drawn(f"kiss_car{w}x{h}_{phase % 4}", w, h, draw)

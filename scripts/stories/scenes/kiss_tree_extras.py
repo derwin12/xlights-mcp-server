@@ -88,10 +88,8 @@ def build(s):
     dv = times(s, "drive", 30.0, b)                 # on the verse's last two 'drive's (user: it came in too early)
     t0, t1 = (dv[0] - 0.1, min(b - 0.05, dv[-1] + 0.6)) if dv else (31.0, 35.2)
     CAR = (t0, t1)
-    for i in range(int((t1 - t0) / 0.1)):
-        p, q = t0 + i * 0.1, t0 + (i + 1) * 0.1
-        f = i / max(1, int((t1 - t0) / 0.1) - 1)
-        s.pic(keys[i % len(keys)], p, q, -cw / 2 + f * (W + cw), Y(0.78), z=20)
+    # the car itself is our own drawn hot rod now: kiss_tree_car.py (user 2026-12-14); this keeps the wash + window
+    _ = (keys, cw)
     s.wash(t0, t1, (2, 4, 20), z=1, fade_in=0.3, fade_out=0.3)
 
     # v2: the drummer bangs along on the beats
