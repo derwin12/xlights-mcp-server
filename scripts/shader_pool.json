@@ -1,5 +1,5 @@
 {
-  "_about": "Mega Tree / Matrix shader pool for enhance_layout.py. Settings = the user's own most common Mega Tree settings (E:/2023/ShowFolder3D sequences, transitions/layer keys and timing-track curves removed). mood: calm = verses/outro, drive = choruses, peak = loudest choruses; grouped by measured motion on the 20x75 Mega Tree (2026-10-26). Dropped 2026-11-30: Fire World (one big planet sphere, too large for the tree; user). Dropped 2026-12-04: Tie Die (user: 'lets not use the Tie Die.fs'). Dropped 2026-12-07: Great Ball of Fire (user: not needed on the tree, Frosty The Snowman).",
+  "_about": "Mega Tree / Matrix shader pool for enhance_layout.py. Settings = the user's own most common Mega Tree settings (E:/2023/ShowFolder3D sequences, transitions/layer keys and timing-track curves removed). mood: calm = verses/outro, drive = choruses, peak = loudest choruses; grouped by measured motion on the 20x75 Mega Tree (2026-10-26). Dropped 2026-11-30: Fire World (one big planet sphere, too large for the tree; user). Dropped 2026-12-04: Tie Die (user: 'lets not use the Tie Die.fs'). Dropped 2026-12-07: Great Ball of Fire (user: not needed on the tree, Frosty The Snowman). Dropped 2026-12-14: SSL Fog (vendor shader; user, KISS Rock And Roll All Nite).",
   "shaders": {
     "Aurora": {
       "mood": "calm",
@@ -24,12 +24,6 @@
       "motion": 10.1,
       "settings": "E_SLIDER_SHADERXYZZY_color1=45,E_SLIDER_SHADERXYZZY_color2=100,E_SLIDER_SHADERXYZZY_cycle1=133,E_SLIDER_SHADERXYZZY_cycle2=22,E_SLIDER_SHADERXYZZY_depthX=85,E_SLIDER_SHADERXYZZY_depthY=25,E_SLIDER_SHADERXYZZY_loopcycle=8500,E_SLIDER_SHADERXYZZY_nudge=1,E_SLIDER_SHADERXYZZY_rate1=190,E_SLIDER_SHADERXYZZY_rate2=60,E_SLIDER_Shader_Speed=100,E_TEXTCTRL_Shader_LeadIn=0",
       "from": "8 songs in E:/2023/ShowFolder3D (Mega Tree)"
-    },
-    "SSL Fog": {
-      "mood": "calm",
-      "motion": 4.64,
-      "settings": "E_SLIDER_SHADERXYZZY_cloudDensity=100,E_SLIDER_SHADERXYZZY_cloudHeight=250,E_SLIDER_SHADERXYZZY_noisiness=35,E_SLIDER_SHADERXYZZY_speed=10,E_SLIDER_Shader_Speed=100,E_TEXTCTRL_Shader_LeadIn=0,E_TEXTCTRL_Shader_Offset_X=0,E_TEXTCTRL_Shader_Offset_Y=0,E_TEXTCTRL_Shader_Zoom=0",
-      "from": "5 songs in E:/2023/ShowFolder3D (Mega Tree)"
     },
     "Wisps": {
       "mood": "calm",
