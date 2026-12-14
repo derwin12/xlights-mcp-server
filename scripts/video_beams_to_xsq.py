@@ -474,6 +474,7 @@ def main():
     ap.add_argument("--audio", help="audio file (video's soundtrack, aligned to video t=0): sets the "
                     "sequence media file and adds a Beats timing track")
     ap.add_argument("--upright-full", type=float, default=UPRIGHT_FULL, help="--pan-mode upright: lean (deg) at which pan reaches 90 (larger = heads tilt toward the camera more)")
+    ap.add_argument("--no-park", action="store_true", help="--pan-mode upright: a dark head does not return to pan 0 / tilt 0; it goes straight to the next beam's pose and waits there")
     ap.add_argument("--upright-cap", type=float, default=UPRIGHT_CAP, help="--pan-mode upright: largest pan in deg (45 keeps the yoke arms in view)")
     ap.add_argument("--pan-mode", choices=["fixed", "lean", "steer", "orient", "upright"], default="fixed",
                     help="fixed: pan 90 deg, tilt = lean; lean: pan swivels with the beam; steer: tilt held near "
@@ -667,7 +668,7 @@ def main():
                     split = seg[0] - pre_ms
                     filled.append((cursor, split, gpp, gpp, gtt, gtt, hsv_gap, DARK_DIMMER, False, False))
                     cursor = split
-                if args.pan_mode == "upright" and seg[0] - cursor > pre_ms:
+                if args.pan_mode == "upright" and not args.no_park and seg[0] - cursor > pre_ms:
                     # upright mode: while dark every head stands straight forward and up (pan 0, tilt 0), as the source
                     # heads do, and only swings to the next beam's pose for the last UPRIGHT_PRE_MS ...
                     split = seg[0] - pre_ms

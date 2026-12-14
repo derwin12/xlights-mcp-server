@@ -136,6 +136,16 @@ per video (1000 vs 1080 high): find the vertical-beam frame, measure beam x, hea
   layer 1 is the baseline, layer 0 on top) and `compare_to_vendor.py` scores a conversion. Geometry: pan = DMX*540/255, tilt = DMX*220/255 - 110, beam = (sin t sin p, cos t,
   sin t cos p); the vendor motors slew at 120 deg/s. Livingston Shadow: lit F1 0.948, screen lean median 1.95 deg, 3D direction median 7.3 deg (depth is the weak part).
 
+## RGB Sequences videos (beams only, no head bodies; sequences named `RGBS_<title> vN`)
+- Carol of the Bells (7N0cBZrEs7s): 4 white heads above the roof peak, beams start at y 230 (1280x720), x 558/655/739/838 (uneven spacing; measured from
+  the all-vertical frame at 41.45 s). Analysis: `--max-angle 85 --min-score 8 --cover-level 5 --base-slack 9` (black sky; leans reach ~80 deg, real).
+- Converter: `--models MH-3,MH-4,MH-5,MH-6 --pan-mode upright --upright-full 20 --upright-cap 45 --white --no-park`.
+  **`--no-park`**: the user does not want dark heads to return home (pan 0 / tilt 0) between beams; they go straight to the next beam's pose and wait there.
+  Prefer it for any source whose heads are not drawn (nothing shows where they rest).
+- With no head bodies the MH Preview framing check is not needed; the whole-house view works for a beam comparison (crop `crop=760:434:140:0` of the 1920x1058 render).
+- xLights may be on another show folder: when no sequence is open, `{"cmd":"changeShowFolder","folder":"F:\\ShowFolderAI","force":"false"}` to `/xlDoAutomation`,
+  and `switch_show ShowFolderAI` in the MCP (render_clip resolves the sequence path from the MCP's active show).
+
 ## Traps seen so far
 - Dropping short path segments left holes that the dark gap-fill turned into flicker; the converter now merges them.
 - Preview `SlewLimit` is a speed cap on how the head is *drawn* (deg/s per motor; not the DMX values). It was 100 and the source sweeps
