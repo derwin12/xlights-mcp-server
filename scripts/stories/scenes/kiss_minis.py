@@ -67,7 +67,7 @@ def build(s):
         half = bars[len(bars) // 2] if bars else (a + b) / 2
         for k, (p, q) in enumerate(((a + 0.3, half), (half, b - 0.2))):
             m = who[k]
-            key = art(s, m, 1, flip=(k == 1))
+            key = art(s, C.POSES[m][0], 1, flip=(k == 1))
             dur = min(2.5, (q - p) * 0.4)
             # stand in the first window, strut over, stand in the other
             st0, st1 = (sl, sr) if k == 0 else (sr, sl)
@@ -106,11 +106,13 @@ def build(s):
             bounds = [a] + hk[1:] + [b]
             spans = [(p, q, (order[(2 * k) % 4], order[(2 * k + 1) % 4])) for k, (p, q) in
                      enumerate(zip(bounds, bounds[1:]))]
-        for p, q, (ml, mr) in spans:
-            sl.show(art(sl, ml, 1), p + 0.1, q, W / 2, fy - y0, enter="bottom", exit="fade",
-                    hits=c.beats_in(p + 0.4, q - 0.3), amp=1, z=20)
-            sr.show(art(sr, mr, 1, flip=True), p + 0.2, q, W / 2, fy - y0, enter="bottom", exit="fade",
-                    hits=c.beats_in(p + 0.4, q - 0.3)[1:], amp=1, z=20)
+        for p, q, (ml, mr) in spans:          # each strikes their rock poses (C.POSES) on the beat
+            for st, m, t0, flip in ((sl, ml, p + 0.1, False), (sr, mr, p + 0.2, True)):
+                base, ev = C.pose_events(s, m, t0, q)
+                bh = st.size(art(st, base, 1, flip=flip))[1]
+                C.perform(st, base, t0, q, W / 2, fy - y0 - (bh - 20) / 2, ev,
+                          lambda n, st=st, flip=flip: art(st, n, 1, flip=flip), -1 if flip else 1,
+                          hits=c.beats_in(t0 + 0.3, q - 0.3)[(1 if flip else 0)::2], amp=1)
         for j, t in enumerate(times(s, "night", a, b)):
             x0, x1 = (xl, xr) if j % 2 == 0 else (xr, xl)
             s.glide(pick, [(t, x0, y0 + 9), (t + 0.4, (x0 + x1) / 2, y0 + 2), (t + 0.8, x1, y0 + 9)], z=24)

@@ -279,6 +279,165 @@ RRRRRRR
 }
 
 
+def _pose(base, top, legs):
+    """A pose: rows top.. of `base` (or new rows) + new leg rows; every row 13 wide."""
+    rows = [r for r in ART[base].strip("\n").splitlines() if r.strip()] if isinstance(top, int) else top
+    rows = (rows[:top] if isinstance(top, int) else rows) + legs
+    assert all(len(r) == 13 for r in rows), (base, [r for r in rows if len(r) != 13])
+    return "\n" + "\n".join(rows) + "\n"
+
+
+# ---- band poses (user 2026-12-14: rock-show poses - horns, jumps, kicks, stomps, sticks up; our own band only)
+ART["snow_horns"] = _pose("snow", [          # rock-horns hand up (viewer's right)
+    "..........W.W",
+    "..........WWW",
+    "...KKKKKKK.S.",
+    "..KKKKKKKKKS.",
+    ".KKKWWWWWKKS.",
+    ".KKKWKWKWKKS.",
+    ".KKIWWWWWKS..",
+    "..KKWWRWWKS..",
+    "....WWWWWS...",
+    ".....SSSS....",
+    ".W.SSSSSSS...",
+    ".S.SSSISSS...",
+    "..SSSIIISS...",
+    "...SSSISSS...",
+    "...SSSSSSS...",
+    "....KKKKK....",
+    "....KK.KK....",
+    "...KK...KK...",
+    "..SSS...SSS..",
+    "..SSS...SSS.."], [])
+ART["candy_kick"] = _pose("candy", 14, [      # high kick, guitar on
+    ".....KK..KKK.",
+    ".....KK...KKR",
+    "....RRR....WW",
+    "....WWW......"])
+ART["candy_jump"] = _pose("candy", [          # in the air, knees up, guitar neck raised
+    "...KKKKKKK..S",
+    "..KKKKKKKKKS.",
+    ".KKKWWWWWKS..",
+    ".KKKWKWKWKS..",
+    ".KKRWWWWWSK..",
+    ".KKKWWRWWSK..",
+    "....WWWWS....",
+    ".....RRS.....",
+    "..WRRRRSRR...",
+    "..RRRWSWRRRW.",
+    "...YYSRRRR...",
+    "..YYYYYRR....",
+    ".YYYYYKKK....",
+    "..YYYKKKKK...",
+    "...KK...KK...",
+    "..KK.....KK..",
+    ".RRR.....RRR.",
+    ".WWW.....WWW."], [])
+ART["deer_stomp"] = _pose("deer", 16, [       # wide stance, left boot up
+    "....KK...KK..",
+    "..GGG.....KK.",
+    "..YYY....GGG.",
+    ".........YYY."])
+ART["deer_stomp2"] = _pose("deer", 16, [      # wide stance, right boot up
+    "...KK...KK...",
+    "..KK.....GGG.",
+    ".GGG.....YYY.",
+    ".YYY........."])
+_HOLLY_LEGS = [
+    "...KKKKKKK...",
+    "....KKKKK....",
+    "....KK.KK....",
+    "....KK.KK....",
+    "....KK.KK....",
+    "....KK.KK....",
+    "...GGG.GGG...",
+    "...YYY.YYY..."]
+ART["holly_stand"] = _pose("holly", 12, _HOLLY_LEGS)          # sticks down at his sides
+ART["holly_sticks"] = _pose("holly_hit", 12, _HOLLY_LEGS)     # both sticks up over his head
+ART["holly_sticks2"] = _pose("holly_hit", [                  # sticks crossed - the twirl
+    ".....S.S.....",
+    "..W...S...W..",
+    "...WKKKKKKW..",
+    ".KKGWWWWWKKK.",
+    ".KGRWKWKWKKK.",
+    ".KKGWWWWWKKK.",
+    "..KKWWRWWKK..",
+    "....WWWWW....",
+    ".....KKK.....",
+    "...KKKKKKK...",
+    "..KKKGKGKKK..",
+    "...KKKKKKK..."], _HOLLY_LEGS)
+POSES = {   # each member's base frame and the poses that go with the beat
+    "snow": ("snow", ["snow_up", "snow_horns"]),
+    "candy": ("candy", ["candy_kick", "candy_jump"]),
+    "deer": ("deer", ["deer_stomp", "deer_stomp2"]),
+    "holly": ("holly_stand", ["holly_sticks", "holly_sticks2"]),
+}
+
+
+def _xmid(name):
+    """The drawn pixels' horizontal centre minus the grid's, in sprite pixels (pictures are cropped to their pixels)."""
+    rows = rows_of(name)
+    xs = [x for r in rows for x, ch in enumerate(r) if ch in PAL]
+    return (min(xs) + max(xs) + 1) / 2 - len(rows[0]) / 2
+
+
+def perform(s, base, a, b, x, y, events, spr, scale=1.0, *, hits=(), amp=1, enter="bottom", enter_s=0.6,
+            exit_s=0.8, z=20):
+    """A member on stage a..b: the `base` frame centred at (x, y), hopping on `hits`, switched to a pose for each
+    event (t, pose_name, dur, lift) - lift raises it (jumps). Poses keep the feet on the floor and the body centre.
+    Events that would overlap the last one are skipped."""
+    key = spr(base)
+    bh = s.size(key)[1]
+    segs, t = [], a + enter_s
+    for h, pn, dur, lift in sorted(events):
+        if h < t + 0.15 or h + dur > b - 0.3:
+            continue
+        segs.append((base, t if segs else a, h, 0))
+        segs.append((pn, h, h + dur, lift))
+        t = h + dur
+    segs.append((base, t if segs else a, b, 0))
+    for i, (n, p, q, lift) in enumerate(segs):
+        if q - p < 0.03:
+            continue
+        last = i == len(segs) - 1
+        k = spr(n)
+        if i == 0:
+            s.show(k, p, q, x, y, enter=enter, exit="fade" if last else None, enter_s=enter_s, exit_s=exit_s,
+                   hits=[h for h in hits if p + enter_s < h < q - 0.3], amp=amp, z=z)
+        elif n == base:
+            s.hold(k, p, q, x, y, hits=[h for h in hits if p + 0.05 < h < q - 0.3], amp=amp,
+                   fade_out=exit_s if last else 0, z=z)
+        else:
+            ph = s.size(k)[1]
+            px = x + (_xmid(n) - _xmid(base)) * scale
+            s.pic(k, p, q, px, y + (bh - ph) / 2 - lift, z=z)
+
+
+def pose_events(s, member, a, b, F=1):
+    """(base name, [(t, pose name, dur, lift)]) for a member over a..b: choruses on beats, verses / pre on bars,
+    the hook words on top."""
+    base, _ = POSES[member]
+    kind = KIND.get(next((n for n, (p, q) in PARTS if p <= a < q), "v1"), "verse")
+    chorus = kind == "chorus"
+    bt = s.cues.beats_in(a + 1, b) if chorus else s.cues.bars_in(a + 1, b)
+    ev = []
+    if member == "snow":
+        ev += [(t, "snow_up", 1.2, 0) for t in hooks(s, a, b)]
+        ev += [(t, "snow_horns", 1.0, 0) for t in times(s, "night", a, b)]
+        if not chorus:
+            ev += [(t, "snow_horns", 0.5, 0) for t in bt[1::2]]
+    elif member == "candy":
+        ev += [(t, "candy_jump", 0.55, round(3 * F)) for t in times(s, "party", a, b)]
+        ev += [(t, "candy_kick", 0.3, 0) for t in bt[1::2]]
+    elif member == "deer":
+        ev += [(t, ("deer_stomp", "deer_stomp2")[j % 2], 0.25, 0) for j, t in enumerate(bt)]
+    elif member == "holly":
+        ev += [(t, "holly_sticks", 0.8, 0) for t in hooks(s, a, b)]
+        ev += [(t, ("holly_sticks", "holly_sticks2")[j % 2], 0.25, 0) for j, t in enumerate(bt)]
+    return base, ev
+
+
 def rows_of(name):
     rows = [r for r in ART[name].strip("\n").splitlines() if r.strip()]
     w = max(len(r) for r in rows)

@@ -99,28 +99,9 @@ def build(s):
     beats = c.beats_in(0, end)
     hk = C.hooks(s)
 
-    def perform(name, alt, a, b, x, y, alts, alt_len, hits, enter):
-        """name on stage a..b hopping on hits; swapped for `alt` for alt_len after each time in alts."""
-        key, key2 = spr(name), (spr(alt) if alt else None)
-        segs, t = [], a
-        for h in sorted(alts):
-            if key2 is None or h < t + 0.4 or h + alt_len > b - 0.4:
-                continue
-            segs.append((key, t, h))
-            segs.append((key2, h, h + alt_len))
-            t = h + alt_len
-        segs.append((key, t, b))
-        for i, (k, p, q) in enumerate(segs):
-            hs = [h for h in hits if p + 0.05 < h < q - 0.3]
-            if i == 0:
-                s.show(k, p, q, x, y, enter=enter, exit="fade" if i == len(segs) - 1 else None, enter_s=0.6,
-                       exit_s=0.8, hits=hs, amp=F, z=20)
-            else:
-                s.hold(k, p, q, x, y, hits=hs, amp=F, fade_out=0.8 if i == len(segs) - 1 else 0, z=20)
-
-    for name, (x, t_in) in cast.items():
-        alt, alts = ("snow_up", hk) if name == "snow" else (None, [])
-        perform(name, alt, t_in, end, x, yf, alts, 1.3, beats[::2], "left" if L else "right")
+    for name, (x, t_in) in cast.items():          # each member strikes their rock poses (C.POSES) on the beat
+        base, ev = C.pose_events(s, name, t_in, end, F)
+        C.perform(s, base, t_in, end, x, yf, ev, spr, F, hits=beats[::2], amp=F, enter="left" if L else "right")
     # Holly behind the kit on the riser
     if not L:
         riser = s.drawn(f"kiss_riser{round(kw)}x{riser_h}", kw + 4, riser_h, lambda d, im: (
@@ -143,7 +124,7 @@ def build(s):
                     continue
                 if h > t + 0.02:
                     s.pic(hol, t, h, kx, hy, z=10)
-                q = min(b, h + 0.15)
+                q = min(b, h + (0.7 if any(abs(h - k) < 0.3 for k in hk) else 0.15))
                 s.pic(hit, h, q, kx, hy, z=10)
                 t = q
             if t < b:
@@ -230,4 +211,7 @@ def build(s):
     s.show(star, b - 2.6, end, X if L else kx, sy, enter="pop", exit="fade", exit_s=1.0, z=26)
     s.burst(b - 2.6, b - 1.2, [GOLD, WHITE, RED], n=10, at=(X if L else kx, sy), duration=70, z=12)
     _ = (GREEN,)
-    s.windows = [(0.0, c.duration)]
+    # cut the door's shader only under the sky backdrops: in the choruses it is the LED wall behind the band
+    # (a whole-song window cut it everywhere in v1-v4)
+    s.windows = [(max(a, 0.0), min(b, c.duration)) for n, (a, b) in C.PARTS if C.KIND[n] != "chorus"]
+    s.windows[-1] = (s.windows[-1][0], c.duration)
