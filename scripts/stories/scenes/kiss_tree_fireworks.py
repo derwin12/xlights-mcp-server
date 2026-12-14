@@ -1,5 +1,7 @@
 """KISS 'Rock And Roll All Nite' - Fireworks on the mega trees on every 'party' (user 2026-12-14: "can we add the
-fireworks effect for party"). --overlay, cuts nothing; on the trees' own rows (a whole-house group row blanks the
+fireworks effect for party"). Normal blend on the TOP layer:
+a Max layer blanks every layer under it in current xLights (it hid the balloons and the chorus wash).
+--overlay, cuts nothing; on the trees' own rows (a whole-house group row blanks the
 props under it in current xLights):
 
     python matrix_scenes.py stories/scenes/kiss_tree_fireworks.py SEQ --model "AA Mega Super Tree" --size 32x75 --overlay --out SEQ
@@ -21,7 +23,7 @@ FIREWORKS = ("E_CHECKBOX_FIRETIMING=0,E_CHECKBOX_Fireworks_Gravity=1,E_CHECKBOX_
              "E_CHECKBOX_Fireworks_UseMusic=0,E_SLIDER_Fireworks_Count=50,E_SLIDER_Fireworks_Explosions=16,"
              "E_SLIDER_Fireworks_Fade=50,E_SLIDER_Fireworks_Velocity=2,E_SLIDER_Fireworks_XLocation=-1,"
              "E_SLIDER_Fireworks_XVelocity=0,E_SLIDER_Fireworks_YLocation=-1,E_SLIDER_Fireworks_YVelocity=0,"
-             "T_CHOICE_LayerMethod=Max,T_TEXTCTRL_Fadeout=0.3")
+             "T_TEXTCTRL_Fadeout=0.3")
 
 
 def build(s):

@@ -664,3 +664,34 @@ def car(s, w, fy, phase):
             ang = phase * math.pi / 2
             d.point((round(cx + math.cos(ang) * r * 0.75), round(cy + math.sin(ang) * ry * 0.75)), fill=(255, 255, 255, 255))
     return s.drawn(f"kiss_car{w}x{h}_{phase % 4}", w, h, draw)
+
+
+def rock_outfits(im, i):
+    """DancingGirlnBoy.gif frame i (48x48, flat colours) restyled rock and roll (user 2026-12-14): him - a dark
+    leather jacket open over a white tee, studded shoulders, red trousers, silver boots; her - a red top with gold
+    sequins twinkling frame to frame, a black-and-white checker skirt, gold boots. Faces and hair unchanged."""
+    im = im.convert("RGBA").copy()
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            c = (r, g, b)
+            new = None
+            if c == (0, 127, 0):                                       # his shirt -> jacket + tee + studs
+                new = (240, 240, 240) if 35 <= x <= 38 else ((205, 205, 220) if y <= 19 and x % 2 == 0 else (60, 60, 78))
+            elif c == (0, 0, 255) and y >= 30:                         # his jeans -> red
+                new = (225, 0, 0)
+            elif c == (0, 0, 127):
+                new = (115, 0, 0)
+            elif c == (91, 45, 0) and y >= 40:                         # his shoes -> silver boots
+                new = (185, 185, 200)
+            elif c == (127, 0, 255):                                   # her top / her shoes
+                if y >= 44:
+                    new = (255, 190, 0)
+                else:
+                    new = (255, 205, 30) if (x // 2 + y // 2 + i) % 5 == 0 else (230, 0, 30)
+            elif c == (255, 0, 127):                                   # her skirt -> checker
+                new = (240, 240, 240) if (x // 3 + y // 3) % 2 == 0 else (45, 45, 55)
+            if new:
+                px[x, y] = new + (a,)
+    return im

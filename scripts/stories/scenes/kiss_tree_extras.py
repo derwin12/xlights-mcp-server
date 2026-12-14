@@ -79,8 +79,7 @@ def build(s):
 
     # v1: the dancing couple, then a car drives across the tree
     a, b = part("v1")
-    keys, dt = sprite("DancingGirlnBoy.gif", FW)
-    animate(keys, dt, 24.0, 30.2, X, Y(0.6))
+    # the couple themselves (in rock and roll outfits) are kiss_tree_dance.py now (user 2026-12-14)
     s.twinkle(24.0, 30.2, (RED, WHITE), count=10, z=10)
     s.wash(24.0, 30.2, (24, 2, 8), z=1, fade_in=0.3, fade_out=0.3)
     keys, dt = sprite("car-animated.gif", FW, 1.5, 1.6)
