@@ -7,7 +7,7 @@ most ~half the tree wide.
 
   intro    a lightning bolt strikes down the tree on the riff's first bars (the band intro after it: kiss_tree_band.py)
   v1       Snow (the singer) hops on the tree; snow falls
-  pre      a disco ball turns over the shader, bolts flicker at the end
+  pre      twinkle over the shader, bolts flicker at the end
   hooks    each title 'rock': R-O-C-K stacked (dark backdrop) or a pyro column + bolt over the shader, in turn;
            fireworks over the shader on each 'party' in the choruses
   v2       Candy with her guitar, gold sparkle
@@ -73,13 +73,11 @@ def build(s):
         s.twinkle(p, q, (GOLD, WHITE), count=12, z=12),
         s.wash(p, q, (30, 4, 10), z=1, fade_in=0.2, fade_out=0.3)))
 
-    # pre-choruses: a disco ball turning over the shader, bolts flicker at the end
+    # pre-choruses: twinkle over the shader (Kaleidoscope Jewels), bolts flicker at the end. The turning disco ball
+    # over Sleepy Rays read as "some sort of spinner layered on the tree" (user 2026-12-14) - dropped
     for name in ("pre1", "pre2"):
         a, b = part(name)
-        d = FW
-        scene(a + 1.0, a + 6.5, lambda p, q: (
-            C.spinner(s, lambda k: C.disco(s, d, k), p, q, X, Y(0.42), step=0.12, steps=8, fade_out=0.3, z=20),
-            s.twinkle(p, q, (WHITE, ICE), count=14, z=12)), over=True)
+        scene(a + 1.0, a + 6.5, lambda p, q: s.twinkle(p, q, (WHITE, ICE), count=14, z=12), over=True)
         bt = c.beats_in(b - 2.2, b - 0.2)
         if bt:
             def flick(p, q, bt=bt):
