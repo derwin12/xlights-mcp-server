@@ -186,6 +186,10 @@ LOOKS = {
                "LIP": (206, 54, 84), "LIP_D": (150, 30, 56), "MOUTH": (120, 24, 44), "TEETH": (240, 120, 140),
                "TONGUE": (240, 120, 140)},     # user 2026-12-07: black coal mouth / hat read as a scary skull on LEDs
     "classic": {},
+    "glam": {"SKIN": (250, 250, 252), "SKIN_D": (196, 204, 222), "BLUSH": (250, 250, 252),
+             "HAIR": (36, 30, 44), "HAIR_D": (18, 14, 24), "HAIR_L": (84, 76, 104),
+             "LIP": (214, 20, 36), "LIP_D": (150, 10, 24), "MOUTH": (90, 10, 20), "IRIS": (60, 120, 200),
+             "LASH": (20, 16, 26)},
     "metal": {"SKIN": (240, 200, 172), "SKIN_D": (200, 150, 122), "BLUSH": (232, 146, 128),
               "HAIR": (44, 36, 40), "HAIR_D": (24, 20, 24), "HAIR_L": (96, 84, 96),
               "LIP": (190, 100, 96), "LIP_D": (140, 66, 62), "IRIS": (110, 80, 140), "LASH": (30, 24, 28)},
@@ -1381,6 +1385,33 @@ def metal_extras(im: Image.Image):
     d.rectangle([cx + 14, 0, cx + 16, 2], fill=white)
 
 
+def glam_extras(im: Image.Image):
+    """KISS 'Rock And Roll All Nite' (2026-12-13): Snow, the singer of our own Christmas glam band - white face paint,
+    big teased black hair, an ice-blue snowflake on one cheek, a silver collar. Original make-up, no band likeness."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.ellipse([cx - 17, -2, cx + 16, 14], fill=HAIR)                # big teased crown
+    d.rectangle([cx - 17, 6, cx - 11, 31], fill=HAIR)               # volume falling past the shoulders
+    d.rectangle([cx + 10, 6, cx + 16, 31], fill=HAIR)
+    for x in (cx - 15, cx - 13, cx + 12, cx + 14):
+        d.line([(x, 8), (x, 30)], fill=HAIR_L if x in (cx - 13, cx + 12) else HAIR_D)
+    d.line([(cx - 8, 1), (cx - 3, 4)], fill=HAIR_L)
+    d.line([(cx + 4, 1), (cx + 8, 4)], fill=HAIR_L)
+    d.ellipse([cx - 10, 7, cx + 9, 29], fill=SKIN)                  # the painted face under the hair line
+    d.rectangle([cx - 10, 7, cx + 9, 10], fill=HAIR)                # straight fringe
+    d.line([(cx - 9, 11), (cx + 8, 11)], fill=SKIN_D)
+    d.line([(cx - 7, 12), (cx - 4, 12)], fill=HAIR_D)               # brows
+    d.line([(cx + 3, 12), (cx + 6, 12)], fill=HAIR_D)
+    ice = (110, 190, 255)                                           # snowflake on his right cheek (viewer's left)
+    fx, fy = cx - 7, 21
+    for dx, dy in ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1), (-2, -2), (2, 2), (-2, 2), (2, -2)):
+        d.point((fx + dx, fy + dy), fill=ice)
+    d.point((cx, 20), fill=SKIN_D)                                  # nose
+    d.point((cx - 1, 21), fill=SKIN_D)
+    d.rectangle([cx - 13, 30, cx + 12, 31], fill=(200, 205, 220))   # silver collar
+    d.line([(cx - 3, 30), (cx + 2, 30)], fill=(110, 190, 255))
+
+
 def metal_glasses(im: Image.Image):
     """Round violet glasses over the eyes (drawn after them, so the eyes show through)."""
     d = ImageDraw.Draw(im)
@@ -1469,6 +1500,8 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         bieber_extras(im)
     elif LOOK == "metal":
         metal_extras(im)
+    elif LOOK == "glam":
+        glam_extras(im)
     eyes(im, closed)
     if LOOK == "metal":
         metal_glasses(im)

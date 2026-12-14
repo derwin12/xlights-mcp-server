@@ -1,0 +1,463 @@
+"""Shared pixel art, colours and timing for KISS 'Rock And Roll All Nite' (YouTube K9paKQ9VdRA, a visualizer, 168 s;
+music out ~163.8, sequence trimmed to 164.3). No video on the garage (user): both doors carry a story.
+
+The look (user 2026-12-13: "go with your christmas glam band concept"): an ORIGINAL Christmas glam-rock band - no
+band likenesses, no real stage make-up designs. Four members in white face paint with holiday make-up:
+  Snow   (singer)  ice-blue snowflake on the cheek, silver suit
+  Candy  (guitar)  candy-stripe cheeks, red suit, gold guitar
+  Rudy   (bass)    antlers + red nose, green suit, red bass
+  Holly  (drums)   holly leaves + a berry by the eye, black, behind a kit with a wreath on the bass drum
+Stage black, hot red, silver / ice-blue, stage gold, with Christmas red / green in the hooks; pyro, lightning bolts,
+amps, a disco ball, presents.
+  intro  0-13.6     guitar riff
+  v1     13.6-36.2
+  pre1   36.2-46.1
+  ch1    46.1-75.6  the title hook x4
+  v2     75.6-92.9
+  pre2   92.9-108.9
+  ch2    108.9-127.5
+  ch3    127.5-153.3 the hook to the end
+  outro  153.3-163.8 riff out
+Words from lrclib 8278488 (synced, aligned, similarity 0.90). Hook words: 'rock' (title), 'party', 'night'.
+"""
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+RED, WHITE, GREEN, GOLD = (224, 16, 32), (255, 255, 255), (24, 176, 48), (255, 192, 32)
+ICE, SILVER, BLUE = (160, 200, 255), (200, 205, 220), (32, 64, 255)
+DRED, DGREEN, NIGHT, STAGE = (112, 8, 16), (10, 80, 24), (6, 4, 16), (24, 20, 30)
+ORANGE = (255, 110, 10)       # flame cores only
+BROWN = (150, 90, 40)
+
+from song_palette import load as _load_palette  # noqa: E402
+STORY = "F:/ShowFolderAI/KISS-Rock-And-Roll-All-Nite.story.json"
+PALETTE = _load_palette(STORY)
+
+PAL = {"K": (20, 18, 26), "k": (70, 70, 84), "S": SILVER, "W": WHITE, "R": RED, "G": GREEN, "Y": GOLD, "I": ICE,
+       "B": BROWN, "N": (255, 40, 40), "g": DGREEN, "y": (180, 120, 10), "r": DRED, "O": ORANGE, "U": BLUE,
+       "w": (150, 150, 165)}
+
+ART = {
+    # ---- the band (13 wide, 20 tall; Holly is shown behind the kit) ----
+    "snow": """
+...KKKKKKK...
+..KKKKKKKKK..
+.KKKWWWWWKKK.
+.KKKWKWKWKKK.
+.KKIWWWWWKKK.
+..KKWWRWWKK..
+....WWWWW....
+.....SSS.....
+.W.SSSSSSS.W.
+.S.SSSISSS.S.
+..SSSIIISSS..
+...SSSISSS...
+...SSSSSSS...
+....KKKKK....
+....KK.KK....
+....KK.KK....
+....KK.KK....
+....KK.KK....
+...SSS.SSS...
+...SSS.SSS...
+""",
+    "snow_up": """
+.W.........W.
+.S.KKKKKKK.S.
+.SKKKKKKKKKS.
+.SKKWWWWWKKS.
+.SKKWKWKWKKS.
+..SIWWWWWKS..
+..SKWWRWWKS..
+...SWWWWWS...
+...SSSSSSS...
+...SSSISSS...
+...SSIIISS...
+...SSSISSS...
+...SSSSSSS...
+....KKKKK....
+...KK...KK...
+...KK...KK...
+..KK.....KK..
+..KK.....KK..
+.SSS.....SSS.
+.SSS.....SSS.
+""",
+    "candy": """
+...KKKKKKK...
+..KKKKKKKKK..
+.KKKWWWWWKKK.
+.KKKWKWKWKKK.
+.KKRWWWWWRKK.
+.KKKWWRWWKKK.
+....WWWWW....
+.....RRR.....
+...RRRRRRR...
+..RRRWRWRRRW.
+..W.RRRRRR...
+..YYY.RRR.SSS
+.YYYYKKKKSSS.
+.YYYYKRRS....
+..YY.KK.KK...
+.....KK.KK...
+.....KK.KK...
+.....KK.KK...
+....RRR.RRR..
+....WWW.WWW..
+""",
+    "deer": """
+.B.B.....B.B.
+..BB.....BB..
+...BKKKKKB...
+..KKKKKKKKK..
+.KKKWWWWWKKK.
+.KKKWKWKWKKK.
+.KKKWWNWWKKK.
+..KKWWRWWKK..
+....WWWWW....
+.....GGG.....
+...GGGGGGG...
+..GGGYGYGGGW.
+..W.GGGGGG...
+..RRR.GGG.SSS
+.RRRRKKKKSSS.
+.RRRRKKKS....
+..RR.KK.KK...
+.....KK.KK...
+....GGG.GGG..
+....YYY.YYY..
+""",
+    "holly": """
+...KKKKKKK...
+..KKKKKKKKK..
+.KKGWWWWWKKK.
+.KGRWKWKWKKK.
+.KKGWWWWWKKK.
+..KKWWRWWKK..
+....WWWWW....
+.....KKK.....
+...KKKKKKK...
+..KKKGKGKKK..
+.W.KKKKKKK.W.
+.S.KKKKKKK.S.
+""",
+    "holly_hit": """
+.S.........S.
+.W.KKKKKKK.W.
+.KKKKKKKKKKK.
+.KKGWWWWWKKK.
+.KGRWKWKWKKK.
+.KKGWWWWWKKK.
+..KKWWRWWKK..
+....WWWWW....
+.....KKK.....
+...KKKKKKK...
+..KKKGKGKKK..
+...KKKKKKK...
+""",
+    "kit": """
+YYYYY.................YYYYY
+..Y.....................Y..
+..k.....................k..
+..k.....................k..
+..k.RRRR.........RRRR...k..
+..k.RWWR.........RWWR...k..
+..k.RRRR.........RRRR...k..
+..k......KKKKKKKKK......k..
+........KWWWWWWWWWK........
+.RRRR..KWWGGGGGGGWWK..RRRR.
+RWWWWR.KWGWWWWWWWGWK.RWWWWR
+RWWWWR.KWGWWWRWWWGWK.RWWWWR
+RRRRRR.KWGWWWWWWWGWK.RRRRRR
+.k..k..KWWGGGGGGGWWK..k..k.
+.k..k...KWWWWWWWWWK...k..k.
+.........KKKKKKKKK.........
+""",
+    # ---- stage gear ----
+    "amp": """
+kkkkkkkkk
+kSSSSSSSk
+kKKKKKKKk
+kKkKkKkKk
+kKKKKKKKk
+kKkKkKkKk
+kKKKKKKKk
+kkkkkkkkk
+""",
+    "guitar": """
+......SS
+.....SS.
+....SS..
+...SS...
+.YYS....
+YYYYY...
+YYKYY...
+.YYY....
+""",
+    "bolt": """
+...YYY
+..YYY.
+.YYY..
+YYYYYY
+..YYY.
+.YYY..
+.YY...
+YY....
+Y.....
+""",
+    "pick": """
+YYYYY
+YYYYY
+.YYY.
+..Y..
+""",
+    "note": """
+..YYY
+..Y.Y
+..Y.Y
+YYY.Y
+YY.YY
+""",
+    "present": """
+....RR.RR....
+...R..R..R...
+....RRRRR....
+GGGGGGRGGGGGG
+GGGGGGRGGGGGG
+RRRRRRRRRRRRR
+GGGGGGRGGGGGG
+GGGGGGRGGGGGG
+GGGGGGRGGGGGG
+""",
+    "present2": """
+....YY.YY....
+...Y..Y..Y...
+....YYYYY....
+RRRRRRYRRRRRR
+RRRRRRYRRRRRR
+YYYYYYYYYYYYY
+RRRRRRYRRRRRR
+RRRRRRYRRRRRR
+RRRRRRYRRRRRR
+""",
+    "star": """
+.....Y.....
+....YYY....
+YYYYYYYYYYY
+.YYYYYYYYY.
+..YYYYYYY..
+..YYY.YYY..
+.YY.....YY.
+""",
+    "hat": """
+.......WW
+.....RR.W
+...RRRR..
+..RRRRRR.
+.RRRRRRR.
+WWWWWWWWW
+""",
+    "lighter": """
+.Y.
+YOY
+.O.
+.S.
+.S.
+.S.
+""",
+    "heart": """
+.RR.RR.
+RRRRRRR
+RRRRRRR
+.RRRRR.
+..RRR..
+...R...
+""",
+}
+
+
+def rows_of(name):
+    rows = [r for r in ART[name].strip("\n").splitlines() if r.strip()]
+    w = max(len(r) for r in rows)
+    return [r.ljust(w, ".") for r in rows]
+
+
+def art(s, name, scale=1, flip=False, recolor=None):
+    rows = rows_of(name)
+    if flip:
+        rows = [r[::-1] for r in rows]
+    if recolor:
+        rows = ["".join(recolor.get(ch, ch) for ch in r) for r in rows]
+    w, h = len(rows[0]), len(rows)
+    tag = "".join(f"{k}{v}" for k, v in sorted((recolor or {}).items()))
+
+    def draw(d, im):
+        for y, row in enumerate(rows):
+            for x, ch in enumerate(row):
+                if ch in PAL:
+                    d.rectangle([x * scale, y * scale, x * scale + scale - 1, y * scale + scale - 1],
+                                fill=PAL[ch] + (255,))
+    return s.drawn(f"kiss_{name}{scale}{'f' if flip else ''}{tag}", w * scale, h * scale, draw)
+
+
+def art_big(s, name, f=1.5, fy=1.0, flip=False):
+    """ART sprite drawn f times larger (fractional), fy times taller again (mega-tree rows sit closer)."""
+    rows = rows_of(name)
+    if flip:
+        rows = [r[::-1] for r in rows]
+    w, h = len(rows[0]), len(rows)
+    g = f * fy
+    W, H = max(1, round(w * f)), max(1, round(h * g))
+
+    def draw(d, im):
+        for y, row in enumerate(rows):
+            for x, ch in enumerate(row):
+                if ch in PAL:
+                    x0, y0 = round(x * f), round(y * g)
+                    d.rectangle([x0, y0, max(x0, round((x + 1) * f) - 1), max(y0, round((y + 1) * g) - 1)],
+                                fill=PAL[ch] + (255,))
+    return s.drawn(f"kiss_{name}x{round(f * 100)}t{round(fy * 100)}{'f' if flip else ''}", W, H, draw)
+
+
+def fit(s, name, maxw, fmax=3.0, fy=1.0, flip=False):
+    return art_big(s, name, max(1.0, min(fmax, maxw / len(rows_of(name)[0]))), fy, flip)
+
+
+def sky(s, key, top=NIGHT, bot=(40, 10, 40), w=None, h=None):
+    W, H = w or s.W, h or s.H
+
+    def draw(d, im):
+        for y in range(H):
+            f = y / max(1, H - 1)
+            d.line([(0, y), (W - 1, y)], fill=tuple(int(top[i] + (bot[i] - top[i]) * f) for i in range(3)) + (255,))
+    return s.drawn(f"kiss_{key}{W}x{H}", W, H, draw)
+
+
+def spinner(s, keys_fn, t0, t1, x, y, step=0.1, z=20, fade_out=0.0, steps=8):
+    """Something animated: keys_fn(k) gives the picture at step k (of `steps`), swapped every `step` s."""
+    t, k = t0, 0
+    while t < t1 - 0.02:
+        q = min(t1, t + step)
+        s.pic(keys_fn(k % steps), t, q, x, y, fade_out=fade_out if q >= t1 - 0.02 else 0, z=z)
+        t, k = q, k + 1
+
+
+def flame(s, w, h, phase, cols=(RED, ORANGE, GOLD)):
+    """A pyro flame column w x h, flickering with phase (0..5)."""
+    def draw(d, im):
+        cx = (w - 1) / 2
+        for y in range(h):
+            u = y / max(1, h - 1)                       # 0 top .. 1 bottom
+            hw = (w / 2) * (0.25 + 0.75 * u) * (0.85 + 0.15 * math.sin(phase * 1.7 + y * 0.9))
+            off = math.sin(phase * 2.1 + y * 0.6) * (1 - u) * w * 0.15
+            for x in range(w):
+                dx = abs(x - cx - off)
+                if dx <= hw:
+                    k = 0 if dx > hw * 0.6 else (1 if dx > hw * 0.25 or u < 0.4 else 2)
+                    d.point((x, y), fill=cols[k] + (255,))
+    return s.drawn(f"kiss_flame{w}x{h}_{phase % 6}_{cols[0][0]}{cols[1][1]}", w, h, draw)
+
+
+def pyro(s, t0, t1, x, base_y, w, h, step=0.08, z=18, cols=(RED, ORANGE, GOLD)):
+    """A flame shooting up from base_y (bottom): grows for 0.15 s, flickers, sinks for 0.2 s."""
+    t, k = t0, 0
+    while t < t1 - 0.02:
+        q = min(t1, t + step)
+        u = min(1.0, (t - t0) / 0.15, max(0.0, (t1 - t) / 0.2))
+        hh = max(2, round(h * u))
+        s.pic(flame(s, w, hh, k, cols), t, q, x, base_y - hh / 2, z=z)
+        t, k = q, k + 1
+
+
+def disco(s, d, phase):
+    """A disco ball d across: silver tiles, a few lit per phase."""
+    def draw(dr, im):
+        c = (d - 1) / 2
+        for y in range(d):
+            for x in range(d):
+                if math.hypot(x - c, y - c) > d / 2:
+                    continue
+                lit = (x * 3 + y * 5 + phase * 7) % 11 == 0
+                tile = (x // 2 + y // 2) % 2
+                dr.point((x, y), fill=(WHITE if lit else ((170, 175, 190) if tile else (110, 115, 130))) + (255,))
+    return s.drawn(f"kiss_disco{d}_{phase % 8}", d, d, draw)
+
+
+def xmas_tree(s, w, h):
+    """A Christmas tree (w x h): green tiers, a gold garland, a brown trunk. Returns (key, ornament spots)."""
+    trunk = max(2, round(h * 0.08))
+    body = h - trunk
+    spots = []
+
+    def draw(dr, im):
+        cx = (w - 1) / 2
+        for k in range(3):
+            y0, y1 = round(body * k / 3.6), round(body * (k + 1.6) / 3.6)
+            hw0, hw1 = w * (0.06 + 0.1 * k), w * (0.3 + 0.1 * k)
+            for y in range(y0, min(body, y1)):
+                u = (y - y0) / max(1, y1 - y0)
+                hw = hw0 + (hw1 - hw0) * u
+                dr.line([(cx - hw, y), (cx + hw, y)], fill=(16, 120, 40, 255))
+            gy, ghw = y0 + (y1 - y0) * 0.55, hw0 + (hw1 - hw0) * 0.55
+            for x in range(round(cx - ghw) + 1, round(cx + ghw)):
+                dr.point((x, round(gy + 1.5 * (1 - ((x - cx) / ghw) ** 2))), fill=GOLD + (255,))
+            for j in range(4 + k):
+                ux = (j + 0.5) / (4 + k)
+                hwm = (hw0 + (hw1 - hw0) * 0.85) * 0.85
+                spots.append((round(cx - hwm + 2 * hwm * ux), round(y0 + (y1 - y0) * (0.3 + 0.5 * (j % 2)))))
+        dr.rectangle([round(cx) - 1, body, round(cx) + 1, h - 1], fill=BROWN + (255,))
+    key = s.drawn(f"kiss_xtree{w}x{h}", w, h, draw)
+    if not spots:
+        s.images.pop(key, None)
+        key = s.drawn(f"kiss_xtree{w}x{h}", w, h, draw)
+    return key, spots
+
+
+PARTS = [("intro", (0.0, 13.6)), ("v1", (13.6, 36.2)), ("pre1", (36.2, 46.1)), ("ch1", (46.1, 75.6)),
+         ("v2", (75.6, 92.9)), ("pre2", (92.9, 108.9)), ("ch2", (108.9, 127.5)), ("ch3", (127.5, 153.3)),
+         ("outro", (153.3, 163.8))]
+KIND = {"intro": "intro", "v1": "verse", "v2": "verse", "pre1": "pre", "pre2": "pre", "ch1": "chorus",
+        "ch2": "chorus", "ch3": "chorus", "outro": "outro"}
+COLS = {"intro": (RED, SILVER), "v1": (RED, ICE), "pre1": (GOLD, RED), "ch1": (RED, GREEN), "v2": (ICE, GOLD),
+        "pre2": (GOLD, ICE), "ch2": (GREEN, GOLD), "ch3": (RED, WHITE), "outro": (GOLD, RED)}
+SPANS = [(46.1, 75.6), (108.9, 127.5), (127.5, 153.3)]
+MUSIC_END = 163.8
+
+
+def part(name):
+    return dict(PARTS)[name]
+
+
+def times(s, prefix, t0=0.0, t1=1e9):
+    return [t for w, t, _ in s.cues.words if w.lower().strip(",.!?'\"()").startswith(prefix) and t0 <= t < t1]
+
+
+def first(s, prefix, t0=0.0, t1=1e9, default=None):
+    tt = times(s, prefix, t0, t1)
+    return tt[0] if tt else default
+
+
+def hooks(s, t0=0.0, t1=1e9):
+    """The first 'rock' of each sung title hook ('rock' words > 2 s apart)."""
+    out = []
+    for t in times(s, "rock", t0, t1):
+        if not out or t - out[-1] > 2.0:
+            out.append(t)
+    return out
+
+
+def choruses(s):
+    """The hook parts for the generic prop scripts: a, z and hook times under the key names they use."""
+    out = []
+    for a, z in SPANS:
+        z = min(z, s.cues.duration - 1.0)
+        bars = s.cues.bars_in(a, z) or [a]
+        hook = times(s, "rock", a, z)
+        h0 = hook[0] if hook else bars[0]
+        h1 = hook[1] if len(hook) > 1 else bars[min(2, len(bars) - 1)]
+        out.append(dict(a=a, z=z, kiss=h0, stars=h1, arms=h0, lightning=h0, onyx=h1, opal1=h1, sky2=h1, opal2=h0,
+                        sunshine=h0, hook=hook))
+    return out
