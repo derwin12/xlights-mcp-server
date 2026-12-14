@@ -5,7 +5,7 @@ xLights' Sketch effect (user 2026-12-14: "are you able to do a sketch effect?" .
     python matrix_scenes.py stories/scenes/kiss_tree_sketch.py SEQ --model "AA Mega Super Tree" --size 32x75 --overlay --out SEQ
     python matrix_scenes.py stories/scenes/kiss_tree_sketch.py SEQ --model "AA Mega Tree" --size 28x50 --overlay --out SEQ
 
-  bar 1 (0.175)  two lightning bolts strike down the tree, then a star on the top
+  bar 1 (0.175)  one big lightning bolt strikes down the tree
   bar 2 (1.8)    an electric guitar drawn from the body up the neck
   bar 3 (3.45)   R / O / C / K stacked down the tree, one letter per beat
   bar 4 (5.1)    our hot rod (tree on the roof) in outline - kiss_tree_car drives the coloured one later
@@ -63,9 +63,8 @@ def star(cx, cy, r, ry):
 # ----------------------------------------------------------------- the drawings (x across 0.25..0.75, y up)
 
 def bolts(fy):
-    b1 = path([(0.40, 0.80), (0.58, 0.64), (0.44, 0.62), (0.64, 0.42), (0.48, 0.40), (0.70, 0.12)])
-    b2 = path([(0.62, 0.76), (0.40, 0.56), (0.55, 0.53), (0.34, 0.30), (0.48, 0.28), (0.30, 0.04)])
-    return [b1, b2, star(0.5, 0.89, 0.13, 0.13 * fy)]
+    """One big bolt striking from the top of the tree to the base (user: one bolt, no star)."""
+    return [path([(0.42, 0.97), (0.62, 0.70), (0.44, 0.66), (0.66, 0.36), (0.46, 0.32), (0.60, 0.02)])]
 
 
 def guitar(fy):
@@ -131,7 +130,7 @@ def build(s):
               "E_SLIDER_Thickness": str(th), "E_CHECKBOX_MotionEnabled": "0", "T_TEXTCTRL_Fadeout": str(fade)}
         s.fx.append(Fx("Sketch", snap(t0), snap(t1), st, palette(*cols), z, {}))
 
-    put(bars[0], bars[1] - 0.05, bolts(fy), (WHITE, GOLD, GOLD), 45)
+    put(bars[0], bars[1] - 0.05, bolts(fy), (GOLD,), 25, th=thick + 1)
     put(bars[1], bars[2] - 0.05, guitar(fy), (RED, SILVER, SILVER, GOLD, WHITE), 65)
     lw, lh = 0.26, 0.15 if H >= 60 else 0.16
     for i, (ch, t) in enumerate(zip("ROCK", beats3)):
