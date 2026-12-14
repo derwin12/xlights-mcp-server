@@ -1,5 +1,5 @@
 {
-  "_about": "Mega Tree / Matrix shader pool for enhance_layout.py. Settings = the user's own most common Mega Tree settings (E:/2023/ShowFolder3D sequences, transitions/layer keys and timing-track curves removed). mood: calm = verses/outro, drive = choruses, peak = loudest choruses; grouped by measured motion on the 20x75 Mega Tree (2026-10-26). Dropped 2026-11-30: Fire World (one big planet sphere, too large for the tree; user). Dropped 2026-12-04: Tie Die (user: 'lets not use the Tie Die.fs'). Dropped 2026-12-07: Great Ball of Fire (user: not needed on the tree, Frosty The Snowman). Dropped 2026-12-14: SSL Fog (vendor shader; user, KISS Rock And Roll All Nite).",
+  "_about": "Mega Tree / Matrix shader pool for enhance_layout.py. Settings = the user's own most common Mega Tree settings (E:/2023/ShowFolder3D sequences, transitions/layer keys and timing-track curves removed). mood: calm = verses/outro, drive = choruses, peak = loudest choruses; grouped by measured motion on the 20x75 Mega Tree (2026-10-26). Dropped 2026-11-30: Fire World (one big planet sphere, too large for the tree; user). Dropped 2026-12-04: Tie Die (user: 'lets not use the Tie Die.fs'). Dropped 2026-12-07: Great Ball of Fire (user: not needed on the tree, Frosty The Snowman). Dropped 2026-12-14: SSL Fog (vendor shader; user, KISS Rock And Roll All Nite). Dropped 2026-12-14: PPD Glowing Marbling Black, PPD Flower Glow, PPD Light Show, PPD Lazer Rope (vendor shaders; user).",
   "shaders": {
     "Aurora": {
       "mood": "calm",
@@ -43,12 +43,6 @@
       "settings": "E_SLIDER_SHADERXYZZY_COLOUR=100,E_SLIDER_SHADERXYZZY_CentralCore=90,E_SLIDER_SHADERXYZZY_CoreHaze=6,E_SLIDER_SHADERXYZZY_CoreIntensity=90,E_SLIDER_SHADERXYZZY_DustDensity=2,E_SLIDER_SHADERXYZZY_ITERATIONS=8000,E_SLIDER_SHADERXYZZY_SPIRAL=87,E_SLIDER_SHADERXYZZY_STRUCTURE=65,E_SLIDER_SHADERXYZZY_ShiftX=50,E_SLIDER_SHADERXYZZY_ShiftY=50,E_SLIDER_SHADERXYZZY_StarsBlue=51,E_SLIDER_SHADERXYZZY_StarsGreen=56,E_SLIDER_SHADERXYZZY_TIMEOFFSET=0,E_SLIDER_SHADERXYZZY_TINT=100,E_SLIDER_SHADERXYZZY_ZOOM=10,E_SLIDER_Shader_Speed=500,E_TEXTCTRL_Shader_LeadIn=0,E_TEXTCTRL_Shader_Offset_X=0,E_TEXTCTRL_Shader_Offset_Y=0,E_TEXTCTRL_Shader_Zoom=60",
       "from": "6 songs in E:/2023/ShowFolder3D (Mega Tree)"
     },
-    "PPD Glowing Marbling Black": {
-      "mood": "drive",
-      "motion": 35.59,
-      "settings": "E_SLIDER_SHADERXYZZY_WarpX=60,E_SLIDER_SHADERXYZZY_WarpY=60,E_SLIDER_SHADERXYZZY_Width=1000,E_SLIDER_SHADERXYZZY_Zoom=100,E_SLIDER_Shader_Speed=100,E_TEXTCTRL_Shader_LeadIn=0,E_TEXTCTRL_Shader_Offset_X=0,E_TEXTCTRL_Shader_Offset_Y=0,E_TEXTCTRL_Shader_Zoom=12",
-      "from": "8 songs in E:/2023/ShowFolder3D (Mega Tree)"
-    },
     "Twin Rays": {
       "mood": "drive",
       "motion": 38.65,
@@ -60,12 +54,6 @@
       "motion": 28.7,
       "settings": "E_SLIDER_SHADERXYZZY_mx=14,E_SLIDER_SHADERXYZZY_rate=-74,E_SLIDER_Shader_Speed=-82,E_TEXTCTRL_Shader_LeadIn=1",
       "from": "10 songs in E:/2023/ShowFolder3D (Mega Tree)"
-    },
-    "PPD Flower Glow": {
-      "mood": "drive",
-      "motion": 20.36,
-      "settings": "E_SLIDER_Shader_Speed=460,E_TEXTCTRL_Shader_LeadIn=0,E_TEXTCTRL_Shader_Offset_X=0,E_TEXTCTRL_Shader_Offset_Y=0,E_TEXTCTRL_Shader_Zoom=-36",
-      "from": "6 songs in E:/2023/ShowFolder3D (Mega Tree)"
     },
     "Plasma Sparkle": {
       "mood": "drive",
@@ -205,22 +193,10 @@
       "settings": "E_CHECKBOX_SHADERXYZZY_fractnoise=0,E_SLIDER_SHADERXYZZY_centerX=0,E_SLIDER_SHADERXYZZY_centerY=-50,E_SLIDER_SHADERXYZZY_contour=1600,E_SLIDER_SHADERXYZZY_detail=5,E_SLIDER_SHADERXYZZY_edge=50,E_SLIDER_SHADERXYZZY_freq=800,E_SLIDER_SHADERXYZZY_grow=100,E_SLIDER_SHADERXYZZY_hue=100,E_SLIDER_SHADERXYZZY_nudge=0,E_SLIDER_SHADERXYZZY_radius1=10,E_SLIDER_SHADERXYZZY_radius2=50,E_SLIDER_SHADERXYZZY_rate=250,E_SLIDER_SHADERXYZZY_rays=10000,E_SLIDER_SHADERXYZZY_tint=100,E_SLIDER_Shader_Speed=200,E_TEXTCTRL_Shader_LeadIn=0,E_TEXTCTRL_Shader_Offset_X=0,E_TEXTCTRL_Shader_Offset_Y=0,E_TEXTCTRL_Shader_Zoom=0",
       "from": "9 songs in E:/2023/ShowFolder3D (Mega Tree)"
     },
-    "PPD Light Show": {
-      "mood": "peak",
-      "motion": 43.9,
-      "settings": "E_SLIDER_Shader_Speed=500,E_TEXTCTRL_Shader_LeadIn=0,E_TEXTCTRL_Shader_Offset_X=12,E_TEXTCTRL_Shader_Offset_Y=0,E_TEXTCTRL_Shader_Zoom=0",
-      "from": "7 songs in E:/2023/ShowFolder3D (Mega Tree)"
-    },
     "Spacels": {
       "mood": "peak",
       "motion": 37.86,
       "settings": "E_CHECKBOX_SHADERXYZZY_nebula=0,E_SLIDER_SHADERXYZZY_brightness=25,E_SLIDER_SHADERXYZZY_density=75,E_SLIDER_SHADERXYZZY_depth=25,E_SLIDER_SHADERXYZZY_distfading=25,E_SLIDER_SHADERXYZZY_morph=89,E_SLIDER_SHADERXYZZY_moveX=0,E_SLIDER_SHADERXYZZY_moveY=0,E_SLIDER_SHADERXYZZY_rate=3,E_SLIDER_SHADERXYZZY_saturation=50,E_SLIDER_SHADERXYZZY_zoom=250,E_SLIDER_Shader_Speed=100,E_TEXTCTRL_Shader_LeadIn=0,E_TEXTCTRL_Shader_Offset_X=0,E_TEXTCTRL_Shader_Offset_Y=0,E_TEXTCTRL_Shader_Zoom=0",
-      "from": "6 songs in E:/2023/ShowFolder3D (Mega Tree)"
-    },
-    "PPD Lazer Rope": {
-      "mood": "peak",
-      "motion": 46.31,
-      "settings": "E_SLIDER_SHADERXYZZY_blue_line_w=0,E_SLIDER_SHADERXYZZY_blue_speed=2597,E_SLIDER_SHADERXYZZY_magent_speed=1419,E_SLIDER_SHADERXYZZY_magenta_line_w=2,E_SLIDER_Shader_Speed=282,E_TEXTCTRL_Shader_LeadIn=0",
       "from": "6 songs in E:/2023/ShowFolder3D (Mega Tree)"
     },
     "Circuits Explorer": {
