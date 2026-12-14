@@ -5,7 +5,7 @@ most ~half the tree wide.
     python matrix_scenes.py stories/scenes/kiss_tree.py SEQ --model "AA Mega Super Tree" --size 32x75 --overlay --out SEQ
     python matrix_scenes.py stories/scenes/kiss_tree.py SEQ --model "AA Mega Tree" --size 28x50 --overlay --out SEQ
 
-  intro    a lightning bolt strikes down the tree on the riff's first bars, then a gold guitar rises and rocks
+  intro    a lightning bolt strikes down the tree on the riff's first bars (the band intro after it: kiss_tree_band.py)
   v1       Snow (the singer) hops on the tree; snow falls
   pre      a disco ball turns over the shader, bolts flicker at the end
   hooks    each title 'rock': R-O-C-K stacked (dark backdrop) or a pyro column + bolt over the shader, in turn;
@@ -55,10 +55,8 @@ def build(s):
     bh = s.size(bolt)[1]
     for t in c.bars_in(0.4, 6.0)[:3]:
         scene(t - 0.05, t + 0.5, lambda p, q: s.pic(bolt, p, q, X, -bh / 2, to=(X, Y(0.55)), z=24), over=True)
-    scene(7.0, 12.8, lambda p, q: (
-        s.show(big("guitar", 0.9), p, q, X, Y(0.5), enter="bottom", exit="fade", hits=c.beats_in(p + 0.5, q - 0.3),
-               amp=3, z=20),
-        s.twinkle(p, q, (GOLD, WHITE), count=8, z=10)), over=True)
+    # 7.0-12.8: the guitar and the band one by one are in kiss_tree_band.py (user: more than the guitar in the intro)
+    scene(7.0, 12.8, lambda p, q: s.twinkle(p, q, (GOLD, WHITE), count=8, z=10), over=True)
 
     # v1: Snow hops on the tree, snow falling
     a, b = part("v1")

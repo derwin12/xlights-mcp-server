@@ -4,7 +4,7 @@ older KISS sequence used on the trees), --overlay after kiss_tree.py, in the gap
     python matrix_scenes.py stories/scenes/kiss_tree_extras.py SEQ --model "AA Mega Super Tree" --size 32x75 --overlay --out SEQ
     python matrix_scenes.py stories/scenes/kiss_tree_extras.py SEQ --model "AA Mega Tree" --size 28x50 --overlay --out SEQ
 
-  v1      the dancing couple (DancingGirlnBoy.gif), then a car drives across the tree (car-animated.gif)
+  v1      the dancing couple (DancingGirlnBoy.gif), then a car drives across the tree on the last two 'drive's
   v2      the drummer (drums-animated.gif) bangs along on the beats
   pre2    Santa with his guitar (guitar-santa.png) rocks on the beats after the disco ball
   hooks   NIGHT stacked on the 'night' of every other hook (the ones kiss_tree gives a pyro column, not ROCK)
@@ -85,7 +85,9 @@ def build(s):
     s.wash(24.0, 30.2, (24, 2, 8), z=1, fade_in=0.3, fade_out=0.3)
     keys, dt = sprite("car-animated.gif", FW, 1.5, 1.6)
     cw = size(keys[0])[0]
-    t0, t1 = 31.0, 35.2
+    dv = times(s, "drive", 30.0, b)                 # on the verse's last two 'drive's (user: it came in too early)
+    t0, t1 = (dv[0] - 0.1, min(b - 0.05, dv[-1] + 0.6)) if dv else (31.0, 35.2)
+    CAR = (t0, t1)
     for i in range(int((t1 - t0) / 0.1)):
         p, q = t0 + i * 0.1, t0 + (i + 1) * 0.1
         f = i / max(1, int((t1 - t0) / 0.1) - 1)
@@ -136,4 +138,4 @@ def build(s):
         s.pic(keys[0], p, q, X + 3, H + bh / 2, to=(X - 3, -bh / 2), z=19)
 
     # only the scenes with a backdrop cut the shader; the balloons float over it
-    s.windows = [(24.0, 30.2), (31.0, 35.2), (84.0, 91.6), (part("pre2")[0] + 6.8, part("pre2")[1] - 2.4)]
+    s.windows = [(24.0, 30.2), CAR, (84.0, 91.6), (part("pre2")[0] + 6.8, part("pre2")[1] - 2.4)]
