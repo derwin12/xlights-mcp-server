@@ -1,8 +1,8 @@
-"""Decode a vendor Moving Head sequence made of DMX effects into a per-head timeline (ground truth for the video -> sequence process).
+"""Decode a reference Moving Head sequence made of DMX effects into a per-head timeline (ground truth for the video -> sequence process).
 
-    python scripts/vendor_dmx_decode.py VENDOR.xsq OUT.json [--step-ms 50]
+    python scripts/mh_dmx_decode.py REFERENCE.xsq OUT.json [--step-ms 50]
 
-The vendor (Pixel Pro Displays) drives each head with DMX effects: channel 9 = pan, 11 = tilt, 1 = dimmer (value curves: Ramp,
+The reference sequence drives each head with DMX effects: channel 9 = pan, 11 = tilt, 1 = dimmer (value curves: Ramp,
 Ramp Up/Down, Saw Tooth, Custom) and a sub-model layer ("MH Intensity") of On / Color Wash effects that turns the beam on.
 OUT.json: {"step_ms", "heads": {"MH1": {"pan": [DMX 0-255 or null], "tilt": [...], "dimmer": [0-255], "intensity": [0/1]}}}.
 A channel is null where no DMX effect covers the time (xLights writes 0 there, which is not a meaningful pose).

@@ -858,7 +858,7 @@ def main() -> None:
     ap.add_argument("--video-brightness", type=int, default=VIDEO_BRIGHTNESS, help="colour-panel brightness of the video effect")
     ap.add_argument("--no-lyrics", action="store_true", help="leave the Lyrics Matrix blank")
     ap.add_argument("--no-radio", action="store_true", help="leave the Radio_EFL model blank")
-    ap.add_argument("--no-showstoppers", action="store_true", help="leave SS Spinner / SS Snowflake blank")
+    ap.add_argument("--no-ss-props", "--no-showstoppers", dest="no_showstoppers", action="store_true", help="leave SS Spinner / SS Snowflake blank")
     ap.add_argument("--no-heads", action="store_true", help="leave the moving heads (MH-1..MH-8) blank")
     ap.add_argument("--look-video", help="the song's video: its main hues become the colour story (song_look.py)")
     ap.add_argument("--classic-look", action="store_true", help="old fixed colour story and shader rotation for every song")

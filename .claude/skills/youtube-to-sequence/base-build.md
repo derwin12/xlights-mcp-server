@@ -65,7 +65,7 @@ About 2.5 min for a 2-4 min song. Writes into the show folder:
 - Options: `--half-time` (tempo detected double), `--sections sections.json` (`[[start, end, "verse|chorus|...", energy]]`
   when detection misplaces the chorus), `--drops auto|22.5,67.3` (whole-house flash + one solid white ring per bass drop),
   `--more-moves` (extra MH patterns, Meteors on icicles), `--mh-hits` (heads flash on drum accents), `--no-heads`,
-  `--no-radio`, `--no-lyrics`, `--no-showstoppers`.
+  `--no-radio`, `--no-lyrics`, `--no-ss-props`.
 - Never put two overlapping effects on one layer; section boundaries sit a little BEFORE the grid bar. The first
   EffectLayer in the xsq is the top layer. Tempo/section detection is unverified: if bars look half/double speed, say so.
 - `lyric_images.py` (emoji lyric pictures) is skipped for house songs (`--no-images`): the user wants drawn pixel art.

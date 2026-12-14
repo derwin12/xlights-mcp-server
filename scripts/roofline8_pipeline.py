@@ -1,8 +1,8 @@
-"""EasyxLights PRO Display video -> MH sequence, the repeatable steps (see the video-to-moving-heads skill).
+"""8-head roofline (silhouette heads) video -> MH sequence, the repeatable steps (see the video-to-moving-heads skill).
 
-    python scripts/el_pipeline.py prep  YOUTUBE_ID SLUG      # fetch, find the 8 heads, full beam analysis (~5-10 min)
-    python scripts/el_pipeline.py build SLUG "EL_Title v1"   # pick --white / wheel palette from the beams, write the .xsq
-    python scripts/el_pipeline.py side  SLUG RENDER.mp4 OUT  # side-by-side video (source brightened | render)
+    python scripts/roofline8_pipeline.py prep  YOUTUBE_ID SLUG      # fetch, find the 8 heads, full beam analysis (~5-10 min)
+    python scripts/roofline8_pipeline.py build SLUG "<Title> MH v1"   # pick --white / wheel palette from the beams, write the .xsq
+    python scripts/roofline8_pipeline.py side  SLUG RENDER.mp4 OUT  # side-by-side video (source brightened | render)
 
 Files live in test_videos/<slug>.mp4/.mp3/_beams.json/_heads.txt. The head row is measured on the first frame with eight
 evenly spaced vertical beams (x from the beams, y = beam bottom + 12 px, 1280x720 coordinates).

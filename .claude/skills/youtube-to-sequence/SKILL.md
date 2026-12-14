@@ -143,7 +143,7 @@ Flags, `--redo` steps, lyrics troubleshooting, enhance_layout options, colour-st
 ## 2. Map onto the target show
 **Check the name first**: the user may already own a sequence of that song in TARGET (Opalite: a 2025 album version
 `Taylor Swift - Opalite.xsq` with .m4a) - never overwrite it. Name ours `<Artist> - <Title> (2026)` (year in the title
-always, even with no older version; not "(Video)"), never refer to another version or its vendor (e.g. PPD) in our
+always, even with no older version; not "(Video)"), never refer to another version or where it came from in our
 names or notes. **No apostrophes** in sequence / audio names ("It's" -> `Its`; map_sequence strips them).
 `python scripts/map_sequence.py F:/ShowFolderAI/<name>.xsq E:/2023/ShowFolder3D --name "<Artist> - <Title> (2026)" --map scripts/maps_ai_to_production.json --face-def "ChromaBulb Face" --video-nocrop --os-font-text "TV-Right=150"`
 (`--video-nocrop` only for a 16:9 video. A 4:3 video on the garage matrix: leave it off and fit it with
@@ -251,7 +251,7 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   socket); vary them per bulb.
 - Flakes/spinners: `python scripts/add_spinners_flakes.py SEQ --chorus "a-b;c-d;..."` (ChromaFlakes, EFlake46, SS Spinner
   L/R from the user's own moves in spinner_flake_moves.json), then ALWAYS the submodel passes (user 2026-12-02, "great
-  improvements" - the standard for every new song; they detect Showstopper Spinner vs SS Spinner M):
+  improvements" - the standard for every new song; they detect the middle spinner under either of its model names):
   `add_ornaments.py`, then `add_spinner_submodels.py SEQ --chorus ...` (SS L/M/R + ornaments) and
   `add_flake_submodels.py SEQ --chorus ...` (ChromaFlakes + EFlake46) - details in step 5. Re-run them on the
   TARGET copy after mapping (or check its spinner/flake rows came across), then add_end_fade.
@@ -318,7 +318,7 @@ the user noticed. Make each window/matrix its own story - never copies of each o
 - Ornaments (Ornament Left/Right, spinner-like, 18 submodels): `python scripts/add_ornaments.py SEQ --chorus "a-b;..."`
   (the user's own ornament moves, ornament_moves.json; same timing scheme as the SS Spinners, L/R mirrored).
 - **Spinners + ornaments on submodels** (user 2026-12-02, Pretty Baby v2): `python scripts/add_spinner_submodels.py SEQ
-  --chorus "a-b;..."` replaces SS Spinner L/M(Showstopper Spinner on QA)/R and Ornament L/R rows: chases, hits and
+  --chorus "a-b;..."` replaces SS Spinner L/M/R (the middle one has another name on QA) and Ornament L/R rows: chases, hits and
   beds on ~20 submodels per spinner / 10 per ornament (spinner_submodel_moves.json from mine_submodel_moves.py), a new
   submodel set per section, and a STAGE per 2-bar block so only some of the 5 props play (centre solo, L/R pair,
   ornament pair, call/response, walk across, outside-in; choruses add trio, even/odd petals, all five on the opening).

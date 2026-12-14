@@ -1,6 +1,6 @@
 ---
 name: matrix-video-extract
-description: Turn a show-preview video of a pixel matrix (e.g. Pixel Pro Displays "24x50 Matrix" previews from YouTube) into a clean gap-free matrix video - one sample per LED, no dark spacing - as a 50x24 native file and a crisp 800x384 file. Use when asked to crop/extract a matrix from a video, remove the pixel spacing, or work through the list of Pixel Pro matrix sequences.
+description: Turn a show-preview video of a pixel matrix (e.g. "24x50 Matrix" show previews from YouTube) into a clean gap-free matrix video - one sample per LED, no dark spacing - as a 50x24 native file and a crisp 800x384 file. Use when asked to crop/extract a matrix from a video, remove the pixel spacing, or work through the list of matrix sequences.
 ---
 
 # Matrix preview video -> gap-free matrix video
@@ -12,7 +12,7 @@ python scripts/fetch_video.py URL --out-dir <new empty dir>          # untrusted
 python scripts/matrix_video_extract.py IN.mp4 OUT.mp4 --auto --cols 50 --rows 24 --agg max \
     --scale 16 --filter neighbor --native NATIVE.mp4
 ```
-- Layout of the Pixel Pro previews: the **24x50 matrix is on the left half** (50 columns x 24 rows of LEDs), the 6x4 P10 matrix
+- Layout of the two-matrix previews: the **24x50 matrix is on the left half** (50 columns x 24 rows of LEDs), the 6x4 P10 matrix
   on the right, a "24x50 Matrix" caption under the left one (~77% down). Resolution varies (1280x672 .. 1920x1080), so the grid
   is measured per video: `--auto` takes a max-over-time projection of the left half and uses the outermost lit dots
   (columns/rows that never light are fine). It aborts if the span doesn't match 50x24 at the dot pitch; then give
@@ -35,8 +35,8 @@ choosing the best window of exactly 50 positions), dark columns that never light
 edge (missing columns are extrapolated and sampled as black; the CSV note says how many).
 
 ## Source list and progress
-`F:\ShowFolderAI\Videos\pixelpro-matrix-sequences.csv`: the 45 Pixel Pro Displays sequences with "matrix" in the name, filtered
-from `https://xlights.info/search?query=Pixel%20Pro%20Displays` (a server-rendered table; each product page links its YouTube
+`F:\ShowFolderAI\Videos\matrix-sequences.csv`: the 45 sequences with "matrix" in the name, filtered
+from an xlights.info search (a server-rendered table; each product page links its YouTube
 preview). Columns include `status`, `output_prefix`, `note`. **Result (2026-10-17): 44 done, 1 skipped** - `Chris Tomlin ... Noel` is
 a whole-house preview where the matrix is a small scene element, not the two-matrix layout. Outputs (native 50x24 + 800x384 per
 song, ~1.6 GB total) are in `F:\ShowFolderAI\Videos\`. The user confirmed they own/may use these sequences.
