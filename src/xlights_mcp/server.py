@@ -227,8 +227,19 @@ def list_controllers() -> dict:
 
 
 @mcp.tool()
-def list_sequences() -> dict:
-    """List all sequences (.xsq files) in the active show folder."""
+def list_sequences(folder: str | None = None, name_contains: str | None = None) -> dict:
+    """List the sequences (.xsq files) in the active show folder and its subfolders.
+
+    Names are paths relative to the show folder without ".xsq" (for example
+    "2024 Sequences/Jingle Bells"); pass them as sequence_name to the other
+    tools. Backup folders and hidden folders are skipped, as xLights does.
+
+    Args:
+        folder: Only sequences in this subfolder (relative to the show) or below it.
+        name_contains: Case-insensitive text the name must contain.
+    """
+    from xlights_mcp.xlights.sequences import sequence_statuses
+
     config = get_config()
     show_path = config.active_show_path
     if not show_path or not show_path.exists():
@@ -237,9 +248,10 @@ def list_sequences() -> dict:
             "action_required": "Ask the user for the path to their xLights show directory and call add_show_folder.",
         }
 
-    sequences = []
-    for xsq in sorted(show_path.glob("*.xsq")):
-        sequences.append({"name": xsq.stem, "path": str(xsq)})
+    sequences = [
+        {"name": s.name, "path": str(s.path), "fseq_status": s.status}
+        for s in sequence_statuses(show_path, folder, name_contains)
+    ]
     return {
         "show": config.active_show,
         "sequence_count": len(sequences),
