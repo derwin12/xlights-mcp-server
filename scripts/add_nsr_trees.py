@@ -36,6 +36,14 @@ GREEN_BED = "E_TEXTCTRL_ColorWash_Cycles=1.0,T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_F
 VERSE_STAGES = ["decorate_call"]
 ORNAMENT_COLOURS = ["#FF1020", "#FFC040", "#A0C8FF", "#00D040", "#FF60B0", "#FFFFFF", "#3050FF", "#FF8020"]
 CHORUS_STAGES = ["climb_both", "cascade_swoosh", "outline", "race", "call", "climb_both"]
+# --sway (user 2026-12-15, Flo Rida 'My House': "incorporate the outline on the spiral x tree" in the song's sway): a
+# vertical line swinging across the Outline left <-> right, the two trees mirrored (one swings left while the other
+# swings right)
+SWAY = ("E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Start,"
+        "E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=60,E_SLIDER_MorphEndLength={h},E_SLIDER_MorphStartLength={h},"
+        "E_SLIDER_Morph_Repeat_Count=0,E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,"
+        "E_SLIDER_Morph_Start_X1={sx},E_SLIDER_Morph_Start_X2={sx},E_SLIDER_Morph_Start_Y1=0,E_SLIDER_Morph_Start_Y2=100,"
+        "E_SLIDER_Morph_End_X1={ex},E_SLIDER_Morph_End_X2={ex},E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=100")
 
 
 def palette_text(*cols, brightness=100, music_sparkle=False):
@@ -117,6 +125,8 @@ def main():
     ap.add_argument("--body", help="tree-body colours '#hex,...' (default: the --ornaments colours), one per section")
     ap.add_argument("--pops", help="timing track whose words pop the balls (EON Popcorn: 'Lyrics' = the melody's "
                     "notes): on each word one ball explodes, the trees taking turns")
+    ap.add_argument("--sway", action="store_true", help="outline sway: a vertical line swinging across each tree's "
+                    "Outline per bar in the verses (per beat in a chorus 'sway' stage), the trees mirrored")
     ap.add_argument("--ornaments", help="ball colours from the song's theme, '#hex,#hex,...' (repeats are fine; user: "
                                          "'the colors should go with the theme of the song')")
     a = ap.parse_args()
@@ -171,6 +181,14 @@ def main():
         k = section_no[0] * 2 + (1 if key == "T2" else 0) * (len(BODY) // 2 or 1)
         put(key, "bed", "Green Tree", "Color Wash", t0, t1, BODY[k % len(BODY)], GREEN_BED)
 
+    def sway(t0, t1, n, head=12):
+        """One swing across the Outline (n-th: even = left -> right on tree 1), tree 2 mirrored."""
+        for j, key in enumerate(TREES):
+            lr = (n + j) % 2 == 0
+            put(key, "chase", "Outline", "Morph", t0, t1, pal(t0),
+                SWAY.format(h=head, sx=0 if lr else 100, ex=100 if lr else 0))
+
+    stages_pool = CHORUS_STAGES + (["sway", "sway"] if a.sway else [])
     # sections: verse spans between choruses
     marks_t = [bars[0]] + [t for c in choruses for t in c] + [end]
     sections = [(a0, b0, None) for a0, b0 in zip(marks_t[::2], marks_t[1::2])] + \
@@ -206,9 +224,12 @@ def main():
                             t += on + rng.uniform(400, 1400)
                 if k % 2 == 0:
                     design(("T1", "T2")[(k // 2) % 2], "climb", b0, beat, p)
+                if a.sway:
+                    sway(b0, b1, k)
+                    log["sway"] += 1
                 log["decorate"] += 1
             continue
-        stages = rng.sample(CHORUS_STAGES, len(CHORUS_STAGES))
+        stages = rng.sample(stages_pool, len(stages_pool))
         for k in range(0, len(sb) - 1, 2):
             b0, b1 = sb[k], sb[min(k + 2, len(sb) - 1)]
             stage = stages[(k // 2) % len(stages)] if k else "climb_both"
@@ -236,6 +257,12 @@ def main():
                             n = race[q]
                             put(key, "hit", BALLS[n], "On", t0 + q * beat, t0 + (q + 1) * beat,
                                 ORNAMENT[(n + j * 3) % len(ORNAMENT)], ON_DECAY)
+                    busy |= {"T1", "T2"}
+                elif stage == "sway":                       # the outlines swing on the beats, balls on
+                    for q in range(4):
+                        sway(t0 + q * beat, t0 + (q + 1) * beat, q, head=8)
+                    for j, key in enumerate(TREES):
+                        body(key, t0, t1)
                     busy |= {"T1", "T2"}
                 elif stage == "call":
                     design("T1" if i % 2 == 0 else "T2", "climb", t0, beat, p)

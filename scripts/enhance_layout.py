@@ -814,7 +814,7 @@ def drop_effects(sq: Seq, lay, drops_ms) -> None:
                                       "ref": str(sq.ref(DROP_SHOCK)), "palette": pal})
 
 
-def add_drop_shockwaves(sq: Seq, bars, drops, bar_pal) -> None:
+def add_drop_shockwaves(sq: Seq, bars, drops, bar_pal, exact_ms=None) -> None:
     """Whole-house hit on each bass drop (drop_effects) on a new top layer of every prop row that has effects
     (black is transparent there, so the props' own effects keep running around the ring)."""
     rows = [m for m in DROP_PROPS
@@ -822,8 +822,9 @@ def add_drop_shockwaves(sq: Seq, bars, drops, bar_pal) -> None:
     for m in rows:
         lay = ET.Element("EffectLayer")
         sq.layers(m).insert(0, lay)
-        drop_effects(sq, lay, [bars[i] for i in drops])
-    print(f"bass drops at {', '.join(f'{bars[i] / 1000:.1f}s' for i in drops) or 'none'}: white flash + shockwave on {', '.join(rows)}")
+        drop_effects(sq, lay, exact_ms or [bars[i] for i in drops])
+    shown = exact_ms or [bars[i] for i in drops]
+    print(f"bass drops at {', '.join(f'{t / 1000:.2f}s' for t in shown) or 'none'}: white flash + shockwave on {', '.join(rows)}")
 
 
 def order_rows(sq: Seq, show_dir: Path) -> None:
@@ -1060,11 +1061,14 @@ def main() -> None:
         add_lyric_words(sq, tree_blocks, bars)
     if not args.no_radio:
         add_radio(sq, bars, bar_kind, bar_peak, bar_pal, tree_blocks, ET.parse(xsq).getroot().findtext("head/song") or xsq.stem, dur, args.artist)
-    drops = []
+    drops, drops_ms = [], None
     if args.drops == "auto":
         drops = bass_drops(mp3, bars)
     elif args.drops:
         drops = sorted({min(range(n), key=lambda j: abs(bars[j] - float(x) * 1000)) for x in args.drops.split(",")})
+        # the hits land on the given times (Flo Rida 'My House': the bar grid ran 1-2 beats off the kicks, so a
+        # drop snapped to the nearest bar fell in the silence before it); the bar index still drives the heads
+        drops_ms = sorted(int(round(float(x) * 1000 / 25)) * 25 for x in args.drops.split(","))
     if not args.no_heads:
         add_moving_heads(sq, bars, bar_kind, bar_peak, secs, None if args.classic_look else xsq.stem,
                          more=args.more_moves, drops=drops, hits=drum_accents(mp3) if args.mh_hits else None)
@@ -1072,7 +1076,7 @@ def main() -> None:
         add_showstoppers(sq, bars, bar_kind, bar_peak, bar_pal, secs, xsq.stem)
 
     if drops:
-        add_drop_shockwaves(sq, bars, drops, bar_pal)
+        add_drop_shockwaves(sq, bars, drops, bar_pal, drops_ms)
 
     # hide model/group rows with no effects (timing rows stay as they are)
     used = {e.get("name") for e in sq.eff if e.get("type") == "model" and e.findall(".//Effect")}

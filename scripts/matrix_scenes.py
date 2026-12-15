@@ -149,6 +149,15 @@ def norm(w: str) -> str:
     return re.sub(r"[^a-z]", "", w.lower())
 
 
+def _wkey(text: str) -> str:
+    """Picture-name part for a word: norm() for plain words (names unchanged), but text with digits or punctuation
+    keeps them - norm() alone made '3', '2' and '1' one picture, so a 3-2-1 countdown showed 1-1-1."""
+    k = norm(text)
+    if re.fullmatch(r"[A-Za-z ]*", text):
+        return k or "x"
+    return (k or "x") + "_" + "".join(c if c.isalnum() else f"{ord(c):x}" for c in text.lower() if not c.isalpha())
+
+
 class Cues:
     """Word and beat times (seconds). words: [(word, start, end)], beats: [t]; bars are every 4th beat."""
 
@@ -326,7 +335,7 @@ class Story:
         off = off or (scale, 0)
         if shade is not None or font != 5 or isinstance(color[0], (tuple, list)):
             im = text_image(s, color, shade, off, font, scale)
-            return self.image(f"w{font}_{norm(s) or 'x'}_{_ckey(color)}_{_ckey(shade)}_{off[0]}{off[1]}_{scale}", im)
+            return self.image(f"w{font}_{_wkey(s)}_{_ckey(color)}_{_ckey(shade)}_{off[0]}{off[1]}_{scale}", im)
         w = mb.text_width(s, scale) + 2
         im = Image.new("RGBA", (w, 5 * scale + 2), (0, 0, 0, 0))
         mb.blit_text(im, s, 0, 0, tuple(color) + (255,), scale, shadow=shadow)
