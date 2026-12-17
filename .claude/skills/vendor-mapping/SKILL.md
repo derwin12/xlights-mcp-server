@@ -32,7 +32,7 @@ Steps run in this order and earlier matches win.
 ```text
 0. Clean up      vendor prop without effects or on ignore_sources -> leave out
                  layout prop inactive, shadow, picture or null -> skip and list
-1. Override      "rows" in the overrides file -> use it ("sets" is applied in step 5)
+1. Override      "rows" in the overrides file -> use it ("sets" is applied in step 7)
 2. Same name     and a related prop type -> map it (group, prop or submodel)
                  list numbers ignored ("18 Swirl Right" = "Swirl Right"); + & and = both together,
                  so "Trees + Stars" (trees with their stars) is never "Tree Stars" (only the stars)
@@ -43,18 +43,29 @@ Steps run in this order and earlier matches win.
                     the name, else from where the group sits in the show folder's own sequences); then
                     the layout group that covers and leaves out the most similar prop types;
                  drawn under or over the other rows as the vendor did
-5. The rest      cluster like props into sets and score every pair:
+5. House lines   vertical -> vertical, horizontal -> horizontal, house outline -> outline, whatever mix of edges,
+                 gutters and windows the groups hold; props covered that way do not get the same effects twice
+                 Every line is also measured (end points, bends): an upright line never drives a level
+                 one of another type, so railings never follow house verticals
+6. Faces         a matrix is a matrix first, even when it sings; a prop with a mouth is a singer and only takes
+                 singing effects; a face without a mouth (a hair ribbon) is a part of a singer, never a screen
+7. The rest      cluster like props into sets and score every pair:
                  type .30, name .22, shared submodels .22, size/shape/count .16, model type .10
                  + exact name, alias, 8+ shared submodels (same product)
+                 Type follows the model, not only the name: a "Tree Flat" of 800+ pixels is a mega tree;
+                 "Tree Trunk" / "Tree Branches" (a wrapped real tree) are no tree model.
+                 A group of "default" submodels (every pixel) is a group of whole props
                  - unrelated type, few of its effects would fit
                  a. unused vendor set, .42+ -> its best home
                  b. layout set still empty, .24+ -> reuse the best vendor set
                  c. nothing good enough -> no mapping of its own
-6. Rows          singers: share the voices, same name or colour first, with a face the prop has
+8. Rows          singers: share the voices, same name, colour or male/female first, with a face the prop has
                  group -> group (no group: prop by prop); halves by position (odd/even, left/right,
                  inside/outside, top/bottom); single props left to right; submodels like to like
-7. Mixed group   left over ("Trees + Stars") -> a layout group with a similar mix, else "no home"
-8. Report        confidence (high .72+, medium .50+, else low), unused effects, unlit props
+9. Mixed group   left over ("Trees + Stars") -> a layout group with a similar mix, else "no home"
+                 A part or two among whole props ("All Stars" with a wreath's star) does not matter,
+                 and props may be shared with the single groups: the mixed group draws underneath
+10. Report        confidence (high .72+, medium .50+, else low), unused effects, unlit props
 ```
 
 ## Review, then override
@@ -72,8 +83,13 @@ Read the report as a sequencer would. Look hardest at `low` confidence rows, the
  "rows": {"<layout target>": "<vendor source>"},
  "skip_targets": ["<layout target>"],
  "ignore_sources": ["<vendor prop to leave out>"],
+ "voices": {"<singing prop>": "female or male"},
  "movers": "straight"}
 ```
+
+Settings for every song on a show go in `show_mapping.json` in the show folder, with the same keys; a song's own
+overrides win. `voices` pairs singers with the vendor's male and female ones ("Singing Tree Female") when the names
+do not say it. Ask the user which singer is which; never guess it from a first name.
 
 `"movers": "straight"` maps head n to head n and dimmer/shutter strings by function, with no conversion.
 Without it, heads with a different channel order are left out. Say plainly when the channel order differs.

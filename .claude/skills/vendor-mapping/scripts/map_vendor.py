@@ -12,6 +12,7 @@ import collections
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -35,6 +36,7 @@ FAMILY = [(f, re.compile(p)) for f, p in [
     ('treestar', r'tree.*star|star.*tree|mega.*star|\btopper'),
     ('megatree', r'mega.*tree'),
     ('spiraltree', r'spiral'),
+    ('tree part', r'tree.*(trunk|branch|limb|bark)|(trunk|branch|limb|bark).*tree'),     # a real tree, wrapped
     ('minitree', r'tree'),
     ('icicle', r'icicle'),
     ('snowflake', r'flake|snow ?burst'),
@@ -147,6 +149,13 @@ def job(s):
     return {'intensity': 'dimmer', 'colour': 'color'}.get(m[0], m[0]) if m else None
 
 
+def voice(s):
+    """'female' or 'male' when a singer's name says so, else ''."""
+    t = norm(s)
+    return ('female' if re.search(r'\b(female|woman|women|girls?|lady|ladies|mrs|mom)\b', t) else
+            'male' if re.search(r'\b(male|man|men|boys?|guys?|mr|dad)\b', t) else '')
+
+
 def part(s):
     t = norm(s)
     return next((p for p, r in PARTS if r.search(t)), None)
@@ -193,6 +202,30 @@ def geometry(x):
     return n, n, 1
 
 
+def direction(x, w, h):
+    """'vertical' or 'horizontal' for a line of lights, measured in the layout; None when it bends, slants or is no line."""
+    d, val = (x.get('DisplayAs') or '').lower(), lambda k, e=0.0: float(x.get(k) or e)
+    if d == 'poly line':
+        try:
+            p = [float(q) for q in (x.get('PointData') or '').split(',')]
+        except ValueError:
+            return None
+        size, pts = [val('Scale' + a, 1) for a in 'XYZ'], list(zip(p[::3], p[1::3], p[2::3]))
+        legs = [[(b - a) * s for a, b, s in zip(q, r, size)] for q, r in zip(pts, pts[1:])]
+        if x.get('RotateZ') and abs(val('RotateZ')) > 10:
+            return None
+    elif d in ('single line', 'icicles') and x.get('X2') is not None:
+        legs = [[val('X2'), val('Y2'), val('Z2')]]
+    elif (d == 'custom' or 'matrix' in d) and w and h and min(w, h) <= .2 * max(w, h):     # a pole, or a one wide custom model
+        turn = math.radians(val('RotateZ'))
+        a, b = (w * val('ScaleX', 1), 0) if w > h else (0, h * val('ScaleY', 1))
+        legs = [[a * math.cos(turn) - b * math.sin(turn), a * math.sin(turn) + b * math.cos(turn), 0]]
+    else:
+        return None
+    run, rise = sum(math.hypot(a, c) for a, _, c in legs), sum(abs(b) for _, b, _ in legs)
+    return 'vertical' if rise > 2 * run else 'horizontal' if run > 2 * rise else None
+
+
 def sub_size(s):
     """Node count of a submodel, 0 when it is a sub-buffer."""
     n = 0
@@ -212,6 +245,7 @@ class Prop:
         self.name = x.get('name')
         self.display = re.sub(r'\s*\d+$|^(horiz|vert) ', '', (x.get('DisplayAs') or '').lower())
         self.nodes, self.w, self.h = geometry(x)
+        self.way = direction(x, self.w, self.h) if self.nodes >= 8 else None
         self.x, self.y = float(x.get('WorldPosX') or 0), float(x.get('WorldPosY') or 0)
         self.subs = [s.get('name') for s in x.findall('subModel')]
         self.subset = {norm(s) for s in self.subs if not re.fullmatch(r'(sub ?model|strand|node|part)? ?\d*', norm(s))}
@@ -233,11 +267,17 @@ class Prop:
             f = 'mover'
         elif self.display == 'icicles':
             f = 'icicle'
-        elif self.display == 'tree' and f in (None, 'minitree') and self.nodes >= 800:
-            f = 'megatree'
+        elif re.match('tree', self.display) and f in (None, 'minitree', 'tree part'):
+            f = 'megatree' if self.nodes >= 800 else 'minitree'     # any tree model: 360, flat or ribbon
         elif self.display == 'star' and f not in ('treestar', 'snowflake'):
             f = 'star'
-        elif not f and self.drawn:
+        if f == 'singer' and (self.display == 'matrix' or re.search(r'\bmatri', norm(self.name))):
+            f = 'matrix'                                # a matrix may sing, but it is a matrix first
+        elif f in (None, 'singer') and self.display != 'matrix' and self.faces and not self.drawn and not any(
+                q.get('Type') == 'Matrix' for q in x.findall('faceInfo')):
+            f = 'face part'                             # a face without a mouth: the hair ribbon or hat of a singer
+        elif f not in ('matrix', 'megatree') and self.drawn and (
+                not f or sum(bool(re.search(r'\b(eyes?|mouth|lips?)\b', norm(q))) for q in self.subs) >= 2):
             f = 'singer'
         elif not f and self.faces:                      # only picture faces: it is a screen
             f = 'matrix'
@@ -289,7 +329,8 @@ class Layout:
             if t in self.raw_groups and depth < 8:
                 out += self._leaves(t, depth + 1)
             elif t.split('/')[0] in self.props:
-                out.append(t)
+                m, _, x = t.partition('/')              # "default": every node of the prop, not named for a part
+                out.append(m if x and not part(x) and self.props[m].sub_nodes.get(x, 0) >= .95 * self.props[m].nodes > 0 else t)
         return list(dict.fromkeys(out))
 
     def models_of(self, name):
@@ -303,6 +344,22 @@ class Layout:
         if len(l) <= 20:
             return bool(l) and not any('/' in t for t in l)
         return len({t.split('/')[0] for t in l if '/' in t}) <= .15 * len(self.models_of(g))
+
+    def line(self, n):
+        """A string of lights along the house: an edge, a gutter, a window side or frame."""
+        p = self.props[n]
+        return p.family != 'mover_ctl' and p.nodes >= 8 and (min(p.w, p.h) <= 2 or p.family == 'window')
+
+    def facing(self, g):
+        """'vertical', 'horizontal' or 'outline' for a group of house lines of that kind, whatever props they are on."""
+        t, ms = re.sub(r'\b(no|without|minus)\b.*', '', norm(g)), self.models_of(g)
+        if family(t) not in (None, 'vertical', 'roofline') or sum(map(self.line, ms)) < .7 * len(ms) or len(ms) < 2:
+            return None
+        up, flat = re.search(r'\bver\w{0,2}cals?\b|\bverts?\b', t), re.search(r'\bhoriz', t)
+        if bool(up) != bool(flat):
+            return 'vertical' if up else 'horizontal'
+        return 'outline' if re.search(r'\boutlines?\b', t) and (
+            up or len(self.mix(g)) > 1 or re.search(r'\b(house|home|building)\b', t)) else None
 
     def house_size(self, g):
         return self.whole(g) and len(self.mix(g)) >= 5 and len(self.models_of(g)) >= .3 * len(self.live())
@@ -350,8 +407,11 @@ class Layout:
         c = self.mix(g)
         return bool(c) and c.most_common(1)[0][1] >= .85 * sum(c.values())
 
+    def kin_of(self, g):
+        return self.mix(g).most_common(1)[0][0]
+
     def mix(self, g):
-        return collections.Counter(self.props[m].family for m in self.models_of(g))
+        return collections.Counter(self.props[m].family for m in sorted(self.models_of(g)))   # sorted: ties always fall the same way
 
     def live(self):
         return [n for n, p in self.props.items() if not p.skip and p.nodes]
@@ -446,6 +506,8 @@ class PropSet:
         self.display = collections.Counter(q.display for q in self.p).most_common(1)[0][0]
         self.subset = set().union(*[q.subset for q in self.p])
         self.aspect = sorted(q.aspect() for q in self.p)[len(self.p) // 2]
+        ways = {q.way for q in self.p}
+        self.way = ways.pop() if len(ways) == 1 else None
         self.groups = [g for g in lay.leaf if lay.whole(g) and lay.models_of(g) == set(self.names)]
         self.group = min(self.groups, key=len) if self.groups and len(self.names) > 1 else None
         self.near = None
@@ -485,7 +547,7 @@ def cluster(lay, names, joins=()):
             if mate:
                 par[find(n)] = find(mate)
     for j in joins:
-        j = [n for n in j if n in par]
+        j = [n for n in sorted(j) if n in par]
         for n in j[1:]:
             par[find(n)] = find(j[0])
     out = collections.defaultdict(list)
@@ -509,6 +571,10 @@ def evidence(v, t):
         return 0, {}, ''
     if v.family == 'mover_ctl' and not {job(n) for n in v.names} & {job(n) for n in t.names}:
         return 0, {}, ''                                # a shutter string must never drive pan or tilt
+    if 'face part' in (v.family, t.family):
+        return 0, {}, ''
+    if v.family != t.family and {v.way, t.way} == {'vertical', 'horizontal'}:
+        return 0, {}, ''                                # railings are no house verticals
     s = dict(exact=float(bool(vn & tn)), alias=float(bool(vn & al)), family=fam,
              name=max(name_like(a, b) for a in v.names[:6] + [v.label] for b in t.names[:6] + [t.label]),
              type=float(v.display == t.display),
@@ -568,6 +634,7 @@ class Plan:
         self.v, self.t, self.uses, self.faces, self.ov = v, t, uses, faces, ov
         self.rows, self.notes, self.taken_targets = [], [], set()
         self.lit = collections.defaultdict(set)
+        self.led = collections.defaultdict(set)         # prop or submodel -> sources it has through a line group
 
     def weight(self, names):
         return sum(self.uses[n].n for n in names if n in self.uses)
@@ -575,16 +642,52 @@ class Plan:
     def put(self, target, source, why, conf, layer):
         if target in self.taken_targets or target in self.ov.get('skip_targets', []):
             return
+        if layer != 'line' and all(source in got for got in map(self.on_lines, self.t.leaf.get(target, [target]))):
+            return                                      # it already has these effects through a line group
         self.taken_targets.add(target)
+        if layer == 'line':
+            for n in self.t.leaf[target]:
+                self.led[n].add(source)
         self.rows.append(dict(target=target, source=source, why=why, confidence=conf, layer=layer,
                               effects=self.weight([source])))
         if layer != 'house':
             for m in self.t.models_of(target):
                 self.lit[m].add(source)
 
+    def on_lines(self, n):
+        """Sources that reach nearly all of a prop (or submodel) through the line groups."""
+        m, _, x = n.partition('/')
+        p = self.t.props[m]
+        if x:
+            return self.led[n] | self.led[m]
+        got = collections.Counter()
+        for k in list(self.led):
+            if k.split('/')[0] == m:
+                for s in self.led[k]:
+                    got[s] += p.nodes if k == m else p.sub_nodes.get(k[len(m) + 1:], 0)
+        return {s for s, c in got.items() if c >= .8 * p.nodes}
+
+    def lined(self, names):
+        return all(sum(p.nodes if k == m else p.sub_nodes.get(k[len(m) + 1:], 0) for k in self.led
+                       if k.split('/')[0] == m) >= .8 * p.nodes for m, p in ((m, self.t.props[m]) for m in names))
+
+    # --- house lines: matched on their direction, whatever mix of edges, windows and gutters they are made of
+    def lines(self):
+        v, t = self.v, self.t
+        homed = {r['source'] for r in self.rows} | self.house_src
+        for s in sorted(self.uses, key=lambda n: -self.uses[n].n):
+            way = v.facing(s) if s in v.leaf and s not in homed else None
+            if not way:
+                continue
+            ice = 'icicle' in v.mix(s)
+            best = [(name_like(s, d) + .2 * ratio(len(v.models_of(s)), len(t.models_of(d))) + .3 * (ice == ('icicle' in t.mix(d))), d)
+                    for d in t.leaf if d not in self.taken_targets and t.facing(d) == way and quals(s) == quals(d)]
+            if best:
+                self.put(max(best)[1], s, 'house lines, %s' % way, 'high', 'line')
+
     def kin(self, lay, n):
         """Main prop family of any element."""
-        c = lay.mix(n) if n in lay.leaf else collections.Counter(lay.props[m].family for m in lay.models_of(n))
+        c = lay.mix(n) if n in lay.leaf else collections.Counter(lay.props[m].family for m in sorted(lay.models_of(n)))
         return c.most_common(1)[0][0] if c else None
 
     # --- exact names first: same name, same kind of element, related prop type
@@ -603,11 +706,14 @@ class Plan:
                 d = names.get((norm(m), m in v.leaf))
                 d = d and '%s/%s' % (d, x)
             fa, fb = self.kin(v, n), self.kin(t, d) if d else None
-            if not d or not (fa == fb or AFF.get((fa, fb), 0)):
+            mixed = d and n in v.leaf and not v.single_kind(n) and not t.single_kind(d)
+            if not d or not (fa == fb or AFF.get((fa, fb), 0) or mixed and t.over(d) in (None, self.on_top(n))):
                 continue
             if 'mover' in (fa, fb) and n in v.props and v.props[n].channels != t.props[d].channels:
                 continue
-            self.put(d, n, 'exact name', 'high', 'part' if '/' in d else 'exact')
+            wide = d in t.leaf and len(t.mix(d)) >= 5 and len(t.models_of(d)) >= 10
+            # a wide mixed group is one more layer; its props still need their own mapping
+            self.put(d, n, 'exact name', 'high', 'part' if '/' in d else 'house' if wide else 'exact')
 
     def straight_movers(self):
         """Head n to head n, and dimmer/shutter strings to the same function, with no channel conversion."""
@@ -642,12 +748,15 @@ class Plan:
             c = lay.mix(g)
             q = sum(x * x for x in c.values()) ** .5
             return {f: x / q for f, x in c.items()}
+        def near(lay, g):
+            """Made of whole props, give or take a part or two (the star in a wreath among "All Stars")."""
+            return lay.whole(g) or len(lay.leaf[g]) >= 6 and sum('/' in x for x in lay.leaf[g]) <= .15 * len(lay.leaf[g])
         for g in sorted(self.uses, key=lambda n: -self.uses[n].n):
-            if g in used or g not in v.leaf or not v.whole(g) or g in self.house_src:
+            if g in used or g not in v.leaf or not near(v, g) or g in self.house_src:
                 continue
             a, best = make(v, g), []
             for d in t.leaf:
-                if d in self.taken_targets or not t.whole(d) or not t.leaf[d] or t.house_size(d) and t.over(d):
+                if d in self.taken_targets or not t.leaf[d] or not near(t, d) or t.house_size(d) and t.over(d):
                     continue
                 b = make(t, d)
                 like = sum(a[f] * b.get(f, 0) for f in a)
@@ -665,7 +774,7 @@ class Plan:
 
     # --- whole-house groups: match on which prop families each one leaves out
     def house(self):
-        shared = {p.family for p in self.v.props.values()} & {self.t.props[n].family for n in self.t.live()}
+        shared = sorted({p.family for p in self.v.props.values()} & {self.t.props[n].family for n in self.t.live()})
 
         def share(lay, g):
             c, every = lay.mix(g), collections.Counter(lay.props[n].family for n in lay.live())
@@ -684,7 +793,8 @@ class Plan:
             a, best = share(self.v, s), []
             low = self.on_top(s)
             for d in dst:                           # a background never goes to an "Override" group, nor the reverse
-                if d not in self.taken_targets and t_over[d] in (None, low):
+                if (d not in self.taken_targets and t_over[d] in (None, low)
+                        and quals(s) & {'left', 'right'} == quals(d) & {'left', 'right'}):
                     b = share(self.t, d)
                     alike = 1 - sum(abs(a[f] - b[f]) for f in a) / len(a)
                     ws, wd = without(s), without(d)     # leaving out too much beats lighting what the vendor left out
@@ -711,7 +821,9 @@ class Plan:
         joins = [j for j in joins if sum(k <= j for k in own) < 2]
         self.vsets = cluster(v, every, joins)
         for s in self.vsets:
-            s.els = [n for n, ms in seq.items() if ms <= set(s.names)]
+            # a group over several sets of one type ("Spinners" over the big and the small ones) counts for each set
+            s.els = [n for n, ms in seq.items() if ms <= set(s.names) or
+                     n in v.leaf and v.single_kind(n) and set(s.names) < ms and v.kin_of(n) == s.family]
             s.weight = self.weight(s.els)
             s.sings = [n for n in s.els if n in self.faces and v.props[n].family == 'singer']
         self.vsets = [s for s in self.vsets if s.weight]
@@ -759,6 +871,15 @@ class Plan:
         for p in sorted(pairs, key=lambda p: -(p[0] + min(.05, p[1].weight / 8000))):
             if p[0] >= .42 and suits(p) and id(p[2]) not in self.done and not taken[id(p[1])]:
                 choose(p, 'primary')
+        # still homeless: take over from a set that fits a free prop just as well (two mega trees, two vendor trees)
+        for p in sorted(pairs, key=lambda p: -p[0]):
+            q, role = self.done.get(id(p[2]), (None, ''))
+            if p[0] >= .42 and suits(p) and not taken[id(p[1])] and role == 'primary' and p[3]['family'] == 1:
+                free = [r for r in pairs if r[1] is q[1] and id(r[2]) not in self.done and r[0] >= q[0] - .05]
+                if free:
+                    taken[id(q[1])] -= 1
+                    choose(max(free, key=lambda r: r[0]), 'primary')
+                    choose(p, 'primary')
         for b in self.tsets:
             c = [p for p in pairs if p[2] is b]
             if id(b) in self.done or not c:
@@ -768,6 +889,8 @@ class Plan:
                 choose(p, 'reuse')
         self.choir = []
         for b in sorted(self.tsets, key=lambda s: s.label):
+            if id(b) in self.done and self.done[id(b)][1] == 'reuse' and self.lined(b.names):
+                continue                                # the line groups light it; no filler needed
             if id(b) in self.done and not all(n in self.by_name for n in b.names):
                 self.expand(self.done[id(b)][0])
             elif id(b) in self.done and not self.done[id(b)][0][1].sings:
@@ -786,6 +909,12 @@ class Plan:
         def suits(n, s):
             a = {norm(x) for x in self.t.props[n].aliases}
             return 2 * (norm(s) in a or norm(n) == norm(s)) + jac(words(n) - dull, words(s) - dull - set(QUALS))
+        told, plain = self.ov.get('voices', {}), suits
+
+        def suits(n, s):
+            a = told.get(n) or voice(n) or voice(' '.join(self.t.props[n].aliases))
+            b = voice(s)
+            return plain(n, s) + (1 if a == b else -1 if a and b else 0) * bool(a)
         rows.sort(key=lambda r: -max(suits(r[0], s) for s in voices))
         for n, a, why, conf in rows:
             s = min(voices, key=lambda s: (-suits(n, s), used[s], voices.index(s)))
@@ -811,12 +940,12 @@ class Plan:
             return
         els = sorted(a.els, key=lambda n: -self.uses[n].n)
         whole = [n for n in els if self.is_whole(a, n)]
-        full = [n for n in whole if v.models_of(n) == set(a.names)]
+        full = [n for n in whole if v.models_of(n) >= set(a.names)]
         singles = [n for n in whole if n in v.props and len(a.names) > 1]
         halves = {}
         for n in whole:
             if n in v.leaf and len(v.models_of(n)) < len(a.names):
-                for q in quals(n):
+                for q in sorted(quals(n)):
                     halves.setdefault(q, n)
         pairs = [h for h in (('odd', 'even'), ('left', 'right'), ('outside', 'inside'), ('top', 'bottom'))
                  if h[0] in halves and h[1] in halves]
@@ -875,7 +1004,7 @@ class Plan:
         """Element that drives entire props rather than some of their submodels."""
         v = self.v
         return n in v.props or n in v.leaf and (v.whole(n) or not part(n) and not quals(n)
-                                                and v.models_of(n) == set(st.names) and n not in st.part_groups)
+                                                and v.models_of(n) >= set(st.names) and n not in st.part_groups)
 
     def match_parts(self, a, b):
         """Pair the submodels the vendor sequenced with the layout's -> [(score, vendor elements, targets)]."""
@@ -1007,15 +1136,28 @@ def to_html(md, title):
     return PAGE % (e(title), '\n'.join(out))
 
 
+def show_settings(layout):
+    """Settings for every song on this show: show_mapping.json beside the layout, the same keys as an overrides file."""
+    f = os.path.join(os.path.dirname(layout), 'show_mapping.json')
+    if not os.path.isfile(f):
+        return {}
+    with open(f, encoding='utf-8') as h:
+        return json.load(h)
+
+
 def make_plan(xsq, vendor_layout, layout, ov=None):
     """(plan, coverage, timing tracks) for a vendor sequence on a layout. "ov" is the overrides dictionary."""
-    ov = ov or {}
+    ov = {**show_settings(layout), **(ov or {})}
     uses, timing, faces = usage(xsq)
     drop = [n for n in uses if n.split('/')[0] in ov.get('ignore_sources', [])]
     ignored = {n: uses.pop(n).n for n in drop}
     layouts = Layout(vendor_layout), Layout(layout)
     for x in layouts:
         x.adopt()
+    for n in faces:                                     # what the vendor mostly uses to sing is a singer
+        p = layouts[0].props.get(n)
+        if p and p.drawn and p.family not in ('matrix', 'megatree') and uses[n].kinds['Faces'] >= .3 * uses[n].n:
+            p.family = 'singer'
     pl = Plan(*layouts, uses, faces, ov)
     pl.house_src = set()
     for d, s in ov.get('rows', {}).items():
@@ -1025,6 +1167,7 @@ def make_plan(xsq, vendor_layout, layout, ov=None):
         pl.straight_movers()
     pl.house()
     pl.by_name = {n for n in pl.t.props if pl.lit[n]}
+    pl.lines()
     pl.sets()
     homed = {x['source'] for x in pl.rows}
     pl.notes = [n for n in pl.notes if not any(n.startswith('Vendor group "%s" spans' % g) for g in homed)]
@@ -1036,6 +1179,13 @@ def make_plan(xsq, vendor_layout, layout, ov=None):
                        and (x['source'] in pl.v.props or x['source'].rpartition('/')[0] in pl.v.props))
     cov = coverage(pl)
     cov['ignored'] = ignored
+    for n in uses:
+        p = pl.v.props.get(n)
+        if p and p.family == 'face part' and n not in homed:
+            near = min((q for q in pl.v.props.values() if q.family == 'singer'), default=None,
+                       key=lambda q: (q.x - p.x) ** 2 + (q.y - p.y) ** 2)
+            pl.notes.append('"%s" is a part of a singing face%s; the layout has no such part, so it is left out.'
+                            % (n, ' ("%s")' % near.name if near else ''))
     for n, f in faces.items():
         pl.notes.append('Faces on "%s" use face definition "%s" and timing track "%s".' % (n, *f[0]))
     return pl, cov, timing
@@ -1051,13 +1201,14 @@ def draw_order(rows, lay):
     """Targets from the top sequencer row down. xLights draws lower rows over higher ones, so whole-house groups
     go first, then prop groups, then single props. "Override" groups and those the vendor drew over the rest go last."""
     house = {r['target']: r.get('on_top') for r in rows if r['layer'] == 'house'}
+    lines = {r['target'] for r in rows if r['layer'] == 'line'}
 
     def rank(name):
         low = lay.over(name) if name in lay.leaf and lay.house_size(name) else None
         if name in house or low is not None:
             return 9 if (house.get(name) if low is None else low) else 0, -len(lay.leaf[name])
         if name in lay.leaf:
-            return 1 if lay.whole(name) else 3, -len(lay.models_of(name))
+            return 1 if lay.whole(name) or name in lines else 3, -len(lay.models_of(name))
         return 2, 0
     return sorted({base(r['target'], lay) for r in rows}, key=lambda n: (rank(n), n))
 
