@@ -2,11 +2,12 @@
 
   python -I write_xmap.py xmap  <mapping.json> <show folder> <out.xmap>
   python -I write_xmap.py prepare <mapping.json> <show folder> <new empty .xsq>
-  python -I write_xmap.py faces   <mapping.json> <show folder> <imported .xsq>
+  python -I write_xmap.py finish  <mapping.json> <show folder> <imported .xsq> <vendor package> [sequence name]
 
 "prepare" lists every target in the empty sequence. The xLights importer silently skips a prop
 that is not in the sequence yet, and a new sequence may only hold one view.
-"faces" switches Faces effects on single props from the vendor's face name to a face the prop really has.
+"finish" switches singing props to a face they really have, stores the vendor's picture faces in the sequence, and lets a single vendor prop that drives a whole
+group draw in full on each prop of it (what "Convert Render Style" does in the import window).
 
 xLights draws lower rows over higher ones: whole-house groups go first, then prop groups, then
 single props; whole-house groups the vendor drew over the rest go at the very end. Close the sequence in xLights
@@ -16,10 +17,12 @@ import json
 import os
 import re
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from map_vendor import PARSER, Layout, base, draw_order, etree, fix_faces  # noqa: E402
+from map_vendor import (PARSER, Layout, base, carry_faces, draw_order, etree, fit_render_style, fix_faces,  # noqa: E402
+                        unpack)
 
 
 def main():
@@ -42,10 +45,19 @@ def main():
             f.writelines('%s\t%s\t\t%s\twhite\n' % i[1:] for i in items)
         print('%d rows on %d props and groups -> %s' % (len(items), len(names), out))
         return
+    if mode == 'finish' and len(sys.argv) < 6:
+        sys.exit('finish also needs the vendor package')
     tree = etree.parse(out, PARSER)
     root = tree.getroot()
-    if mode == 'faces':
+    if mode == 'finish':
         print('%d Faces effects switched to a face the prop has' % fix_faces(root, lay))
+        with tempfile.TemporaryDirectory() as tmp:
+            kept, short = carry_faces(root, lay, unpack(sys.argv[5], tmp, (sys.argv[6:] or [None])[0])[1], sys.argv[5])
+        print('%d picture faces stored in the sequence' % kept)
+        if short:
+            print('   pictures missing from the package for: ' + ', '.join(short))
+        print('%d effects set to draw in full on each prop of a group' % fit_render_style(
+            root, {r['target'] for r in rows if r.get('spread')}))
     elif mode == 'prepare':
         if any(e.get('type') != 'timing' and e.find('.//Effect') is not None for e in root.find('ElementEffects')):
             sys.exit('this sequence already has effects; prepare needs an empty one')

@@ -20,7 +20,7 @@ python -I scripts/write_xmap.py xmap "mappings/Song/mapping.json" "D:\MyShow" "m
 Open `mappings/Song/mapping.html` to review the plan.
 
 Using the `.xmap` in the xLights import window: the sequence you import into must already contain the props, or
-xLights skips them without a message. `scripts/build_preview.py` takes care of that, imports, and renders a
+xLights skips them without a message. Tick "Convert Render Style" there as well. `scripts/build_preview.py` takes care of that, imports, and renders a
 preview video. It adds a sequence and the vendor's media to the show folder, so try it on a copy first.
 
 ## What it needs and what it will not do

@@ -86,6 +86,9 @@ Needs xLights open on that show folder with no sequence open (other sessions may
 `.xmap`, makes a new sequence, lists every target prop in it, imports, compares effect counts with the plan,
 renders and exports the house preview. It refuses to overwrite: use a new name for each version.
 
+- After the import the `finish` step gives singers a face they have, stores the vendor's picture faces (with their
+  pictures) in the sequence so screens keep the singer after a reopen, and makes a single vendor prop that drives a
+  group draw in full on every prop of it. With the `.xmap` by hand, tick "Convert Render Style" in the import window.
 - Targets are listed first because the importer silently ignores props that are not in the sequence yet.
 - Read the `VERIFY` lines, then look at frames of the video before calling it good.
 - Use the vendor's song when the package has one; copy it to the show's audio folder first.
@@ -95,7 +98,7 @@ Importing copies the vendor's media into the show folder.
 ## Known limits
 
 - Moving heads that use raw DMX effects map by default only when the channel order is identical.
-- Singers get a face the prop really has (`faces` step); picture faces on matrices are not converted and may be blank.
+- Singers get a face the prop really has (`finish` step); picture faces on matrices are not converted and may be blank.
 - Packages without an `.xsq` and the vendor's `xlights_rgbeffects.xml` are refused.
 - Effects on single nodes of a strand (e.g. a dimmer string) are not carried over.
 - The vendor's song is often missing from the package; without it the result is a silent animation.

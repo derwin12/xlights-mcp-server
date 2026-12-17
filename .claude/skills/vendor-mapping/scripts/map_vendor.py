@@ -7,6 +7,7 @@ Writes mapping.json (machine readable), mapping.md and mapping.html (report). Ne
 No prop of any particular layout is named here: everything comes from the two layouts.
 """
 import argparse
+import base64
 import collections
 import hashlib
 import html
@@ -998,6 +999,9 @@ def make_plan(xsq, vendor_layout, layout, ov=None):
     for x in pl.rows:
         if x['layer'] == 'house':
             x['on_top'] = pl.on_top(x['source'])
+        # one vendor prop (or a part of it) onto a whole group: every prop of the group should show the full effect
+        x['spread'] = (x['target'] in pl.t.leaf and x['source'] not in pl.v.leaf
+                       and (x['source'] in pl.v.props or x['source'].rpartition('/')[0] in pl.v.props))
     cov = coverage(pl)
     cov['ignored'] = ignored
     for n, f in faces.items():
@@ -1025,6 +1029,34 @@ def draw_order(rows, lay):
     return sorted({base(r['target'], lay) for r in rows}, key=lambda n: (rank(n), n))
 
 
+def fit_render_style(root, targets, singles=()):
+    """Effects made for one prop and now on a group ("targets") draw in full on each prop of that group, instead
+    of one picture stretched over all of them. Same rule as "Convert Render Style" in the xLights import window.
+    Effects now on one prop ("singles") lose "Per Model", which only a group has; the import does that by itself."""
+    db, made, n = root.find('EffectDB'), {}, 0
+    texts = [e.text or '' for e in db]
+    for e in root.find('ElementEffects'):
+        alone = e.get('name') in singles
+        if e.get('type') == 'timing' or not alone and e.get('name') not in targets:
+            continue
+        for f in e.iterfind('EffectLayer/Effect'):
+            t = texts[int(f.get('ref') or 0)]
+            m = re.search(r'(?:^|(?<=,))B_CHOICE_BufferStyle=([^,]*)', t)
+            style = m[1] if m else ''
+            if not style.startswith('Per Model ') if alone else style not in ('', 'Default', 'Single Line', 'Per Preview'):
+                continue
+            new = 'B_CHOICE_BufferStyle=' + (style[10:] if alone else 'Per Model ' + (style or 'Default'))
+            new = t[:m.start()] + new + t[m.end():] if m else (new + ',' + t).rstrip(',')
+            if style == 'Per Preview' and not alone and 'B_CHOICE_PerPreviewCamera=' not in new:
+                new += ',B_CHOICE_PerPreviewCamera=2D'
+            if new not in made:
+                made[new] = str(len(db))
+                etree.SubElement(db, 'Effect').text = new
+            f.set('ref', made[new])
+            n += 1
+    return n
+
+
 def fix_faces(root, lay):
     """Switch Faces effects on single props to a face the prop has. Returns how many were changed."""
     db, made, n = root.find('EffectDB'), {}, 0
@@ -1045,6 +1077,72 @@ def fix_faces(root, lay):
             f.set('ref', made[new])
             n += 1
     return n
+
+
+def face_image(src):
+    """A function file name -> bytes (None when absent) over a package or folder."""
+    key = lambda p: re.split(r'[\\/]', p)[-1].lower()
+    if os.path.isdir(src):
+        files = {key(f): os.path.join(d, f) for d, _, fs in os.walk(src) for f in fs}
+    else:
+        with zipfile.ZipFile(src) as z:
+            files = {key(n): n for n in z.namelist() if '__MACOSX' not in n}
+
+    def get(path):
+        f = files.get(key(path))
+        if not f:
+            return None
+        if os.path.isdir(src):
+            with open(f, 'rb') as h:
+                return h.read()
+        with zipfile.ZipFile(src) as z:
+            return z.read(f)
+    return get
+
+
+def carry_faces(root, lay, vendor_layout, src):
+    """Store the vendor's picture faces in the sequence, pictures included, where the layout has no face of that name.
+    Without them a screen shows a solid colour. Returns (faces stored, names whose pictures are missing)."""
+    db, want = [e.text or '' for e in root.find('EffectDB')], set()
+    for e in root.find('ElementEffects'):
+        p = lay.props.get(e.get('name'))
+        for f in e.iter('Effect') if e.get('type') != 'timing' else ():
+            m = re.search(r'Faces_FaceDefinition=([^,]*)', db[int(f.get('ref') or 0)]) if f.get('name') == 'Faces' else None
+            if m and m[1] not in ('', 'Default') and not (p and m[1] in p.faces):
+                want.add(m[1])
+    box = root.find('FaceDefinitions')
+    want -= {f.get('Name') for f in box} if box is not None else set()
+    if not want:
+        return 0, []
+    image, done, short = face_image(src), {}, {}
+    for f in etree.parse(vendor_layout, PARSER).getroot().iterfind('models/model/faceInfo'):
+        name = f.get('Name')
+        if name not in want or name in done or f.get('Type') != 'Matrix':
+            continue
+        pics = {v: image(v) for k, v in f.items() if re.match(r'(Mouth|Eyes)(?!.*-Color$)', k) and v}
+        if pics and all(pics.values()):
+            done[name] = f, pics
+        else:
+            short[name] = 1
+    if done:
+        media = root.find('SequenceMedia')
+        if media is None:
+            media = etree.Element('SequenceMedia')
+            db_at = root.find('EffectDB')
+            db_at.addnext(media)
+        if box is None:
+            box = etree.Element('FaceDefinitions')
+            media.addnext(box)                          # xLights reads the pictures first
+        have = {i.get('path') for i in media}
+        for name, (f, pics) in sorted(done.items()):
+            place = {v: 'Faces/%s/%s' % (re.sub(r'[^\w .-]', '_', name), re.split(r'[\\/]', v)[-1]) for v in pics}
+            etree.SubElement(box, 'faceInfo', {k: place.get(v, v) for k, v in f.items()})
+            for v, data in pics.items():
+                if place[v] not in have:
+                    have.add(place[v])
+                    i = etree.SubElement(media, 'Image', path=place[v])
+                    etree.SubElement(i, 'Data').text = base64.b64encode(data).decode()
+    return len(done), sorted(set(short) - set(done))
 
 
 def main():

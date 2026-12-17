@@ -83,7 +83,7 @@ def main():
     xl('importXLightsSequence', filename=package, mapmethod='file', mapfile=xmap, importmedia='true')
     xl('saveSequence', seq=seq)
     xl('closeSequence', quiet='true', force='false')
-    subprocess.run(tool + ['faces', mapping, a.show, seq], check=True)
+    subprocess.run(tool + ['finish', mapping, a.show, seq, package] + ([a.sequence] if a.sequence else []), check=True)
     xl('loadSequence', seq=seq, promptIssues='false')
     got = usage(seq)[0]
     with open(mapping, encoding='utf-8') as f:
