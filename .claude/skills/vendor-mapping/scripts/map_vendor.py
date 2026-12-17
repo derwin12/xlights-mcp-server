@@ -1,0 +1,1082 @@
+"""Plan the best mapping of a vendor xLights sequence onto any layout.
+
+  python -I map_vendor.py <vendor .zip/.xsqz/folder> <show folder or rgbeffects.xml> --out DIR
+                          [--overrides overrides.json] [--sequence NAME]
+
+Writes mapping.json (machine readable), mapping.md and mapping.html (report). Never changes a show folder.
+No prop of any particular layout is named here: everything comes from the two layouts.
+"""
+import argparse
+import collections
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import tempfile
+import zipfile
+
+try:
+    from lxml import etree
+except ImportError:
+    sys.exit('this needs the lxml package:  %s -m pip install lxml' % sys.executable)
+
+PARSER = etree.XMLParser(resolve_entities=False, huge_tree=True, recover=True)
+
+# ------------------------------------------------------------------ vocabulary
+JOB = r'dimmer|intensity|shutter|\bpan\b|\btilt\b|colou?r|gobo|prism|focus|frost|zoom|speed|rotation'
+# First hit wins, so specific words come before general ones.
+FAMILY = [(f, re.compile(p)) for f, p in [
+    ('mover_ctl', r'(\bmh\b|moving ?head|mover).*(' + JOB + ')'),
+    ('mover', r'moving ?head|\bmovers?\b|\bmh\b'),
+    ('singer', r'sing(ing|er)|chroma ?(character|bulb)|\bface\b'),
+    ('treestar', r'tree.*star|star.*tree|mega.*star|\btopper'),
+    ('megatree', r'mega.*tree'),
+    ('spiraltree', r'spiral'),
+    ('minitree', r'tree'),
+    ('icicle', r'icicle'),
+    ('snowflake', r'flake|snow ?burst'),
+    ('spinner', r'spinner|grand ?illusion|whirl|rosa'),
+    ('wreath', r'wreath'),
+    ('fan', r'\bfan\b'),
+    ('matrix', r'matri(x|ces)|curtain|panel|\btv\b|p5|p10'),
+    ('arch', r'\barch(es)?\b'),
+    ('cane', r'\bcanes?\b|candy'),
+    ('present', r'present|gift|\bcubes?\b'),
+    ('stake', r'stakes?\b|peace|forest'),
+    ('pole', r'\bpoles?\b'),
+    ('flood', r'flood|spot ?light|wash light'),
+    ('window', r'window|\bdoors?\b'),
+    ('yardline', r'yard|driveway|walkway|side ?walk|\brail(ing)?s?\b|fence|border'),
+    ('vertical', r'vert(ical)?s?\b|ver\w{0,2}cals?\b|column'),
+    ('roofline', r'roof|eaves?\b|gutter|horizontal|outline'),
+    ('sphere', r'sphere|globe|\bball\b'),
+    ('star', r'\bstars?\b'),
+    ('sign', r'\bsign\b|\bfm\b'),
+]]
+DISPLAY = {'tree': 'minitree', 'matrix': 'matrix', 'arches': 'arch', 'star': 'star',
+           'icicles': 'icicle', 'sphere': 'sphere', 'cube': 'present', 'window frame': 'window',
+           'wreath': 'wreath', 'candy canes': 'cane', 'spinner': 'spinner', 'circle': 'spinner'}
+# How well one family's effects suit another (symmetric; missing = 0).
+_A = """spinner snowflake .65|spinner wreath .7|snowflake wreath .55|spinner fan .6|fan arch .45
+fan wreath .5|fan snowflake .5|star snowflake .55|star treestar .85|treestar snowflake .5
+star spinner .45|treestar spinner .5|star sphere .4|sphere snowflake .35|sphere spinner .4
+sphere flood .4|megatree minitree .45|megatree spiraltree .45|minitree spiraltree .8
+pole stake .5|pole vertical .6|pole cane .55|pole megatree .35|stake cane .5|stake arch .35
+roofline vertical .6|roofline yardline .65|roofline window .6|roofline icicle .55
+vertical window .6|vertical yardline .5|yardline window .45|yardline arch .35
+vertical icicle .4|matrix megatree .5|matrix window .25|present minitree .3
+present sphere .3|present matrix .3|sign matrix .4|sign flood .3|wreath star .4
+flood star .3|singer minitree .2|singer sphere .25|singer present .3|singer snowflake .25
+singer cane .25|sign star .3"""
+AFF = {}
+for _row in _A.replace('\n', '|').split('|'):
+    _x, _y, _v = _row.split()
+    AFF[_x, _y] = AFF[_y, _x] = float(_v)
+
+PARTS = [(p, re.compile(r)) for p, r in [
+    ('spiral', r'spiral|swirl|whirl'),
+    ('ring', r'ring|circle|\bband\b|\bhex\b'),
+    ('tip', r'\btips?\b|arrow ?head|outt?er ball'),
+    ('petal', r'petal|pedal|feather|leaf|leaves|flower|tulip'),
+    ('star', r'star'),
+    ('spoke', r'spoke|spinner|\barms?\b|arrow|radial|angled'),
+    ('bow', r'\bbow'), ('ribbon', r'ribbon|stripe'), ('outline', r'outline|base'),
+    ('burst', r'burst|firework|willow|umbrella'), ('arch', r'arch'),
+    ('diamond', r'diamond'), ('center', r'cent(er|re)|inner'), ('flake', r'flake')]]
+QUALS = {'left': r'\bleft\b|\b\d*l\b', 'right': r'\bright\b|\b\d*r\b', 'odd': r'\bodds?\b',
+         'even': r'\bevens?\b', 'top': r'\btops?\b|\bupper\b', 'bottom': r'\bbottoms?\b|\blower\b',
+         'inside': r'\binsides?\b', 'outside': r'\boutsides?\b'}
+OPPOSITE = {'left': 'right', 'odd': 'even', 'top': 'bottom', 'inside': 'outside'}
+OPPOSITE.update({v: k for k, v in list(OPPOSITE.items())})
+STOP = set('group grp all the of my in on inch ft no new x a ge efl boscoyo nsr ppd pps'.split())
+
+
+def norm(s):
+    """Lower case, drop a list number such as '18 ' in front, and any punctuation.
+
+    "+" and "&" become "and": "Trees + Stars" is trees with their stars, "Tree Stars" is only the stars.
+    """
+    s = re.sub(r'([a-z])([A-Z])', r'\1 \2', s).lower()
+    s = re.sub(r'^\s*\d+[.)]?\s+', '', s)
+    s = re.sub(r'[+&](?! ?\d+ more)', ' and ', s)
+    return re.sub(r'[^a-z0-9]+', ' ', s).strip()
+
+
+def anyorder(s):
+    """Submodel names match in any word order: "Left Speaker" = "Speaker Left"."""
+    return ' '.join(sorted(norm(s).split()))
+
+
+def words(s):
+    return {w.rstrip('s') for w in norm(s).split()
+            if w not in STOP and not re.fullmatch(r'\d+\w?', w)}
+
+
+def jac(a, b):
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def ratio(a, b):
+    return min(a, b) / max(a, b) if a > 0 and b > 0 else 0.0
+
+
+def name_like(a, b):
+    """How alike two names are. A combination ("A and B") is never the same thing as a single kind."""
+    return jac(words(a), words(b)) * (.5 if ('and' in words(a)) != ('and' in words(b)) else 1)
+
+
+def family(text):
+    """The prop type a name points to; None for a combination of different types."""
+    t = re.sub(r'[+&](?! ?\d+ more)', ' and ', re.sub(r'([a-z])([A-Z])', r'\1 \2', text).lower())
+    t = re.sub(r'[^a-z0-9]+', ' ', t)
+    got = {next((f for f, r in FAMILY if r.search(x)), None) for x in re.split(r'\band\b', t)} - {None}
+    return got.pop() if len(got) == 1 else None
+
+
+def quals(s):
+    t = norm(s)
+    return {q for q, r in QUALS.items() if re.search(r, t)}
+
+
+def job(s):
+    """What a moving head control string drives."""
+    m = re.search(JOB, norm(s))
+    return {'intensity': 'dimmer', 'colour': 'color'}.get(m[0], m[0]) if m else None
+
+
+def part(s):
+    t = norm(s)
+    return next((p for p, r in PARTS if r.search(t)), None)
+
+
+# ------------------------------------------------------------------ layout
+def num(x, *keys, default=0):
+    for k in keys:
+        try:
+            return int(float(x.get(k)))
+        except (TypeError, ValueError):
+            pass
+    return default
+
+
+def geometry(x):
+    """(nodes, width, height), for the old parmN files and the newer named attributes."""
+    d = (x.get('DisplayAs') or '').lower()
+    if d == 'custom':
+        if x.get('CustomModelCompressed'):
+            n = len({c.split(',')[0] for c in x.get('CustomModelCompressed').split(';') if c})
+        else:
+            n = len({c for c in re.split(r'[,;|]', x.get('CustomModel') or '') if c.strip()})
+        return n, num(x, 'CustomWidth', 'parm2'), num(x, 'CustomHeight', 'parm1')
+    if d.startswith('dmx'):
+        n = num(x, 'DmxChannelCount', 'parm1', default=1)
+        return n, n, 1
+    if d == 'window frame':
+        t, s, b = num(x, 'TopNodes', 'parm1'), num(x, 'SideNodes', 'parm2'), num(x, 'BottomNodes', 'parm3')
+        return t + 2 * s + b, max(t, b), s
+    if d == 'cube':
+        w, h, p = num(x, 'CubeWidth', 'parm1'), num(x, 'CubeHeight', 'parm2'), num(x, 'CubeDepth', 'parm3')
+        return w * h * p, w * p, h
+    if d == 'arches':
+        a, n = num(x, 'NumArches', 'parm1', default=1), num(x, 'NodesPerArch', 'parm2')
+        return a * n, n, a
+    strings = num(x, 'NumStrings', 'PolyStrings', 'parm1', default=1)
+    n = strings * num(x, 'NodesPerString', 'parm2')
+    if 'matrix' in d or 'tree' in d or d == 'sphere':
+        strands = max(1, strings * num(x, 'StrandsPerString', 'parm3', default=1))
+        length = n // strands
+        vertical = 'tree' in d or d == 'sphere' or x.get('Vertical') == 'true' or d.startswith('vert')
+        return (n, strands, length) if vertical else (n, length, strands)
+    return n, n, 1
+
+
+def sub_size(s):
+    """Node count of a submodel, 0 when it is a sub-buffer."""
+    n = 0
+    for k, v in s.attrib.items():
+        if re.fullmatch(r'line\d+', k):
+            for c in v.split(','):
+                m = re.fullmatch(r'\s*(\d+)(?:-(\d+))?\s*', c)
+                if m:
+                    n += abs(int(m[2] or m[1]) - int(m[1])) + 1
+    return n
+
+
+class Prop:
+    """A model in a layout, with everything the matcher can learn about it."""
+
+    def __init__(self, x):
+        self.name = x.get('name')
+        self.display = re.sub(r'\s*\d+$|^(horiz|vert) ', '', (x.get('DisplayAs') or '').lower())
+        self.nodes, self.w, self.h = geometry(x)
+        self.x, self.y = float(x.get('WorldPosX') or 0), float(x.get('WorldPosY') or 0)
+        self.subs = [s.get('name') for s in x.findall('subModel')]
+        self.subset = {norm(s) for s in self.subs if not re.fullmatch(r'(sub ?model|strand|node|part)? ?\d*', norm(s))}
+        self.sub_nodes = {s.get('name'): sub_size(s) for s in x.findall('subModel')}
+        self.faces = [f.get('Name') for f in x.findall('faceInfo')]
+        self.drawn = [f for f in x.findall('faceInfo') if f.get('Type') != 'Matrix' and
+                      sum(1 for k, w in f.items() if k.startswith('Mouth') and 'Color' not in k and w) >= 3]
+        self.aliases = [a.get('name') for q in ('aliases/alias', 'alias', 'Aliases/alias') for a in x.findall(q)]
+        self.sub_alias = {s.get('name'): [a.get('name') for a in s.iter('alias')] for s in x.findall('subModel')}
+        self.channels = x.get('NodeNames') or ''
+        self.controller = x.get('Controller') or ''
+        self.start = (x.get('StartChannel') or '').strip()
+        self.skip = ('inactive' if x.get('Active') == '0' else
+                     'picture only' if self.display == 'image' else
+                     'shadow of ' + x.get('ShadowModelFor') if x.get('ShadowModelFor') else
+                     'null pixel' if 'null' in norm(self.name).split() else '')
+        f = family(self.name)
+        if self.display.startswith('dmx'):
+            f = 'mover'
+        elif self.display == 'icicles':
+            f = 'icicle'
+        elif self.display == 'tree' and f in (None, 'minitree') and self.nodes >= 800:
+            f = 'megatree'
+        elif self.display == 'star' and f not in ('treestar', 'snowflake'):
+            f = 'star'
+        elif not f and self.drawn:
+            f = 'singer'
+        elif not f and self.faces:                      # only picture faces: it is a screen
+            f = 'matrix'
+        elif not f and self.nodes == 1:                 # one big pixel behaves like a flood light
+            f = 'flood'
+        elif not f and len(self.subs) >= 10 and len({part(x) for x in self.subs} & {
+                'spiral', 'ring', 'petal', 'spoke', 'star', 'burst', 'diamond'}) >= 4:
+            f = 'spinner'                               # rings, petals and spokes: a spinner whatever its name
+        self.family = (f or DISPLAY.get(self.display) or family(' '.join(self.aliases))
+                       or self.mostly(self.subs) or 'other')
+
+
+    @staticmethod
+    def mostly(subs):
+        """The prop type that at least half of the submodel names point to."""
+        got = collections.Counter(f for f in map(family, subs) if f).most_common(1)
+        return got[0][0] if got and got[0][1] * 2 >= len(subs) else None
+
+    def best_face(self, want):
+        """The face to sing with: the vendor's name if it exists, else the fullest own one in its own colours."""
+        if want in self.faces or not self.drawn:
+            return want
+        own = words(self.name)
+
+        def rate(f):
+            n = words(f.get('Name'))
+            parts = [any(k.startswith(x) and 'Color' not in k and w for k, w in f.items()) for x in ('Eyes', 'FaceOutline')]
+            return (3 * bool(own & n) + 2 * (f.get('CustomColors') == '1') + sum(parts)
+                    - 4 * bool(n & {'dark', 'test', 'shadow', 'off'}))
+        return max(self.drawn, key=rate).get('Name')
+
+    def aspect(self):
+        return self.w / self.h if self.h else 1
+
+
+class Layout:
+    def __init__(self, path):
+        r = etree.parse(path, PARSER).getroot()
+        groups = r.find('modelGroups').findall('modelGroup')
+        self.props = {x.get('name'): Prop(x) for x in r.find('models').findall('model')}
+        self.raw_groups = {g.get('name'): [t for t in (g.get('models') or '').split(',') if t] for g in groups}
+        self.group_alias = {g.get('name'): [a.get('name') for a in g.iter('alias')] for g in groups}
+        self.leaf = {g: self._leaves(g) for g in self.raw_groups}
+
+    def _leaves(self, g, depth=0):
+        out = []
+        for t in self.raw_groups.get(g, []):
+            if t in self.raw_groups and depth < 8:
+                out += self._leaves(t, depth + 1)
+            elif t.split('/')[0] in self.props:
+                out.append(t)
+        return list(dict.fromkeys(out))
+
+    def models_of(self, name):
+        if name in self.leaf:
+            return {t.split('/')[0] for t in self.leaf[name]}
+        return {name.split('/')[0]} & set(self.props)
+
+    def whole(self, g):
+        """Group made of entire models (a big group may hold a few submodels)."""
+        l = self.leaf[g]
+        part_count = sum('/' in t for t in l)
+        return bool(l) and part_count <= (.15 * len(l) if len(l) > 20 else 0)
+
+    def adopt(self):
+        """Props whose name says nothing ("Gable Left") take the type of the group made for them ("House Outline")."""
+        for p in self.props.values():                   # "@Other:1" with the same size sits on Other's channels
+            m = re.fullmatch(r'@(.+):1', p.start)
+            if m and not p.skip and m[1] in self.props and self.props[m[1]].nodes == p.nodes:
+                p.skip = 'shadow of ' + m[1]
+        for g in sorted(self.leaf, key=lambda g: len(self.leaf[g])):
+            f = family(g)
+            if f and self.whole(g):
+                c = self.mix(g)
+                if c['other'] and c['other'] + c[f] >= .85 * sum(c.values()):
+                    for n in self.models_of(g):
+                        if self.props[n].family == 'other':
+                            self.props[n].family = f
+
+    def single_kind(self, g):
+        """One prop type throughout, or nearly so."""
+        c = self.mix(g)
+        return bool(c) and c.most_common(1)[0][1] >= .85 * sum(c.values())
+
+    def mix(self, g):
+        return collections.Counter(self.props[m].family for m in self.models_of(g))
+
+    def live(self):
+        return [n for n, p in self.props.items() if not p.skip and p.nodes]
+
+
+# ------------------------------------------------------------------ vendor package
+def unpack(src, tmp, sequence=None):
+    """(sequence, vendor layout) from a package or a folder; backups and renamed copies are passed over."""
+    if os.path.isdir(src):
+        files = [os.path.join(d, f) for d, _, fs in os.walk(src) for f in fs]
+        names = {f: os.path.relpath(f, src).replace(os.sep, '/') for f in files}
+    else:
+        names = {}
+        try:
+            with zipfile.ZipFile(src) as z:
+                for k, i in enumerate(z.infolist()):
+                    n = i.filename.replace('\\', '/')
+                    if n.lower().endswith(('.xsq', 'xlights_rgbeffects.xml')) and '__MACOSX' not in n:
+                        os.makedirs(os.path.join(tmp, str(k)), exist_ok=True)
+                        p = os.path.join(tmp, str(k), os.path.basename(n))
+                        with open(p, 'wb') as f:
+                            f.write(z.read(i))
+                        names[p] = n
+        except (OSError, zipfile.BadZipFile) as e:
+            sys.exit('cannot open %s as a .zip or .xsqz package: %s' % (src, e))
+    backup = lambda f: bool(re.search(r'(^|/)(backup|_lost)', names[f], re.I))
+    xsq = [f for f in names if f.lower().endswith('.xsq')]
+    lay = [f for f in names if os.path.basename(f).lower() == 'xlights_rgbeffects.xml']
+    if not xsq or not lay:
+        sys.exit('the package needs the sequence (.xsq) and the vendor layout (xlights_rgbeffects.xml); found only: %s'
+                 % (', '.join(os.path.basename(f) for f in xsq + lay) or 'neither'))
+    if sequence:
+        xsq = [f for f in xsq if sequence.lower() in names[f].lower()] or sys.exit(
+            'no sequence called "%s"; the package has: %s' % (sequence, ', '.join(names[f] for f in xsq)))
+    pick = min(xsq, key=lambda f: (backup(f), -os.path.getsize(f)))
+    others = [names[f] for f in xsq if f != pick and not backup(f)]
+    if others:
+        print('using %s; choose another with --sequence: %s' % (names[pick], ', '.join(others)))
+    return pick, min(lay, key=lambda f: (backup(f), names[f].count('/')))
+
+
+class Use:
+    def __init__(self, name):
+        self.row = 0
+        self.name, self.n, self.sec, self.kinds, self.fx = name, 0, 0.0, collections.Counter(), []
+
+
+def usage(xsq):
+    """What the vendor actually sequenced: {element or element/submodel: Use}."""
+    r = etree.parse(xsq, PARSER).getroot()
+    uses, timing, faces = {}, [], {}
+    db = [x.text or '' for x in r.find('EffectDB')]
+
+    def add(name, fx):
+        if not fx:
+            return
+        u = uses.setdefault(name, Use(name))
+        u.n += len(fx)
+        for e in fx:
+            u.sec += (int(e.get('endTime')) - int(e.get('startTime'))) / 1000
+            u.kinds[e.get('name')] += 1
+            u.fx.append((int(e.get('startTime')), int(e.get('endTime')), e.get('name'), e.get('ref'), e.get('palette')))
+            if e.get('name') == 'Faces':
+                t = db[int(e.get('ref') or 0)]
+                got = [re.search('Faces_%s=([^,]*)' % k, t) for k in ('FaceDefinition', 'TimingTrack')]
+                faces.setdefault(name, []).append(tuple(g[1] if g else '' for g in got))
+    for e in r.find('ElementEffects'):
+        if e.get('type') == 'timing':
+            timing.append(e.get('name'))
+            continue
+        add(e.get('name'), e.findall('EffectLayer/Effect'))
+        if e.get('name') in uses:
+            uses[e.get('name')].row = len(uses)
+        for s in e:
+            if s.tag != 'EffectLayer':
+                add('%s/%s' % (e.get('name'), s.get('name') or s.tag), list(s.iter('Effect')))
+    for u in uses.values():                     # same fingerprint = the very same effects
+        u.sig = hashlib.md5(repr(sorted(u.fx, key=repr)).encode()).hexdigest()
+    return uses, timing, faces
+
+
+# ------------------------------------------------------------------ sets of like props
+class PropSet:
+    """Props that are the same physical thing (vendor: plus props the vendor sequences together)."""
+
+    def __init__(self, lay, names):
+        self.lay = lay
+        self.names = sorted(names, key=lambda n: (lay.props[n].x, n))
+        self.p = [lay.props[n] for n in self.names]
+        self.nodes = sorted(q.nodes for q in self.p)[len(self.p) // 2]
+        self.family = collections.Counter(q.family for q in self.p).most_common(1)[0][0]
+        self.display = collections.Counter(q.display for q in self.p).most_common(1)[0][0]
+        self.subset = set().union(*[q.subset for q in self.p])
+        self.aspect = sorted(q.aspect() for q in self.p)[len(self.p) // 2]
+        self.groups = [g for g in lay.leaf if lay.whole(g) and lay.models_of(g) == set(self.names)]
+        self.group = min(self.groups, key=len) if self.groups and len(self.names) > 1 else None
+        self.near = None
+        if not self.group and len(self.names) > 1:      # a somewhat wider group named for this prop type
+            c = [g for g in lay.leaf if set(self.names) <= set(lay.leaf[g]) and set(self.names) < lay.models_of(g) and family(g) == self.family
+                 and len(lay.models_of(g)) <= 3 * len(self.names)]
+            self.near = min(c, key=lambda g: len(lay.models_of(g))) if c else None
+        self.label = self.group or (self.names[0] if len(self.p) == 1 else
+                                    '%s +%d more' % (self.names[0], len(self.p) - 1))
+        self.els, self.weight, self.sings = [], 0, []
+        if self.family == 'other':
+            self.family = next((f for f in map(family, self.groups) if f), 'other')
+        self.part_groups = {g for g in lay.leaf if any('/' in t for t in lay.leaf[g]) and not any(t in self.names for t in lay.leaf[g])}
+
+
+def stem(n):
+    n = re.sub(r'([a-z])([A-Z])', r'\1 \2', n).lower()
+    n = re.sub(r'[^a-z0-9]+', ' ', n)
+    return re.sub(r'\b\d*(ll|rr|[lrm]|bl|br)\b|\b(left|right)\b|\d+', ' ', n).split()
+
+
+def cluster(lay, names, joins=()):
+    par = {n: n for n in names}
+
+    def find(a):
+        while par[a] != a:
+            a = par[a]
+        return a
+    by = collections.defaultdict(list)
+    for n in names:
+        p = lay.props[n]
+        by[p.family, p.display, ' '.join(stem(n))].append(n)
+    for k in by.values():
+        for n in k[1:]:
+            mate = next((m for m in k if m != n and find(m) != find(n) and
+                         ratio(lay.props[n].nodes, lay.props[m].nodes) > .6), None)
+            if mate:
+                par[find(n)] = find(mate)
+    for j in joins:
+        j = [n for n in j if n in par]
+        for n in j[1:]:
+            par[find(n)] = find(j[0])
+    out = collections.defaultdict(list)
+    for n in names:
+        out[find(n)].append(n)
+    return [PropSet(lay, v) for v in out.values()]
+
+
+# ------------------------------------------------------------------ scoring
+WEIGHTS = dict(name=.22, family=.30, type=.10, dims=.16, submodels=.22)
+
+
+def evidence(v, t):
+    """Signals between a vendor set and a target set -> (score, {signal: 0..1}, reason)."""
+    vn = {norm(n) for n in v.names + v.groups}
+    tn = {norm(n) for n in t.names + t.groups}
+    al = {norm(a) for p in t.p for a in p.aliases if '/' not in a}
+    al |= {norm(a) for g in t.groups for a in t.lay.group_alias.get(g, [])}
+    fam = 1.0 if v.family == t.family != 'other' else AFF.get((v.family, t.family), 0)
+    if {v.family, t.family} & {'mover', 'mover_ctl'} and v.family != t.family:
+        return 0, {}, ''
+    if v.family == 'mover_ctl' and not {job(n) for n in v.names} & {job(n) for n in t.names}:
+        return 0, {}, ''                                # a shutter string must never drive pan or tilt
+    s = dict(exact=float(bool(vn & tn)), alias=float(bool(vn & al)), family=fam,
+             name=max(name_like(a, b) for a in v.names[:6] + [v.label] for b in t.names[:6] + [t.label]),
+             type=float(v.display == t.display),
+             dims=.5 * ratio(v.nodes, t.nodes) ** .5 + .2 * ratio(v.aspect, t.aspect) ** .5
+             + .3 * ratio(len(v.names), len(t.names)) ** .5)
+    bare = lambda n: frozenset(words(n) - set(QUALS))
+    if not s['alias'] and {bare(a) for a in al if len(bare(a)) > 1} & {bare(b) for b in v.names + v.groups}:
+        s['alias'] = 1.0
+    if not s['alias'] and max([name_like(a, b) for a in al for b in v.names[:6] + [v.label]] or [0]) >= .6:
+        s['alias'] = .6
+    both, small = v.subset & t.subset, min(len(v.subset), len(t.subset))
+    if small:
+        s['submodels'] = (1 if len(both) >= 3 else .3) * len(both) / small
+    else:
+        s['submodels'] = 0 if v.subset or t.subset else .5
+    same = small and len(both) >= 8 and len(both) / small > .5
+    if same:
+        fam = s['family'] = 1.0
+    score = sum(WEIGHTS[k] * s[k] for k in WEIGHTS) + (.35 if same else 0)
+    if s['exact'] and fam:
+        score += .40
+    elif s['alias'] and fam:
+        score += .25 * fam * s['alias']
+    if not fam:
+        score *= .35
+    why = ['same product'] if same else []
+    why += ['exact name'] if s['exact'] else ['alias'] if s['alias'] == 1 else ['near alias'] if s['alias'] else []
+    if not same:
+        why.append('same prop type' if fam == 1 else '%s suits %s' % (v.family, t.family) if fam else 'fallback')
+    if s['type'] and v.display != 'custom':
+        why.append('model type')
+    if len(both) >= 3 and not same:
+        why.append('%d shared submodels' % len(both))
+    if ratio(v.nodes, t.nodes) >= .7:
+        why.append('size')
+    return score, s, ', '.join(why)
+
+
+def part_score(a, b, alias=()):
+    """How alike two submodels or part groups are."""
+    na, nb = norm(a), norm(b)
+    if na == nb or na in alias:
+        return 1.0
+    pa, pb = part(a), part(b)
+    s = .55 * jac(words(a), words(b)) + (.35 if pa and pa == pb else 0)
+    qa, qb = quals(a), quals(b)
+    if qa & qb:
+        s += .12
+    if any(OPPOSITE[q] in qb for q in qa) or ('ccw' in nb) != ('ccw' in na):
+        s -= .3
+    return min(s, .94)
+
+
+# ------------------------------------------------------------------ planning
+class Plan:
+    def __init__(self, v, t, uses, faces, ov):
+        self.v, self.t, self.uses, self.faces, self.ov = v, t, uses, faces, ov
+        self.rows, self.notes, self.taken_targets = [], [], set()
+        self.lit = collections.defaultdict(set)
+
+    def weight(self, names):
+        return sum(self.uses[n].n for n in names if n in self.uses)
+
+    def put(self, target, source, why, conf, layer):
+        if target in self.taken_targets or target in self.ov.get('skip_targets', []):
+            return
+        self.taken_targets.add(target)
+        self.rows.append(dict(target=target, source=source, why=why, confidence=conf, layer=layer,
+                              effects=self.weight([source])))
+        if layer != 'house':
+            for m in self.t.models_of(target):
+                self.lit[m].add(source)
+
+    def kin(self, lay, n):
+        """Main prop family of any element."""
+        c = lay.mix(n) if n in lay.leaf else collections.Counter(lay.props[m].family for m in lay.models_of(n))
+        return c.most_common(1)[0][0] if c else None
+
+    # --- exact names first: same name, same kind of element, related prop type
+    def exact(self):
+        v, t = self.v, self.t
+        names = {}
+        for n in list(t.leaf) + t.live():
+            names.setdefault((norm(n), n in t.leaf), n)
+            for x in t.props[n].subs if n in t.props and n not in t.leaf else []:
+                names.setdefault((norm(n) + '/' + anyorder(x), False), '%s/%s' % (n, x))
+        for n in sorted(self.uses, key=lambda n: (n not in t.leaf and n not in t.props, -self.uses[n].n)):
+            m, _, x = n.partition('/')
+            same = n in t.leaf if n in v.leaf else n in t.props and n not in t.leaf and not t.props[n].skip
+            d = n if same else names.get((norm(m) + ('/' + anyorder(x) if x else ''), n in v.leaf))
+            if not d and x and x.lower().startswith('strand'):
+                d = names.get((norm(m), m in v.leaf))
+                d = d and '%s/%s' % (d, x)
+            fa, fb = self.kin(v, n), self.kin(t, d) if d else None
+            if not d or not (fa == fb or AFF.get((fa, fb), 0)):
+                continue
+            if 'mover' in (fa, fb) and n in v.props and v.props[n].channels != t.props[d].channels:
+                continue
+            self.put(d, n, 'exact name', 'high', 'part' if '/' in d else 'exact')
+
+    def straight_movers(self):
+        """Head n to head n, and dimmer/shutter strings to the same function, with no channel conversion."""
+        v, t = self.v, self.t
+        no = lambda n: (re.findall(r'\d+', n) or [''])[-1].lstrip('0')
+        heads = {no(n): n for n in t.live() if t.props[n].family == 'mover'}
+        for n in self.uses:
+            m = n.split('/')[0]
+            f = v.props[m].family if m in v.props else None
+            if f == 'mover' and no(m) in heads:
+                d, x = heads[no(m)], n[len(m) + 1:]
+                to = x if not x or x.lower().startswith('strand') else next(
+                    (y for y in t.props[d].subs if norm(y) == norm(x) or job(x) and job(y) == job(x)), None)
+                if to is None:
+                    self.notes.append('"%s" has no submodel "%s", so those effects are left out.' % (d, x))
+                    continue
+                same = v.props[m].channels == t.props[d].channels
+                self.put(d + ('/' + to if to else ''), n, 'straight map' if same else 'straight map; channel order differs', 'high' if same else 'low', 'mover')
+                if not same:
+                    self.notes.append('Moving heads are mapped straight across as asked, but the DMX channel order differs '
+                                      '(vendor: %s | layout: %s).' % (v.props[m].channels, t.props[d].channels))
+            elif f == 'mover_ctl':
+                d = next((x for x, q in t.props.items() if q.family == 'mover_ctl' and job(x) and job(x) == job(m)), None)
+                if d:
+                    self.put(d + n[len(m):], n, 'straight map, same function', 'medium', 'mover')
+
+    # --- vendor groups still without a home: find the layout group with the most similar make-up
+    def wide(self):
+        v, t, used = self.v, self.t, {r['source'] for r in self.rows}
+
+        def make(lay, g):
+            c = lay.mix(g)
+            q = sum(x * x for x in c.values()) ** .5
+            return {f: x / q for f, x in c.items()}
+        for g in sorted(self.uses, key=lambda n: -self.uses[n].n):
+            if g in used or g not in v.leaf or not v.whole(g) or g in self.house_src:
+                continue
+            a, best = make(v, g), []
+            for d in t.leaf:
+                if d in self.taken_targets or not t.whole(d) or not t.leaf[d]:
+                    continue
+                b = make(t, d)
+                like = sum(a[f] * b.get(f, 0) for f in a)
+                qa, qb = quals(g), quals(d)
+                if any(OPPOSITE[q] in qb for q in qa) or (qa ^ qb):
+                    continue
+                best.append((.7 * like + .2 * name_like(g, d) + .1 * ratio(len(v.leaf[g]), len(t.leaf[d])), d))
+            if best and max(best)[0] >= .72:
+                self.put(max(best)[1], g, 'group with a similar mix of props', 'medium', 'group')
+
+    def on_top(self, g):
+        """Whether the vendor lists a whole-house group below most other rows, so it draws over them."""
+        rows = [u.row for n, u in self.uses.items() if '/' not in n and n not in self.house_src]
+        return bool(rows) and sum(x < self.uses[g].row for x in rows) > len(rows) / 2
+
+    # --- whole-house groups: match on which prop families each one leaves out
+    def house(self):
+        shared = {p.family for p in self.v.props.values()} & {self.t.props[n].family for n in self.t.live()}
+
+        def share(lay, g):
+            c, every = lay.mix(g), collections.Counter(lay.props[n].family for n in lay.live())
+            return {f: min(1, c[f] / every[f]) for f in shared}
+
+        def big(lay):
+            return [g for g in lay.leaf if lay.whole(g) and len(lay.mix(g)) >= 5
+                    and len(lay.models_of(g)) >= .3 * len(lay.live())]
+        def without(g):
+            m = re.search(r'\b(no|minus|without)\b(.*)', norm(g))
+            return {f for f in ('matrix', 'megatree', 'stake', 'yardline', 'arch') if m and (
+                f in {family(w) for w in re.split(r' no | and |minus', m[2])})}
+        src, dst = [g for g in big(self.v) if g in self.uses], big(self.t)
+        self.house_src = set(src)
+        for s in sorted(src, key=lambda g: -self.uses[g].n):
+            a, best = share(self.v, s), []
+            low = self.on_top(s)
+            for d in dst:
+                if d not in self.taken_targets:
+                    b = share(self.t, d)
+                    alike = 1 - sum(abs(a[f] - b[f]) for f in a) / len(a)
+                    ws, wd = without(s), without(d)     # leaving out too much beats lighting what the vendor left out
+                    ex = .2 if ws == wd else -.25 * len(ws - wd) - .03 * len(wd - ws)
+                    best.append((alike + ex + (.15 if low == bool(re.search(r'bottom of|\blast\b', norm(d))) else 0) + .05 * name_like(s, d)
+                                 + (1 if norm(s) == norm(d) else 0), alike, d))
+            if best and s not in {r['source'] for r in self.rows}:
+                _, alike, d = max(best)
+                self.put(d, s, 'covers the same prop types (%d%% alike)' % round(100 * alike),
+                         'high' if alike > .85 else 'medium', 'house')
+
+    # --- sets of like props
+    def sets(self):
+        v, t, uses = self.v, self.t, self.uses
+        seq = {n: v.models_of(n) for n in uses if n not in self.house_src and v.models_of(n)}
+        joins = [ms for n, ms in seq.items() if n in v.leaf and v.whole(n) and v.single_kind(n)]
+        every = sorted(set().union(*seq.values()))
+        kinds = [set(k.names) for k in cluster(v, every)]
+        own = [k for k in kinds if any(ms == k and n in v.leaf for n, ms in seq.items())]
+        joins = [j for j in joins if sum(k <= j for k in own) < 2]
+        self.vsets = cluster(v, every, joins)
+        for s in self.vsets:
+            s.els = [n for n, ms in seq.items() if ms <= set(s.names)]
+            s.weight = self.weight(s.els)
+            s.sings = [n for n in s.els if n in self.faces and v.props[n].family == 'singer']
+        self.vsets = [s for s in self.vsets if s.weight]
+        for n in seq:
+            if not any(n in s.els for s in self.vsets):
+                self.notes.append('Vendor group "%s" spans several prop types, so its own effects are not mapped.' % n)
+        self.tsets = cluster(t, t.live())
+        pairs = []
+        for a in self.vsets:
+            for b in self.tsets:
+                sc, sig, why = evidence(a, b)
+                if a.sings and b.family != 'singer' and not (
+                        any(p.drawn for p in b.p) and b.family not in ('megatree', 'matrix', 'sign')):
+                    sc *= .2
+                if b.family == 'singer' and not a.sings:
+                    sc *= .4
+                if sc:
+                    land = self.landing(a, b)
+                    if land < .5:
+                        why += ', only %d%% of its effects fit' % round(100 * land)
+                    pairs.append((sc * (.65 + .35 * land), a, b, sig, why))
+        self.pairs, self.done = pairs, {}
+        top, kin = collections.defaultdict(float), set()
+        for sc, a, b, sig, _ in pairs:
+            top[id(b)] = max(top[id(b)], sc)
+            if a.family == b.family and sc >= .42:
+                kin.add(id(b))
+
+        def suits(p):
+            """A prop does not give up a much better or same-type match just to spread the vendor props."""
+            sc, a, b, sig, _ = p
+            return sc >= top[id(b)] - .25 and (id(b) not in kin or sig['family'] == 1 or sig['alias'] or sig['submodels'] >= .25)
+        taken = collections.Counter()
+
+        def choose(p, role):
+            self.done[id(p[2])] = (p, role)
+            taken[id(p[1])] += 1
+        for b in self.tsets:
+            for k, want in self.ov.get('sets', {}).items():
+                if k in {b.label, *b.names, *b.groups} and id(b) not in self.done:
+                    c = [p for p in pairs if p[2] is b and want in {p[1].label, *p[1].names, *p[1].groups, *p[1].els}]
+                    if c:
+                        choose(c[0], 'override')
+        # each vendor set gets its best home first (busy ones first when close); the rest reuse
+        for p in sorted(pairs, key=lambda p: -(p[0] + min(.05, p[1].weight / 8000))):
+            if p[0] >= .42 and suits(p) and id(p[2]) not in self.done and not taken[id(p[1])]:
+                choose(p, 'primary')
+        for b in self.tsets:
+            c = [p for p in pairs if p[2] is b]
+            if id(b) in self.done or not c:
+                continue
+            p = max(c, key=lambda p: p[0] - .05 * min(3, taken[id(p[1])]))
+            if p[0] >= .24 and p[3]['family']:
+                choose(p, 'reuse')
+        self.choir = []
+        for b in sorted(self.tsets, key=lambda s: s.label):
+            if id(b) in self.done and not all(n in self.by_name for n in b.names):
+                self.expand(self.done[id(b)][0])
+            elif id(b) in self.done and not self.done[id(b)][0][1].sings:
+                self.parts(self.done[id(b)][0][1], b)   # matched by name: still place its other submodels
+        self.sing()
+        self.wide()
+
+    def sing(self):
+        """Share the vendor's voices out over every singing prop, left to right, busiest voice first."""
+        rows = sorted(((n, a, why, conf) for a, b, why, conf in self.choir for n in b.names if self.t.props[n].drawn),
+                      key=lambda r: self.t.props[r[0]].x)
+        voices = sorted({n for a, *_ in self.choir for n in a.sings}, key=lambda n: (-self.uses[n].sec, n))
+        used = collections.Counter()
+        dull = {'singing', 'bulb', 'face', 'tree', 'chroma', 'singer'}
+
+        def suits(n, s):
+            a = {norm(x) for x in self.t.props[n].aliases}
+            return 2 * (norm(s) in a or norm(n) == norm(s)) + jac(words(n) - dull, words(s) - dull - set(QUALS))
+        rows.sort(key=lambda r: -max(suits(r[0], s) for s in voices))
+        for n, a, why, conf in rows:
+            s = min(voices, key=lambda s: (-suits(n, s), used[s], voices.index(s)))
+            used[s] += 1
+            face, track = self.faces[s][0]
+            own = self.t.props[n].best_face(face)
+            if own != face:
+                self.notes.append('"%s" has no face called "%s"; the import uses its own face "%s".' % (n, face, own))
+            self.put(n, s, '%s; sings "%s"' % (why, track), conf, 'singer')
+
+    def expand(self, pair):
+        """Turn one set-to-set match into mapping rows: whole prop, halves, singles, submodels."""
+        sc, a, b, _, why = pair
+        v, t, names = self.v, self.t, b.names
+        conf = 'high' if sc >= .72 else 'medium' if sc >= .5 else 'low'
+        if a.family == 'mover' and a.p[0].channels != b.p[0].channels:
+            self.notes.append('Moving heads: "%s" cannot take "%s" as is. The sequence writes raw DMX channels and '
+                              'the channel order differs (vendor: %s; layout: %s).' %
+                              (b.label, a.label, a.p[0].channels[:70], b.p[0].channels[:70]))
+            return
+        if a.sings:
+            self.choir.append((a, b, why, conf))
+            return
+        els = sorted(a.els, key=lambda n: -self.uses[n].n)
+        whole = [n for n in els if self.is_whole(a, n)]
+        full = [n for n in whole if v.models_of(n) == set(a.names)]
+        singles = [n for n in whole if n in v.props and len(a.names) > 1]
+        halves = {}
+        for n in whole:
+            if n in v.leaf and len(v.models_of(n)) < len(a.names):
+                for q in quals(n):
+                    halves.setdefault(q, n)
+        pairs = [h for h in (('odd', 'even'), ('left', 'right'), ('outside', 'inside'), ('top', 'bottom'))
+                 if h[0] in halves and h[1] in halves]
+        half = max(pairs, key=lambda h: self.weight([halves[h[0]], halves[h[1]]])) if pairs else None
+        lead = full[0] if full else None
+        if len(names) == 1 and singles:
+            best = max(singles, key=lambda n: self.uses[n].n * (.5 + .5 * ratio(v.props[n].nodes, b.nodes)))
+            if not lead or self.uses[best].n > self.uses[lead].n:
+                lead, half = best, None
+        tgt = b.group or (names[0] if len(names) == 1 else None)
+        if not tgt and b.near and b.near not in self.taken_targets:
+            tgt = b.near
+        if not tgt and lead and (half or singles):
+            self.notes.append('Suggested group: put %s into one group to hold both "%s" and the effects on the single '
+                              'props.' % (b.label, lead))
+        if half and lead and self.weight(halves.values()) <= .25 * self.weight([lead]):
+            half = None
+        if lead and tgt:
+            self.put(tgt, lead, why, conf, 'prop')
+        if half and len(names) > 1:
+            mid = sorted(t.props[n].y for n in names)[len(names) // 2]
+            for i, n in enumerate(names):
+                first = (t.props[n].y >= mid if half[0] == 'top' else
+                         i % 2 == 0 if half[0] == 'odd' else i < len(names) / 2 if half[0] == 'left'
+                         else i in (0, len(names) - 1))
+                q = half[0 if first else 1]
+                self.put(n, halves[q], '%s; %s by position' % (why, q), conf, 'half')
+        elif lead and not tgt:
+            for n in names:
+                self.put(n, lead, why + '; no matching group, so one by one', conf, 'prop')
+        elif half and not lead:
+            self.put(names[0], max((halves[q] for q in half), key=lambda n: self.uses[n].n), why, conf, 'prop')
+        loose = [n for n in singles] or ([] if lead or half else whole)
+        if loose and not half and (not lead or self.weight(loose) > .3 * self.weight([lead])):
+            loose.sort(key=lambda n: min(v.props[m].x for m in v.models_of(n)))
+            for i, n in enumerate(names):
+                self.put(n, loose[i * len(loose) // len(names)], why + '; by position', conf, 'prop')
+        sub = [n for n in els if n not in whole]
+        self.parts(a, b)
+        if not sub and b.subset:                        # borrow submodel effects from a like vendor prop
+            c = [p for p in self.pairs if p[2] is b and p[1] is not a and p[3]['family'] == 1
+                 and any(not self.is_whole(p[1], n) for n in p[1].els)]
+            if c:
+                o = max(c, key=lambda p: p[0])[1]
+                self.parts(o, b)
+
+    @staticmethod
+    def size(lay, st, sub):
+        """Share of the prop that a submodel covers."""
+        for p in st.p:
+            if p.sub_nodes.get(sub):
+                return p.sub_nodes[sub] / max(1, p.nodes)
+        return 0
+
+    def is_whole(self, st, n):
+        """Element that drives entire props rather than some of their submodels."""
+        v = self.v
+        return n in v.props or n in v.leaf and (v.whole(n) or not part(n) and not quals(n)
+                                                and v.models_of(n) == set(st.names) and n not in st.part_groups)
+
+    def match_parts(self, a, b):
+        """Pair the submodels the vendor sequenced with the layout's -> [(score, vendor elements, targets)]."""
+        v, t = self.v, self.t
+        own = words(a.label) | set().union(*[words(n) for n in a.names])
+        src = collections.defaultdict(list)
+        for n in a.els:
+            if self.is_whole(a, n):
+                continue
+            label = n.split('/', 1)[1] if '/' in n else ' '.join(
+                w for w in norm(n).split() if w.rstrip('s') not in own) or n
+            if not label.lower().startswith('strand'):
+                src[norm(label)].append(n)              # same submodel on twin props = one source
+        if not src:
+            return []
+        dst, seen = {}, set()
+        for g in sorted(t.leaf, key=len):
+            f = frozenset(t.leaf[g])
+            if f and not t.whole(g) and t.models_of(g) == set(b.names) and f not in seen:
+                dst[g] = [g]
+                seen.add(f)
+        per = collections.defaultdict(list)
+        for m in b.names:
+            for s in t.props[m].subs:
+                per[s].append('%s/%s' % (m, s))
+        for s, l in per.items():
+            if frozenset(l) not in seen:
+                dst.setdefault(s, l)
+        score = []
+        for k, sn in src.items():
+            for d, tn in dst.items():
+                al = {norm(x.split('/', 1)[1]) for m in b.names for x in t.props[m].sub_alias.get(d, []) if '/' in x}
+                sc = 1.0 if norm(d) in {norm(n) for n in sn} else part_score(k, d, al)
+                if k.isdigit() and sc < 1:              # numbered submodels: only size can tell them apart
+                    q = ratio(self.size(v, a, sn[0].split('/', 1)[-1]), self.size(t, b, d))
+                    sc = .34 + .15 * q if q > .6 else 0
+                if sc >= .34:
+                    score.append((sc, self.weight(sn), k, d, tn == [d]))
+        us, ud, out = set(), set(), []
+        for sc, _, k, d, _ in sorted(score, key=lambda r: (-round(r[0], 1), -r[1], not r[4])):
+            if k not in us and d not in ud:
+                us.add(k)
+                ud.add(d)
+                out.append((sc, src[k], dst[d]))
+        return out
+
+    def landing(self, a, b):
+        """Share of the vendor prop's effects that would find a place on this layout prop."""
+        loose = sum(self.uses[n].n for n in a.els if not self.is_whole(a, n))
+        if not loose:
+            return 1.0
+        return (a.weight - loose + sum(self.weight(sn) for _, sn, _ in self.match_parts(a, b))) / a.weight
+
+    def parts(self, a, b):
+        for sc, sn, tn in self.match_parts(a, b):
+            c = 'high' if sc >= .95 else 'medium' if sc >= .5 else 'low'
+            sn = sorted(sn, key=lambda n: self.v.props[n.split('/')[0]].x if '/' in n else 0)
+            for i, x in enumerate(tn):
+                self.put(x, sn[i * len(sn) // len(tn)], 'same submodel' if c == 'high' else 'similar part', c, 'part')
+
+
+def coverage(pl):
+    uses, hit = pl.uses, {r['source'] for r in pl.rows}
+    # props carrying the very same effects (left/right twins) count as mapped when one of them is
+    ok = {uses[n].sig for n in hit if n in uses}
+    got = [n for n in uses if n in hit or uses[n].sig in ok]
+    live = pl.t.live()
+    once = {u.sig: u.n for u in uses.values()}
+    return dict(effects_once=sum(once.values()), effects_once_mapped=sum(n for k, n in once.items() if k in ok),
+                effects=sum(u.n for u in uses.values()), effects_mapped=sum(uses[n].n for n in got),
+                elements=len(uses), elements_mapped=len(got), props=len(live),
+                props_lit=sum(1 for n in live if pl.lit[n]),
+                unmapped=[dict(source=n, effects=uses[n].n) for n in sorted(uses, key=lambda n: -uses[n].n) if n not in got],
+                dark=[n for n in live if not pl.lit[n]],
+                skipped={n: p.skip for n, p in pl.t.props.items() if p.skip})
+
+
+def report(pl, cov, title):
+    o = ['# Mapping summary: ' + title, '',
+         '- Vendor effects mapped: %d of %d (%.0f%%)' % (cov['effects_mapped'], cov['effects'],
+                                                        100 * cov['effects_mapped'] / max(1, cov['effects'])),
+         '- Counting identical left/right twins once: %d of %d (%.0f%%)' % (
+             cov['effects_once_mapped'], cov['effects_once'], 100 * cov['effects_once_mapped'] / max(1, cov['effects_once'])),
+         '- Vendor elements mapped: %d of %d' % (cov['elements_mapped'], cov['elements']),
+         '- Layout props with their own mapping: %d of %d' % (cov['props_lit'], cov['props']),
+         '- Mapping rows: %d' % len(pl.rows), '', '## Prop sets', '',
+         '| Layout props | Vendor props | Score | Use | Why |', '|---|---|---|---|---|']
+    for b in sorted(pl.tsets, key=lambda s: (s.family, s.label)):
+        if id(b) in pl.done:
+            p, role = pl.done[id(b)]
+            o.append('| %s (%d) | %s (%d) | %.2f | %s | %s |' % (
+                b.label, len(b.names), p[1].label, len(p[1].names), p[0], role, p[4]))
+    o += ['', '## Every row', '', '| Layout target | Vendor source | Effects | Layer | Confidence | Why |',
+          '|---|---|---|---|---|---|']
+    o += ['| %(target)s | %(source)s | %(effects)d | %(layer)s | %(confidence)s | %(why)s |' % r for r in pl.rows]
+    o += ['', '## Vendor effects with no home', ''] + ['- %(source)s: %(effects)d effects' % u for u in cov['unmapped']]
+    o += ['', '## Vendor effects left out on purpose', ''] + ['- %s: %d effects' % k for k in cov.get('ignored', {}).items()]
+    o += ['', '## Layout props lit only by whole-house effects', ''] + ['- ' + n for n in cov['dark']]
+    o += ['', '## Skipped layout props', ''] + ['- %s: %s' % k for k in cov['skipped'].items()]
+    o += ['', '## Notes', ''] + ['- ' + n for n in dict.fromkeys(pl.notes)]
+    return '\n'.join(o) + '\n'
+
+
+PAGE = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>%s</title><style>:root{color-scheme:light dark}body{font:15px/1.5 system-ui,sans-serif;max-width:1150px;margin:2rem auto;padding:0 1rem}
+table{border-collapse:collapse;width:100%%}th,td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid #8884;vertical-align:top}
+th{position:sticky;top:0;background:Canvas}input{font:inherit;padding:.4rem .6rem;width:min(26rem,100%%);margin:.5rem 0}
+.wrap{overflow-x:auto}</style></head><body><input id="q" placeholder="Filter every table" aria-label="Filter every table">%s
+<script>q.oninput=()=>{const v=q.value.toLowerCase();document.querySelectorAll('tbody tr').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(v))}</script></body></html>"""
+
+
+def to_html(md, title):
+    """The report's own markdown subset (headings, bullets, tables) as one page."""
+    out, mode, e = [], None, html.escape
+    for l in md.splitlines() + ['']:
+        kind = 'ul' if l.startswith('- ') else 'table' if l.startswith('|') else None
+        if mode and kind != mode:
+            out.append('</ul>' if mode == 'ul' else '</tbody></table></div>')
+        if l.startswith('#'):
+            n = len(l) - len(l.lstrip('#'))
+            out.append('<h%d>%s</h%d>' % (n, e(l[n + 1:]), n))
+        elif kind == 'ul':
+            out.append(('<ul>' if mode != 'ul' else '') + '<li>%s</li>' % e(l[2:]))
+        elif kind == 'table' and not l.startswith('|---'):
+            c = [e(x.strip()) for x in l.strip('|').split('|')]
+            out.append('<tr>' + ''.join('<td>%s</td>' % x for x in c) + '</tr>' if mode == 'table' else
+                       '<div class="wrap"><table><thead><tr>' + ''.join('<th>%s</th>' % x for x in c) + '</tr></thead><tbody>')
+        mode = kind
+    return PAGE % (e(title), '\n'.join(out))
+
+
+def make_plan(xsq, vendor_layout, layout, ov=None):
+    """(plan, coverage, timing tracks) for a vendor sequence on a layout. "ov" is the overrides dictionary."""
+    ov = ov or {}
+    uses, timing, faces = usage(xsq)
+    drop = [n for n in uses if n.split('/')[0] in ov.get('ignore_sources', [])]
+    ignored = {n: uses.pop(n).n for n in drop}
+    layouts = Layout(vendor_layout), Layout(layout)
+    for x in layouts:
+        x.adopt()
+    pl = Plan(*layouts, uses, faces, ov)
+    pl.house_src = set()
+    for d, s in ov.get('rows', {}).items():
+        pl.put(d, s, 'override', 'high', 'prop')
+    pl.exact()
+    if ov.get('movers') == 'straight':
+        pl.straight_movers()
+    pl.house()
+    pl.by_name = {n for n in pl.t.props if pl.lit[n]}
+    pl.sets()
+    homed = {x['source'] for x in pl.rows}
+    pl.notes = [n for n in pl.notes if not any(n.startswith('Vendor group "%s" spans' % g) for g in homed)]
+    for x in pl.rows:
+        if x['layer'] == 'house':
+            x['on_top'] = pl.on_top(x['source'])
+    cov = coverage(pl)
+    cov['ignored'] = ignored
+    for n, f in faces.items():
+        pl.notes.append('Faces on "%s" use face definition "%s" and timing track "%s".' % (n, *f[0]))
+    return pl, cov, timing
+
+
+# ------------------------------------------------------------------ putting a plan into a sequence
+def base(target, lay):
+    """The prop or group a target row belongs to."""
+    return target if target in lay.leaf or target in lay.props else target.partition('/')[0]
+
+
+def draw_order(rows, lay):
+    """Targets from the top sequencer row down. xLights draws lower rows over higher ones, so whole-house groups
+    go first, then prop groups, then single props; house groups the vendor drew over the rest go last."""
+    house = {r['target']: r.get('on_top') for r in rows if r['layer'] == 'house'}
+
+    def rank(name):
+        if name in house:
+            return 9 if house[name] else 0, -len(lay.leaf[name])
+        if name in lay.leaf:
+            return 1 if lay.whole(name) else 3, -len(lay.models_of(name))
+        return 2, 0
+    return sorted({base(r['target'], lay) for r in rows}, key=lambda n: (rank(n), n))
+
+
+def fix_faces(root, lay):
+    """Switch Faces effects on single props to a face the prop has. Returns how many were changed."""
+    db, made, n = root.find('EffectDB'), {}, 0
+    texts = [e.text or '' for e in db]
+    for e in root.find('ElementEffects'):
+        p = lay.props.get(e.get('name'))
+        if not p or not p.drawn:
+            continue
+        for f in e.iter('Effect'):
+            t = texts[int(f.get('ref') or 0)]
+            m = re.search(r'(Faces_FaceDefinition=)([^,]*)', t)
+            if f.get('name') != 'Faces' or not m or p.best_face(m[2]) == m[2]:
+                continue
+            new = t[:m.start(2)] + p.best_face(m[2]) + t[m.end(2):]
+            if new not in made:                         # effects share settings, so add an entry, never edit one
+                made[new] = str(len(db))
+                etree.SubElement(db, 'Effect').text = new
+            f.set('ref', made[new])
+            n += 1
+    return n
+
+
+def main():
+    sys.stdout.reconfigure(errors='replace')            # prop names may hold characters a console cannot show
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('package')
+    ap.add_argument('layout')
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--overrides', help='JSON file, see SKILL.md')
+    ap.add_argument('--sequence', help='part of the .xsq name, when the package holds several')
+    a = ap.parse_args()
+    lay = os.path.join(a.layout, 'xlights_rgbeffects.xml') if os.path.isdir(a.layout) else a.layout
+    if not os.path.isfile(lay):
+        sys.exit('no layout at %s; give your xLights show folder' % lay)
+    ov = {}
+    if a.overrides:
+        with open(a.overrides, encoding='utf-8') as f:
+            ov = json.load(f)
+    with tempfile.TemporaryDirectory() as tmp:
+        xsq, vl = unpack(a.package, tmp, a.sequence)
+        pl, cov, timing = make_plan(xsq, vl, lay, ov)
+    os.makedirs(a.out, exist_ok=True)
+    title = os.path.splitext(os.path.basename(xsq))[0]
+    with open(os.path.join(a.out, 'mapping.json'), 'w', encoding='utf-8') as f:
+        json.dump(dict(title=title, rows=pl.rows, coverage=cov, timing=timing, notes=list(dict.fromkeys(pl.notes))), f, indent=1)
+    with open(os.path.join(a.out, 'mapping.md'), 'w', encoding='utf-8') as f:
+        f.write(report(pl, cov, title))
+    with open(os.path.join(a.out, 'mapping.html'), 'w', encoding='utf-8') as f:
+        f.write(to_html(report(pl, cov, title), 'Mapping summary: ' + title))
+    print('%s: %d rows, %d/%d effects, %d/%d props lit' % (
+        title, len(pl.rows), cov['effects_mapped'], cov['effects'], cov['props_lit'], cov['props']))
+
+
+if __name__ == '__main__':
+    main()

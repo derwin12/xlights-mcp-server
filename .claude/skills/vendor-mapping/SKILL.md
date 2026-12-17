@@ -1,0 +1,113 @@
+---
+name: vendor-mapping
+description: Plan the best mapping of a purchased/vendor xLights sequence (.zip or .xsqz that includes the vendor's xlights_rgbeffects.xml) onto any show layout, and write a mapping summary - which vendor prop, group or submodel should drive each layout prop, why, what has no home and what stays dark. Use when asked to map, import or remap a vendor sequence, compare a vendor layout with a show folder, or improve an existing mapping.
+---
+
+# Vendor mapping
+
+Works for any layout. Nothing in the scripts may name a prop of a particular show; layout-specific
+choices go in an overrides file next to the output, never in the code.
+
+## Before you start
+
+- Python 3.10 or newer with `lxml` (`python -m pip install lxml`). Nothing else for the plan.
+- Ask for the vendor package and the xLights show folder if they were not given. Write output next to where
+  the user is working (`mappings/<song>`), not inside the skill folder or the show folder.
+- The preview step also needs xLights open with automation allowed, and it adds a sequence and the vendor's
+  media to the show folder. Tell the user that, and suggest a copy of the show folder, before the first run.
+
+## Run
+
+```
+python -I "<skill folder>/scripts/map_vendor.py" "<vendor.zip>" "<show folder>" --out "mappings/<song>"
+```
+
+Read-only for the show folder and the zip. Several sequences in one package: add `--sequence "<part of the name>"`.
+ Writes `mapping.html` / `mapping.md` (report) and `mapping.json`.
+
+## How it decides
+
+Steps run in this order and earlier matches win.
+
+```text
+0. Clean up      vendor prop without effects or on ignore_sources -> leave out
+                 layout prop inactive, shadow, picture or null -> skip and list
+1. Override      "rows" in the overrides file -> use it ("sets" is applied in step 5)
+2. Same name     and a related prop type -> map it (group, prop or submodel)
+                 list numbers ignored ("18 Swirl Right" = "Swirl Right"); + & and = both together,
+                 so "Trees + Stars" (trees with their stars) is never "Tree Stars" (only the stars)
+3. Moving head   "movers": "straight" -> head n to head n, dimmer to dimmer, shutter to shutter
+                 otherwise only when the channel order is identical
+4. Whole house   -> the layout group that covers and leaves out the most similar prop types;
+                 drawn under or over the other rows as the vendor did
+5. The rest      cluster like props into sets and score every pair:
+                 type .30, name .22, shared submodels .22, size/shape/count .16, model type .10
+                 + exact name, alias, 8+ shared submodels (same product)
+                 - unrelated type, few of its effects would fit
+                 a. unused vendor set, .42+ -> its best home
+                 b. layout set still empty, .24+ -> reuse the best vendor set
+                 c. nothing good enough -> no mapping of its own
+6. Rows          singers: share the voices, same name or colour first, with a face the prop has
+                 group -> group (no group: prop by prop); halves by position (odd/even, left/right,
+                 inside/outside, top/bottom); single props left to right; submodels like to like
+7. Mixed group   left over ("Trees + Stars") -> a layout group with a similar mix, else "no home"
+8. Report        confidence (high .72+, medium .50+, else low), unused effects, unlit props
+```
+
+## Review, then override
+
+Give the user the share of vendor effects placed and the number of layout props with their own mapping: a
+Halloween package on a Christmas layout should leave a lot without a home, and that is right. Never force a
+poor match to raise the number.
+
+Read the report as a sequencer would. Look hardest at `low` confidence rows, the biggest entries under
+"Vendor effects with no home", and the notes. Ask the user only about real choices. Record answers in
+`mappings/<song>/overrides.json` and rerun with `--overrides`:
+
+```json
+{"sets": {"<layout prop or group>": "<vendor prop or group>"},
+ "rows": {"<layout target>": "<vendor source>"},
+ "skip_targets": ["<layout target>"],
+ "ignore_sources": ["<vendor prop to leave out>"],
+ "movers": "straight"}
+```
+
+`"movers": "straight"` maps head n to head n and dimmer/shutter strings by function, with no conversion.
+Without it, heads with a different channel order are left out. Say plainly when the channel order differs.
+
+## See it in xLights
+
+```
+python -I "<skill folder>/scripts/build_preview.py" "<vendor.zip>" "<mapping.json>" "<show folder>" \
+       "<new sequence name>" "<preview vN.mp4>" [--audio "<song.mp3>"]
+```
+
+Needs xLights open on that show folder with no sequence open (other sessions may be using it). It writes the
+`.xmap`, makes a new sequence, lists every target prop in it, imports, compares effect counts with the plan,
+renders and exports the house preview. It refuses to overwrite: use a new name for each version.
+
+- Targets are listed first because the importer silently ignores props that are not in the sequence yet.
+- Read the `VERIFY` lines, then look at frames of the video before calling it good.
+- Use the vendor's song when the package has one; copy it to the show's audio folder first.
+
+Importing copies the vendor's media into the show folder.
+
+## Known limits
+
+- Moving heads that use raw DMX effects map by default only when the channel order is identical.
+- Singers get a face the prop really has (`faces` step); picture faces on matrices are not converted and may be blank.
+- Packages without an `.xsq` and the vendor's `xlights_rgbeffects.xml` are refused.
+- Effects on single nodes of a strand (e.g. a dimmer string) are not carried over.
+- The vendor's song is often missing from the package; without it the result is a silent animation.
+
+## After changing the scripts
+
+```
+python -I "<skill folder>/scripts/self_test.py" <vendor zips...>
+```
+
+Maps each sequence onto its own vendor layout. Expect 95-100% and almost no mismatches. This checks parsing,
+exact names and layering; it does not prove the fuzzy matches, so also reread a real report.
+
+Also map at least one song onto a different vendor's layout, and grep the word lists for anything that only
+exists in the layout you are tuning on. Word lists hold general prop vocabulary, never one show's names.
