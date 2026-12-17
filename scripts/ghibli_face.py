@@ -228,6 +228,9 @@ LOOKS = {
     "pitbull": {"SKIN": (225, 170, 130), "SKIN_D": (185, 130, 95), "BLUSH": (215, 140, 110),
                 "HAIR": (45, 35, 30), "HAIR_D": (30, 22, 20), "HAIR_L": (255, 235, 215),
                 "LIP": (175, 95, 85), "LIP_D": (130, 65, 60), "IRIS": (90, 60, 35), "LASH": (30, 20, 15)},
+    "flo": {"SKIN": (150, 96, 62), "SKIN_D": (112, 68, 42), "BLUSH": (150, 96, 62),
+            "HAIR": (36, 24, 18), "HAIR_D": (24, 16, 12), "HAIR_L": (210, 170, 135),
+            "LIP": (130, 70, 60), "LIP_D": (96, 48, 42), "IRIS": (70, 45, 28), "LASH": (24, 16, 12)},
     "brandon2": {"SKIN": (248, 208, 182), "SKIN_D": (215, 165, 140), "BLUSH": (238, 150, 135),
                  "HAIR": (38, 30, 28), "HAIR_D": (20, 16, 15), "HAIR_L": (95, 80, 75),
                  "LIP": (200, 105, 100), "LIP_D": (150, 70, 70), "IRIS": (95, 75, 55), "LASH": (25, 18, 15)},
@@ -886,6 +889,47 @@ def pitbull_extras(im: Image.Image):
     d.polygon([(cx - 3, 29), (cx - 3, 31), (cx, 30), (cx + 2, 31), (cx + 2, 29), (cx, 30)], fill=bow)  # bow tie
 
 
+def flo_extras(im: Image.Image):
+    """Flo Rida 'My House' video: shaved head with a shine, thin moustache and chin strap, white robe collar and a
+    heavy gold chain (the sunglasses go on after the eyes: flo_glasses)."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.rectangle([0, 0, im.width - 1, 31], fill=(0, 0, 0))         # no hair
+    d.ellipse([cx - 11, 6, cx + 10, 31], fill=SKIN_D)              # face + jaw
+    d.ellipse([cx - 11, 5, cx + 10, 29], fill=SKIN)
+    d.ellipse([cx - 12, 0, cx + 11, 20], fill=SKIN)                # round shaved skull
+    d.ellipse([cx - 13, 14, cx - 10, 19], fill=SKIN_D)             # ears
+    d.ellipse([cx + 9, 14, cx + 12, 19], fill=SKIN_D)
+    d.line([(cx - 6, 2), (cx - 2, 1)], fill=HAIR_L)                # scalp shine
+    d.point((cx - 7, 3), fill=HAIR_L)
+    d.point((cx, 20), fill=SKIN_D)                                 # nose
+    d.point((cx - 1, 21), fill=SKIN_D)
+    d.line([(cx - 4, 22), (cx + 3, 22)], fill=HAIR)               # thin moustache
+    d.line([(cx - 9, 22), (cx - 4, 29)], fill=HAIR_D)              # chin strap
+    d.line([(cx + 8, 22), (cx + 3, 29)], fill=HAIR_D)
+    d.line([(cx - 3, 29), (cx + 2, 29)], fill=HAIR_D)
+    robe, gold, gold_d = (250, 250, 248), (255, 200, 40), (190, 130, 20)
+    d.rectangle([cx - 16, 30, cx + 15, 31], fill=robe)            # white robe
+    d.rectangle([cx - 5, 30, cx + 4, 31], fill=SKIN_D)             # open collar
+    for x in range(cx - 6, cx + 6):                                # gold chain
+        d.point((x, 31 if abs(x - cx + 0.5) < 4 else 30), fill=gold if x % 2 else gold_d)
+
+
+def flo_glasses(im: Image.Image):
+    """Black wraparound sunglasses with a white glint (drawn over the eyes)."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    lens = (12, 12, 16)
+    d.rounded_rectangle([cx - 10, 12, cx - 2, 19], 2, fill=lens)
+    d.rounded_rectangle([cx + 1, 12, cx + 9, 19], 2, fill=lens)
+    d.line([(cx - 2, 13), (cx + 1, 13)], fill=lens)
+    d.line([(cx - 11, 13), (cx - 10, 13)], fill=lens)
+    d.line([(cx + 9, 13), (cx + 10, 13)], fill=lens)
+    d.line([(cx - 8, 13), (cx - 6, 13)], fill=(230, 240, 255))       # glints
+    d.point((cx + 3, 13), fill=(230, 240, 255))
+    d.point((cx + 4, 13), fill=(150, 170, 200))
+
+
 def frosty_extras(im: Image.Image):
     """Gene Autry 'Frosty The Snowman' (the 2026 animated video): Frosty himself sings - a round snow head with a pale
     blue shadow, pink cheeks, a little carrot nose, his black top hat with a holly sprig (two leaves, red berries) and
@@ -1502,7 +1546,11 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         metal_extras(im)
     elif LOOK == "glam":
         glam_extras(im)
+    elif LOOK == "flo":
+        flo_extras(im)
     eyes(im, closed)
+    if LOOK == "flo":
+        flo_glasses(im)
     if LOOK == "metal":
         metal_glasses(im)
     mouth(im, shape)
