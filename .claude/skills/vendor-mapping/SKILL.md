@@ -38,7 +38,10 @@ Steps run in this order and earlier matches win.
                  so "Trees + Stars" (trees with their stars) is never "Tree Stars" (only the stars)
 3. Moving head   "movers": "straight" -> head n to head n, dimmer to dimmer, shutter to shutter
                  otherwise only when the channel order is identical
-4. Whole house   -> the layout group that covers and leaves out the most similar prop types;
+4. Whole house   -> same place in the master view first: a vendor background (its row is above most others) only goes
+                    to a background group, one drawn over everything only to an "Override"/"last" group (known from
+                    the name, else from where the group sits in the show folder's own sequences); then
+                    the layout group that covers and leaves out the most similar prop types;
                  drawn under or over the other rows as the vendor did
 5. The rest      cluster like props into sets and score every pair:
                  type .30, name .22, shared submodels .22, size/shape/count .16, model type .10

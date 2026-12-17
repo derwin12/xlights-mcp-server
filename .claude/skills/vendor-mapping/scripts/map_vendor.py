@@ -275,6 +275,7 @@ class Prop:
 
 class Layout:
     def __init__(self, path):
+        self.folder, self._rows = os.path.dirname(os.path.abspath(path)), None
         r = etree.parse(path, PARSER).getroot()
         groups = r.find('modelGroups').findall('modelGroup')
         self.props = {x.get('name'): Prop(x) for x in r.find('models').findall('model')}
@@ -299,8 +300,35 @@ class Layout:
     def whole(self, g):
         """Group made of entire models (a big group may hold a few submodels)."""
         l = self.leaf[g]
-        part_count = sum('/' in t for t in l)
-        return bool(l) and part_count <= (.15 * len(l) if len(l) > 20 else 0)
+        if len(l) <= 20:
+            return bool(l) and not any('/' in t for t in l)
+        return len({t.split('/')[0] for t in l if '/' in t}) <= .15 * len(self.models_of(g))
+
+    def house_size(self, g):
+        return self.whole(g) and len(self.mix(g)) >= 5 and len(self.models_of(g)) >= .3 * len(self.live())
+
+    def over(self, g):
+        """Where a whole-house group lives in the master view: True at the bottom, drawn over everything ("Override");
+        False at the top, a background; None unknown. Its name tells, or else the sequences in the show folder."""
+        if re.search(r'\b(override|overlay|last|bottom)\b', norm(g)):
+            return True
+        if self._rows is None:
+            self._rows = collections.defaultdict(list)
+            files = [os.path.join(self.folder, f) for f in os.listdir(self.folder) if f.lower().endswith('.xsq')]
+            files = sorted((f for f in files if os.path.getsize(f) < 6e7), key=os.path.getmtime)
+            for f in files[::max(1, len(files) // 15)]:     # a spread of old and new ones
+                with open(f, 'rb') as h:
+                    m = re.search(rb'<DisplayElements>.*?</DisplayElements>', h.read(), re.S)
+                try:
+                    names = [e.get('name') for e in etree.fromstring(m[0]) if e.get('type') == 'model'] if m else []
+                except etree.XMLSyntaxError:
+                    continue
+                if len(names) >= 20:
+                    for i, n in enumerate(names):
+                        self._rows[n].append(i / len(names))
+        at = sorted(self._rows.get(g, []))
+        mid = at[len(at) // 2] if at else .5
+        return True if mid >= .75 else False if mid <= .25 else None
 
     def adopt(self):
         """Props whose name says nothing ("Gable Left") take the type of the group made for them ("House Outline")."""
@@ -619,7 +647,7 @@ class Plan:
                 continue
             a, best = make(v, g), []
             for d in t.leaf:
-                if d in self.taken_targets or not t.whole(d) or not t.leaf[d]:
+                if d in self.taken_targets or not t.whole(d) or not t.leaf[d] or t.house_size(d) and t.over(d):
                     continue
                 b = make(t, d)
                 like = sum(a[f] * b.get(f, 0) for f in a)
@@ -644,29 +672,33 @@ class Plan:
             return {f: min(1, c[f] / every[f]) for f in shared}
 
         def big(lay):
-            return [g for g in lay.leaf if lay.whole(g) and len(lay.mix(g)) >= 5
-                    and len(lay.models_of(g)) >= .3 * len(lay.live())]
+            return [g for g in lay.leaf if lay.house_size(g)]
         def without(g):
             m = re.search(r'\b(no|minus|without)\b(.*)', norm(g))
             return {f for f in ('matrix', 'megatree', 'stake', 'yardline', 'arch') if m and (
                 f in {family(w) for w in re.split(r' no | and |minus', m[2])})}
         src, dst = [g for g in big(self.v) if g in self.uses], big(self.t)
         self.house_src = set(src)
+        t_over = {d: self.t.over(d) for d in dst} if src else {}
         for s in sorted(src, key=lambda g: -self.uses[g].n):
             a, best = share(self.v, s), []
             low = self.on_top(s)
-            for d in dst:
-                if d not in self.taken_targets:
+            for d in dst:                           # a background never goes to an "Override" group, nor the reverse
+                if d not in self.taken_targets and t_over[d] in (None, low):
                     b = share(self.t, d)
                     alike = 1 - sum(abs(a[f] - b[f]) for f in a) / len(a)
                     ws, wd = without(s), without(d)     # leaving out too much beats lighting what the vendor left out
                     ex = .2 if ws == wd else -.25 * len(ws - wd) - .03 * len(wd - ws)
-                    best.append((alike + ex + (.15 if low == bool(re.search(r'bottom of|\blast\b', norm(d))) else 0) + .05 * name_like(s, d)
+                    best.append((alike + ex + (.15 if t_over[d] == low else 0) + .05 * name_like(s, d)
                                  + (1 if norm(s) == norm(d) else 0), alike, d))
             if best and s not in {r['source'] for r in self.rows}:
                 _, alike, d = max(best)
-                self.put(d, s, 'covers the same prop types (%d%% alike)' % round(100 * alike),
+                self.put(d, s, '%s, covers the same prop types (%d%% alike)' % (
+                    'drawn over everything' if low else 'background', round(100 * alike)),
                          'high' if alike > .85 else 'medium', 'house')
+            elif not best and s not in {r['source'] for r in self.rows}:
+                self.notes.append('Vendor group "%s" is %s, and the layout has no free whole-house group at that place.'
+                                  % (s, 'drawn over everything' if low else 'a background'))
 
     # --- sets of like props
     def sets(self):
@@ -1017,16 +1049,25 @@ def base(target, lay):
 
 def draw_order(rows, lay):
     """Targets from the top sequencer row down. xLights draws lower rows over higher ones, so whole-house groups
-    go first, then prop groups, then single props; house groups the vendor drew over the rest go last."""
+    go first, then prop groups, then single props. "Override" groups and those the vendor drew over the rest go last."""
     house = {r['target']: r.get('on_top') for r in rows if r['layer'] == 'house'}
 
     def rank(name):
-        if name in house:
-            return 9 if house[name] else 0, -len(lay.leaf[name])
+        low = lay.over(name) if name in lay.leaf and lay.house_size(name) else None
+        if name in house or low is not None:
+            return 9 if (house.get(name) if low is None else low) else 0, -len(lay.leaf[name])
         if name in lay.leaf:
             return 1 if lay.whole(name) else 3, -len(lay.models_of(name))
         return 2, 0
     return sorted({base(r['target'], lay) for r in rows}, key=lambda n: (rank(n), n))
+
+
+def settle(names, lay):
+    """The same order, with whole-house backgrounds moved to the top and "Override" groups to the bottom."""
+    def place(n):
+        low = lay.over(n) if n in lay.leaf and lay.house_size(n) else None
+        return {True: 1, False: -1, None: 0}[low]
+    return sorted(names, key=place)
 
 
 def fit_render_style(root, targets, singles=()):
