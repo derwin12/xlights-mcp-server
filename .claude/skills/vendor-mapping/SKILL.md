@@ -32,6 +32,7 @@ Steps run in this order and earlier matches win.
 ```text
 0. Clean up      vendor prop without effects or on ignore_sources -> leave out
                  layout prop inactive, shadow, picture or null -> skip and list
+                 helper (no controller, outside the main layout view, in no group: a yardstick) -> skip
 1. Override      "rows" in the overrides file -> use it ("sets" is applied in step 7)
 2. Same name     and a related prop type -> map it (group, prop or submodel)
                  list numbers ignored ("18 Swirl Right" = "Swirl Right"); + & and = both together,
@@ -54,7 +55,11 @@ Steps run in this order and earlier matches win.
                  + exact name, alias, 8+ shared submodels (same product)
                  Type follows the model, not only the name: a "Tree Flat" of 800+ pixels is a mega tree;
                  "Tree Trunk" / "Tree Branches" (a wrapped real tree) are no tree model.
+                 An inverted (upside-down) tree is its own kind, never a stand-in for a mega tree.
+                 A sphere, arch, candy cane or circle model stays that shape even when named "tree" ("TREE SPHERE").
+                 Trees never stand in for presents (or presents for trees).
                  A group of "default" submodels (every pixel) is a group of whole props
+                 A group named for the prop type ("ALL ARCHES") is the props, not an "arch" part
                  - unrelated type, few of its effects would fit
                  a. unused vendor set, .42+ -> its best home
                  b. layout set still empty, .24+ -> reuse the best vendor set
@@ -62,6 +67,8 @@ Steps run in this order and earlier matches win.
 8. Rows          singers: share the voices, same name, colour or male/female first, with a face the prop has
                  group -> group (no group: prop by prop); halves by position (odd/even, left/right,
                  inside/outside, top/bottom); single props left to right; submodels like to like
+                 A vendor prop with no home of its own still lends its parts to free submodels of the
+                 same kind of prop; empty submodels (headings in the list) never get effects
 9. Mixed group   left over ("Trees + Stars") -> a layout group with a similar mix, else "no home"
                  A part or two among whole props ("All Stars" with a wreath's star) does not matter,
                  and props may be shared with the single groups: the mixed group draws underneath

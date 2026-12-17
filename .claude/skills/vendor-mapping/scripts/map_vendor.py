@@ -34,6 +34,7 @@ FAMILY = [(f, re.compile(p)) for f, p in [
     ('mover', r'moving ?head|\bmovers?\b|\bmh\b'),
     ('singer', r'sing(ing|er)|chroma ?(character|bulb)|\bface\b'),
     ('treestar', r'tree.*star|star.*tree|mega.*star|\btopper'),
+    ('invertedtree', r'(inverted|upside ?down).*tree|tree.*(inverted|upside ?down)'),     # point down: its own kind
     ('megatree', r'mega.*tree'),
     ('spiraltree', r'spiral'),
     ('tree part', r'tree.*(trunk|branch|limb|bark)|(trunk|branch|limb|bark).*tree'),     # a real tree, wrapped
@@ -69,10 +70,10 @@ sphere flood .4|megatree minitree .45|megatree spiraltree .45|minitree spiraltre
 pole stake .5|pole vertical .6|pole cane .55|pole megatree .35|stake cane .5|stake arch .35
 roofline vertical .6|roofline yardline .65|roofline window .6|roofline icicle .55
 vertical window .6|vertical yardline .5|yardline window .45|yardline arch .35
-vertical icicle .4|matrix megatree .5|matrix window .25|present minitree .3
+vertical icicle .4|matrix megatree .5|matrix window .25
 present sphere .3|present matrix .3|sign matrix .4|sign flood .3|wreath star .4
 flood star .3|singer minitree .2|singer sphere .25|singer present .3|singer snowflake .25
-singer cane .25|sign star .3"""
+singer cane .25|sign star .3|invertedtree megatree .4|invertedtree minitree .35"""
 AFF = {}
 for _row in _A.replace('\n', '|').split('|'):
     _x, _y, _v = _row.split()
@@ -128,6 +129,10 @@ def ratio(a, b):
 def name_like(a, b):
     """How alike two names are. A combination ("A and B") is never the same thing as a single kind."""
     return jac(words(a), words(b)) * (.5 if ('and' in words(a)) != ('and' in words(b)) else 1)
+
+
+# model types whose shape tells the prop better than a word in its name
+SHAPED = {'sphere': 'sphere', 'arches': 'arch', 'candy canes': 'cane', 'circle': 'wreath'}
 
 
 def family(text):
@@ -250,6 +255,8 @@ class Prop:
         self.subs = [s.get('name') for s in x.findall('subModel')]
         self.subset = {norm(s) for s in self.subs if not re.fullmatch(r'(sub ?model|strand|node|part)? ?\d*', norm(s))}
         self.sub_nodes = {s.get('name'): sub_size(s) for s in x.findall('subModel')}
+        # no lights at all: a heading in the submodel list ("**WHOLE SPINNER"), never worth an effect
+        self.empty = {s.get('name') for s in x.findall('subModel') if s.get('type', 'ranges') == 'ranges' and not sub_size(s)}
         self.faces = [f.get('Name') for f in x.findall('faceInfo')]
         self.drawn = [f for f in x.findall('faceInfo') if f.get('Type') != 'Matrix' and
                       sum(1 for k, w in f.items() if k.startswith('Mouth') and 'Color' not in k and w) >= 3]
@@ -257,6 +264,7 @@ class Prop:
         self.sub_alias = {s.get('name'): [a.get('name') for a in s.iter('alias')] for s in x.findall('subModel')}
         self.channels = x.get('NodeNames') or ''
         self.controller = x.get('Controller') or ''
+        self.view = x.get('LayoutGroup') or 'Default'
         self.start = (x.get('StartChannel') or '').strip()
         self.skip = ('inactive' if x.get('Active') == '0' else
                      'picture only' if self.display == 'image' else
@@ -267,7 +275,9 @@ class Prop:
             f = 'mover'
         elif self.display == 'icicles':
             f = 'icicle'
-        elif re.match('tree', self.display) and f in (None, 'minitree', 'tree part'):
+        elif self.display in SHAPED and f in ('minitree', 'megatree', 'spiraltree'):
+            f = SHAPED[self.display]                    # "TREE SPHERE" is a sphere model (hung in a tree): a sphere
+        elif re.match('tree', self.display) and f in (None, 'minitree', 'tree part') and f != 'invertedtree':
             f = 'megatree' if self.nodes >= 800 else 'minitree'     # any tree model: 360, flat or ribbon
         elif self.display == 'star' and f not in ('treestar', 'snowflake'):
             f = 'star'
@@ -393,6 +403,13 @@ class Layout:
             m = re.fullmatch(r'@(.+):1', p.start)
             if m and not p.skip and m[1] in self.props and self.props[m[1]].nodes == p.nodes:
                 p.skip = 'shadow of ' + m[1]
+        # a measuring stick or other helper: wired to nothing, kept outside the main view, in no group
+        main = collections.Counter(p.view for p in self.props.values() if p.display != 'image').most_common(1)
+        grouped = {m for g in self.leaf for m in self.models_of(g)}
+        for n, p in self.props.items():
+            if (not p.skip and main and p.view != main[0][0] and p.controller.lower() == 'no controller'
+                    and n not in grouped):
+                p.skip = 'helper, not a prop (no controller, outside the main view, in no group)'
         for g in sorted(self.leaf, key=lambda g: len(self.leaf[g])):
             f = family(g)
             if f and self.whole(g):
@@ -895,6 +912,13 @@ class Plan:
                 self.expand(self.done[id(b)][0])
             elif id(b) in self.done and not self.done[id(b)][0][1].sings:
                 self.parts(self.done[id(b)][0][1], b)   # matched by name: still place its other submodels
+        # a vendor prop that found no home still lends its parts to free submodels of the same kind of prop
+        for a in self.vsets:
+            if taken[id(a)] or not any('/' in n or not self.is_whole(a, n) for n in a.els):
+                continue
+            c = [p for p in pairs if p[1] is a and p[3]['family'] == 1 and p[2].subset and id(p[2]) in self.done]
+            if c:
+                self.parts(a, max(c, key=lambda p: (p[3]['submodels'], p[0]))[2], spare=True)
         self.sing()
         self.wide()
 
@@ -1003,7 +1027,8 @@ class Plan:
     def is_whole(self, st, n):
         """Element that drives entire props rather than some of their submodels."""
         v = self.v
-        return n in v.props or n in v.leaf and (v.whole(n) or not part(n) and not quals(n)
+        named = part(n) and part(n) != st.family                 # "ALL ARCHES" is the arches, not the arch part of one
+        return n in v.props or n in v.leaf and (v.whole(n) or not named and not quals(n)
                                                 and v.models_of(n) >= set(st.names) and n not in st.part_groups)
 
     def match_parts(self, a, b):
@@ -1058,8 +1083,20 @@ class Plan:
             return 1.0
         return (a.weight - loose + sum(self.weight(sn) for _, sn, _ in self.match_parts(a, b))) / a.weight
 
-    def parts(self, a, b):
+    def parts(self, a, b, spare=False):
+        """Submodel to submodel. spare: parts of a vendor prop that has no home, only onto true parts of the prop."""
+        def most(x):
+            m, _, sub = x.partition('/')
+            p = self.t.props.get(m)
+            return bool(sub and p and p.sub_nodes.get(sub, 0) >= .9 * max(1, p.nodes))
+
+        def empty(x):
+            m, _, sub = x.partition('/')
+            return sub in getattr(self.t.props.get(m), 'empty', ())
         for sc, sn, tn in self.match_parts(a, b):
+            tn = [x for x in tn if not empty(x) and not (spare and most(x))]
+            if not tn:
+                continue
             c = 'high' if sc >= .95 else 'medium' if sc >= .5 else 'low'
             sn = sorted(sn, key=lambda n: self.v.props[n.split('/')[0]].x if '/' in n else 0)
             for i, x in enumerate(tn):
