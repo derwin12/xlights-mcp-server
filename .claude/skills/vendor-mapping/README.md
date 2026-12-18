@@ -31,3 +31,9 @@ preview video. It adds a sequence and the vendor's media to the show folder, so 
 - Vendor props with nothing similar in your layout are listed, not forced onto something else.
 
 Your own choices (leave a prop out, always use a certain match) go in a small JSON file; see `SKILL.md`.
+
+## The app
+
+[EasyMapper](https://github.com/derwin12/EasyMapper) runs this same engine (`backend/seqmapper/matcher.py`, an exact
+copy of `scripts/map_vendor.py`) with a page to review and edit the mapping, render the `.fseq` and save an `.xmap`.
+Change both copies together; `docs/DEVELOPING.md` there has the before/after check to run over many songs.

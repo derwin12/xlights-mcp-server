@@ -1291,8 +1291,9 @@ def base(target, lay):
 
 
 def draw_order(rows, lay):
-    """Targets from the top sequencer row down. xLights draws lower rows over higher ones, so whole-house groups
-    go first, then prop groups, then single props. "Override" groups and those the vendor drew over the rest go last."""
+    """Targets from the top sequencer row down. xLights draws lower rows over higher ones. Every group sits above the
+    single props: whole-house groups first, then prop groups, then groups of parts (submodels); then the props.
+    "Override" groups and those the vendor drew over the rest go last."""
     house = {r['target']: r.get('on_top') for r in rows if r['layer'] == 'house'}
     lines = {r['target'] for r in rows if r['layer'] == 'line'}
 
@@ -1301,8 +1302,8 @@ def draw_order(rows, lay):
         if name in house or low is not None:
             return 9 if (house.get(name) if low is None else low) else 0, -len(lay.leaf[name])
         if name in lay.leaf:
-            return 1 if lay.whole(name) or name in lines else 3, -len(lay.models_of(name))
-        return 2, 0
+            return 1 if lay.whole(name) or name in lines else 2, -len(lay.models_of(name))
+        return 3, 0
     return sorted({base(r['target'], lay) for r in rows}, key=lambda n: (rank(n), n))
 
 

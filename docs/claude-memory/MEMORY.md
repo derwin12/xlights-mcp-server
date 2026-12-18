@@ -22,3 +22,4 @@
 - [Fit story pictures](fit-story-pictures.md) — story rows: full-matrix Scale To Fit pictures + frame series instead of .mov videos
 - [Tree overlay variety](tree-overlay-variety.md) — more than plain spirals on the mega trees; rescale old-file Galaxy/Fan settings; check frames
 - [YouTube upload via API](youtube-upload-api.md) — scripts/youtube_upload.py + Send To / --fill; ~15 uploads/day channel cap; not the browser (10 MB limit)
+- [Vendor mapping skill + EasyMapper app](vendor-mapping-skill.md) — where skill/app/tools live, review loop, every mapping decision

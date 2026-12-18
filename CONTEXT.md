@@ -1,14 +1,14 @@
 # Session Context
 
 ## Current Task
-KISS "Rock And Roll All Nite" done in production: `E:\2023\ShowFolder3D\KISS - Rock And Roll All Nite (2026).xsq` (last render v15); scripts on branch kiss-rock-and-roll-all-nite (not merged to main).
+Vendor mapping: improving the generic matcher (skill `.claude/skills/vendor-mapping`, app EasyMapper at H:\GitHubProjects\seqmapper) by reviewing one vendor song at a time on E:\2023\ShowFolder3D; last song EFL Bluey (E:\__ORIGINALSEQ\EFL Bluey-Theme-Song-Remix2.xsqz).
 
 ## Key Decisions
-- Own Christmas glam band (Snow / Candy / Rudy / Holly), own drawn car + rock-outfit couple on the trees; no KISS likeness or fan art (sequence goes to xlightsseq.com).
-- xLights 2026.22: a Max/Additive layer blanks everything under it - overlays use Normal blend on top (memory feedback_max_blend_layers).
-- No vendor shaders (SSL Fog, PPD); tree shaders Hex Vortex / Kaleidoscope Jewels.
+- Engine stays generic; per-show choices in `<show>/show_mapping.json`; app matcher.py = exact copy of map_vendor.py.
+- Every matcher change: `tools/compare.py` over all test songs (nothing else may get worse) + pytest; ask before rules that darken props.
+- Releases (v* tag -> GitHub Actions -> EasyMapper.exe) held until the user finishes testing (v0.2.1 is out).
 
 ## Next Steps
-- Optional: whole-house "party every day" pop (kiss_party.py, uncommitted) - retry with Normal blend instead of Max.
-- Merge/PR the branch; HD render + YouTube + xlightsseq package once approved.
-- remote_falcon/ and kiss_demon/ stay uncommitted.
+- Keep reviewing songs in the app (start it: `backend\.venv\Scripts\seqmapper.exe`, open http://127.0.0.1:8765).
+- Release v0.2.2 when the user says (blink, group order, render-check fix are on main).
+- Older: KISS branch kiss-rock-and-roll-all-nite not merged; remote_falcon/ and kiss_demon/ uncommitted.
