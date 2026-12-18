@@ -73,6 +73,8 @@ Steps run in this order and earlier matches win.
                  at the ends is left out (5 bulbs from 8 floods take 1, 3, 5, 6, 8)
                  A vendor prop with no home of its own still lends its parts to free submodels of the
                  same kind of prop; empty submodels (headings in the list) never get effects
+                 Groups of parts are compared by what they hold, on both sides: "Spiral X - Spiral Big GROUP"
+                 goes to "Group - Spiral X - Spiral Big" (prop name and group/all words set aside)
 9. Mixed group   left over ("Trees + Stars") -> a layout group with a similar mix, else "no home"
                  A part or two among whole props ("All Stars" with a wreath's star) does not matter,
                  and props may be shared with the single groups: the mixed group draws underneath

@@ -1066,13 +1066,18 @@ class Plan:
     def match_parts(self, a, b):
         """Pair the submodels the vendor sequenced with the layout's -> [(score, vendor elements, targets)]."""
         v, t = self.v, self.t
+        filler = {'group', 'grp', 'all'}
+
+        def bare(n, own):
+            """A group of parts by what it holds: "Spiral X NSR (Tree) - Spiral Big GROUP" -> "big"."""
+            return ' '.join(w for w in norm(n).split() if w.rstrip('s') not in own and w not in filler) or n
         own = words(a.label) | set().union(*[words(n) for n in a.names])
+        mine = words(b.label) | set().union(*[words(n) for n in b.names])
         src = collections.defaultdict(list)
         for n in a.els:
             if self.is_whole(a, n):
                 continue
-            label = n.split('/', 1)[1] if '/' in n else ' '.join(
-                w for w in norm(n).split() if w.rstrip('s') not in own) or n
+            label = n.split('/', 1)[1] if '/' in n else bare(n, own)
             if not label.lower().startswith('strand'):
                 src[norm(label)].append(n)              # same submodel on twin props = one source
         if not src:
@@ -1095,6 +1100,8 @@ class Plan:
             for d, tn in dst.items():
                 al = {norm(x.split('/', 1)[1]) for m in b.names for x in t.props[m].sub_alias.get(d, []) if '/' in x}
                 sc = 1.0 if norm(d) in {norm(n) for n in sn} else part_score(k, d, al)
+                if tn == [d]:                           # one of the layout's own groups of parts: by what it holds
+                    sc = max(sc, part_score(k, bare(d, mine), al))
                 if k.isdigit() and sc < 1:              # numbered submodels: only size can tell them apart
                     q = ratio(self.size(v, a, sn[0].split('/', 1)[-1]), self.size(t, b, d))
                     sc = .34 + .15 * q if q > .6 else 0
