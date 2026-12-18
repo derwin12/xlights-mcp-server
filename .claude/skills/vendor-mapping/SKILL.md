@@ -75,6 +75,7 @@ Steps run in this order and earlier matches win.
                  same kind of prop; empty submodels (headings in the list) never get effects
                  Groups of parts are compared by what they hold, on both sides: "Spiral X - Spiral Big GROUP"
                  goes to "Group - Spiral X - Spiral Big" (prop name and group/all words set aside)
+                 and, once there, is not also spread as a similar part over other props, even if they go dark
 9. Mixed group   left over ("Trees + Stars") -> a layout group with a similar mix, else "no home"
                  A part or two among whole props ("All Stars" with a wreath's star) does not matter,
                  and props may be shared with the single groups: the mixed group draws underneath

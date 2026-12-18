@@ -951,8 +951,25 @@ class Plan:
             c = [p for p in pairs if p[1] is a and p[3]['family'] == 1 and p[2].subset and id(p[2]) in self.done]
             if c:
                 self.parts(a, max(c, key=lambda p: (p[3]['submodels'], p[0]))[2], spare=True)
+        self.settle_parts()
         self.sing()
         self.wide()
+
+    def settle_parts(self):
+        """A group of parts that found the layout's own group of the same parts stays there: it is not also spread,
+        as a merely similar part, over other props (an outline group on the bases of other trees)."""
+        t = self.t
+        home = {r['source']: t.models_of(r['target']) for r in self.rows
+                if r['layer'] == 'part' and r['confidence'] == 'high' and r['target'] in t.leaf}
+        drop = [r for r in self.rows if r['layer'] == 'part' and r['confidence'] != 'high' and r['source'] in home
+                and not t.models_of(r['target']) <= home[r['source']]]
+        for r in drop:
+            self.rows.remove(r)
+            self.taken_targets.discard(r['target'])
+        for r in drop:
+            for m in t.models_of(r['target']):
+                if not any(o['source'] == r['source'] and m in t.models_of(o['target']) for o in self.rows):
+                    self.lit[m].discard(r['source'])
 
     def sing(self):
         """Share the vendor's voices out over every singing prop, left to right, busiest voice first."""
