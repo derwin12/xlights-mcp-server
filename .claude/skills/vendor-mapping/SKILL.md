@@ -44,6 +44,12 @@ Steps run in this order and earlier matches win.
                     the name, else from where the group sits in the show folder's own sequences); then
                     the layout group that covers and leaves out the most similar prop types;
                  drawn under or over the other rows as the vendor did
+   Area groups   a part of the display, whatever props stand there, not a group of one prop type:
+                    yard  = 3+ kinds of prop, no house lights (roofline, icicle, window, vertical), 25%+ of the yard
+                    house = 3+ kinds, 90%+ of the house lights, 5-50% of the yard (props hung on the house)
+                 a house area only goes to a house area in the step above; areas left without a home pair by
+                 rank, biggest with biggest, same left/right words ("ALL Yard" -> "Group - Whole Yard"):
+                 displays hang different props on the house, so shares of the yard differ for the same area
 5. House lines   vertical -> vertical, horizontal -> horizontal, house outline -> outline, whatever mix of edges,
                  gutters and windows the groups hold; props covered that way do not get the same effects twice
                  Every line is also measured (end points, bends): an upright line never drives a level

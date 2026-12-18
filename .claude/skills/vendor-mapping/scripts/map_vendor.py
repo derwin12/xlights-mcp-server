@@ -154,6 +154,9 @@ def family(text):
     return got.pop() if len(got) == 1 else None
 
 
+HOUSE_FAMILIES = {'roofline', 'icicle', 'window', 'vertical'}      # lights on the house itself
+
+
 def quals(s):
     t = norm(s)
     return {q for q, r in QUALS.items() if re.search(r, t)}
@@ -820,6 +823,44 @@ class Plan:
         rows = [u.row for n, u in self.uses.items() if '/' not in n and n not in self.house_src]
         return bool(rows) and sum(x < self.uses[g].row for x in rows) > len(rows) / 2
 
+    # --- area groups: "ALL Yard" is every prop in the yard, whatever kind, not a group of one prop type
+    @staticmethod
+    def area(lay, g):
+        """'yard', 'house' or None: whether a group is a part of the display, whatever props stand there.
+
+        Yard: 3+ kinds of prop, no house lights (rooflines, icicles, windows, verticals), a quarter of the yard or more.
+        House: 3+ kinds of prop, nearly all the house lights, and 5% to half of the yard (only
+        house lights, give or take a stray prop, is a group of lines, which the line rules place).
+        """
+        cache = lay.__dict__.setdefault('_areas', {})
+        if g not in cache:
+            live = set(lay.live())
+            house = {n for n in live if lay.props[n].family in HOUSE_FAMILIES}
+            yard = live - house
+            mem = set(lay.models_of(g)) & live
+            on_house, in_yard = len(mem & house), len(mem & yard)
+            cache[g] = (None if len({lay.props[n].family for n in mem}) < 3
+                        else 'yard' if not on_house and in_yard >= .25 * len(yard)    # a wide area, not "All Stars"
+                        else 'house' if house and on_house >= .9 * len(house) and .05 * len(yard) <= in_yard <= .5 * len(yard) else None)
+        return cache[g]
+
+    def yard(self):
+        """Area groups the whole-house step left without a home. They pair by rank, the biggest with the biggest,
+        among groups with the same left/right words: two displays hang different props on the house, so their
+        shares of the yard differ even for the same area."""
+        for kind in ('yard', 'house'):
+            homed = {r['source'] for r in self.rows}
+            by_size = lambda lay: sorted((g for g in lay.leaf if self.area(lay, g) == kind),
+                                         key=lambda g: -len(lay.models_of(g)))
+            vs_all, ts_all = by_size(self.v), by_size(self.t)
+            for side in ({'left'}, {'right'}, set()):
+                vs = [g for g in vs_all if quals(g) & {'left', 'right'} == side]
+                ts = [d for d in ts_all if quals(d) & {'left', 'right'} == side]
+                for rank, g in enumerate(vs):
+                    if g in self.uses and g not in homed and rank < len(ts) and ts[rank] not in self.taken_targets:
+                        self.put(ts[rank], g, 'area group: the same part of the display (the %s%s)'
+                                 % (kind, '' if rank == 0 else ', by size'), 'medium', 'house')
+
     # --- whole-house groups: match on which prop families each one leaves out
     def house(self):
         shared = sorted({p.family for p in self.v.props.values()} & {self.t.props[n].family for n in self.t.live()})
@@ -842,7 +883,8 @@ class Plan:
             low = self.on_top(s)
             for d in dst:                           # a background never goes to an "Override" group, nor the reverse
                 if (d not in self.taken_targets and t_over[d] in (None, low)
-                        and quals(s) & {'left', 'right'} == quals(d) & {'left', 'right'}):
+                        and quals(s) & {'left', 'right'} == quals(d) & {'left', 'right'}
+                        and (self.area(self.v, s) == 'house') == (self.area(self.t, d) == 'house')):  # house only to house
                     b = share(self.t, d)
                     alike = 1 - sum(abs(a[f] - b[f]) for f in a) / len(a)
                     ws, wd = without(s), without(d)     # leaving out too much beats lighting what the vendor left out
@@ -1284,6 +1326,7 @@ def make_plan(xsq, vendor_layout, layout, ov=None):
     if ov.get('movers') == 'straight':
         pl.straight_movers()
     pl.house()
+    pl.yard()
     pl.by_name = {n for n in pl.t.props if pl.lit[n]}
     pl.lines()
     pl.sets()
