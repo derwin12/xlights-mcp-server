@@ -135,6 +135,17 @@ def name_like(a, b):
 SHAPED = {'sphere': 'sphere', 'arches': 'arch', 'candy canes': 'cane', 'circle': 'wreath'}
 
 
+def spread(i, n, k):
+    """Which of k vendor props (left to right) the i-th of n layout props takes: first to last, none left out at the
+    ends (5 bulbs from 8 floods take 1, 3, 5, 6, 8)."""
+    return round(i * (k - 1) / (n - 1)) if n > 1 else (k - 1) // 2
+
+
+def after_matrix(name):
+    """The words after the last "matrix" in a name ("Matrix L Candy Cane" -> "l candy cane")."""
+    return re.split(r'matri(?:x|ces)', norm(name))[-1]
+
+
 def family(text):
     """The prop type a name points to; None for a combination of different types."""
     t = re.sub(r'[+&](?! ?\d+ more)', ' and ', re.sub(r'([a-z])([A-Z])', r'\1 \2', text).lower())
@@ -275,6 +286,8 @@ class Prop:
             f = 'mover'
         elif self.display == 'icicles':
             f = 'icicle'
+        elif f == 'matrix' and self.display != 'matrix' and self.nodes < 400 and family(after_matrix(self.name)):
+            f = family(after_matrix(self.name))         # "Matrix L Candy Cane": a cane by the matrix, named last
         elif self.display in SHAPED and f in ('minitree', 'megatree', 'spiraltree'):
             f = SHAPED[self.display]                    # "TREE SPHERE" is a sphere model (hung in a tree): a sphere
         elif re.match('tree', self.display) and f in (None, 'minitree', 'tree part') and f != 'invertedtree':
@@ -470,10 +483,28 @@ def unpack(src, tmp, sequence=None):
     return pick, min(lay, key=lambda f: (backup(f), names[f].count('/')))
 
 
+RANK = 'count'         # 'count' (number of effects) or 'time' (seconds covered); count tested better (2026-12-17)
+
+
 class Use:
     def __init__(self, name):
         self.row = 0
         self.name, self.n, self.sec, self.kinds, self.fx = name, 0, 0.0, collections.Counter(), []
+
+    @property
+    def time(self):
+        """Seconds the row lights anything: effects on several layers at once count once."""
+        out, end = 0, -1
+        for a, b, *_ in sorted(self.fx):
+            if b > end:
+                out += b - max(a, end)
+                end = b
+        return out / 1000
+
+    @property
+    def w(self):
+        """How much of the vendor's work a row carries, for ranking: time covered, or effect count."""
+        return self.time if RANK == 'time' else self.n
 
 
 def usage(xsq):
@@ -654,7 +685,7 @@ class Plan:
         self.led = collections.defaultdict(set)         # prop or submodel -> sources it has through a line group
 
     def weight(self, names):
-        return sum(self.uses[n].n for n in names if n in self.uses)
+        return sum(self.uses[n].w for n in names if n in self.uses)
 
     def put(self, target, source, why, conf, layer):
         if target in self.taken_targets or target in self.ov.get('skip_targets', []):
@@ -692,7 +723,7 @@ class Plan:
     def lines(self):
         v, t = self.v, self.t
         homed = {r['source'] for r in self.rows} | self.house_src
-        for s in sorted(self.uses, key=lambda n: -self.uses[n].n):
+        for s in sorted(self.uses, key=lambda n: -self.uses[n].w):
             way = v.facing(s) if s in v.leaf and s not in homed else None
             if not way:
                 continue
@@ -715,7 +746,7 @@ class Plan:
             names.setdefault((norm(n), n in t.leaf), n)
             for x in t.props[n].subs if n in t.props and n not in t.leaf else []:
                 names.setdefault((norm(n) + '/' + anyorder(x), False), '%s/%s' % (n, x))
-        for n in sorted(self.uses, key=lambda n: (n not in t.leaf and n not in t.props, -self.uses[n].n)):
+        for n in sorted(self.uses, key=lambda n: (n not in t.leaf and n not in t.props, -self.uses[n].w)):
             m, _, x = n.partition('/')
             same = n in t.leaf if n in v.leaf else n in t.props and n not in t.leaf and not t.props[n].skip
             d = n if same else names.get((norm(m) + ('/' + anyorder(x) if x else ''), n in v.leaf))
@@ -768,7 +799,7 @@ class Plan:
         def near(lay, g):
             """Made of whole props, give or take a part or two (the star in a wreath among "All Stars")."""
             return lay.whole(g) or len(lay.leaf[g]) >= 6 and sum('/' in x for x in lay.leaf[g]) <= .15 * len(lay.leaf[g])
-        for g in sorted(self.uses, key=lambda n: -self.uses[n].n):
+        for g in sorted(self.uses, key=lambda n: -self.uses[n].w):
             if g in used or g not in v.leaf or not near(v, g) or g in self.house_src:
                 continue
             a, best = make(v, g), []
@@ -806,7 +837,7 @@ class Plan:
         src, dst = [g for g in big(self.v) if g in self.uses], big(self.t)
         self.house_src = set(src)
         t_over = {d: self.t.over(d) for d in dst} if src else {}
-        for s in sorted(src, key=lambda g: -self.uses[g].n):
+        for s in sorted(src, key=lambda g: -self.uses[g].w):
             a, best = share(self.v, s), []
             low = self.on_top(s)
             for d in dst:                           # a background never goes to an "Override" group, nor the reverse
@@ -885,7 +916,8 @@ class Plan:
                     if c:
                         choose(c[0], 'override')
         # each vendor set gets its best home first (busy ones first when close); the rest reuse
-        for p in sorted(pairs, key=lambda p: -(p[0] + min(.05, p[1].weight / 8000))):
+        per = sum(u.w for u in self.uses.values()) / max(1, sum(u.n for u in self.uses.values()))   # weight of one effect
+        for p in sorted(pairs, key=lambda p: -(p[0] + min(.05, p[1].weight / per / 8000))):
             if p[0] >= .42 and suits(p) and id(p[2]) not in self.done and not taken[id(p[1])]:
                 choose(p, 'primary')
         # still homeless: take over from a set that fits a free prop just as well (two mega trees, two vendor trees)
@@ -962,7 +994,7 @@ class Plan:
         if a.sings:
             self.choir.append((a, b, why, conf))
             return
-        els = sorted(a.els, key=lambda n: -self.uses[n].n)
+        els = sorted(a.els, key=lambda n: -self.uses[n].w)
         whole = [n for n in els if self.is_whole(a, n)]
         full = [n for n in whole if v.models_of(n) >= set(a.names)]
         singles = [n for n in whole if n in v.props and len(a.names) > 1]
@@ -976,8 +1008,8 @@ class Plan:
         half = max(pairs, key=lambda h: self.weight([halves[h[0]], halves[h[1]]])) if pairs else None
         lead = full[0] if full else None
         if len(names) == 1 and singles:
-            best = max(singles, key=lambda n: self.uses[n].n * (.5 + .5 * ratio(v.props[n].nodes, b.nodes)))
-            if not lead or self.uses[best].n > self.uses[lead].n:
+            best = max(singles, key=lambda n: self.uses[n].w * (.5 + .5 * ratio(v.props[n].nodes, b.nodes)))
+            if not lead or self.uses[best].w > self.uses[lead].w:
                 lead, half = best, None
         tgt = b.group or (names[0] if len(names) == 1 else None)
         if not tgt and b.near and b.near not in self.taken_targets:
@@ -1001,12 +1033,12 @@ class Plan:
             for n in names:
                 self.put(n, lead, why + '; no matching group, so one by one', conf, 'prop')
         elif half and not lead:
-            self.put(names[0], max((halves[q] for q in half), key=lambda n: self.uses[n].n), why, conf, 'prop')
+            self.put(names[0], max((halves[q] for q in half), key=lambda n: self.uses[n].w), why, conf, 'prop')
         loose = [n for n in singles] or ([] if lead or half else whole)
         if loose and not half and (not lead or self.weight(loose) > .3 * self.weight([lead])):
             loose.sort(key=lambda n: min(v.props[m].x for m in v.models_of(n)))
             for i, n in enumerate(names):
-                self.put(n, loose[i * len(loose) // len(names)], why + '; by position', conf, 'prop')
+                self.put(n, loose[spread(i, len(names), len(loose))], why + '; by position', conf, 'prop')
         sub = [n for n in els if n not in whole]
         self.parts(a, b)
         if not sub and b.subset:                        # borrow submodel effects from a like vendor prop
@@ -1078,7 +1110,7 @@ class Plan:
 
     def landing(self, a, b):
         """Share of the vendor prop's effects that would find a place on this layout prop."""
-        loose = sum(self.uses[n].n for n in a.els if not self.is_whole(a, n))
+        loose = sum(self.uses[n].w for n in a.els if not self.is_whole(a, n))
         if not loose:
             return 1.0
         return (a.weight - loose + sum(self.weight(sn) for _, sn, _ in self.match_parts(a, b))) / a.weight

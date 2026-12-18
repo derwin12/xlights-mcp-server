@@ -58,6 +58,8 @@ Steps run in this order and earlier matches win.
                  An inverted (upside-down) tree is its own kind, never a stand-in for a mega tree.
                  A sphere, arch, candy cane or circle model stays that shape even when named "tree" ("TREE SPHERE").
                  Trees never stand in for presents (or presents for trees).
+                 A small non-matrix model named for a matrix and something after it is that thing
+                 ("Matrix L Candy Cane" is a cane; "Window Frame Matrix" stays a matrix).
                  A group of "default" submodels (every pixel) is a group of whole props
                  A group named for the prop type ("ALL ARCHES") is the props, not an "arch" part
                  - unrelated type, few of its effects would fit
@@ -67,6 +69,8 @@ Steps run in this order and earlier matches win.
 8. Rows          singers: share the voices, same name, colour or male/female first, with a face the prop has
                  group -> group (no group: prop by prop); halves by position (odd/even, left/right,
                  inside/outside, top/bottom); single props left to right; submodels like to like
+                 Fewer layout props than vendor props: picks spread from the first to the last, so none
+                 at the ends is left out (5 bulbs from 8 floods take 1, 3, 5, 6, 8)
                  A vendor prop with no home of its own still lends its parts to free submodels of the
                  same kind of prop; empty submodels (headings in the list) never get effects
 9. Mixed group   left over ("Trees + Stars") -> a layout group with a similar mix, else "no home"
