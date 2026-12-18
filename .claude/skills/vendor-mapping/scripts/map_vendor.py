@@ -1085,8 +1085,26 @@ class Plan:
         v, t = self.v, self.t
         filler = {'group', 'grp', 'all'}
 
-        def bare(n, own):
-            """A group of parts by what it holds: "Spiral X NSR (Tree) - Spiral Big GROUP" -> "big"."""
+        def stems(names):
+            """The prop's own name without its number: "Spiral X NSR (Tree) 2" -> "spiral x nsr tree"."""
+            return sorted({re.sub(r'( \d+)+$', '', norm(n)) for n in names} - {''}, key=len, reverse=True)
+
+        def bare(n, own, names):
+            """A group of parts by what it holds: "Spiral X NSR (Tree) - Spiral Big GROUP" -> "spiral big".
+
+            The prop's name is taken off the front as a whole, so a part named with the prop's own words keeps them
+            ("Front Spiral", "Green Tree"); only a name that does not start with the prop's falls back to dropping
+            the prop's words one by one.
+            """
+            ws = norm(n).split()
+            while ws and ws[0] in filler:
+                ws.pop(0)
+            for stem in stems(names):
+                sw = stem.split()
+                if ws[:len(sw)] == sw:
+                    rest = [w for w in ws[len(sw):] if w not in filler]
+                    if rest:
+                        return ' '.join(rest)
             return ' '.join(w for w in norm(n).split() if w.rstrip('s') not in own and w not in filler) or n
         own = words(a.label) | set().union(*[words(n) for n in a.names])
         mine = words(b.label) | set().union(*[words(n) for n in b.names])
@@ -1094,7 +1112,7 @@ class Plan:
         for n in a.els:
             if self.is_whole(a, n):
                 continue
-            label = n.split('/', 1)[1] if '/' in n else bare(n, own)
+            label = n.split('/', 1)[1] if '/' in n else bare(n, own, a.names)
             if not label.lower().startswith('strand'):
                 src[norm(label)].append(n)              # same submodel on twin props = one source
         if not src:
@@ -1113,12 +1131,19 @@ class Plan:
             if frozenset(l) not in seen:
                 dst.setdefault(s, l)
         score = []
+        vwords = {w for n in a.names for w in norm(n).split() if not w[0].isdigit()} - filler
         for k, sn in src.items():
             for d, tn in dst.items():
-                al = {norm(x.split('/', 1)[1]) for m in b.names for x in t.props[m].sub_alias.get(d, []) if '/' in x}
-                sc = 1.0 if norm(d) in {norm(n) for n in sn} else part_score(k, d, al)
-                if tn == [d]:                           # one of the layout's own groups of parts: by what it holds
-                    sc = max(sc, part_score(k, bare(d, mine), al))
+                # an alias "Showstopper Spinner/60 Center Rings" names a part of some spinner: it counts only for a
+                # vendor prop that shares a word with it (any spinner), not for any prop with a part of that name
+                al = {norm(x.split('/', 1)[1]) for m in b.names for x in t.props[m].sub_alias.get(d, [])
+                      if '/' in x and vwords & {w for w in norm(x.split('/', 1)[0]).split() if not w[0].isdigit()}}
+                if norm(d) in {norm(n) for n in sn}:
+                    sc = 1.0
+                elif tn == [d]:                         # one of the layout's own groups of parts: by what it holds,
+                    sc = part_score(k, bare(d, mine, b.names), al)  # not by the prop's name inside its own name
+                else:
+                    sc = part_score(k, d, al)
                 if k.isdigit() and sc < 1:              # numbered submodels: only size can tell them apart
                     q = ratio(self.size(v, a, sn[0].split('/', 1)[-1]), self.size(t, b, d))
                     sc = .34 + .15 * q if q > .6 else 0

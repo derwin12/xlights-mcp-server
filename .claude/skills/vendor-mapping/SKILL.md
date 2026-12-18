@@ -76,6 +76,11 @@ Steps run in this order and earlier matches win.
                  Groups of parts are compared by what they hold, on both sides: "Spiral X - Spiral Big GROUP"
                  goes to "Group - Spiral X - Spiral Big" (prop name and group/all words set aside)
                  and, once there, is not also spread as a similar part over other props, even if they go dark
+                 The prop name comes off the front as a whole, so a part named with the prop's own words keeps
+                 them ("Spiral X NSR (Tree) - Front Spiral GROUP" -> "front spiral", not "front"); without the
+                 layout's group it lands on the same-named submodel of each of the layout's props
+                 A part alias ("Showstopper Spinner/60 Center Rings") counts only for a vendor prop that shares a
+                 word with the prop it names: a wreath's "Center Rings" does not follow a spinner's alias
 9. Mixed group   left over ("Trees + Stars") -> a layout group with a similar mix, else "no home"
                  A part or two among whole props ("All Stars" with a wreath's star) does not matter,
                  and props may be shared with the single groups: the mixed group draws underneath
