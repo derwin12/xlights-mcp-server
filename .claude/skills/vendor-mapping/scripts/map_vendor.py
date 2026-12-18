@@ -826,7 +826,7 @@ class Plan:
 
         def share(lay, g):
             c, every = lay.mix(g), collections.Counter(lay.props[n].family for n in lay.live())
-            return {f: min(1, c[f] / every[f]) for f in shared}
+            return {f: min(1, c[f] / every[f]) if every[f] else 0 for f in shared}  # a family with no live prop: none of it
 
         def big(lay):
             return [g for g in lay.leaf if lay.house_size(g)]
