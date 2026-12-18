@@ -9,7 +9,7 @@ metadata:
 ---
 
 Story videos made by scripts/story_to_video_layer.py are written at the model's own size (1x) as uncompressed
-rawvideo rgb24 .mov (setsar=1, progressive), like Pixel Pro Displays packages ship raw .avi at 1x.
+rawvideo rgb24 .mov (setsar=1, progressive), like purchased vendor packages ship raw .avi at 1x.
 
 **Why:** user cares about .xsqz package size (2026-12-03). 2x ProRes 4444 = 164 MB zipped for Snow in San Diego's 12
 videos; 1x raw RGB = ~17 MB zipped and bit-exact. iPad support is required (AVFoundation only), which rules out

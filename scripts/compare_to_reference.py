@@ -2,7 +2,7 @@
 
     python scripts/compare_to_reference.py OURS.xsq REFERENCE_DECODED.json [--models MH-2,...,MH-7] [--frames N] [--slew 120]
 
-REFERENCE_DECODED.json comes from mh_dmx_decode.py. The reference geometry (fitted on Livingston Shadow): pan = DMX*540/255 from
+REFERENCE_DECODED.json comes from mh_dmx_decode.py. The reference geometry (fitted on a purchased 6-head MH sequence): pan = DMX*540/255 from
 the pan zero, tilt = DMX*220/255 - 110 (vertical at DMX ~128); beam direction (x right, y up, z toward the camera) =
 (sin t sin p, cos t, sin t cos p). The reference motors are slew limited (120 deg/s) so the video shows the slewed motion.
 Reports: lit/dark agreement per head, then for frames lit in both: screen-lean error and 3D beam-direction error of our poses.

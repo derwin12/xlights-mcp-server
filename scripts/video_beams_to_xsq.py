@@ -295,7 +295,7 @@ def pose_from_lean(lean, mode, gain, toward=None, yoke_cos=None, group=None, arg
         return pan, np.clip(tilt, 0.0, MAX_TILT)
     if mode in ("steer", "orient"):
         # Tilt is held near STEER_TILT and pan steers the beam: lean = atan(tan(tilt) * sin(pan)).
-        # The yoke arms then show on both sides of the lens, as on a PixelPro-style rig, instead of
+        # The yoke arms then show on both sides of the lens, as on the 6-head roofline rig, instead of
         # hiding behind the head at pan 90. A beam cannot lean past the tilt, so the tilt rises just
         # enough that pan stays within +-STEER_PAN_LIMIT.
         need = np.degrees(np.arctan(np.tan(np.radians(np.abs(lean))) / np.sin(np.radians(STEER_PAN_LIMIT))))

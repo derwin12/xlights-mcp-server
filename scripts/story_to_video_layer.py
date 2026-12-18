@@ -9,7 +9,7 @@ bigger / smaller matrix the pictures stay small and misplaced; a Video effect sc
            [--scale 1] [--videos-dir <show>/Videos]
 
 For each model: EXPORT_DIR/<model>.avi -> <show>/Videos/<sequence> - <model>.mov at the model's own size (--scale 1;
-user 2026-12-03, like the Pixel Pro Displays packages) as uncompressed RGB: bit-exact to the export and it zips ~10x
+user 2026-12-03, like purchased vendor packages) as uncompressed RGB: bit-exact to the export and it zips ~10x
 (Snow in San Diego: 12 videos 164 MB zipped as 2x ProRes 4444 -> ~17 MB), so the .xsqz stays small. Then on the model's row (user's design): two NEW top layers - layer 1 a Video effect over the whole song,
 layer 2 an Off effect over the whole song - and every original effect below (its layers, submodel and strand layers)
 is render-disabled (X_Effect_RenderDisabled, right-click -> enable to get it back). Nothing is deleted. Re-running

@@ -1,6 +1,6 @@
 r"""Package a generated MH sequence as an xLights .xsqz (zip) for sharing.
 
-usage: python scripts/package_xsqz.py "EL_Halloween Is Here v1" [--show F:\ShowFolderAI] [--no-media]
+usage: python scripts/package_xsqz.py "Halloween Is Here v1" [--show F:\ShowFolderAI] [--no-media]
 Contents: xlights_rgbeffects.xml, xlights_networks.xml, the .xsq (bare mediaFile name), the media file
 (left out with --no-media), any show-relative pictures the Pictures effects use (e.g. Images/LyricIcons/*) and the
 Shader effects' .fs files at their show-relative path (Shaders/*).

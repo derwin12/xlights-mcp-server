@@ -137,7 +137,7 @@ per video (1000 vs 1080 high): find the vertical-beam frame, measure beam x, hea
 - **Rig A videos** use the 6-head rig (426..666 step 48, y 180 at 1280x720; models MH-2..MH-7), `--pan-mode orient --facing`.
 - **Ground truth**: when a reference MH sequence of DMX effects exists, `mh_dmx_decode.py` decodes it (ch 9 pan, 11 tilt, 1 dimmer, "MH Intensity" sub-layer = lit;
   layer 1 is the baseline, layer 0 on top) and `compare_to_reference.py` scores a conversion. Geometry: pan = DMX*540/255, tilt = DMX*220/255 - 110, beam = (sin t sin p, cos t,
-  sin t cos p); the reference motors slew at 120 deg/s. Livingston Shadow: lit F1 0.948, screen lean median 1.95 deg, 3D direction median 7.3 deg (depth is the weak part).
+  sin t cos p); the reference motors slew at 120 deg/s. Reference 6-head song: lit F1 0.948, screen lean median 1.95 deg, 3D direction median 7.3 deg (depth is the weak part).
 
 ## Rig C: 4 beam-only heads above the roof peak (no head bodies drawn)
 - Carol of the Bells (7N0cBZrEs7s): 4 white heads above the roof peak, beams start at y 230 (1280x720), x 558/655/739/838 (uneven spacing; measured from

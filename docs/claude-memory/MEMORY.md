@@ -3,12 +3,12 @@
 - [Video beam to Moving Head project](video-beam-to-moving-head-project.md) — calibration (pan 90, tilt=lean), dimmer/shutter/slew/stale-render gotchas
 - [MH group fan effects](mh-group-fan-effects.md) — one group effect reproduces fans; slot/comma/sine-curve unit gotchas
 - [MH group above models](mh-group-above-models.md) — group element goes above MH-n in master view
-- [EL_ sequence prefix](el-sequence-prefix.md) — name EasyxLights PRO video sequences EL_<title> vN
+- [8-head video prefix](roofline8-sequence-prefix.md) — 8-head roofline PRO video sequences get the channel prefix
 - [MH colour wheel](mh-color-wheel.md) — only wheel colours render (others white); snap beams to the wheel, same colour per beam colour
-- [EL head measurement](el-head-measurement.md) — strict vertical-beam frame for heads; check per-head detection share
-- [PPD_ sequence prefix](ppd-sequence-prefix.md) — Pixel Pro Displays video sequences are named PPD_<title> vN
-- [Vendor ground truth (Livingston)](vendor-ground-truth-livingston.md) — decoded vendor DMX; geometry + scores of our video conversion
-- [EL/PPD batch status](el-batch-status.md) — what is packaged, in progress, and how to resume the 81-video list
+- [8-head measurement](roofline8-head-measurement.md) — strict vertical-beam frame for heads; check per-head detection share
+- [6-head video prefix](roofline6-sequence-prefix.md) — 6-head roofline rig video sequences get that source's prefix
+- [MH vendor ground truth](mh-vendor-ground-truth.md) — decoded vendor DMX; geometry + scores of our video conversion
+- [MH video batch status](mh-video-batch-status.md) — what is packaged, in progress, and how to resume the 81-video list
 - [Review video: new file, new player](review-video-new-player.md) — never overwrite the video under review; open a new player
 - [TuneTo model effects](tuneto-model-effects.md) — Text 'TITLE - ARTIST - TUNE TO 90.1FM' + Marquee on TuneTo; audio in <show>\Audio
 - [Render tools use MCP active show](render-tools-use-mcp-active-show.md) — switch_show before render_frame or a same-named sequence in another folder renders

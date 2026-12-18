@@ -96,7 +96,7 @@ def main() -> None:
     ap.add_argument("--last", type=float, metavar="X", help="x of the last column")
     ap.add_argument("--last-row-y", type=float)
     ap.add_argument("--auto", action="store_true",
-                    help="detect --first/--last/--last-row-y for a left-hand matrix (as in Pixel Pro previews)")
+                    help="detect --first/--last/--last-row-y for a left-hand matrix (as in some vendor previews)")
     ap.add_argument("--scale", type=int, default=20, help="output pixels per LED (default 20)")
     ap.add_argument("--filter", choices=["bicubic", "neighbor"], default="bicubic",
                     help="upscale filter: bicubic = smooth, neighbor = crisp square pixels (e.g. --scale 16 for 800x384)")
