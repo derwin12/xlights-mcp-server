@@ -140,7 +140,7 @@ per video (1000 vs 1080 high): find the vertical-beam frame, measure beam x, hea
   sin t cos p); the reference motors slew at 120 deg/s. Reference 6-head song: lit F1 0.948, screen lean median 1.95 deg, 3D direction median 7.3 deg (depth is the weak part).
 
 ## Rig C: 4 beam-only heads above the roof peak (no head bodies drawn)
-- Carol of the Bells (7N0cBZrEs7s): 4 white heads above the roof peak, beams start at y 230 (1280x720), x 558/655/739/838 (uneven spacing; measured from
+- First seen in a 169 s video (details in the local MANIFEST): 4 white heads above the roof peak, beams start at y 230 (1280x720), x 558/655/739/838 (uneven spacing; measured from
   the all-vertical frame at 41.45 s). Analysis: `--max-angle 85 --min-score 8 --cover-level 5 --base-slack 9` (black sky; leans reach ~80 deg, real).
 - Converter: `--models MH-3,MH-4,MH-5,MH-6 --pan-mode upright --upright-full 20 --upright-cap 45 --white --no-park`.
   **`--no-park`**: the user does not want dark heads to return home (pan 0 / tilt 0) between beams; they go straight to the next beam's pose and wait there.
@@ -148,6 +148,17 @@ per video (1000 vs 1080 high): find the vertical-beam frame, measure beam x, hea
 - With no head bodies the MH Preview framing check is not needed; the whole-house view works for a beam comparison (crop `crop=760:434:140:0` of the 1920x1058 render).
 - xLights may be on another show folder: when no sequence is open, `{"cmd":"changeShowFolder","folder":"F:\\ShowFolderAI","force":"false"}` to `/xlDoAutomation`,
   and `switch_show ShowFolderAI` in the MCP (render_clip resolves the sequence path from the MCP's active show).
+
+## Rig D: 8 beam-only heads on the roof top edge (no head bodies drawn)
+- First seen in a 256 s medley video (approved v1 2026-12-18; details in the local MANIFEST): 8 white heads, beams start at y 153 (1280x720), x 461/531/584/639/694/749/794/850 (uneven).
+  Beams come in short bursts only, so the camera frame is mostly dark: find them with a per-frame count of bright pixels in the sky band
+  (y 10-140, threshold 60), not with a contact sheet (16 evenly spaced frames showed none). `roofline8_pipeline.py` head finding does not fit
+  (it reads rows 150/200, below these beam starts); measure x from beam bottoms in a fan frame and extrapolate near-vertical beams to y 153.
+- Analysis and converter as rig C (`--max-angle 85 --min-score 8 --cover-level 5 --base-slack 9`; `--pan-mode upright --upright-full 20
+  --upright-cap 45 --white --no-park`, default MH-1..MH-8). Whole-house render works; side-by-side: source `scale=1280:720,crop=660:175:330:0`
+  over render `crop=1200:320:150:0` (1920x1058), both scaled to 1200 wide and stacked.
+- In the render the left bank of four leans a little less than the source in wide fans; the user judged it a good match.
+- yt-dlp 2026.11.23 got YouTube's "sign in, not a bot" error; `pip install -U yt-dlp` (2026.12.12) fixed it.
 
 ## Traps seen so far
 - Dropping short path segments left holes that the dark gap-fill turned into flicker; the converter now merges them.
