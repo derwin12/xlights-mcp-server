@@ -159,7 +159,9 @@ def section_plan(sections, bars):
     """Return per-bar palette names and the list of (start_ms, end_ms, kind, energy) sections."""
     secs = []
     for s in sections:
-        kind = {"chorus": "chorus", "outro": "outro"}.get(s.label, "verse")
+        # peak / drive keep their label (the per-bar plan turns both into chorus effects); before 2026-12-18 'peak'
+        # fell through to verse here, so a --sections 'peak' never took effect
+        kind = {"chorus": "chorus", "outro": "outro", "peak": "peak", "drive": "drive"}.get(s.label, "verse")
         if s.label == "transition":
             kind = "verse"
         secs.append((int(s.start_time * 1000), int(s.end_time * 1000), kind, s.energy_level))
@@ -865,7 +867,7 @@ def main() -> None:
     ap.add_argument("--classic-look", action="store_true", help="old fixed colour story and shader rotation for every song")
     ap.add_argument("--half-time", action="store_true",
                     help="tempo was detected double: keep every other downbeat (the parity with the stronger kick)")
-    ap.add_argument("--sections", help="JSON list overriding the detected sections: [[start_s, end_s, 'verse|pre|chorus|peak|outro|intro', energy], ...] ('pre' = a pre-chorus: verse effects, the colour story's 'pre' colours; 'peak' = chorus effects in the 'peak' colours)")
+    ap.add_argument("--sections", help="JSON list overriding the detected sections: [[start_s, end_s, 'verse|pre|chorus|peak|drive|outro|intro', energy], ...] ('pre' = a pre-chorus: verse effects, the colour story's 'pre' colours; 'peak' = chorus effects in the 'peak' colours; 'drive' = chorus effects in the 'pre' colours, for a high-energy part that is not the hook)")
     ap.add_argument("--drops", help='whole-house shockwaves + moving-head burst on bass drops: "auto" or seconds, e.g. "22.5,67.3"')
     ap.add_argument("--mh-hits", action="store_true",
                     help="moving heads flash/snap on the detected drum accents in verses and choruses (heavy-beat songs)")
@@ -952,6 +954,9 @@ def main() -> None:
         if kind == "peak":          # --sections label "peak" (Frozen's storm): chorus effects, the peak colours
             kind = "chorus"
             pk = "peak"
+        elif kind == "drive":       # --sections label "drive" (I Gotta Feeling's chants / rap): chorus effects, 'pre' colours
+            kind = "chorus"
+            pk = "pre" if "pre" in PALETTES else "verse"
         elif kind == "chorus":
             pk = "chorusA" if (chorus_bar // 8) % 2 == 0 else "chorusB"
             chorus_bar += 1

@@ -1,0 +1,115 @@
+# Sequencing rules
+
+How we build these light show sequences: what looks good, what does not, and why. Read this before starting a song.
+Most rules come from feedback on a real song, so each gives its reason. Break one when the song calls for it, and say so.
+
+- **Part 1** applies to any house. **Part 2** is for the author's house. **Part 3** is the check before a song is done.
+- How to run the tools is in the skills (`.claude/skills/`), not here.
+- New feedback goes here first. Change the old rule instead of adding a second one that disagrees.
+
+## Part 1: any house
+
+### Colour
+1. **Never the whole yard in one colour.** Give each prop its own shade, or a two-tone pair from one colour family.
+   One colour everywhere felt monotonous, even when the movement was good.
+2. **Each part of a section gets a different hue.** For example teal outline, pink trees, lavender arches.
+3. **Every song gets its own palette**, taken from its video or story. Compare it with earlier songs and keep the main
+   colours clearly different, so the shows do not blend together.
+4. **Trading back and forth?** One colour family for the call, another for the answer.
+5. **Christmas red and green are for Christmas songs only.** Other songs keep to their own palette.
+6. **Two-tone text needs a bright second shade.** A dark one disappears and the word looks plain.
+
+### Movement and effects
+7. **A fresh mix for every song.** Do not copy the last song's prop effects.
+8. **No favourite technique.** Layer ordinary effects, and use a shader only where it truly suits the moment.
+9. **Prefer drawn scenes and animation to shaders** when both would work.
+10. **Vary the simple things.** Chases should not always run left-right. Not every tree effect should be a spiral.
+11. **Match the song's mood.** Gentle and classic songs get calm effects; quick, flashy shaders distract from them.
+12. **Match the song's subject across the whole yard.** In a storm song everything falls like rain and flashes on the
+    thunder, not only the matrices.
+13. **Neighbouring props take turns.** Pair them up or pass the move along, rather than all doing the same thing.
+14. **Resting props keep a slow, quiet glow.** Taking turns should not leave holes in the yard.
+15. **Fade effects in and out**, especially on slow songs. Hard edges look harsh.
+16. **No stray scraps.** A background that shows for a second or two looks like a mistake; merge it into the next one.
+
+### Big moments
+17. **Moving heads are an accent:** about 4 to 6 pops at the biggest moments, dark the rest of the time. Short blasts on
+    a signature sound, such as a door knock, also work.
+18. **Whole-house rings belong on single, clear hits.** Everything else must stay lit around the ring.
+19. **If the lyric asks for something big, let the whole house do it.** On "shut it down" the lights go out from the
+    roof to the yard.
+20. **End with a short fade of the whole house.** On a quiet intro, fade up and finish before the first sung word.
+
+### Pictures and stories
+21. **Drawn pixel art, not emoji or smiley faces.**
+22. **Every matrix and window has its own story.** Never copies of each other.
+23. **Change the scene as the song goes on.** The same jumping figure all song gets old.
+24. **Time pictures to the words.** One clear, large picture per idea, with the key word shown big.
+25. **Echo the music video** where it has something memorable.
+26. **Draw things people recognise at a glance.** A plain blob of colour does not read. Avoid body parts and
+    ball-on-a-stick shapes, which can look wrong on a family display.
+27. **Black is an unlit pixel.** Dark hats, animals and outlines vanish or turn spooky. Use grey or colour.
+    Dark hair on a singing face is fine, because the background behind it is lit.
+28. **Show actions from a natural direction.** A drink pours in from a bottle at the top or side; it does not just rise.
+29. **Only about half of a round tree faces the street.** Stack letters vertically or use very short words, and keep
+    objects to half the tree's width.
+
+### Singing faces and lyrics
+30. **Drawn faces, styled to match the singer in the video.** Photo faces, flat cartoons, 8-bit faces and caricatures
+    were all tried and rejected.
+31. **Faces show only while someone sings.** Bulbs fade out; a matrix switches to scenes during longer gaps.
+32. **Put a dim background behind a matrix face**, in the song's colours and dark enough that the face stands out.
+33. **Give each singing prop its own colours.** Left alone, they all come out white.
+34. **Split the voices.** Different singers get different props, and a call and response is shared between them.
+35. **Hold a long note for as long as it is sung**, and make a repeated word blink so it does not look like one long word.
+
+## Part 2: the author's house (ShowFolder3D)
+
+1. **Music video on the left garage door, its own story on the right.** With no usable video, both doors carry a story
+   and things cross the gap between them.
+2. **Upper windows and Seeds:** slow, song-long window scenes of their own.
+3. **Gnomes:** Nelly sings female parts, Nellis sings male parts. Colour their parts to suit the song, with the brim
+   matching the hat. Light one brim at a time. Never change the shared face settings for one song.
+4. **Bulbs:** yellow is the female voice, blue is the male voice, red and green sing along.
+5. **Mega trees:** keep Galaxy swirls, Pinwheels and Curtain reveals off them. They are overused.
+   The second tree uses swapped colours, so it is not a copy.
+6. **Spinners and ornaments:** use single submodels, not groups. Only some play at once, and tiny centre parts never
+   play alone.
+7. **Flat trees** work in neighbouring pairs: 1+2, 3+4, 5+6.
+8. **Pixie poles:** no VU meters and no plain washes. **Icicles:** no wave effects.
+9. **Do not leave these dark:** candy canes, presents and 3D cubes, mini trees, spiral trees, mega stars.
+10. **3D cubes** can spell a four-letter word, or a two-letter word on 1+2 and again on 3+4.
+11. **Showstopper mini tree:** no pictures or story scenes. Two versions were tried and scrapped.
+12. **Moving heads:** white pops. Other colours must be on the heads' colour wheel or they show as white.
+13. **Whole House w Matrix (last group)** stays the last row. Its rings use the Normal blend; Max blacks out the house.
+14. **Halloween songs:** orange, purple, toxic green, moon yellow and ghost white. Recolour the Christmas props and tell
+    spooky stories.
+15. **Names:** `Artist - Title (2026)`, with the year always included and no apostrophes. Never overwrite an older version.
+
+## Part 3: before calling it done
+
+**Lyrics and sound**
+- [ ] Words compared with a second lyrics source. Automatic transcription mishears some every time.
+- [ ] Held notes last as long as the voice does.
+- [ ] Swear words removed from both the words and the sound.
+- [ ] Loudness in line with the other songs, about -8 to -12 LUFS.
+- [ ] The song stops where the music stops, not where the video file does.
+
+**Sequence**
+- [ ] The reference check reports no mismatches and no missing pictures. A solid red prop usually means a missing one.
+- [ ] No prop is dark all song unless that was the plan.
+- [ ] End fade in place, whole-house group still last.
+- [ ] Anything changed by hand in xLights is still there after a rebuild.
+
+**Review render**
+- [ ] Watched at the hooks, the quiet parts and the ending, not just one frame.
+- [ ] Words and pictures can be read from the street view.
+- [ ] Saved as a new version. Never overwrite the video being watched.
+
+**YouTube**
+- [ ] Every prop is in frame on both sides.
+- [ ] No street name can be read on the road. Brighten a frame to check.
+- [ ] The description matches what is really in the sequence.
+- [ ] Uploaded only when the author says so, as private.
+
+**Changing many sequences at once:** say what will change, do one, let the author check it, then do the rest.

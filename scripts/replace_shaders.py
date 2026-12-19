@@ -292,6 +292,8 @@ def main():
         chorus_n = 0
         for s0, s1, kind, _ in secs:
             if s0 <= t < s1:
+                if kind == "drive":     # a high-energy non-hook part (sections.json 'drive'): chorus effects
+                    return "chorus", chorus_n
                 return kind, chorus_n
             if kind == "chorus":
                 chorus_n += 1

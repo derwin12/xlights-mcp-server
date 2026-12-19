@@ -33,6 +33,11 @@ python scripts/gen_tools_reference.py
 
 This rewrites the Available Tools section in `README.md`. Include the updated README in the same commit as the new tool.
 
+## Sequencing Rules
+
+Before building or changing a light show sequence, read `docs/sequencing-rules.md` (style rules, this house's rules, final
+checklist). When the user gives new style feedback, update the matching rule there instead of adding a second one.
+
 ## Session End
 
 When the user signals they are done (e.g. "bye", "done", "wrap up", "end session"), proactively update `CONTEXT.md` in the project root with:

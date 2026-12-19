@@ -11,8 +11,9 @@ effects carry a tag). Backs the file up once as .preshock. Find hit times with l
 --style drop: instead of a ring, a bright band falls from the top of the house to the ground (a one-bar Bars effect,
 direction Down, on the whole-house buffer). User 2026-12-06, Friends In Low Places: on every 'low' the whole house
 sinks. Drops and rings carry different tags, so each style re-runs on its own.
-Both blend "Max" (2026-12-06): the last group's layers blend onto every prop rendered before it, so a "Normal" layer's
-black blanked the whole house for the length of the hit; Max only adds the ring / band on top.
+The ring blends "Normal" (2026-12-19): current xLights multiplies a Max layer by its alpha (PixelBuffer.cpp Mix_Max), so
+with Max everything outside the ring went black for the length of the hit. The ring's empty pixels are transparent, so
+Normal (checked in a render; Additive works too) leaves the rest of the house lit. The drop still uses Max.
 """
 import argparse
 import shutil
@@ -51,7 +52,7 @@ def main():
         "E_NOTEBOOK_Shockwave=Position", "E_SLIDER_Shockwave_Accel=3", "E_SLIDER_Shockwave_CenterX=50",
         "E_SLIDER_Shockwave_CenterY=45", "E_SLIDER_Shockwave_Cycles=1", "E_SLIDER_Shockwave_End_Radius=160",
         "E_SLIDER_Shockwave_End_Width=60", "E_SLIDER_Shockwave_Start_Radius=1", "E_SLIDER_Shockwave_Start_Width=25",
-        "T_CHOICE_LayerMethod=Max", "T_TEXTCTRL_Fadeout=0.35", TAG])
+        "T_CHOICE_LayerMethod=Normal", "T_TEXTCTRL_Fadeout=0.35", TAG])
     tag = TAG
     if a.style == "drop":
         tag = DROP_TAG
