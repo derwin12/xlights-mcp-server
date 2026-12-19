@@ -13,6 +13,7 @@ from pydantic_settings import BaseSettings
 CONFIG_DIR = Path.home() / ".xlights-mcp"
 CONFIG_FILE = CONFIG_DIR / "config.json"
 AUDIO_CACHE_DIR = CONFIG_DIR / "audio_cache"
+AUTHOR_FILE = CONFIG_DIR / "author.json"
 
 
 class FPPConfig(BaseModel):
@@ -82,6 +83,14 @@ def _find_xlights_show_folders() -> dict[str, str]:
                 folders[child.name.lower()] = str(child)
 
     return folders
+
+
+def sequence_author() -> tuple[str, str]:
+    """(name, website) written into new sequences, from author.json; blank when it isn't set up."""
+    if not AUTHOR_FILE.exists():
+        return "", ""
+    data = json.loads(AUTHOR_FILE.read_text(encoding="utf-8-sig"))
+    return str(data.get("name", "")), str(data.get("website", ""))
 
 
 def load_config() -> ServerConfig:

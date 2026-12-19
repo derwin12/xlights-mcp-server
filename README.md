@@ -268,7 +268,40 @@ Tools that drive a running xLights (live effect edits, rendering frames/clips, s
 
 ### 6. Verify
 
-Ask your AI tool: *"List my xLights shows"*, then *"List my models"*. If both return results, you're set.
+Run through the five checks below.
+
+---
+
+## Check It Works
+
+Use a **copy of your show folder** the first time.
+
+| | Do this | It's working if |
+|---|---|---|
+| 1 | Ask *"List my xLights shows"* | Your show folder appears |
+| 2 | Ask *"List my models"* | You see your own props |
+| 3 | Ask *"Analyze the song /path/to/song.mp3"* | You get the tempo and song sections |
+| 4 | Ask *"Create a sequence for /path/to/song.mp3"* | A new `.xsq` file appears in the show folder |
+| 5 | Open it in xLights, render all and press play | Your props light up in time with the music |
+
+### What you get automatically, and what you don't
+
+| | Automatic? | Notes |
+|---|---|---|
+| Beat and section timing, chases, washes and accents on your props | Yes | A starting point to refine by hand |
+| Lyrics and singing faces | With the `lyrics` extra | Your props need face definitions in xLights |
+| Moving heads | No | Automatic sequences leave moving heads and other DMX fixtures alone. `scripts/mh_pops.py` adds beam accents, but it expects eight heads named `MH-1` to `MH-8`; check the pan and tilt in the xLights preview before running real fixtures |
+| Picture stories on matrices | No | Written per song with your AI tool, using `scripts/matrix_scenes.py` and the `matrix-scenes` skill |
+
+The scripts in `scripts/stories/scenes/` are worked examples from one house. They use that house's prop names and won't run unchanged on yours.
+
+### Put your name on your sequences (optional)
+
+New sequences have a blank author. To fill it in, create `~/.xlights-mcp/author.json`:
+
+```json
+{ "name": "Your Name", "website": "example.com" }
+```
 
 ---
 

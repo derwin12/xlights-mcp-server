@@ -8,6 +8,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
+from xlights_mcp.config import sequence_author
 from xlights_mcp.xlights.models import LightModel, ShowConfig
 from xlights_mcp.xlights.palettes import ColorPalette
 
@@ -64,9 +65,6 @@ class SequenceSpec(BaseModel):
     alt_audio_tracks: list[AltAudioTrack] = Field(default_factory=list)
 
 
-AUTHOR = "DarylE"
-AUTHOR_WEBSITE = "buymeacoffee.com/DarylE"
-
 def write_xsq(
     spec: SequenceSpec,
     show_config: ShowConfig,
@@ -92,10 +90,10 @@ def write_xsq(
     # <head> section
     head = ET.SubElement(root, "head")
     _add_text_elem(head, "version", "2025.13")
-    # user 2026-12-12: every generated sequence is credited to DarylE
-    _add_text_elem(head, "author", AUTHOR)
+    author, author_website = sequence_author()  # ~/.xlights-mcp/author.json
+    _add_text_elem(head, "author", author)
     _add_text_elem(head, "author-email", "")
-    _add_text_elem(head, "author-website", AUTHOR_WEBSITE)
+    _add_text_elem(head, "author-website", author_website)
     _add_text_elem(head, "song", spec.song_title)
     _add_text_elem(head, "artist", spec.artist)
     _add_text_elem(head, "album", spec.album)

@@ -132,11 +132,7 @@ def _is_sequenceable(model: LightModel) -> bool:
     name = model.name.lower()
     if model.name.startswith("_") or "null" in name or "remote" in name:
         return False
-    # Moving-head channel rows (pan/tilt/shutter/dimmer) aren't pixel props
-    if any(h in name for h in ("pan", "tilt", "shutter", "dimmer")):
-        return False
-    display = model.display_as.lower()
-    return not (display.startswith("dmx") or display == "channel block")
+    return not (model.is_dmx_fixture or model.display_as.lower() == "channel block")
 
 
 def _role_for_model(model: LightModel) -> str:
@@ -191,6 +187,7 @@ def map_roles(show_config: ShowConfig) -> tuple[dict[str, list[str]], str | None
         mg for mg in show_config.model_groups
         if any(h in mg.name.lower() for h in _WHOLE_HOUSE_HINTS)
         and not any(neg in mg.name.lower() for neg in _WHOLE_HOUSE_NEGATIONS)
+        and not show_config.group_has_dmx_fixture(mg.name)
     ]
     if wh_candidates:
         whole_house = max(wh_candidates, key=lambda g: len(resolved(g))).name
@@ -201,7 +198,8 @@ def map_roles(show_config: ShowConfig) -> tuple[dict[str, list[str]], str | None
     candidates = []
     for mg in show_config.model_groups:
         role = _group_role(mg.name)
-        if role in ("beat_pulse", "chase"):
+        # An effect on a group row reaches every member, so groups holding a moving head are out
+        if role in ("beat_pulse", "chase") and not show_config.group_has_dmx_fixture(mg.name):
             members = resolved(mg)
             if len(members) >= 2:
                 candidates.append((mg.name, role, members))

@@ -7,10 +7,14 @@ and each test controls exactly what psutil/win32 return.
 
 from __future__ import annotations
 
+import importlib.util
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
+
+needs_screenshots_extra = pytest.mark.skipif(
+    importlib.util.find_spec("pyautogui") is None, reason="needs the screenshots extra")
 
 
 # ---------------------------------------------------------------------------
@@ -152,6 +156,7 @@ class TestNamedRegions:
 # dialog_nav.py tests
 # ---------------------------------------------------------------------------
 
+@needs_screenshots_extra
 class TestSceneRegistry:
     def test_all_scenes_have_valid_steps(self):
         from xlights_mcp.xlights.dialog_nav import SCENES, list_scenes
@@ -212,6 +217,7 @@ class TestXlightsScreenshotTool:
         assert "full" in result["regions"]
         assert "sequencer" in result["regions"]
 
+    @needs_screenshots_extra
     def test_list_scenes_tool(self):
         from xlights_mcp.server import xlights_list_scenes
         result = xlights_list_scenes()
