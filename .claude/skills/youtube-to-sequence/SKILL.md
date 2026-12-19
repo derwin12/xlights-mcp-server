@@ -5,6 +5,9 @@ description: Turn a music video (YouTube link or a local mp4) into a full xLight
 
 # Music video -> house show (base build -> target show, all work done there)
 
+**Read `docs/sequencing-rules.md` first.** It holds the style rules, this house's rules and the final checklist. This
+skill covers how to build; where the two disagree, the rules file wins. New style feedback goes there, not here.
+
 ## Target show (decide first)
 Everything after the base build happens in ONE target show folder - by default the production layout
 **E:\2023\ShowFolder3D** (MCP show name "ShowFolder3D"). There is no QA stage any more (user 2026-12-11).
@@ -189,7 +192,7 @@ jumping figure all song got old) - Opalite: sway / dance / karaoke / kicks / swi
 cuts the main scene out of a span; phone / disco ball, pet-rock wedding / umbrella, dinner / fireplace).
 **Effects over the tree shaders**: `opalite_tree_layers.py --overlay` after the tree story (sets `s.windows=[(0,0)]` so
 nothing is cut, stays out of the scene windows): the user's own over-shader moves - Morph sweeps, Shockwaves, Warp
-mirror/wavy (Canvas on), a twisted 1-arm Pinwheel, blurred spiral pairs. **Spirals on the mega tree fade in and out over 0.3 s** (user, Hit The Road Jack); vary each spiral pair (arms, twist, thickness, speed, blur, 3D, grow/shrink) rather than repeating one.
+mirror/wavy (Canvas on), blurred spiral pairs (no Pinwheel, Galaxy or Curtain on the mega trees: overused). **Spirals on the mega tree fade in and out over 0.3 s** (user, Hit The Road Jack); vary each spiral pair (arms, twist, thickness, speed, blur, 3D, grow/shrink) rather than repeating one.
 **Mind the tree's width** (user 2026-12-04, Brightside: the 30-wide taxi was "the yellow thing on the bottom" - "we
 need to keep the width in mind when we place text on the tree"): a 360 mega tree shows the street only about half its
 strings (~16 of 32, ~14 of 28). Words and objects wider than that wrap round the cone and can't be read. Put words on
@@ -197,8 +200,8 @@ a tree as a vertical stack of letters (or a 3-4 letter word), objects at most ~h
 (curtains, waves, skylines) go all the way round. matrix_scenes prints a WARNING for every picture that wraps on a
 Tree model - fix them before the review render.
 **Not just spirals** (user 2026-12-03, Mr. Brightside: "change up the simple spiral effects"): give each verse slot its own
-effect and the chorus something with punch - `brightside_tree_layers.py` VERSE_FX / CHORUS_FX (cage Bars, Curtain open,
-Galaxy, Meteors up, star Ripple, Fireworks, Butterfly, 3D Bars; Fan blades in the choruses). The user's older files render
+effect and the chorus something with punch - `brightside_tree_layers.py` VERSE_FX / CHORUS_FX (cage Bars,
+Meteors up, star Ripple, Fireworks, Butterfly, 3D Bars; Fan blades in the choruses). The user's older files render
 Galaxy / Fan radii in pixels - in current xLights set `..._Scale=1` and size them as % of the tree (Galaxy End_Radius
 ~110, Fan End_Radius ~220); Wave and Spirograph don't read on a 28-wide tree; keep colours off the shader's own colour.
 On a finished song: `swap_tree_spirals.py SEQ --model <tree> --plan stories/scenes/<song>_tree_layers.py
@@ -241,7 +244,7 @@ the user noticed. Make each window/matrix its own story - never copies of each o
   (production 'Mariah' -> E:/2023/ShowFolder3D/Faces/Mariah). add_face_def then says "already has X" and keeps
   THEIRS - name ours `<Name>Drawn` and never write into an existing Faces/<Name> folder.
 - **Gnomes** (Nelly = female singer, Nellis = male): everything - faces, eyes, song colours, brims, duets - is in the
-  **singing-gnomes** skill. Use the gnome that matches the singer; leave the other dark.
+  **singing-gnomes** skill. Each gnome sings only its own singer's parts: one singer = the other gnome stays dark, a duet = both.
 - **No male singer but a call-and-response?** (Hit The Road Jack, user chose a duet) measure each phrase's pitch
   (librosa.pyin on the vocal stem: lead ~230-330 Hz, answers ~400+ Hz), split the Lyrics track into "Lyrics - Lead" /
   "Lyrics - Backing" (phrase, word and phoneme layers by phrase), Nelly Gnome sings Lead, Nellis Gnome sings Backing.
@@ -438,7 +441,7 @@ the master view (the script moves it). Hit The Road Jack (user): the fade starts
   (only re-added pictures are replaced, unused ones pruned); check_xsq_refs.py now reports missing pictures too.
 - **Colour story: give each role a different hue within a section** (user on Opalite v1: "very monotonic, each section
   pretty much one color" - every role had the same pair). Spread the palette across props (e.g. verse: teal outline, pink
-  trees, lavender arches, purple floods) and mix Christmas red/green with the video's colours in choruses.
+  trees, lavender arches, purple floods). Christmas red/green goes into the choruses of Christmas songs only.
 - Re-running song_to_package `--redo xsq` after a trim rebuilds at the untrimmed length: trim again, then redo the TARGET
   chain (move the old TARGET .xsq aside - map_sequence never overwrites).
 - matrix_scenes refs: new EffectDB/palette entries must index by table position (files from map_sequence contain
