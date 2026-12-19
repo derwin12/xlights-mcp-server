@@ -114,6 +114,8 @@ python scripts/replace_shaders.py "$SEQ" --rows "AA Mega Super Tree" --story "$S
     --extra "chorus=fireworks,circles,butterfly;verse=lines,garlands,plasma;pre=liquid,lines;outro=garlands"
 $MS $SC/igf_tree_layers.py "$SEQ" --model "AA Mega Super Tree" --size 32x75 --overlay --out "$SEQ"
 $MS $SC/igf_tree_layers.py "$SEQ" --model "AA Mega Tree" --size 28x50 --overlay --out "$SEQ"
+$MS $SC/igf_tree_good.py "$SEQ" --model "AA Mega Super Tree" --size 32x75 --overlay --out "$SEQ"
+$MS $SC/igf_tree_good.py "$SEQ" --model "AA Mega Tree" --size 28x50 --overlay --out "$SEQ"
 $MS $SC/igf_garage_left.py "$SEQ" --model "Matrix Garage Left" --size 48x27 --out "$SEQ"
 $MS $SC/igf_garage_right.py "$SEQ" --model "Matrix Garage Right" --size 66x44 --out "$SEQ"
 $MS $SC/igf_matrices.py "$SEQ" --model "Matrix - 2R" --size 48x32 --out "$SEQ"
@@ -150,6 +152,8 @@ python $SC/igf_intro.py "$SEQ"      # back-and-forth intro, one pass per beat (u
 
 # N-I-T-E across the four 3D cubes on each 'night' run
 python scripts/cube_letters.py "$SEQ" --word NITE --prefix night --spans "$CH"
+# U-P on cubes 1+2 and again on 3+4 at every sung 'up' (user 2026-12-19)
+python scripts/cube_letters.py "$SEQ" --word UP --prefix up --spans "0-243" --add --edge --colours "#FFFFFF,#FFC83C"
 
 python scripts/add_end_fade.py "$SEQ"
 # a whole-house ring on each toast word (the glasses clink on the garage) and the big last 'night'
@@ -160,5 +164,7 @@ python scripts/mh_pops.py "$SEQ" --pops "32.39:burst:2,107.39:cross:2.5,195.51:r
 python scripts/blank_repeated_words.py "$SEQ" --model TV-Right
 python scripts/fit_story_pictures.py "$SEQ"
 python scripts/add_end_fade.py "$SEQ" --also "Bulb Red" "Bulb Green" "Bulb Blue" "Bulb Yellow" "Nelly Gnome" "Nellis Gnome"
+# 'shut it down': the dark comes down the house, roof to yard, and holds until the next line (user 2026-12-19)
+python scripts/add_house_shutdown.py "$SEQ" --drops "84.7-85.675-86.45,159.7-160.6-160.65,160.65-161.2-161.425"
 python scripts/check_xsq_refs.py "$SEQ"
 rm -rf "$TMP"

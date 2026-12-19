@@ -7,8 +7,8 @@ Objects stay at most ~half the tree wide; words are vertical letter stacks.
 1. intro, last 4 bars: the moon climbs the tree to the top, stars come out around it
 2. hook 1: GOOD / NIGHT drop down the middle on the two 'night's, a firework from the top on each
 3. chant 1 (half): the mirror ball hangs at the top and turns, beams sweep down the tree on the bars
-4. verse 2: a tall glass fills up from the foot of the tree bar by bar; bubbles; a white flash + sparkle on each
-   toast word
+4. verse 2: a bottle pours into a tall glass at the foot of the tree (user 2026-12-19: "should we pour in from the
+   side/top?"), topped up on 'fill up'; bubbles; a white flash + sparkle on each toast word
 5. bridge: the weekday names drop in one by one, a ring on each
 6. final hook, last 4 'night's to the end: fireworks from the top; then a lit Christmas tree with its star
 (everything else is left to the shaders + igf_tree_layers.py)
@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fastcar_columns import vstack  # noqa: E402
-from igf_art import dance, disco, glass, moon, xmas_tree  # noqa: E402
+from igf_art import dance, disco, glass, moon, pour, pour_plan, xmas_tree  # noqa: E402
 from igf_common import (BEAT, CHANT1, CHANT2, CYAN, DAYS, GOLD, GREEN, HOOKS, INTRO, MAGENTA, NAVY, NEON, RAP, RED,  # noqa: E402
                         UV, VERSE1A, VERSE2, WHITE, cups, days, nights, rnd)
 
@@ -87,11 +87,12 @@ def build(s):
     gy = H - gh / 2 - 1
     s.wash(a, b, (24, 8, 18), z=1, fade_in=0.4, fade_out=0.4)
     bb = [a] + c.bars_in(a + 0.5, b - 0.5) + [b]
+    pours, level = pour_plan(s, a, b)
+    pour(s, pours, level, cx, round(H - gh - 1) - (17 if big else 10), H - gh - 1, gh, (10, 20) if big else (9, 13), GOLD)
     for k, (p, q) in enumerate(zip(bb, bb[1:])):
-        lv = min(1.0, 0.12 * (k + 1))
-        half = [p] + c.beats_in(p + 0.1, q - 0.1)[::2] + [q]
+        half = [p] + c.beats_in(p + 0.1, q - 0.1) + [q]
         for j, (u, v) in enumerate(zip(half, half[1:])):
-            s.pic(glass(s, gw, gh, lv, GOLD, (k * 2 + j) % 5 + 1), u, v, cx, gy, fade_in=0.4 if k == j == 0 else 0,
+            s.pic(glass(s, gw, gh, level(v), GOLD, (k * 2 + j // 2) % 5 + 1), u, v, cx, gy, fade_in=0.4 if k == j == 0 else 0,
                   fade_out=0.4 if v == b else 0, z=20)
     for t in cups(s):
         if a <= t < b:

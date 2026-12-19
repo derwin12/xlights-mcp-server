@@ -15,7 +15,7 @@ bottom row), so things cross from one door to the other:
               of glow-stick dancers doing a shuffle (user 2026-12-18), one pose per beat, every other one mirrored -
               3 on the left door, 4 on the right
   'feeling'   I GOTTA (left) / FEELING (right)
-  verse 2     the toast: a glass on each door fills up bar by bar, both slide to the gap and clink on each toast word
+  verse 2     the toast: a bottle pours into a glass on each door (topped up on 'fill up'), both slide to the gap and clink on each toast word
               (a white ring + sparkle at the gap)
   rap         the dance room again, speakers pumping on the beats on both doors, neon lasers crossing
   bridge      the weekday countdown: a tear-off calendar on the left flips MON..SUN on each sung day; PARTY EVERY DAY
@@ -28,7 +28,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from igf_art import bars, dancer, disco, eq_heights, glass, glowstick, limo, moon, page, skyline, speaker  # noqa: E402
+from igf_art import (bars, dancer, disco, eq_heights, glass, glowstick, limo, moon, page, pour, pour_plan,  # noqa: E402
+                     skyline, speaker)  # noqa: E402
 from igf_common import (BEAT, CHANT1, CHANT2, CYAN, DAYS, DEEP, END, GOLD, HOOKS, INTRO, MAGENTA, NAVY, NEON,
                         VERSE1A, VERSE1B,  # noqa: E402
                         NIGHT, RAP, RED, UV, VERSE1, VERSE2, WHITE, cups, days, doits, nights, rnd, times)
@@ -219,13 +220,17 @@ def build_side(s, side):
         toasts = [t for t in cups(s) if a <= t < b]
         bb = [a + 0.3] + c.bars_in(a + 0.5, b - 0.5) + [b - 0.3]
         drink = GOLD if left else RED
+        pours, level = pour_plan(s, a, b)
+        top = round(gy - gh / 2)
+        pour(s, pours, level, round(home), top - (4 if left else 7), top, gh, (14, 9) if left else (20, 14), drink)
         for k, (p, q) in enumerate(zip(bb, bb[1:])):
-            lv = min(1.0, 0.15 * (k + 1))
-            g = glass(s, gw, gh, lv, drink, k % 3 + 1)
+            g = glass(s, gw, gh, level(q), drink, k % 3 + 1)
             mid = [t for t in toasts if p <= t < q]
             if mid:
                 t = mid[0]
-                s.pic(g, p, t - 0.35, home, gy, z=22)
+                steps = [p] + [u for u in c.beats_in(p + 0.1, t - 0.4)] + [t - 0.35]
+                for u, v in zip(steps, steps[1:]):
+                    s.pic(glass(s, gw, gh, level(v), drink, k % 3 + 1), u, v, home, gy, z=22)
                 s.pic(g, t - 0.35, t, home, gy, to=(gap, gy - 2), z=22)
                 s.pic(g, t, t + 0.6, gap, gy - 2, z=22)
                 s.pic(g, t + 0.6, q, gap, gy - 2, to=(home, gy), z=22)
@@ -237,7 +242,10 @@ def build_side(s, side):
                 else:
                     s.pic(s.word("CHEERS!", WHITE, font=6, shade=RED), t + 0.2, t + 1.6, W / 2 + 6, 7, fade_out=0.4, z=30)
             else:
-                s.pic(g, p, q, home, gy, fade_in=0.4 if k == 0 else 0, fade_out=0.3 if q == bb[-1] else 0, z=22)
+                steps = [p] + c.beats_in(p + 0.1, q - 0.1) + [q]
+                for u, v in zip(steps, steps[1:]):
+                    s.pic(glass(s, gw, gh, level(v), drink, k % 3 + 1), u, v, home, gy,
+                          fade_in=0.4 if u == bb[0] else 0, fade_out=0.3 if v == bb[-1] else 0, z=22)
 
 
     # ---------------------------------------------------------------- the weekday bridge

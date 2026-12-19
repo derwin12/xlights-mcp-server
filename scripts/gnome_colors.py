@@ -49,6 +49,8 @@ def main():
             if a.sing_track:
                 st = re.sub(r"E_CHECKBOX_Faces_SuppressWhenNotSinging=[^,]*", "E_CHECKBOX_Faces_SuppressWhenNotSinging=1", st)
                 st = re.sub(r"E_CHECKBOX_Faces_Fade=[^,]*", "E_CHECKBOX_Faces_Fade=1", st)
+                # suppressed singing props fade in/out over 120 lead frames (user 2026-12-17)
+                st = re.sub(r",?E_SPINCTRL_Faces_LeadFrames=[^,]*", "", st) + ",E_SPINCTRL_Faces_LeadFrames=120"
             f.set("ref", w.ref(st))
     spans = []
     for spec in (x for x in a.parts.split(";") if x.strip()):

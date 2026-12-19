@@ -197,9 +197,15 @@ LOOKS = {
     "rescue": {"SKIN": (226, 176, 140), "SKIN_D": (190, 136, 104), "BLUSH": (235, 140, 120),
               "HAIR": (62, 40, 30), "HAIR_D": (40, 26, 20), "HAIR_L": (100, 68, 50),
               "LIP": (205, 105, 95), "LIP_D": (150, 70, 65), "IRIS": (70, 160, 90), "LASH": (40, 26, 18)},
+    "babybieber": {"SKIN": (250, 212, 186), "SKIN_D": (216, 166, 138), "BLUSH": (242, 150, 134),
+               "HAIR": (128, 84, 46), "HAIR_D": (84, 52, 28), "HAIR_L": (178, 126, 72),
+               "LIP": (208, 116, 108), "LIP_D": (158, 78, 70), "IRIS": (130, 96, 60), "LASH": (70, 46, 28)},
     "bieber": {"SKIN": (248, 208, 182), "SKIN_D": (212, 162, 134), "BLUSH": (238, 150, 132),
                "HAIR": (236, 210, 150), "HAIR_D": (190, 150, 90), "HAIR_L": (255, 246, 214),
                "LIP": (205, 112, 104), "LIP_D": (155, 74, 68), "IRIS": (120, 92, 60), "LASH": (96, 70, 44)},
+    "worker": {"SKIN": (236, 186, 150), "SKIN_D": (196, 140, 106), "BLUSH": (235, 145, 120),
+               "HAIR": (90, 60, 40), "HAIR_D": (60, 40, 26), "HAIR_L": (130, 90, 60),
+               "LIP": (200, 95, 85), "LIP_D": (150, 62, 56), "IRIS": (80, 110, 150)},
     "luke": {"HAIR": (70, 45, 30), "HAIR_D": (50, 32, 22), "HAIR_L": (105, 70, 45), "BLUSH": (240, 150, 130),
              "LIP": (200, 90, 90), "LIP_D": (150, 60, 60), "IRIS": (90, 120, 160)},
     "2wei_blond": {"HAIR": (245, 235, 200), "HAIR_D": (200, 185, 140), "HAIR_L": (255, 255, 240), "BLUSH": (245, 150, 130),
@@ -228,6 +234,9 @@ LOOKS = {
     "pitbull": {"SKIN": (225, 170, 130), "SKIN_D": (185, 130, 95), "BLUSH": (215, 140, 110),
                 "HAIR": (45, 35, 30), "HAIR_D": (30, 22, 20), "HAIR_L": (255, 235, 215),
                 "LIP": (175, 95, 85), "LIP_D": (130, 65, 60), "IRIS": (90, 60, 35), "LASH": (30, 20, 15)},
+    "will": {"SKIN": (140, 90, 60), "SKIN_D": (104, 64, 40), "BLUSH": (140, 90, 60),
+             "HAIR": (30, 22, 18), "HAIR_D": (18, 13, 10), "HAIR_L": (70, 55, 45),
+             "LIP": (120, 66, 56), "LIP_D": (90, 46, 40), "IRIS": (60, 38, 24), "LASH": (20, 14, 10)},
     "flo": {"SKIN": (150, 96, 62), "SKIN_D": (112, 68, 42), "BLUSH": (150, 96, 62),
             "HAIR": (36, 24, 18), "HAIR_D": (24, 16, 12), "HAIR_L": (210, 170, 135),
             "LIP": (130, 70, 60), "LIP_D": (96, 48, 42), "IRIS": (70, 45, 28), "LASH": (24, 16, 12)},
@@ -491,6 +500,38 @@ def luke_extras(im: Image.Image):
     d.point((cx, 20), fill=SKIN_D)                                  # nose
     d.point((cx - 1, 21), fill=SKIN_D)
     d.rectangle([cx - 12, 31, cx + 11, 31], fill=(25, 25, 30))      # black shirt
+
+
+def worker_extras(im: Image.Image):
+    """One More Time (2026): the dancing construction worker - orange hard hat (dome, brim, ridge), short hair,
+    clean-shaven, blue work shirt collar under a hi-vis vest."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.rectangle([cx - 16, 12, cx - 11, 31], fill=(0, 0, 0))      # no long hair
+    d.rectangle([cx + 10, 12, cx + 15, 31], fill=(0, 0, 0))
+    d.rectangle([cx - 11, 10, cx + 10, 12], fill=SKIN)              # forehead under the hat
+    d.line([(cx - 10, 13), (cx + 9, 13)], fill=SKIN)
+    for x in range(cx - 10, cx + 10):                               # the hair crown's bottom edge between the eyes
+        if im.getpixel((x, 14))[:3] == HAIR:
+            d.point((x, 14), fill=SKIN)
+    d.rectangle([cx - 11, 10, cx - 10, 16], fill=HAIR_D)            # short sideburns
+    d.rectangle([cx + 9, 10, cx + 10, 16], fill=HAIR_D)
+    d.line([(cx - 7, 12), (cx - 4, 12)], fill=HAIR_D)               # brows
+    d.line([(cx + 3, 12), (cx + 6, 12)], fill=HAIR_D)
+    hat, hat_d, hat_l = (255, 128, 0), (200, 88, 0), (255, 190, 80)
+    d.rectangle([cx - 16, 0, cx + 15, 9], fill=(0, 0, 0))
+    d.pieslice([cx - 12, 0, cx + 11, 18], 180, 360, fill=hat)        # dome
+    d.rectangle([cx - 15, 8, cx + 14, 10], fill=hat_d)              # brim all round
+    d.line([(cx - 1, 1), (cx - 1, 7)], fill=hat_l)                  # ridge
+    d.line([(cx, 1), (cx, 7)], fill=hat_l)
+    d.point((cx, 20), fill=SKIN_D)                                  # nose
+    d.point((cx - 1, 21), fill=SKIN_D)
+    shirt, vest, stripe = (48, 96, 200), (205, 255, 20), (220, 228, 236)
+    d.rectangle([cx - 12, 30, cx + 11, 31], fill=shirt)             # collar
+    d.rectangle([cx - 12, 30, cx - 7, 31], fill=vest)               # vest straps
+    d.rectangle([cx + 6, 30, cx + 11, 31], fill=vest)
+    d.point((cx - 9, 31), fill=stripe)
+    d.point((cx + 8, 31), fill=stripe)
 
 
 def cowboy_extras(im: Image.Image):
@@ -889,6 +930,41 @@ def pitbull_extras(im: Image.Image):
     d.polygon([(cx - 3, 29), (cx - 3, 31), (cx, 30), (cx + 2, 31), (cx + 2, 29), (cx, 30)], fill=bow)  # bow tie
 
 
+def will_extras(im: Image.Image):
+    """I Gotta Feeling (2026): the lead singer getting ready in the video - close-cropped black hair with a sharp
+    hairline, a short goatee + moustache, black tank-top straps over bare shoulders and a thin neon-green chain."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.rectangle([0, 0, im.width - 1, 31], fill=(0, 0, 0))         # no long hair
+    d.ellipse([cx - 11, 6, cx + 10, 31], fill=SKIN_D)              # face + jaw
+    d.ellipse([cx - 11, 5, cx + 10, 29], fill=SKIN)
+    d.ellipse([cx - 12, 0, cx + 11, 14], fill=HAIR)                # close crop
+    d.ellipse([cx - 10, 6, cx + 9, 20], fill=SKIN)                 # forehead, sharp hairline
+    d.rectangle([cx - 11, 8, cx - 10, 14], fill=HAIR_D)            # temples
+    d.rectangle([cx + 9, 8, cx + 10, 14], fill=HAIR_D)
+    d.line([(cx - 5, 1), (cx + 2, 1)], fill=HAIR_L)                # a little sheen on the crop
+    d.ellipse([cx - 13, 14, cx - 10, 19], fill=SKIN_D)             # ears
+    d.ellipse([cx + 9, 14, cx + 12, 19], fill=SKIN_D)
+    d.line([(cx - 7, 12), (cx - 3, 11)], fill=HAIR_D)              # brows
+    d.line([(cx + 2, 11), (cx + 6, 12)], fill=HAIR_D)
+    d.point((cx, 20), fill=SKIN_D)                                 # nose
+    d.point((cx - 1, 21), fill=SKIN_D)
+    d.line([(cx - 4, 22), (cx + 3, 22)], fill=HAIR)                # moustache
+    d.line([(cx - 5, 23), (cx - 5, 25)], fill=HAIR)
+    d.line([(cx + 4, 23), (cx + 4, 25)], fill=HAIR)
+    d.rectangle([cx - 3, 27, cx + 2, 29], fill=HAIR)               # goatee
+    d.line([(cx - 2, 30), (cx + 1, 30)], fill=HAIR_D)
+    tank, tank_l = (22, 22, 26), (60, 60, 70)
+    d.rectangle([cx - 16, 30, cx + 15, 31], fill=SKIN_D)           # shoulders
+    d.rectangle([cx - 11, 30, cx - 8, 31], fill=tank)              # tank-top straps
+    d.rectangle([cx + 7, 30, cx + 10, 31], fill=tank)
+    d.rectangle([cx - 7, 31, cx + 6, 31], fill=tank)
+    d.line([(cx - 11, 30), (cx - 8, 30)], fill=tank_l)
+    d.line([(cx + 7, 30), (cx + 10, 30)], fill=tank_l)
+    for x in range(cx - 5, cx + 5):                                # neon-green chain
+        d.point((x, 30), fill=(57, 255, 20) if x % 2 else (24, 150, 10))
+
+
 def flo_extras(im: Image.Image):
     """Flo Rida 'My House' video: shaved head with a shine, thin moustache and chin strap, white robe collar and a
     heavy gold chain (the sunglasses go on after the eyes: flo_glasses)."""
@@ -1246,6 +1322,56 @@ def jc_extras(im: Image.Image):
     d.line([(cx - 0.5, 29), (cx - 0.5, 31)], fill=(200, 200, 210))
 
 
+def babybieber_extras(im: Image.Image):
+    """Justin Bieber 'Baby' video (2010), younger look: the famous swoop - thick chestnut-brown hair, a heavy fringe
+    combed across to his right down to the brows, covering the ears; a lavender button shirt (open collar, white tee)
+    under a denim jacket, a silver chain with a dog tag. Head and shoulders."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    _short_face(d, cx)
+    # rounder, younger jaw: soften the chin corners
+    d.ellipse([cx - 10, 6, cx + 9, 29], fill=SKIN_D)
+    d.ellipse([cx - 10, 5, cx + 9, 28], fill=SKIN)
+    for x0 in (cx - 9, cx + 5):                                    # rosy cheeks back on the redrawn face
+        d.rectangle([x0, 20, x0 + 2, 20], fill=BLUSH)
+        d.point((x0 + 1, 21), fill=BLUSH)
+    d.point((cx, 20), fill=SKIN_D)
+    d.point((cx - 1, 21), fill=SKIN_D)
+    # the helmet of hair: crown, down over the ears
+    d.ellipse([cx - 14, -2, cx + 13, 12], fill=HAIR_D)
+    d.rectangle([cx - 14, 7, cx - 10, 19], fill=HAIR_D)               # over the ears
+    d.rectangle([cx + 9, 7, cx + 13, 19], fill=HAIR_D)
+    d.ellipse([cx - 13, -1, cx + 12, 11], fill=HAIR)
+    # the sweep: the fringe falls from his left (viewer's right) across to his right, lowest over his right eye
+    d.polygon([(cx + 12, 5), (cx + 9, 9), (cx + 4, 10), (cx - 2, 10), (cx - 7, 11), (cx - 11, 12), (cx - 13, 13),
+               (cx - 13, 6)], fill=HAIR)
+    for x0, x1, y1, c in ((cx + 9, cx + 3, 9, HAIR_L), (cx + 5, cx - 2, 9, HAIR_D), (cx + 2, cx - 6, 10, HAIR_L),
+                          (cx - 1, cx - 9, 10, HAIR_D), (cx - 4, cx - 12, 12, HAIR_L), (cx + 11, cx + 7, 6, HAIR_D)):
+        d.line([(x0, 2), (x1, y1)], fill=c)                           # long strands sweeping right-to-left
+    d.line([(cx - 6, 1), (cx + 4, 1)], fill=HAIR_L)                   # shine across the crown
+    d.point((cx - 13, 14), fill=HAIR)                                # flick at the tip of the swoop
+    d.line([(cx - 10, 13), (cx - 6, 12)], fill=SKIN_D)                # soft shadow under the fringe tip
+    d.rectangle([cx - 13, 14, cx - 11, 20], fill=HAIR)               # side hair down past the ears
+    d.rectangle([cx + 10, 14, cx + 12, 20], fill=HAIR)
+    d.line([(cx - 12, 15), (cx - 12, 20)], fill=HAIR_D)
+    d.line([(cx + 11, 15), (cx + 11, 20)], fill=HAIR_D)
+    # shoulders: denim jacket, lavender shirt collar, white tee, chain + dog tag
+    denim, denim_d, denim_l = (70, 104, 150), (44, 68, 104), (110, 146, 190)
+    shirt, shirt_d, tee = (160, 140, 210), (118, 100, 170), (240, 240, 246)
+    d.rectangle([cx - 3, 27, cx + 2, 29], fill=SKIN_D)                # neck
+    d.polygon([(cx - 19, 31), (cx - 17, 29), (cx - 9, 28), (cx + 8, 28), (cx + 16, 29), (cx + 18, 31)], fill=denim)
+    d.polygon([(cx - 7, 28), (cx - 4, 28), (cx - 2, 31), (cx - 6, 31)], fill=shirt)   # shirt collar points
+    d.polygon([(cx + 6, 28), (cx + 3, 28), (cx + 1, 31), (cx + 5, 31)], fill=shirt)
+    d.rectangle([cx - 1, 30, cx, 31], fill=tee)                       # white tee at the open collar
+    d.line([(cx - 8, 28), (cx - 7, 31)], fill=denim_l)                # jacket lapel edges + seams
+    d.line([(cx + 7, 28), (cx + 6, 31)], fill=denim_l)
+    d.line([(cx - 15, 30), (cx - 13, 31)], fill=denim_d)
+    d.line([(cx + 14, 30), (cx + 12, 31)], fill=denim_d)
+    d.point((cx - 2, 29), fill=(200, 204, 214))                       # silver chain + dog tag
+    d.point((cx + 1, 29), fill=(200, 204, 214))
+    d.point((cx - 1, 30), fill=(232, 236, 244))
+
+
 def bieber_extras(im: Image.Image):
     """Justin Bieber megamix: short bleached-blond hair swept up into a quiff, clean-shaven, a teal hoodie (hood down,
     white drawstrings) - the title card's teal suit became his usual hoodie (user 2026-12-11)."""
@@ -1528,6 +1654,8 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         gene_extras(im)
     elif LOOK == "luke":
         luke_extras(im)
+    elif LOOK == "worker":
+        worker_extras(im)
     elif LOOK == "rescue":
         rescue_extras(im)
     elif LOOK == "jason":
@@ -1542,12 +1670,16 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         man_extras(im, beard=(60, 42, 34), quiff=0, collar=(20, 20, 24), collar2=(60, 60, 70))  # leather jacket
     elif LOOK == "bieber":
         bieber_extras(im)
+    elif LOOK == "babybieber":
+        babybieber_extras(im)
     elif LOOK == "metal":
         metal_extras(im)
     elif LOOK == "glam":
         glam_extras(im)
     elif LOOK == "flo":
         flo_extras(im)
+    elif LOOK == "will":
+        will_extras(im)
     eyes(im, closed)
     if LOOK == "flo":
         flo_glasses(im)

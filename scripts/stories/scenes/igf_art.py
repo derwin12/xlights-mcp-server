@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 
-from igf_common import CREAM, CYAN, GOLD, MAGENTA, MOON, NEON, RED, SILVER, UV, WHITE, rnd
+from igf_common import CREAM, CYAN, GOLD, MAGENTA, MOON, NEON, RED, SILVER, UV, WHITE, rnd, times
 
 A = 255
 
@@ -75,6 +75,67 @@ def glass(s, w=7, h=11, level=0.0, drink=GOLD, bubbles=0):
         if level > 0.95:
             dr.line([(1, 1), (w - 2, 1)], fill=_c(WHITE))          # foam on top
     return s.drawn(f"igf_glass{w}x{h}_{int(level * 100)}_{'%02x%02x%02x' % drink}_{bubbles}", w, h, draw)
+
+
+def bottle(s, w, h):
+    """A green bottle tipped over, neck down to the left, squeezed to w x h. -> (key, x, y of the lip in the picture)"""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (300, 300), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([115, 110, 185, 260], fill=(24, 184, 72, 255))                         # body
+    d.polygon([(115, 112), (185, 112), (165, 78), (135, 78)], fill=(24, 184, 72, 255))  # shoulders
+    d.rectangle([135, 30, 165, 80], fill=(255, 200, 60, 255))                          # foil neck
+    d.rectangle([115, 150, 185, 215], fill=(255, 244, 224, 255))                       # label
+    im = im.rotate(118, resample=Image.BICUBIC)                                        # the neck points down-left
+    im = im.crop(im.getchannel("A").getbbox()).resize((w, h), Image.BOX)
+    im.putalpha(im.getchannel("A").point(lambda v: 255 if v >= 110 else 0))
+    im = im.crop(im.getchannel("A").getbbox())
+    a = im.getchannel("A")
+    lip = max(y for y in range(im.height) if a.getpixel((0, y)))
+    return s.image(f"igf_bottle{w}x{h}", im), 0, lip
+
+
+def pour_plan(s, a, b):
+    """The drink through a toast verse: poured to 60 %, topped up on the sung 'fill up' before the 'cup' clink.
+    -> ([(t0, t1) of each pour], level(t))"""
+    fill = next((t for t in times(s, "fill", a, b)), a + (b - a) / 2)
+    cup = next((t for t in times(s, "cup", a, b) if t > fill), fill + 0.8)
+    p1, p2 = (a + 1.0, fill - 3.0), (fill - 0.6, cup - 0.45)
+
+    def level(t):
+        if t < p2[0]:
+            return 0.03 + 0.57 * min(1.0, max(0.0, (t - p1[0]) / (p1[1] - p1[0])))
+        return 0.6 + 0.4 * min(1.0, (t - p2[0]) / (p2[1] - p2[0]))
+    return [p1, p2], level
+
+
+def pour(s, spans, level, x, lip_y, glass_y, glass_h, size, drink, z=24):
+    """The bottle slides in from the right, pours a stream into the glass (top row glass_y) and leaves again."""
+    key, _, lip = bottle(s, *size)
+    w, h = s.size(key)
+    bx, by = x + w / 2 + 0.5, lip_y - lip + h / 2
+    out = bx + s.W * 0.5 + w
+    for t0, t1 in spans:
+        s.pic(key, t0 - 0.4, t0, out, by - 4, to=(bx, by), z=z)
+        s.pic(key, t0, t1, bx, by, z=z)
+        s.pic(key, t1, t1 + 0.4, bx, by, to=(out, by - 4), z=z)
+        n = max(1, round((t1 - t0) / 0.1))
+        for k in range(n):
+            p, q = t0 + (t1 - t0) * k / n, t0 + (t1 - t0) * (k + 1) / n
+            surface = glass_y + glass_h - 1 - round(level(p) * (glass_h - 2))
+            length = max(2, min(surface, glass_y + glass_h - 2) - lip_y)
+            if k < 2:
+                length = max(2, round(length * (k + 1) / 3))                           # the stream falls first
+
+            def draw(dr, im, length=length, k=k):
+                for y in range(length):
+                    c = WHITE if (y - k * 2) % 7 < 2 else drink
+                    dr.line([(1, y), (2, y)], fill=_c(c))
+                if k >= 2:                                                             # splash where it lands
+                    dr.point((0 if k % 2 else 3, length - 1), fill=_c(WHITE))
+            stream = s.drawn(f"igf_stream_{length}_{k % 7}_{k % 2}_{min(k, 2)}_{'%02x%02x%02x' % tuple(drink)}", 4, length, draw)
+            sw, sh = s.size(stream)
+            s.pic(stream, p, q, x + (0.5 if sw == 4 else 0), lip_y + 1 + sh / 2, z=z - 1)
 
 
 def disco(s, r=5, phase=0):
