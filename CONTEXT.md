@@ -1,14 +1,14 @@
 # Session Context
 
 ## Current Task
-Vendor mapping: improving the generic matcher (skill `.claude/skills/vendor-mapping`, app EasyMapper at H:\GitHubProjects\seqmapper) by reviewing one vendor song at a time on E:\2023\ShowFolder3D; last song EFL Bluey (E:\__ORIGINALSEQ\EFL Bluey-Theme-Song-Remix2.xsqz).
+Aerosmith "Dream On" (2026) is finished in E:\2023\ShowFolder3D (review render v3): 8-bit guitarists, psychedelic bands, blackouts before the drops. Scripts: `scripts/stories/scenes/dream_*.py`, rebuild with `dream_build_prod.sh`.
 
 ## Key Decisions
-- Engine stays generic; per-show choices in `<show>/show_mapping.json`; app matcher.py = exact copy of map_vendor.py.
-- Every matcher change: `tools/compare.py` over all test songs (nothing else may get worse) + pytest; ask before rules that darken props.
-- Releases (v* tag -> GitHub Actions -> EasyMapper.exe) held until the user finishes testing (v0.2.1 is out).
+- Drops: black, white only on the hit itself, then neon pairs; neon beds under the thin chases; quiet parts at 80 % (`dream_lift.py`).
+- The radio sign's effects sit on submodel rows, outside the whole-house group: cut them for blackouts and the end fade.
+- Vendor mapping is parked (skill `vendor-mapping`, app EasyMapper): engine stays generic, per-show choices in `<show>/show_mapping.json`.
 
 ## Next Steps
-- Keep reviewing songs in the app (start it: `backend\.venv\Scripts\seqmapper.exe`, open http://127.0.0.1:8765).
-- Release v0.2.2 when the user says (blink, group order, render-check fix are on main).
-- Older: KISS branch kiss-rock-and-roll-all-nite not merged; remote_falcon/ and kiss_demon/ uncommitted.
+- xLights branch (proposed, not started; source in H:\XlightsSourceDir\xLights): `"camera"` on `exportVideoPreview`, then a `housePreview` command.
+- Optional for Dream On: HD render + YouTube upload (ask first); v2 copies end in `.old20261219204014`.
+- Older: EasyMapper v0.2.2 release when the user says; KISS branch not merged; other uncommitted song scripts in the tree.

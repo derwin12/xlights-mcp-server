@@ -169,6 +169,9 @@ def mouth(im: Image.Image, shape: str):
 
 
 LOOKS = {
+    "dreamer": {"SKIN": (246, 202, 172), "SKIN_D": (208, 154, 126), "BLUSH": (238, 146, 128),
+                "HAIR": (128, 78, 50), "HAIR_D": (88, 50, 34), "HAIR_L": (190, 130, 86),
+                "LIP": (196, 98, 92), "LIP_D": (146, 62, 60), "IRIS": (70, 130, 170), "LASH": (50, 30, 24)},
     "nick": {"SKIN": (244, 200, 170), "SKIN_D": (206, 150, 120), "BLUSH": (236, 146, 126),
              "HAIR": (92, 62, 44), "HAIR_D": (66, 44, 32), "HAIR_L": (130, 92, 64),
              "LIP": (198, 106, 96), "LIP_D": (148, 70, 62), "IRIS": (120, 90, 60), "LASH": (78, 52, 36)},
@@ -1555,6 +1558,31 @@ def metal_extras(im: Image.Image):
     d.rectangle([cx + 14, 0, cx + 16, 2], fill=white)
 
 
+def dreamer_extras(im: Image.Image):
+    """Aerosmith 'Dream On' (2026-12-19): a 1970s rock singer - long shaggy brown hair parted in the middle, a fuchsia
+    headband with a trailing scarf, aqua beads. Our own drawn character."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.ellipse([cx - 13, 1, cx + 12, 16], fill=HAIR)                 # crown
+    d.polygon([(cx - 1, 5), (cx - 8, 10), (cx + 7, 10), (cx, 5)], fill=SKIN)
+    d.rectangle([cx - 8, 10, cx + 7, 15], fill=SKIN)                # no fringe over the eyes
+    for x0, x1 in ((cx - 13, cx - 9), (cx + 8, cx + 12)):            # shaggy hair past the shoulders
+        d.rectangle([x0, 9, x1, 31], fill=HAIR)
+    for x, y0 in ((cx - 14, 14), (cx + 13, 14), (cx - 15, 20), (cx + 14, 20)):
+        d.line([(x, y0), (x, 31)], fill=HAIR_D)
+    for x in (cx - 11, cx + 10):
+        d.line([(x, 10), (x, 30)], fill=HAIR_L)
+    band = (242, 53, 236)
+    d.rectangle([cx - 11, 7, cx + 10, 8], fill=band)                # headband, scarf end on one side
+    d.line([(cx + 12, 8), (cx + 14, 22)], fill=band, width=2)
+    d.point((cx - 6, 7), fill=(245, 255, 102))
+    d.point((cx + 1, 7), fill=(245, 255, 102))
+    d.line([(cx - 7, 12), (cx - 4, 12)], fill=HAIR_D)               # brows
+    d.line([(cx + 3, 12), (cx + 6, 12)], fill=HAIR_D)
+    for x in range(cx - 8, cx + 8, 2):
+        d.point((x, 31), fill=(56, 255, 235))                       # beads
+
+
 def glam_extras(im: Image.Image):
     """KISS 'Rock And Roll All Nite' (2026-12-13): Snow, the singer of our own Christmas glam band - white face paint,
     big teased black hair, an ice-blue snowflake on one cheek, a silver collar. Original make-up, no band likeness."""
@@ -1676,6 +1704,8 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         metal_extras(im)
     elif LOOK == "glam":
         glam_extras(im)
+    elif LOOK == "dreamer":
+        dreamer_extras(im)
     elif LOOK == "flo":
         flo_extras(im)
     elif LOOK == "will":
