@@ -30,3 +30,9 @@ test_videos/
 
 # Playwright MCP browser logs
 .playwright-mcp/
+
+# Projection videos: the show computer's own song lists and file places
+scripts/stories/scenes/projection_local.json
+scripts/stories/scenes/projection_todo_meta.json
+scripts/stories/scenes/projection_todo.txt
+scripts/stories/scenes/projection_playlist.txt

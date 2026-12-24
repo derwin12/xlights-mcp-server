@@ -1,0 +1,515 @@
+"""More characters for projection_show.py, for the show's own 2026 songs. Same form as projection_cast2.py: name(im, x, y, h, t, k)."""
+from projection_cast import BLUE, FIVE, GOLD, GREEN, ICE, ORANGE, PINK, PURPLE, RED, SKIN, WHITE, c3, pt, sings
+from projection_cast2 import Pen, number
+from projection_kit import *  # noqa: F403
+
+
+def _heart(p, u, v, r, c):
+    for o in (-1, 1):
+        p.b(u + o * r * 0.48, v + r * 0.35, r * 0.56, c)
+    p.p([(u - r * 0.98, v + r * 0.16), (u + r * 0.98, v + r * 0.16), (u, v - r)], c)
+
+
+def phone(im, x, y, h, t, k):
+    """A phone that shakes when a message comes in; the picture on it takes turns."""
+    n = int(t * 0.8 + k)
+    p = Pen(im, x, y, h, 3 * math.sin(t * 2 + k) + (5 * math.sin(t * 45) if (t * 0.8 + k) % 1 < 0.22 else 0))
+    c = (RED, GREEN, BLUE)[k % 3]
+    p.r(-0.27, 0.04, 0.27, 0.98, c)
+    p.r(-0.22, 0.14, 0.22, 0.90, (225, 240, 255))
+    p.b(0, 0.09, 0.03, WHITE)
+    p.r(-0.18, 0.66, 0.08, 0.82, (90, 200, 120))
+    if n % 3 == 0:
+        _heart(p, 0, 0.40, 0.16, RED)
+    elif n % 3 == 1:
+        for j in range(3):
+            p.p([(-0.17 + 0.03 * j, 0.24 + 0.11 * j), (0.17 - 0.03 * j, 0.24 + 0.11 * j), (0, 0.42 + 0.09 * j)], GREEN)
+        p.star(0, 0.61, 0.05, GOLD)
+    else:
+        p.r(-0.14, 0.24, 0.14, 0.48, RED)
+        p.r(-0.03, 0.24, 0.03, 0.48, GOLD)
+        p.r(-0.17, 0.46, 0.17, 0.53, GOLD)
+
+
+def bubble(im, x, y, h, t, k):
+    """A speech bubble with typing dots, or a heart."""
+    p, c = Pen(im, x, y, h, 4 * math.sin(t * 3 + k)), ((70, 190, 255), (90, 220, 120), PINK)[k % 3]
+    p.o(0, 0.58, 0.44, 0.31, c)
+    p.p([(-0.28, 0.36), (-0.06, 0.32), (-0.32, 0.10)], c)
+    if k % 2:
+        _heart(p, 0, 0.58, 0.17, WHITE)
+    else:
+        for j in range(3):
+            p.b(-0.19 + 0.19 * j, 0.57 + 0.07 * sings(t - j * 0.12, 6), 0.06, WHITE)
+
+
+def nutcracker(im, x, y, h, t, k):
+    p, c = Pen(im, x, y, h, 3 * math.sin(t * 4 + k)), (RED, BLUE, GREEN)[k % 3]
+    for o in (-1, 1):
+        p.r(o * 0.09 - 0.06, 0.06, o * 0.09 + 0.06, 0.32, WHITE)
+        p.r(o * 0.10 - 0.075, 0.0, o * 0.10 + 0.075, 0.08, (110, 120, 200))
+        p.l((o * 0.20, 0.52), (o * 0.27, 0.34 + 0.06 * o * math.sin(t * 5)), c, 0.08)
+        p.b(o * 0.27, 0.32 + 0.06 * o * math.sin(t * 5), 0.045, WHITE)
+        p.o(o * 0.20, 0.54, 0.08, 0.04, GOLD)
+    p.r(-0.17, 0.30, 0.17, 0.56, c)
+    p.r(-0.17, 0.33, 0.17, 0.37, GOLD)
+    for j in range(3):
+        p.b(0, 0.41 + 0.05 * j, 0.02, GOLD)
+    p.r(-0.13, 0.55, 0.13, 0.78, SKIN)
+    m = 0.05 * sings(t + k * 0.3, 7)
+    p.r(-0.08, 0.60 - m, 0.08, 0.645, WHITE)
+    p.r(-0.13, 0.535 - m, 0.13, 0.60 - m, WHITE)
+    for o in (-1, 1):
+        p.e(o * 0.06, 0.72, 0.032, 0)
+        p.l((0, 0.665), (o * 0.12, 0.68), (235, 235, 245), 0.03)
+    p.r(-0.15, 0.78, 0.15, 0.98, c)
+    p.r(-0.16, 0.78, 0.16, 0.82, GOLD)
+    p.b(0, 0.90, 0.04, GOLD)
+
+
+def campfire(im, x, y, h, t, k):
+    p = Pen(im, x, y, h)
+    for c, s, z in ((RED, 1.0, 0), (ORANGE, 0.72, 1), (GOLD, 0.44, 2)):
+        for j, u in enumerate((-0.18, 0.0, 0.18)):
+            a = (0.62 if j == 1 else 0.42) * s * (1 + 0.16 * math.sin(t * 9 + j * 2 + k + z))
+            p.p([(u - 0.15 * s, 0.14), (u + 0.15 * s, 0.14), (u + 0.09 * s, 0.14 + a * 0.45), (u + 0.05 * math.sin(t * 7 + j + z), 0.14 + a), (u - 0.11 * s, 0.14 + a * 0.4)], c)
+    p.l((-0.34, 0.05), (0.30, 0.16), (180, 105, 50), 0.10)
+    p.l((0.34, 0.05), (-0.30, 0.16), (205, 125, 62), 0.10)
+    for j in range(4):
+        d = (t * 0.7 + j * 0.27 + k * 0.1) % 1
+        p.b(0.2 * math.sin(j * 2.4 + t), 0.55 + 0.45 * d, 0.022 * (1.2 - d), GOLD)
+
+
+def bike(im, x, y, h, t, k):
+    p, c = Pen(im, x, y, h), (PINK, (60, 200, 230), GOLD)[k % 3]
+    for u in (-0.30, 0.30):
+        p.ring(u, 0.24, 0.20, WHITE, 0.045)
+        for j in range(3):
+            a = -t * 5 + j * math.pi / 3
+            p.l((u - 0.18 * math.cos(a), 0.24 - 0.18 * math.sin(a)), (u + 0.18 * math.cos(a), 0.24 + 0.18 * math.sin(a)), (150, 170, 230), 0.02)
+    for a, b in (((-0.30, 0.24), (-0.10, 0.54)), ((-0.10, 0.54), (0.20, 0.54)), ((0.20, 0.54), (0.0, 0.24)), ((0.0, 0.24), (-0.10, 0.54)), ((-0.30, 0.24), (0.0, 0.24)), ((0.30, 0.24), (0.18, 0.70))):
+        p.l(a, b, c, 0.055)
+    p.l((0.18, 0.70), (0.06, 0.74), WHITE, 0.05)
+    p.o(-0.12, 0.60, 0.10, 0.035, RED)
+
+
+def mistletoe(im, x, y, h, t, k):
+    p = Pen(im, x, y, h, 9 * math.sin(t * 2.2 + k))
+    p.l((0, 0.98), (0, 0.66), RED, 0.05)
+    for a in (-62, -30, 30, 62):
+        s, c = math.sin(math.radians(a)), math.cos(math.radians(a))
+        p.o(s * 0.27, 0.62 - c * 0.27, 0.10, 0.26, (60, 190, 90) if abs(a) > 40 else (110, 225, 120), a)
+    for u, v in ((-0.08, 0.60), (0.08, 0.60), (0, 0.48)):
+        p.b(u, v, 0.075, WHITE)
+    for o in (-1, 1):
+        p.p([(0, 0.72), (o * 0.24, 0.84), (o * 0.24, 0.62)], RED)
+
+
+def plug(im, x, y, h, t, k):
+    """A power plug throwing sparks."""
+    p, c = Pen(im, x, y, h, 8 * math.sin(t * 5 + k)), (GOLD, GREEN, RED)[k % 3]
+    p.l((0, 0.02), (0, 0.32), (150, 170, 230), 0.08)
+    p.r(-0.20, 0.30, 0.20, 0.58, c)
+    p.r(-0.13, 0.24, 0.13, 0.32, c)
+    for o in (-1, 1):
+        p.r(o * 0.10 - 0.035, 0.58, o * 0.10 + 0.035, 0.76, WHITE)
+        if int(t * 9 + k + o) % 3:
+            p.l((o * 0.14, 0.80), (o * 0.24, 0.88), (255, 240, 120), 0.04)
+            p.l((o * 0.24, 0.88), (o * 0.18, 0.99), (255, 240, 120), 0.04)
+
+
+def angel(im, x, y, h, t, k):
+    w = 0.07 * math.sin(t * 4 + k)
+    p = Pen(im, x, y + h * 0.03 * math.sin(t * 2 + k), h)
+    for o in (-1, 1):
+        p.o(o * 0.27, 0.54 + w, 0.10, 0.26, (190, 215, 255), -o * 38)
+        p.o(o * 0.21, 0.46 + w, 0.07, 0.18, WHITE, -o * 50)
+    p.p([(-0.27, 0.02), (0.27, 0.02), (0.09, 0.58), (-0.09, 0.58)], ((250, 240, 215), (255, 225, 240), (215, 235, 255))[k % 3])
+    p.r(-0.12, 0.40, 0.12, 0.44, GOLD)
+    p.b(0, 0.70, 0.17, (255, 200, 80))
+    p.b(0, 0.67, 0.135, SKIN)
+    for o in (-1, 1):
+        p.e(o * 0.055, 0.69, 0.03, 0)
+    p.s(0, 0.62, 0.09, RED, 0.8 * sings(t + k * 0.5, 4))
+    cv2.ellipse(im, pt(*p.q(0, 0.93)), (max(2, int(0.15 * h * S)), max(2, int(0.05 * h * S))), 0, 0, 360, c3((255, 225, 90)), max(2, int(0.035 * h * S)), cv2.LINE_AA)
+
+
+def stocking(im, x, y, h, t, k):
+    p, c = Pen(im, x, y, h, 6 * math.sin(t * 2.5 + k)), (RED, GREEN, BLUE)[k % 3]
+    p.r(-0.18, 0.28, 0.14, 0.82, c)
+    p.o(0.10, 0.22, 0.28, 0.15, c)
+    p.o(-0.04, 0.24, 0.15, 0.16, c)
+    p.o(0.29, 0.21, 0.11, 0.12, WHITE)
+    p.r(-0.22, 0.76, 0.18, 0.92, WHITE)
+    p.star(-0.02, 0.53, 0.10, GOLD)
+
+
+def wheel(im, x, y, h, t, k):
+    """A big wheel, turning, lamps all round."""
+    p, a0 = Pen(im, x, y, h), t * 0.9 + k
+    p.l((0, 0.54), (-0.24, 0.0), (170, 185, 240), 0.05)
+    p.l((0, 0.54), (0.24, 0.0), (170, 185, 240), 0.05)
+    p.ring(0, 0.54, 0.38, (255, 225, 130), 0.04)
+    for j in range(8):
+        a = a0 + j * math.tau / 8
+        u, v = 0.38 * math.cos(a), 0.54 + 0.38 * math.sin(a)
+        p.l((0, 0.54), (u, v), (140, 160, 235), 0.022)
+        p.b(u, v, 0.075, FIVE[j % 5])
+    p.b(0, 0.54, 0.07, WHITE)
+
+
+def gem(im, x, y, h, t, k):
+    """An opal: soft colours that slide through the stone."""
+    p = Pen(im, x, y, h, 5 * math.sin(t * 1.6 + k))
+    c = [(120, 235, 225), (255, 170, 215), (175, 160, 255), (255, 225, 165), (150, 210, 255)]
+    q = [(0.40 * math.cos(a), 0.50 + 0.44 * math.sin(a)) for a in np.linspace(0, math.tau, 9)[:8] + math.pi / 8]
+    for j in range(8):
+        p.p([(0, 0.50), q[j], q[(j + 1) % 8]], c[(j + int(t * 2 + k)) % 5])
+    p.p([(u * 0.52, 0.50 + (v - 0.50) * 0.52) for u, v in q], c[(int(t * 2 + k) + 2) % 5])
+    p.p([(-0.12, 0.62), (0.02, 0.68), (-0.06, 0.52)], WHITE)
+    a = 0.5 + 0.5 * math.sin(t * 5 + k)
+    p.star(0.24, 0.80, 0.05 + 0.08 * a, WHITE)
+
+
+def fireball(im, x, y, h, t, k):
+    p = Pen(im, x, y, h)
+    for j in range(5):
+        a = 0.09 * math.sin(t * 11 + j * 1.7 + k)
+        p.p([(-0.30 + 0.12 * j, 0.44), (-0.14 + 0.12 * j, 0.44), (-0.20 + 0.10 * j + a, 0.98 - 0.09 * abs(j - 2) + a)], (RED, ORANGE)[j % 2])
+    p.b(0, 0.38, 0.33, RED)
+    p.b(0, 0.35, 0.26, ORANGE)
+    p.b(0, 0.32, 0.17 + 0.02 * math.sin(t * 10 + k), GOLD)
+    p.b(0, 0.30, 0.08, WHITE)
+
+
+def chicken(im, x, y, h, t, k):
+    """A dancing chicken; it bawks and flaps."""
+    s, c = math.sin(t * 8 + k * math.pi), (WHITE, (255, 215, 90), (255, 160, 110))[k % 3]
+    p = Pen(im, x, y, h, 9 * s, -1 if k % 2 else 1)
+    for o in (-1, 1):
+        p.l((o * 0.09, 0.22), (o * 0.11, 0.04 + 0.05 * max(0, o * s)), ORANGE, 0.045)
+        p.l((o * 0.11 - 0.05, 0.03 + 0.05 * max(0, o * s)), (o * 0.11 + 0.08, 0.03 + 0.05 * max(0, o * s)), ORANGE, 0.04)
+    for j, d in enumerate((RED, ORANGE, GOLD)):
+        p.o(-0.32, 0.46 + 0.10 * j, 0.15, 0.06, d, 150 - 22 * j)
+    p.o(0, 0.36, 0.29, 0.22, c)
+    p.o(0.13, 0.60, 0.13, 0.22, c, -14)
+    p.b(0.17, 0.78, 0.13, c)
+    for j in range(3):
+        p.b(0.09 + 0.07 * j, 0.92, 0.05, RED)
+    m = 0.05 * sings(t + k * 0.4, 12)
+    p.p([(0.28, 0.82 + m), (0.44, 0.78 + m), (0.28, 0.76)], ORANGE)
+    p.p([(0.28, 0.77), (0.41, 0.74 - m), (0.28, 0.72 - m)], (255, 170, 60))
+    p.b(0.29, 0.67, 0.045, RED)
+    p.e(0.20, 0.81, 0.042, 1)
+    p.o(-0.06, 0.38 + 0.05 * s, 0.17, 0.10, (150, 205, 255) if k % 3 == 0 else WHITE, 18 * s)
+
+
+def discoball(im, x, y, h, t, k):
+    p = Pen(im, x, y, h)
+    p.l((0, 0.84), (0, 1.0), WHITE, 0.03)
+    p.b(0, 0.48, 0.37, (110, 130, 220))
+    n = int(t * 5)
+    for i in range(-3, 4):
+        v = 0.48 + 0.10 * i
+        a = math.sqrt(max(0, 0.36 ** 2 - (v - 0.48) ** 2))
+        m = max(2, int(a / 0.055))
+        for j in range(m):
+            u = -a + 2 * a * (j + 0.5) / m
+            c = (WHITE, (170, 200, 255), PINK, (120, 235, 240), (200, 180, 255), GOLD)[(j * 5 + i * 3 + n + k) % 6]
+            p.r(u - 0.8 * a / m, v - 0.036, u + 0.8 * a / m, v + 0.036, c)
+
+
+def boombox(im, x, y, h, t, k):
+    p, c, b = Pen(im, x, y, h, 3 * math.sin(t * 6 + k)), (RED, BLUE, PURPLE)[k % 3], 0.03 * sings(t + k * 0.2, 12)
+    p.l((-0.30, 0.72), (-0.30, 0.86), WHITE, 0.04)
+    p.l((0.30, 0.72), (0.30, 0.86), WHITE, 0.04)
+    p.l((-0.30, 0.86), (0.30, 0.86), WHITE, 0.04)
+    p.r(-0.50, 0.12, 0.50, 0.72, c)
+    for o in (-1, 1):
+        p.b(o * 0.27, 0.38, 0.19, WHITE)
+        p.b(o * 0.27, 0.38, 0.14 + b, (70, 90, 200))
+        p.b(o * 0.27, 0.38, 0.06 + b, GOLD)
+    for j in range(5):
+        a = 0.05 + 0.10 * abs(math.sin(t * 7 + j * 1.3 + k))
+        p.r(-0.13 + 0.055 * j, 0.55, -0.09 + 0.055 * j, 0.55 + a, (GREEN, GOLD, RED)[j // 2])
+
+
+def harp(im, x, y, h, t, k):
+    p = Pen(im, x, y, h, 4 * math.sin(t * 2 + k))
+    for j in range(6):
+        u = -0.20 + 0.075 * j
+        p.l((u + 0.012 * math.sin(t * 22 + j), 0.80 - 0.02 * j), (u + 0.02, 0.18 + 0.045 * j), (WHITE, ICE)[j % 2], 0.018)
+    for a, b in (((-0.28, 0.10), (-0.28, 0.90)), ((-0.28, 0.90), (-0.06, 0.80)), ((-0.06, 0.80), (0.14, 0.72)), ((0.14, 0.72), (0.32, 0.84)), ((0.32, 0.84), (0.10, 0.36)), ((0.10, 0.36), (-0.28, 0.10))):
+        p.l(a, b, GOLD, 0.07)
+    p.b(-0.28, 0.92, 0.06, (255, 235, 150))
+
+
+def balloonsign(im, x, y, h, t, k):
+    """A bunch of three balloons."""
+    p = Pen(im, x, y, h, 5 * math.sin(t * 2 + k))
+    for j, (u, v) in enumerate(((-0.22, 0.68), (0.22, 0.70), (0, 0.80))):
+        p.l((0, 0.05), (u, v - 0.16), WHITE, 0.018)
+        c = FIVE[(j + k) % 5]
+        p.o(u, v, 0.155, 0.19, c)
+        p.o(u - 0.05, v + 0.07, 0.03, 0.05, WHITE)
+
+
+def cheers(im, x, y, h, t, k):
+    """Two glasses that touch, with bubbles."""
+    a = 0.05 * max(0, math.sin(t * 5 + k))
+    for o in (-1, 1):
+        p = Pen(im, x + o * h * (0.17 + a), y, h, o * 13)
+        p.p([(-0.10, 0.90), (0.10, 0.90), (0.06, 0.42), (-0.06, 0.42)], (190, 215, 255))
+        p.p([(-0.09, 0.80), (0.09, 0.80), (0.05, 0.45), (-0.05, 0.45)], GOLD)
+        p.l((0, 0.42), (0, 0.10), WHITE, 0.035)
+        p.o(0, 0.09, 0.11, 0.03, WHITE)
+        for j in range(3):
+            p.b(0.03 * math.sin(j * 3 + k), 0.50 + 0.30 * ((t * 0.8 + j * 0.33) % 1), 0.016, WHITE)
+
+
+def number2(im, x, y, h, t, k):
+    number(im, x, y, h, t, k, "2")
+
+
+def number_dollar(im, x, y, h, t, k):
+    """A gold coin that turns."""
+    p, a = Pen(im, x, y, h), 0.12 + 0.28 * abs(math.cos(t * 2.4 + k))
+    p.o(0, 0.5, a, 0.40, GOLD)
+    p.o(0, 0.5, a * 0.78, 0.32, (255, 235, 140))
+    p.star(0, 0.5, 0.20 * a / 0.4, (240, 150, 20))
+
+
+def globe(im, x, y, h, t, k):
+    p = Pen(im, x, y, h, 10)
+    p.b(0, 0.5, 0.42, (40, 120, 240))
+    for j in range(4):
+        u = ((t * 0.18 + j * 0.27 + k * 0.1) % 1) * 2 - 1
+        a = math.sqrt(max(0.0, 1 - u * u))
+        p.o(u * 0.36, 0.5 + (0.16, -0.12, 0.06, -0.2)[j], 0.13 * a, 0.10, (70, 205, 100))
+    p.o(-0.15, 0.68, 0.06, 0.04, WHITE)
+
+
+def lovephone(im, x, y, h, t, k):
+    """A phone for songs that are not about Christmas: hearts and messages."""
+    p, n = Pen(im, x, y, h, 3 * math.sin(t * 2 + k)), int(t * 0.8 + k)
+    p.r(-0.27, 0.04, 0.27, 0.98, (PINK, PURPLE, (60, 190, 200))[k % 3])
+    p.r(-0.22, 0.14, 0.22, 0.90, (225, 240, 255))
+    p.b(0, 0.09, 0.03, WHITE)
+    for j in range(3):
+        if (n + 3) % 4 >= j:
+            u = -0.05 if j % 2 else 0.05
+            p.r(u - 0.13, 0.70 - 0.17 * j, u + 0.13, 0.82 - 0.17 * j, ((90, 170, 255), (190, 150, 255))[j % 2])
+    _heart(p, 0, 0.25, 0.08, RED)
+
+
+def number3(im, x, y, h, t, k):
+    number(im, x, y, h, t, k, "3")
+
+
+def train(im, x, y, h, t, k):
+    """A steam engine; every other one is a wagon with presents."""
+    p, c = Pen(im, x, y, h), (RED, GREEN, BLUE)[k % 3]
+    if k % 2:
+        p.r(-0.44, 0.20, 0.44, 0.50, c)
+        for j, g in enumerate((GOLD, PINK, WHITE)):
+            p.r(-0.36 + 0.26 * j, 0.50, -0.14 + 0.26 * j, 0.72, g)
+            p.r(-0.27 + 0.26 * j, 0.50, -0.23 + 0.26 * j, 0.72, RED)
+    else:
+        p.r(-0.44, 0.20, -0.10, 0.78, c)
+        p.r(-0.36, 0.52, -0.18, 0.70, (255, 230, 130))
+        p.r(-0.48, 0.76, -0.06, 0.84, GOLD)
+        p.r(-0.10, 0.20, 0.36, 0.54, c)
+        p.b(0.36, 0.37, 0.17, GOLD)
+        p.r(0.16, 0.52, 0.27, 0.74, (120, 135, 220))
+        for j in range(3):
+            d = (t * 0.8 + j / 3) % 1
+            p.b(0.21 - 0.30 * d, 0.80 + 0.26 * d, 0.05 + 0.06 * d, WHITE, 0.9 - 0.4 * d)
+    for u in (-0.30, 0.0, 0.28):
+        p.b(u, 0.13, 0.12, (150, 165, 230))
+        p.l((u, 0.13), (u + 0.09 * math.cos(-t * 6), 0.13 + 0.09 * math.sin(-t * 6)), WHITE, 0.03)
+
+
+def cat(im, x, y, h, t, k):
+    """A cat in a Christmas shirt."""
+    c = ((255, 160, 60), (170, 185, 230), (245, 240, 235))[k % 3]
+    p = Pen(im, x, y, h, 4 * math.sin(t * 4 + k))
+    p.l((0.22, 0.14), (0.42, 0.34 + 0.08 * math.sin(t * 5 + k)), c, 0.07)
+    p.o(0, 0.25, 0.25, 0.24, c)
+    p.r(-0.21, 0.16, 0.21, 0.38, (RED, GREEN, BLUE)[k % 3])
+    p.star(0, 0.27, 0.08, WHITE)
+    for o in (-1, 1):
+        p.p([(o * 0.06, 0.78), (o * 0.25, 0.70), (o * 0.23, 0.98)], c)
+        p.p([(o * 0.12, 0.80), (o * 0.21, 0.76), (o * 0.205, 0.90)], PINK)
+    p.o(0, 0.62, 0.27, 0.21, c)
+    for o in (-1, 1):
+        p.e(o * 0.11, 0.66, 0.06, math.sin(t), (40, 160, 90))
+        for v in (0.55, 0.60):
+            p.l((o * 0.16, v), (o * 0.36, v + 0.02), WHITE, 0.018)
+    p.b(0, 0.58, 0.03, PINK)
+    p.s(0, 0.55, 0.11, RED, sings(t + k * 0.4, 7))
+
+
+def bolt(im, x, y, h, t, k):
+    """Lightning: a soft flicker, no strobe."""
+    p, c = Pen(im, x, y, h, 5 * math.sin(t * 7 + k)), (GOLD, (120, 200, 255), RED)[k % 3]
+    p.p([(0.12, 1.0), (-0.26, 0.46), (-0.04, 0.46), (-0.16, 0.0), (0.28, 0.60), (0.05, 0.60), (0.26, 1.0)], c, 0.85 + 0.15 * math.sin(t * 9 + k * 2))
+
+
+def cocoa(im, x, y, h, t, k):
+    """A steaming mug with marshmallows."""
+    p, c = Pen(im, x, y, h, 3 * math.sin(t * 2 + k)), (RED, GREEN, BLUE)[k % 3]
+    p.ring(0.30, 0.34, 0.14, c, 0.07)
+    p.r(-0.28, 0.08, 0.28, 0.58, c)
+    p.o(0, 0.58, 0.28, 0.07, (170, 95, 50))
+    for u, v in ((-0.12, 0.60), (0.03, 0.62), (0.15, 0.59)):
+        p.r(u - 0.055, v - 0.02, u + 0.055, v + 0.07, WHITE)
+    p.star(0, 0.32, 0.12, WHITE)
+    for j in range(2):
+        for q in range(4):
+            p.b(-0.10 + 0.20 * j + 0.04 * math.sin(t * 3 + q * 1.3 + j), 0.72 + 0.07 * q, 0.022, (200, 215, 255))
+
+
+def manger(im, x, y, h, t, k):
+    p = Pen(im, x, y, h)
+    a = 0.75 + 0.25 * math.sin(t * 2 + k)
+    p.star(0, 0.88, 0.13, (255, 235, 140), 6 * math.sin(t + k))
+    for j in range(5):
+        p.l((0.09 * (j - 2), 0.66), (0.15 * (j - 2), 0.56), (255, 235, 140), 0.022, a)
+    p.l((-0.30, 0.02), (0.22, 0.30), (190, 120, 60), 0.07)
+    p.l((0.30, 0.02), (-0.22, 0.30), (190, 120, 60), 0.07)
+    p.p([(-0.40, 0.42), (0.40, 0.42), (0.28, 0.20), (-0.28, 0.20)], (215, 145, 75))
+    p.o(0, 0.42, 0.38, 0.08, (255, 215, 110))
+    p.o(0.06, 0.47, 0.24, 0.08, WHITE)
+    p.b(-0.20, 0.49, 0.095, SKIN)
+    p.e(-0.17, 0.50, 0.022, 0)
+
+
+def lamb(im, x, y, h, t, k):
+    p, s = Pen(im, x, y, h, 3 * math.sin(t * 3 + k)), math.sin(t * 5 + k)
+    for u in (-0.20, -0.08, 0.10, 0.20):
+        p.l((u, 0.28), (u + 0.02 * s, 0.03), (150, 160, 215), 0.06)
+    for u, v in ((-0.24, 0.42), (-0.12, 0.52), (0.04, 0.53), (0.16, 0.44), (0.05, 0.34), (-0.12, 0.33)):
+        p.b(u, v, 0.15, WHITE)
+    p.o(0.30, 0.56, 0.12, 0.15, (175, 185, 235))
+    p.b(0.27, 0.70, 0.08, WHITE)
+    p.o(0.17, 0.62, 0.08, 0.035, (150, 160, 215), 20)
+    p.e(0.33, 0.60, 0.035, 1)
+
+
+def tent(im, x, y, h, t, k):
+    """A striped circus tent with a waving flag."""
+    p = Pen(im, x, y, h)
+    q = [(-0.42, 0.44), (-0.25, 0.44), (-0.08, 0.44), (0.08, 0.44), (0.25, 0.44), (0.42, 0.44)]
+    c = ((RED, WHITE), (BLUE, GOLD), (PURPLE, WHITE))[k % 3]
+    for j in range(5):
+        p.p([(0, 0.84), q[j], q[j + 1]], c[j % 2])
+        p.r(-0.36 + 0.144 * j, 0.0, -0.216 + 0.144 * j, 0.42, c[j % 2])
+    p.p([(-0.10, 0.0), (0.10, 0.0), (0, 0.32)], (255, 225, 120))
+    for j in range(6):
+        p.b(-0.42 + 0.168 * j, 0.43, 0.035, GOLD if (int(t * 4) + j) % 2 else WHITE)
+    p.l((0, 0.84), (0, 1.0), WHITE, 0.025)
+    p.p([(0, 1.0), (0.17, 0.95 + 0.03 * math.sin(t * 6 + k)), (0, 0.90)], GOLD)
+
+
+def violin(im, x, y, h, t, k):
+    p = Pen(im, x, y, h, -24 + 4 * math.sin(t * 3 + k))
+    c = ((205, 105, 45), (225, 130, 50))[k % 2]
+    p.l((0, 0.52), (0, 0.94), (150, 85, 45), 0.055)
+    p.b(0, 0.96, 0.045, GOLD)
+    p.o(0, 0.20, 0.20, 0.17, c)
+    p.o(0, 0.46, 0.155, 0.13, c)
+    p.r(-0.10, 0.24, 0.10, 0.44, c)
+    for u in (-0.02, 0.02):
+        p.l((u, 0.14), (u, 0.90), WHITE, 0.014)
+    b = 0.12 * math.sin(t * 6 + k)
+    p.l((-0.40 + b, 0.24), (0.44 + b, 0.40), WHITE, 0.03)
+
+
+def snowglobe(im, x, y, h, t, k):
+    p = Pen(im, x, y, h, 5 * math.sin(t * 5 + k))
+    p.b(0, 0.58, 0.38, (120, 180, 245))
+    p.b(0, 0.58, 0.345, (30, 60, 170))
+    p.o(0, 0.34, 0.27, 0.09, WHITE)
+    p.p([(-0.14, 0.38), (0.14, 0.38), (0, 0.62)], GREEN)
+    p.p([(-0.10, 0.52), (0.10, 0.52), (0, 0.74)], GREEN)
+    p.star(0, 0.75, 0.05, GOLD)
+    for j in range(12):
+        a, q = j * 2.4, (t * 0.5 + j * 0.37) % 1
+        p.b(0.27 * math.sin(a + t * 0.8), 0.86 - 0.5 * q, 0.016, WHITE)
+    p.p([(-0.30, 0.02), (0.30, 0.02), (0.24, 0.24), (-0.24, 0.24)], (RED, GREEN, PURPLE)[k % 3])
+    p.r(-0.26, 0.17, 0.26, 0.21, GOLD)
+
+
+def toque(im, x, y, h, t, k):
+    """A winter hat with a bobble."""
+    p, c = Pen(im, x, y, h, 7 * math.sin(t * 4 + k)), ((RED, WHITE), (BLUE, GOLD), (GREEN, WHITE))[k % 3]
+    p.p([(-0.32, 0.20), (0.32, 0.20), (0.28, 0.56), (0.16, 0.76), (-0.16, 0.76), (-0.28, 0.56)], c[0])
+    p.r(-0.30, 0.42, 0.30, 0.52, c[1])
+    p.r(-0.36, 0.12, 0.36, 0.32, c[1])
+    p.b(0, 0.86, 0.12, c[1])
+
+
+def donut(im, x, y, h, t, k):
+    p = Pen(im, x, y, h, 20 * math.sin(t * 1.5 + k))
+    p.ring(0, 0.5, 0.29, (215, 145, 70), 0.24)
+    p.ring(0, 0.51, 0.29, (PINK, (150, 85, 45), WHITE)[k % 3], 0.17)
+    for j in range(10):
+        a = j * 0.63
+        p.b(0.29 * math.cos(a) + 0.03 * math.sin(j * 5), 0.51 + 0.29 * math.sin(a), 0.022, FIVE[j % 5])
+
+
+def witchhat(im, x, y, h, t, k):
+    """A pointed hat in lit greens and purples, with a buckle."""
+    p, s, c = Pen(im, x, y, h, 4 * math.sin(t * 2.4 + k)), 0.05 * math.sin(t * 3 + k), ((60, 190, 90), (150, 80, 235))[k % 2]
+    p.p([(-0.24, 0.20), (0.24, 0.20), (0.14, 0.60), (0.20 + s, 0.96), (-0.02, 0.76), (-0.14, 0.56)], c)
+    p.o(0, 0.18, 0.46, 0.09, c)
+    p.r(-0.235, 0.21, 0.235, 0.32, GOLD)
+    p.r(-0.07, 0.20, 0.07, 0.33, WHITE)
+
+
+def jukebox(im, x, y, h, t, k):
+    p, n = Pen(im, x, y, h), int(t * 4 + k)
+    for j, c in enumerate((RED, GOLD, (60, 210, 230))):
+        r = 0.34 - 0.06 * j
+        p.b(0, 0.62, r, (RED, GOLD, (60, 210, 230), PINK)[(j + n) % 4])
+        p.r(-r, 0.06, r, 0.62, (RED, GOLD, (60, 210, 230), PINK)[(j + n) % 4])
+    p.b(0, 0.62, 0.16, (70, 60, 190))
+    p.b(0, 0.62, 0.12, WHITE)
+    p.b(0, 0.62, 0.05, RED)
+    p.l((0, 0.62), (0.11 * math.cos(-t * 4), 0.62 + 0.11 * math.sin(-t * 4)), (90, 110, 220), 0.02)
+    for j in range(5):
+        p.r(-0.16 + 0.07 * j, 0.12, -0.12 + 0.07 * j, 0.20 + 0.20 * abs(math.sin(t * 6 + j * 1.2)), (110, 60, 220))
+
+
+def shoe(im, x, y, h, t, k):
+    """A dancing shoe that taps."""
+    c = (RED, (60, 160, 255), GOLD)[k % 3]
+    p = Pen(im, x, y, h, 12 * max(0.0, math.sin(t * 7 + k)), -1 if k % 2 else 1)
+    p.p([(-0.36, 0.20), (0.44, 0.20), (0.42, 0.36), (0.12, 0.46), (-0.02, 0.74), (-0.36, 0.74)], c)
+    p.r(-0.38, 0.12, 0.46, 0.21, WHITE)
+    for j in range(3):
+        p.l((-0.04 + 0.07 * j, 0.62 - 0.08 * j), (0.08 + 0.07 * j, 0.68 - 0.08 * j), WHITE, 0.03)
+    p.star(-0.20, 0.48, 0.09, WHITE)
+
+
+def sunglasses(im, x, y, h, t, k):
+    p, c = Pen(im, x, y, h, 6 * math.sin(t * 3 + k)), (PINK, GOLD, (60, 210, 230))[k % 3]
+    for o in (-1, 1):
+        p.o(o * 0.24, 0.48, 0.22, 0.18, c)
+        p.o(o * 0.24, 0.48, 0.165, 0.13, (60, 90, 220))
+        p.l((o * 0.24 - 0.08, 0.46), (o * 0.24 + 0.02, 0.56), WHITE, 0.03)
+        p.l((o * 0.44, 0.54), (o * 0.50, 0.60), c, 0.05)
+    p.l((-0.06, 0.52), (0.06, 0.52), c, 0.05)
+
+
+def seawave(im, x, y, h, t, k):
+    """A curling sea wave with a foam edge."""
+    p, c = Pen(im, x, y, h, 5 * math.sin(t * 2.2 + k)), ((40, 130, 235), (30, 180, 220))[k % 2]
+    top = [(-0.48, 0.12), (-0.34, 0.34), (-0.20, 0.62), (0.00, 0.82), (0.22, 0.84), (0.38, 0.70), (0.40, 0.54)]
+    p.p(top + [(0.28, 0.62), (0.14, 0.62), (0.06, 0.48), (0.10, 0.32), (0.24, 0.20), (0.50, 0.12)], c)
+    for a, b in zip(top, top[1:]):
+        p.l(a, b, WHITE, 0.06)
+    for j, (u, v) in enumerate(((0.40, 0.50), (0.32, 0.56), (0.46, 0.60))):
+        p.b(u, v + 0.02 * math.sin(t * 5 + j), 0.055, WHITE)
+    p.l((-0.24, 0.26), (-0.06, 0.58), (150, 220, 255), 0.04)
+    p.l((-0.06, 0.22), (0.02, 0.36), (150, 220, 255), 0.04)

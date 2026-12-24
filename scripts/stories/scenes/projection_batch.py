@@ -1,0 +1,73 @@
+"""Masters and Pi files for a list of songs, one after another; a song whose Pi file exists is skipped.
+
+    python projection_batch.py KEY [KEY ..]      or  christmas / others (projection_plans2.py) / more (projection_plans3.py, playlist order)
+
+Each song is drawn once without the window cut-outs (F:/.../Projection-Playlist/masters), then cut with masters/mask.png into
+Projection/For FPP. The cut runs while the next song is drawn. The FPP folder only ever receives finished files.
+"""
+import os
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import projection_mask
+from projection_plans import SONGS
+from projection_plans2 import CHRISTMAS, OTHERS
+from projection_plans3 import MORE
+
+MASTERS = Path("F:/ShowFolderAI/SongWork/Projection-Playlist/masters")
+FPP = Path("E:/2023/ShowFolder3D/Projection/For FPP")
+
+
+def frames(p):
+    return int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=nb_frames", "-of", "csv=p=0", str(p)],
+                              capture_output=True, text=True, check=True).stdout)
+
+
+def cut(key, master, out):
+    t, tmp = time.time(), MASTERS / f"{key}.cut.mp4"
+    projection_mask.apply(str(master), str(MASTERS / "mask.png"), str(tmp))
+    a, b = frames(master), frames(tmp)
+    if a != b:
+        raise RuntimeError(f"{key}: master {a} frames, cut {b}")
+    part = out.with_suffix(".part")
+    import shutil
+    shutil.copyfile(tmp, part)
+    os.replace(part, out)
+    tmp.unlink()
+    print(f"{time.strftime('%H:%M')} DONE {out.name} ({b / 30:.0f} s, cut {time.time() - t:.0f} s)", flush=True)
+
+
+def main():
+    keys = [k for a in sys.argv[1:] for k in ({"christmas": CHRISTMAS, "others": OTHERS, "more": list(MORE)}.get(a) or [a])]
+    MASTERS.mkdir(parents=True, exist_ok=True)
+    projection_mask.mask(str(MASTERS / "mask.png"))
+    jobs, bad = [], []
+    with ThreadPoolExecutor(1) as ex:
+        for k in keys:
+            stem = SONGS[k]["media"].rsplit(".", 1)[0]
+            master, out, t = MASTERS / f"{stem}.mp4", FPP / f"{stem}.mp4", time.time()
+            if out.exists():
+                print("skip", out.name, flush=True)
+                continue
+            r = subprocess.run([sys.executable, "projection_show.py", k, "video", str(master), "--master"], capture_output=True, text=True)
+            if r.returncode:
+                bad.append(k)
+                print("FAILED", k, r.stderr[-600:], flush=True)
+                continue
+            print(f"{time.strftime('%H:%M')} drawn {k} {time.time() - t:.0f} s", flush=True)
+            jobs.append((k, ex.submit(cut, k, master, out)))
+        for k, j in jobs:
+            try:
+                j.result()
+            except Exception as e:                                   # noqa: BLE001
+                bad.append(k)
+                print("FAILED cut", k, e, flush=True)
+    print("ALL DONE" if not bad else f"FINISHED WITH FAILURES: {bad}", flush=True)
+    sys.exit(bool(bad))
+
+
+if __name__ == "__main__":
+    main()

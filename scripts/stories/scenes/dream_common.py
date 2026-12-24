@@ -8,6 +8,7 @@ windmill, lean-back solo, jump, and pop-art colourways that change on the beat i
 half beat like an old console. Words: single hook words only.
 """
 
+import json
 import math
 import sys
 from pathlib import Path
@@ -37,6 +38,19 @@ CH = ";".join(f"{a}-{b}" for a, b in DROPS)
 COLS = {"intro": (VIO, AQUA), "verse1": (AQUA, PURP), "pre1": (SUN, FUCH), "break1": (VIO, HOT), "verse2": (ACID, VIO),
         "rise1": (TANG, SUN), "drop1": (FUCH, ACID), "solo": (AQUA, HOT), "drop2": (SUN, PURP), "wave1": (AQUA, FUCH),
         "wave2": (ACID, TANG), "wave3": (SUN, FUCH), "scream": (WHITE, PURP), "drop3": (FUCH, AQUA), "outro": (VIO, AQUA)}
+# v4: every loud part has its own four neons, so the choruses build instead of all looking alike (all six only at the end)
+ICE, AMBER = (150, 214, 255), (255, 170, 30)
+HUES = {"rise1": (TANG, SUN, FUCH, AMBER), "drop1": (FUCH, AMBER, VIO, HOT), "drop2": (AQUA, ACID, VIO, SUN),
+        "wave1": (AQUA, VIO, ICE, PURP), "wave2": (AMBER, FUCH, SUN, TANG), "wave3": (FUCH, AQUA, SUN, VIO),
+        "scream": (ICE, PURP, WHITE, AQUA), "drop3": (FUCH, AQUA, TANG, ACID, VIO, SUN)}
+HUES_ALL = HUES["drop3"]
+
+
+def hue(part, k):
+    h = HUES.get(part, HUES_ALL)
+    return h[k % len(h)]
+
+
 # colour ramps for the psychedelic bands: neighbours contrast in hue, dark gaps keep the LEDs from washing to white
 D1, D2 = (40, 0, 90), (0, 40, 90)
 RAMPS = {"calm": (D1, VIO, D2, AQUA, D1, PURP), "warm": (D1, TANG, SUN, TANG, D1, FUCH), "acid": (D2, ACID, D1, FUCH, D2, SUN),
@@ -532,6 +546,33 @@ def vtext(s, text, cols, shade, gap=-1, scale=1):
             y += im.height + gap
     tag = "-".join(f"{c[0]}{c[2]}" for c in cols)
     return s.drawn(f"dream_vt{text}{scale}_{tag}_{shade[0]}", w, h, draw)
+
+
+# ------------------------------------------------------------------------------- the real drums (drums.json, from the stem)
+_DR = Path("F:/ShowFolderAI/SongWork/Aerosmith-Dream-On/drums.json")
+DRUMS = json.loads(_DR.read_text()) if _DR.exists() else {"kick": [], "snare": [], "cym": [], "on": []}
+
+
+def drumming(t):
+    """True while the drum kit is really playing."""
+    return any(a <= t < b for a, b in DRUMS["on"])
+
+
+def drum_steps(c, a, b, div=4):
+    """(start, end, hit letters) for drummer_im: kick k, snare l / r in turn, crash c - each on what the record plays."""
+    out, side = [], 0
+    for p, q in steps(c, a, b, div):
+        h = lambda n: any(p - 0.04 <= t < q - 0.04 for t in DRUMS[n])                                   # noqa: E731
+        s = ("c" if h("cym") else "") + ("k" if h("kick") else "")
+        if h("snare"):
+            s += "lr"[side % 2]
+            side += 1
+        s = "c" if "c" in s else s
+        if out and out[-1][2] == s == "":
+            out[-1] = (out[-1][0], q, s)
+        else:
+            out.append((p, q, s))
+    return out
 
 
 def part_of(t):
