@@ -513,3 +513,206 @@ def seawave(im, x, y, h, t, k):
         p.b(u, v + 0.02 * math.sin(t * 5 + j), 0.055, WHITE)
     p.l((-0.24, 0.26), (-0.06, 0.58), (150, 220, 255), 0.04)
     p.l((-0.06, 0.22), (0.02, 0.36), (150, 220, 255), 0.04)
+
+
+def firefly(im, x, y, h, t, k):
+    """A firefly whose tail glows and dims."""
+    g = 0.45 + 0.55 * (0.5 + 0.5 * math.sin(t * 2.6 + k * 1.7))
+    p = Pen(im, x, y + h * 0.05 * math.sin(t * 2 + k), h, 10 * math.sin(t * 1.4 + k), -1 if k % 2 else 1)
+    p.b(-0.20, 0.36, 0.14 + 0.14 * g, (170, 200, 40), 0.75)
+    for o, w in ((-1, 0.10), (1, 0.16)):
+        p.o(-0.04 + o * 0.07, 0.72, 0.09, 0.22 + 0.03 * math.sin(t * 22 + o), (170, 225, 255), o * 24 + 10)
+    p.o(-0.20, 0.38, 0.19, 0.15, (255, 240, 70), 18, 0.6 + 0.4 * g)
+    p.o(0.03, 0.48, 0.16, 0.12, (225, 110, 60), 18)
+    p.b(0.24, 0.58, 0.14, (255, 160, 80))
+    p.e(0.29, 0.61, 0.065, 0.4)
+    p.l((0.24, 0.70), (0.20, 0.88), (255, 200, 110), 0.03)
+    p.l((0.30, 0.70), (0.38, 0.86), (255, 200, 110), 0.03)
+
+
+def lollipop(im, x, y, h, t, k):
+    p, c = Pen(im, x, y, h, 7 * math.sin(t * 2.4 + k)), (PINK, (90, 220, 255), GOLD)[k % 3]
+    p.l((0, 0.02), (0, 0.46), WHITE, 0.07)
+    p.b(0, 0.66, 0.31, c)
+    q = [(r * math.cos(a), 0.66 + r * math.sin(a)) for r, a in zip(np.linspace(0.02, 0.27, 26), np.linspace(0, 12, 26) - t * 1.5)]
+    for a, b in zip(q, q[1:]):
+        p.l(a, b, WHITE, 0.06)
+
+
+def boot(im, x, y, h, t, k):
+    """A cowboy boot that taps its toe."""
+    a, b = (((215, 105, 45), GOLD), ((225, 50, 60), WHITE), ((60, 140, 235), GOLD))[k % 3]
+    p = Pen(im, x, y, h, 8 * max(0.0, math.sin(t * 6 + k)), -1 if k % 2 else 1)
+    p.p([(-0.26, 0.98), (-0.13, 0.90), (0.00, 0.98), (0.10, 0.96), (0.10, 0.46), (0.26, 0.34), (0.46, 0.24), (0.48, 0.12), (-0.24, 0.12), (-0.26, 0.40)], a)
+    p.r(-0.28, 0.02, -0.10, 0.14, b)
+    p.p([(-0.12, 0.14), (0.50, 0.14), (0.48, 0.07), (0.06, 0.07)], b)
+    p.l((-0.26, 0.95), (-0.13, 0.87), b, 0.05)
+    p.l((-0.13, 0.87), (0.09, 0.94), b, 0.05)
+    p.star(-0.08, 0.62, 0.12, b)
+
+
+def lonestar(im, x, y, h, t, k):
+    """The flag with one star, waving on its pole."""
+    p, n = Pen(im, x, y, h), 12
+    p.l((-0.46, 0.02), (-0.46, 0.96), GOLD, 0.05)
+    p.b(-0.46, 0.98, 0.045, GOLD)
+    w = lambda u: 0.035 * (u + 0.44) * 1.6 * math.sin(u * 7 - t * 5 + k)                                           # noqa: E731
+    for j in range(n):
+        u, v = -0.44 + 0.94 * j / n, -0.44 + 0.94 * (j + 1) / n + 0.004
+        for lo, hi, col in (((0.36, 0.92, (40, 80, 220)),) if j < n // 3 else ((0.64, 0.92, WHITE), (0.36, 0.64, (225, 35, 50)))):
+            p.p([(u, lo + w(u)), (v, lo + w(v)), (v, hi + w(v)), (u, hi + w(u))], col)
+    p.star(-0.285, 0.64 + w(-0.285), 0.12, WHITE)
+
+
+def candle(im, x, y, h, t, k):
+    """A plain church candle with a holder; the flame flickers."""
+    p, w = Pen(im, x, y, h), 0.02 * math.sin(t * 9 + k * 2)
+    p.o(0, 0.08, 0.27, 0.07, GOLD)
+    p.r(-0.12, 0.08, 0.12, 0.60, (255, 244, 220))
+    p.r(0.04, 0.08, 0.12, 0.60, (235, 205, 160))
+    p.l((0, 0.60), (0, 0.67), (150, 90, 50), 0.03)
+    p.p([(-0.10, 0.75), (0.10, 0.75), (w, 1.02)], ORANGE)
+    p.b(0, 0.74, 0.10, ORANGE)
+    p.b(0, 0.73, 0.055, (255, 245, 150))
+
+
+def church(im, x, y, h, t, k):
+    """A small church with lit windows; the bell in the tower swings."""
+    p, a = Pen(im, x, y, h), 0.5 * math.sin(t * 4 + k)
+    p.r(-0.12, 0.04, 0.44, 0.42, (225, 205, 180))
+    p.p([(-0.16, 0.42), (0.48, 0.42), (0.36, 0.60), (-0.10, 0.60)], (215, 70, 60))
+    p.r(-0.40, 0.04, -0.10, 0.70, (245, 230, 205))
+    p.p([(-0.44, 0.70), (-0.06, 0.70), (-0.25, 0.93)], (215, 70, 60))
+    p.l((-0.25, 0.91), (-0.25, 1.04), GOLD, 0.035)
+    p.l((-0.30, 0.99), (-0.20, 0.99), GOLD, 0.035)
+    p.r(-0.35, 0.46, -0.15, 0.68, (70, 90, 190))
+    u, v = -0.25 + 0.08 * math.sin(a), 0.66 - 0.10 * math.cos(a)
+    p.l((-0.25, 0.67), (u, v), GOLD, 0.03)
+    p.b(u, v, 0.065, GOLD)
+    p.r(-0.31, 0.04, -0.19, 0.26, (150, 85, 45))
+    for j in range(3):
+        p.o(0.02 + 0.15 * j, 0.23, 0.045, 0.10, (255, 215, 90))
+
+
+def wizardhat(im, x, y, h, t, k):
+    """A tall pointed blue hat with stars."""
+    p, s = Pen(im, x, y, h, 4 * math.sin(t * 2 + k)), 0.04 * math.sin(t * 3 + k)
+    p.p([(-0.30, 0.12), (0.30, 0.12), (0.12, 0.66), (0.10 + s, 0.98), (-0.13, 0.62)], (60, 90, 240))
+    p.o(0, 0.12, 0.34, 0.07, (100, 140, 255))
+    p.star(-0.10, 0.30, 0.10, GOLD, t * 40)
+    p.star(0.12, 0.42, 0.075, WHITE, -t * 40)
+    p.star(-0.02, 0.62, 0.06, GOLD, t * 40)
+
+
+# ---- "That Time Of Year": the Advent calendar of the garage door, same doors at the same moments (adv_common.DOORS)
+import adv_common as A  # noqa: E402
+from projection_cast import GOLD, GREEN, ORANGE, WHITE, ball, box, poly  # noqa: E402
+
+
+@lru_cache(None)
+def _adv(kind, name, v):
+    """The song's own pixel art, 48 high, as a float picture."""
+    im = A.item_im(name, 48, v) if kind == "item" else A.pip_im(48, v, name)
+    return np.asarray(im, np.float32) / 255
+
+
+def _advbeat(t):
+    return max(0, int(np.searchsorted(SONG["beats"], t)) - 1)
+
+
+def _advleaf(im, x, y, h, n, f, room, glow=1.0):
+    """One door: gold frame, lit room, two leaves that fold back; f 0 shut .. 1 open, n its number."""
+    w = h * 0.52
+    box(im, x - w, y, x + w, y + h, GOLD)
+    a, lo, hi = w * 0.90, y + h * 0.05, y + h * 0.95
+    box(im, x - a, lo, x + a, hi, tuple(int(c * 0.8 + 30) for c in room))
+    for o in (-1, 1):
+        u = a * (1 - f)                                              # the leaf's free edge moves to the frame and past it
+        if f < 0.97:
+            box(im, min(x + o * a, x + o * (a - u)), lo, max(x + o * a, x + o * (a - u)), hi, tuple(int(c * glow) for c in (222, 48, 34)))
+            for v in (0.12, 0.54):
+                m, q = x + o * (a - u / 2), u * 0.30
+                box(im, m - q, y + h * v, m + q, y + h * (v + 0.32), tuple(int(c * glow) for c in (255, 110, 60)))
+            ball(im, x + o * (a - u * 0.88), y + h * 0.48, h * 0.03, GOLD)
+        s = h * 0.13 * f                                             # folded back beside the frame
+        if s > 0.3:
+            poly(im, [(x + o * w, y), (x + o * (w + s), y - h * 0.03), (x + o * (w + s), y + h * 1.03), (x + o * w, y + h)], (222, 48, 34))
+    if f < 0.05 and h > 30:
+        ball(im, x, y + h * 0.5, h * 0.27, GOLD)
+        ball(im, x, y + h * 0.5, h * 0.235, (110, 0, 120))
+        q = 5.0 * len(str(n))
+        word(im, str(n), x - q, x + q, round(y + h * 0.5 - 6.5), round(y + h * 0.5 + 6.5), 1.0, WHITE, (110, 0, 120))
+
+
+def advdoor(im, x, y, h, t, k):
+    """Odd doors open on the left piece of siding, even ones on the right."""
+    t -= k * 0.5
+    y = 157
+    if t > 46:                                                       # the doors stay put when the scene behind them changes
+        h = 44
+    mine = [(s, n, i + 1) for i, (s, n) in enumerate(A.DOORS[:23]) if i % 2 == k % 2]
+    now = max([j for j, v in enumerate(mine) if v[0] - 0.55 <= t], default=0)
+    s, name, n = mine[now]
+    f = ease((t - s) / 0.35)
+    _advleaf(im, x, y, h, n, f, A.ITEM_COL[name])
+    if f > 0.4:
+        g = ease((t - s - 0.12) / 0.25) * (1.12 - 0.12 * ease((t - s - 0.37) / 0.2))
+        a = _adv("item", name, _advbeat(t) % 2)
+        paste(im, a, x, y + h * 0.5, max(0.05, h * 0.74 * g / 48))
+
+
+def advpip(im, x, y, h, t, k):
+    a = _adv("pip", "cheer" if _advbeat(t) // 4 % 2 else "point", _advbeat(t) % 2)
+    paste(im, a, x, y + h * 0.5, h / 48)
+
+
+def advlast(im, x, y, h, t, k):
+    """Door 24, shut in the night: it glows a little more each bar and starts to open into the last chorus."""
+    t -= k * 0.5
+    g = min(1.0, max(0.0, (t - 160.4) / 21))
+    im[:] = np.maximum(im, up((shine(x, 179, 24 + 18 * g + 2 * math.sin(t * 2), (255, 190, 60), 0.35 + 0.6 * g)).astype(np.float32)))
+    _advleaf(im, x, 157, h, 24, ease((t - 182.0) / 0.7), (255, 220, 120), 0.6 + 0.4 * g)
+
+
+def advtree(im, x, y, h, t, k):
+    paste(im, _adv("item", "tree", _advbeat(t) % 2), x, y + h * 0.5, h * 1.12 / 48)
+
+
+def aditem(im, x, y, h, t, k):
+    """The traditions seen so far, one after another in the row."""
+    n = max(1, sum(s <= t for s, _ in A.DOORS[:23]))
+    paste(im, _adv("item", A.DOORS[(k * 5 + n - 1) % n if n < 8 else (k * 5) % n][1], (_advbeat(t) + k) % 2), x, y + h * 0.5, h / 48)
+
+
+def adnow(im, x, y, h, t, k):
+    """What is behind the newest door, big along the roof."""
+    t -= k * 0.37
+    s, name = [d for d in A.DOORS[:23] if d[0] <= max(t, A.DOORS[0][0])][-1]
+    f = max(0.05, ease((t - s - 0.06 * k) / 0.3)) if t > s else 1.0
+    paste(im, _adv("item", name, (_advbeat(t) + k) % 2), x, y + h * 0.5, h * f / 48)
+
+
+def w_calendar(t, c):
+    return sky((20, 10, 80), (90, 20, 110))
+
+
+def o_calendar(im, t, c):
+    """All 24 doors on the bare siding, twelve a side: shut with their numbers, or open and lit."""
+    late, b = t > 200, _advbeat(t)
+    faces = (GREEN, (222, 48, 34), (35, 125, 220), (190, 80, 220))
+    for i in range(24):
+        col, r = i % 12 % 4, i % 12 // 4
+        wide = 15.6 if i < 12 else 13.4
+        x, y = (0.5 if i < 12 else 210) + wide * (col + 0.5), 199.5 - 17.5 * r
+        q = wide * 0.46
+        wink = 0.95 if (b // 2 * 7 + 3) % 24 == i else 0.55
+        if late:
+            box(im, x - q, y - 7.8, x + q, y + 7.8, GOLD if (b + i) % 2 else ORANGE)
+            box(im, x - q + 0.9, y - 6.9, x + q - 0.9, y + 6.9, A.ITEM_COL[A.DOORS[i][1]])
+            paste(im, _adv("item", A.DOORS[i][1], (b + i) % 2), x, y, 2 * (q - 1.2) / 48)
+        else:
+            box(im, x - q, y - 7.8, x + q, y + 7.8, tuple(int(v * wink) for v in GOLD))
+            box(im, x - q + 0.9, y - 6.9, x + q - 0.9, y + 6.9, tuple(int(v * wink) for v in faces[(i * 3 + i // 4) % 4]))
+            m = 1.9 * len(str(i + 1))
+            word(im, str(i + 1), x - m, x + m, y - 3.6, y + 3.6, min(1.0, wink + 0.2), WHITE, (60, 0, 70))
+    snow(im, t, 40 if late else 90)

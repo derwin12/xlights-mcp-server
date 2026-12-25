@@ -662,10 +662,10 @@ def video(out):
     cut = [round(n * i / k / 30) * 30 for i in range(k)] + [n]
     work = WORK / "parts"                                            # the FPP folder only ever holds finished videos
     work.mkdir(parents=True, exist_ok=True)
-    jobs = [(str(work / f"{out.stem}.part{i:02d}.mp4"), cut[i], cut[i + 1]) for i in range(k)]
+    jobs = [(str(work / f"part{i:02d}.mp4"), cut[i], cut[i + 1]) for i in range(k)]
     with ProcessPoolExecutor(10) as ex:
         parts = list(ex.map(part_video, jobs))
-    lst, whole = work / "parts.txt", work / out.name
+    lst, whole = work / "parts.txt", work / "whole.mp4"           # plain names: an apostrophe in a title breaks the list
     lst.write_text("".join(f"file '{Path(p).as_posix()}'\n" for p in parts), encoding="utf-8")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", "-an", "-movflags", "+faststart", str(whole)],
                    check=True)
