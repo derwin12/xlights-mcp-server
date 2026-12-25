@@ -564,6 +564,76 @@ def lonestar(im, x, y, h, t, k):
     p.star(-0.285, 0.64 + w(-0.285), 0.12, WHITE)
 
 
+def fastcar(im, x, y, h, t, k):
+    """A long coupe with its headlight on."""
+    p, c = Pen(im, x, y, h * 1.15), (RED, (60, 150, 255), GOLD, (60, 210, 170))[k % 4]
+    p.p([(0.46, 0.27), (0.80, 0.36), (0.80, 0.12), (0.46, 0.21)], (255, 240, 150), 0.7)
+    p.p([(-0.50, 0.13), (0.50, 0.13), (0.50, 0.28), (0.20, 0.35), (0.04, 0.52), (-0.24, 0.52), (-0.38, 0.35), (-0.50, 0.33)], c)
+    p.p([(0.01, 0.48), (0.13, 0.35), (-0.07, 0.35), (-0.07, 0.48)], (190, 235, 255))
+    p.p([(-0.11, 0.48), (-0.11, 0.35), (-0.32, 0.35), (-0.22, 0.48)], (190, 235, 255))
+    p.r(-0.44, 0.21, 0.44, 0.245, WHITE)
+    p.b(0.47, 0.24, 0.04, WHITE)
+    p.r(-0.51, 0.23, -0.46, 0.31, (255, 70, 60))
+    for u in (-0.28, 0.29):
+        p.b(u, 0.12, 0.11, (90, 100, 160))
+        p.b(u, 0.12, 0.06, WHITE)
+        p.l((u - 0.07 * math.cos(-t * 12), 0.12 - 0.07 * math.sin(-t * 12)), (u + 0.07 * math.cos(-t * 12), 0.12 + 0.07 * math.sin(-t * 12)), (90, 100, 160), 0.03)
+
+
+def cart(im, x, y, h, t, k):
+    """A full shopping cart."""
+    p = Pen(im, x, y, h, 3 * math.sin(t * 3 + k))
+    for j, g in enumerate(((255, 150, 40), (90, 210, 90), RED, (255, 230, 120))):
+        p.r(-0.22 + 0.15 * j, 0.58, -0.09 + 0.15 * j, (0.82, 0.74, 0.88, 0.70)[(j + k) % 4], g)
+    p.p([(-0.32, 0.64), (0.44, 0.64), (0.34, 0.30), (-0.22, 0.30)], (80, 170, 250))
+    for j in range(4):
+        p.l((-0.17 + 0.15 * j, 0.62), (-0.13 + 0.13 * j, 0.32), WHITE, 0.025)
+    p.l((-0.28, 0.47), (0.39, 0.47), WHITE, 0.025)
+    p.l((-0.46, 0.76), (-0.31, 0.72), RED, 0.06)
+    p.l((-0.32, 0.72), (-0.18, 0.18), (190, 215, 255), 0.05)
+    p.l((-0.18, 0.18), (0.32, 0.18), (190, 215, 255), 0.05)
+    for u in (-0.14, 0.28):
+        p.b(u, 0.09, 0.075, GOLD)
+
+
+def home(im, x, y, h, t, k):
+    """A house with a red roof, no snow."""
+    p, c = Pen(im, x, y, h), ((255, 215, 140), (140, 200, 255), (170, 225, 150))[k % 3]
+    p.r(0.18, 0.60, 0.29, 0.90, (200, 90, 60))
+    p.r(-0.34, 0, 0.34, 0.52, c)
+    p.p([(-0.44, 0.50), (0.44, 0.50), (0, 0.92)], (225, 60, 50))
+    for o in (-1, 1):
+        p.r(o * 0.21 - 0.08, 0.20, o * 0.21 + 0.08, 0.38, WHITE)
+        p.r(o * 0.21 - 0.06, 0.22, o * 0.21 + 0.06, 0.36, (255, 190, 50))
+    p.r(-0.075, 0, 0.075, 0.30, (120, 80, 200))
+
+
+def w_city(t, c):
+    """A city at night sliding past, windows lit."""
+    out = np.zeros((HH, HW, 3), np.float32) + rgb((16, 20, 74))
+    out += np.clip(1 - UP, 0, 1)[..., None] * rgb((110, 40, 110)) * 0.6
+    for n, (wide, sp, dim) in enumerate(((27, 3, 0.55), (36, 9, 1.0))):
+        u = (XX + t * sp) / wide + 40 * n
+        i = np.floor(u).astype(int)
+        top = 0.42 + 0.46 * np.mod(i * 0.618 + 0.3 * n, 1) - 0.16 * n
+        body = (UP < top) & (np.mod(u, 1) > 0.05)
+        pal = np.array([rgb(q) for q in ((44, 54, 130), (70, 50, 130), (34, 74, 130))])
+        out = np.where(body[..., None], pal[i % 3] * dim, out)
+        a, b = np.mod(u, 1) * 4, YY / 7.5
+        lit = np.mod(np.sin((i * 4 + np.floor(a)) * 12.9 + np.floor(b) * 78.2) * 43758.5, 1) > 0.45
+        pane = body & lit & (np.abs(np.mod(a, 1) - 0.5) < 0.3) & (np.abs(np.mod(b, 1) - 0.5) < 0.3) & (UP < top - 0.05)
+        out = np.where(pane[..., None], rgb((255, 206, 96)) * (0.5 + 0.5 * n), out)
+    return out
+
+
+def r_road(t, c):
+    """A road rushing by under the cars."""
+    out = rgb((56, 66, 118)) * (0.8 + 0.3 * FINE[HS:, :, None])
+    out = np.where((np.abs(RY - 146) < 1.8)[..., None], rgb((235, 240, 255)), out)
+    dash = (np.abs(RY - 131) < 2.4) & (np.mod((RX + t * 70) / 48, 1) < 0.55)
+    return np.where(dash[..., None], rgb((255, 206, 60)), out)
+
+
 def candle(im, x, y, h, t, k):
     """A plain church candle with a holder; the flame flickers."""
     p, w = Pen(im, x, y, h), 0.02 * math.sin(t * 9 + k * 2)
