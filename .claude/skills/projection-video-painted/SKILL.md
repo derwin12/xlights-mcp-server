@@ -41,3 +41,9 @@ Needs `ffmpeg` on PATH, and `opencv-python-headless`, `numpy`, `Pillow`.
 ## Status
 First song: The End Of The World (`eotw`). Checked as stills on the computer only. **Not yet projected on the house.** After the test, write the
 result here (brightness on the roof, what reads from the street) before making more songs.
+
+## Showing it on the xLights house preview
+The user added two Custom models to the layout, `Projection Wall` (160x25) and `Projection Roof` (192x40), on no controller. Both play the
+**one projector video**, each with its own crop (user 2026-12-27: no separate cut files). Percent, up from the bottom:
+- Wall: left 0, right 83, bottom 47, top 68. Roof: left 0, right 100, bottom 32, top 47.
+- `python scripts/add_projection_preview.py SEQ.xsq NEW.xsq "Projection/Painted test/<media name>.mp4"` adds both effects.

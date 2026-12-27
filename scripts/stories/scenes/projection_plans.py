@@ -190,7 +190,7 @@ SONGS = {
         plan=[(0, "village", "snow", "house", "pine", "sway"), (22, "snow", "snow", "racer", "house", "sway"), (44, "green", "snow", "ribbon", "light", "hop"), (66, "village", "snow", "snowman", ("house", "pine"), "hop"), (88, "night", "snow", "house", "star", "sway"),
               (110, "stripes", "floor", "heart", ("gift", "bauble"), "hop"), (132, "snow", "snow", "snowman", "racer", "swim"), (152, "village", "snow", "house", ("pine", "heart"), "hop")]),
     "eotw": dict(
-        seq="SIENNA SPIRO - The End Of The World (2026) v11", media="SIENNA SPIRO - The End Of The World (2026).mp3", secs=169.5, lyrics=["Lyrics"], end=168.5, size=30,
+        seq="SIENNA SPIRO - The End Of The World (2026) v12", media="SIENNA SPIRO - The End Of The World (2026).mp3", secs=169.5, lyrics=["Lyrics"], end=168.5, size=30,
         cols=[(20, 50, 220), (255, 205, 140), (150, 200, 255), (170, 20, 60)],
         cues={"sun": "sun", "sea": "seawave", "birds": "bird", "stars": "star", "world": "globe", "love": "heart", "morning": "sun", "heart": "heart", "goodbye": "hand"},
         plan=[(0, "night", "waves", "moon", "star", "sway"), (5.35, "dawn", "waves", "sun", "bird", "swim"), (14.7, "sea", "deep", "boat", "shell", "swim"), (21.7, "aurora", "waves", "globe", ("heart", "star"), "sway"),

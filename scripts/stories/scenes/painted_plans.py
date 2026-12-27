@@ -8,7 +8,7 @@ import painted_cast as C
 
 SONGS = {
     "eotw": dict(
-        seq="SIENNA SPIRO - The End Of The World (2026) v11", media="SIENNA SPIRO - The End Of The World (2026).mp3", secs=169.5, end=168.5,
+        seq="SIENNA SPIRO - The End Of The World (2026) v12", media="SIENNA SPIRO - The End Of The World (2026).mp3", secs=169.5, end=168.5,
         colours=C.CHAMPAGNE, shutters=[(255, 190, 110), (120, 170, 255)],
         plan=[(0, "moonsea", {}), (8.2, "sunrise", {}), (15.4, "tide", {}), (21.7, "earth", {}), (33.3, "birds", {}), (43.0, "stars", {}), (50.2, "earth", {}),
               (62.6, "morning", {}), (75.6, "hourglass", {"secs": 13}), (89.6, "heart", {}), (98.55, "tears", {}), (105.5, "earth", {}), (113.6, "goodbye", {"secs": 4.4}),
