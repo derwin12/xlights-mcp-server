@@ -20,6 +20,7 @@ neck for the solo, rings rushing in for the scream, a moonlit end.
 
 import json
 import math
+import os
 import shutil
 import subprocess
 import sys
@@ -664,7 +665,7 @@ def video(out):
     work = WORK / "parts"                                            # the FPP folder only ever holds finished videos
     work.mkdir(parents=True, exist_ok=True)
     jobs = [(str(work / f"part{i:02d}.mp4"), cut[i], cut[i + 1]) for i in range(k)]
-    with ProcessPoolExecutor(10) as ex:
+    with ProcessPoolExecutor(min(10, max(1, (os.cpu_count() or 2) - 1))) as ex:      # leave one core free
         parts = list(ex.map(part_video, jobs))
     lst, whole = work / "parts.txt", work / "whole.mp4"           # plain names: an apostrophe in a title breaks the list
     lst.write_text("".join(f"file '{Path(p).as_posix()}'\n" for p in parts), encoding="utf-8")
