@@ -30,6 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from xlights_mcp.xlights.palettes import ColorPalette
+import local_paths  # noqa: E402
 
 COLORS = ["#FF0000", "#00FF00", "#0000FF", "#FFFF00", "#00FFFF", "#FF00FF", "#FF8000", "#FFFFFF"]
 SKIP_TYPES = {"Image", "DmxMovingHeadAdv", "DmxMovingHead", "DmxGeneral", "DmxServo", "DmxFloodlight"}
@@ -236,7 +237,7 @@ def write(p, total_ms, out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--show", default="F:/ShowFolderQA")
+    ap.add_argument("--show", default=str(local_paths.QA))
     ap.add_argument("--out", default="Prop Test.xsq")
     ap.add_argument("--only-model", nargs="*")
     a = ap.parse_args()

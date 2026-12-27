@@ -8,6 +8,7 @@ wide pieces of siding and one for the row on the roof, and how the row moves (ho
 sung its picture pops up on the siding. Plans and cues: projection_plans.py; characters: projection_cast.py.
 """
 from projection_kit import *  # noqa: F403
+import local_paths
 import projection_cast as C
 import projection_cast3 as C3
 from projection_plans import SONGS
@@ -18,19 +19,19 @@ for _n in dir(C3):                                                 # the newer c
 D.audio = C.REAL_AUDIO
 KEY = sys.argv[1]
 P = SONGS[KEY]
-FPP = Path("E:/2023/ShowFolder3D/Projection/For FPP")
+FPP = local_paths.FPP
 
 
 def load():
     D.XSQ, D.SECS = SHOW / f"{P['seq']}.xsq", float(P["secs"])     # a full path in seq wins over the show folder
     media = P["media"]
-    D.WORK = Path("F:/ShowFolderAI/SongWork/Projection-Playlist") / KEY
+    D.WORK = local_paths.WORK / "Projection-Playlist" / KEY
     if P.get("words"):                                               # no sequence at hand: audio and heard words only
         return load_bare()
     if P.get("audio") == "*":                                        # the player's copy has another name: take the sequence's own audio
         media = ET.parse(D.XSQ).getroot().find("head").findtext("mediaFile").replace("\\", "/").split("/")[-1]
     D.MP3 = P["audio"] if ":/" in P.get("audio", "") else next(str(f) for d in ("Audio", "Videos", ".") for f in [SHOW / d / media, *(SHOW / d).glob("*/" + media.replace("[", "[[]"))] if f.exists())
-    D.WORK = Path("F:/ShowFolderAI/SongWork/Projection-Playlist") / KEY
+    D.WORK = local_paths.WORK / "Projection-Playlist" / KEY
     tr = {e.get("name"): [[(int(x.get("startTime")) / 1000, int(x.get("endTime")) / 1000, html.unescape(x.get("label") or "").lower()) for x in lay]
                           for lay in e.findall("EffectLayer")]
           for e in ET.parse(D.XSQ).getroot().find("ElementEffects") if e.get("type") == "timing"}

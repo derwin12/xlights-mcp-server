@@ -5,6 +5,9 @@ description: Make, re-mask or fix the house projection-mapping videos (2nd floor
 
 # Projection videos (wall + lower roof)
 
+**Folders:** SHOW, AI, QA, WORK and FPP below are this computer's folders. `python scripts/local_paths.py` prints them. To change one, write
+`scripts/local_paths.json` (not in the repo), e.g. `{"show": "D:/Lights/MyShow"}`. Never put a drive letter in a script: `import local_paths`.
+
 Everything is in `scripts/stories/scenes/`; run the commands from there. Style rules for projector backdrops are in
 `docs/sequencing-rules.md`.
 
@@ -17,6 +20,7 @@ Everything is in `scripts/stories/scenes/`; run the commands from there. Style r
 | `projection_batch.py` | master + Pi file for a list of songs |
 | `check_plans.py` | every name in a plan exists, scenes in order |
 | `dream_projection.py` | geometry, openings, shutters, encoder, aiming picture (and the Dream On video) |
+| `../../local_paths.py` | where the show, working files and `For FPP` are; the other files ask it |
 | `projection_todo_meta.json`, `projection_local.json` | song files on the show computer; not in the repo. Without the first, `MORE` is empty |
 
 ## Rules
@@ -27,6 +31,12 @@ Everything is in `scripts/stories/scenes/`; run the commands from there. Style r
 - `Projection/For FPP` holds finished files only. Masters go in the work folder (`MASTERS` in `projection_batch.py`).
 - No lyrics in plans, only single cue words. No information messages on the roof.
 - Black is unlit. Roof: big bright shapes; thin lines vanish on dark shingles. No strobing, no smiley emoji faces.
+
+## On another computer or house
+- Needs `ffmpeg` and `ffprobe` on PATH, and `opencv-python-headless`, `numpy`, `Pillow` (`librosa` only for `beats="audio"`).
+- Folders: `local_paths.py` (above). Another song's files are not needed: missing ones are skipped.
+- **The wall is one particular house.** Change `WALL`, `OPEN`, `SHUTTERS` and `ROOF` in `dream_projection.py` (inches, from your xLights
+  layout) and `GAPS` in `projection_kit.py`; pictures stand at x 31.5 and 236.5 in `projection_show.py`. Then draw the aiming picture.
 
 ## A new song
 1. Skip it if its mp4 is already in `For FPP`, or its media name is already in `SONGS`.

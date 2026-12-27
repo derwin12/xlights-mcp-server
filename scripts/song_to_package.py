@@ -41,6 +41,7 @@ sys.path.insert(0, str(HERE))
 
 import fetch_video  # noqa: E402
 import lyrics_align  # noqa: E402
+import local_paths  # noqa: E402
 
 STEPS = ["audio", "words", "fix", "xsq", "sections", "preview", "package"]
 LYRIC_LINES = 12    # a YouTube description needs this many short lines in a row to count as lyrics
@@ -167,7 +168,7 @@ def main() -> None:
     ap.add_argument("--name", help='sequence name (default "<artist> - <track>")')
     ap.add_argument("--track", help="song title for lrclib (default from YouTube)")
     ap.add_argument("--artist", help="artist for lrclib (default from YouTube; for a cover the original artist)")
-    ap.add_argument("--show", default=r"F:\ShowFolderAI")
+    ap.add_argument("--show", default=str(local_paths.AI))
     ap.add_argument("--faces-only", action="store_true", help="skip the Eclipse6 house layout effects")
     ap.add_argument("--with-media", action="store_true", help="put the mp3 in the package")
     ap.add_argument("--cues", help="voice cues for song_to_singing_props.py")

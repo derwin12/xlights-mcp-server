@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import local_paths  # noqa: E402
 
 FUCH, VIO, AQUA, ACID = (242, 53, 236), (106, 89, 255), (56, 255, 235), (136, 255, 77)
 SUN, TANG, PURP, HOT = (245, 255, 102), (217, 72, 0), (226, 38, 255), (230, 92, 156)
@@ -549,7 +550,7 @@ def vtext(s, text, cols, shade, gap=-1, scale=1):
 
 
 # ------------------------------------------------------------------------------- the real drums (drums.json, from the stem)
-_DR = Path("F:/ShowFolderAI/SongWork/Aerosmith-Dream-On/drums.json")
+_DR = local_paths.WORK / "Aerosmith-Dream-On/drums.json"
 DRUMS = json.loads(_DR.read_text()) if _DR.exists() else {"kick": [], "snare": [], "cym": [], "on": []}
 
 

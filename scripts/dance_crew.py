@@ -27,6 +27,7 @@ from PIL import Image
 
 from xlights_mcp.sprites import dancers as d
 from xlights_mcp.sprites.place import parse_section_map, place_crew, remove_crew
+import local_paths  # noqa: E402
 
 
 def preview(out: Path, routine: str, style: str, n: int, bounce: bool, figure: str = "male") -> None:
@@ -49,7 +50,7 @@ def preview(out: Path, routine: str, style: str, n: int, bounce: bool, figure: s
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("xsq", nargs="?")
-    ap.add_argument("--show", default=r"F:\ShowFolderAI")
+    ap.add_argument("--show", default=str(local_paths.AI))
     ap.add_argument("--models", nargs="+", default=["Matrix 2"])
     ap.add_argument("--routine", default="thriller", choices=sorted(d.ROUTINES))
     ap.add_argument("--style", default="unison", choices=["unison", "mirror", "canon"])

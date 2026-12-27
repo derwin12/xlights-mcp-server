@@ -1,11 +1,14 @@
 # Base build reference (step 1): song_to_package.py + enhance_layout.py
 
+**Folders:** SHOW, AI, QA, WORK and FPP below are this computer's folders. `python scripts/local_paths.py` prints them. To change one, write
+`scripts/local_paths.json` (not in the repo), e.g. `{"show": "D:/Lights/MyShow"}`. Never put a drive letter in a script: `import local_paths`.
+
 Folded in 2026-12-11 from the retired song-to-package and eclipse-song-pipeline skills. SKILL.md step 1 gives the
 command used for house songs; this file is the detail behind it.
 
 ## song_to_package.py
 ```
-python scripts/song_to_package.py <YouTube URL | mp3> [--name "Artist-Title"] [--track T] [--artist A] [--show F:/ShowFolderAI]
+python scripts/song_to_package.py <YouTube URL | mp3> [--name "Artist-Title"] [--track T] [--artist A] [--show AI]
     [--look-video mp4] [--palettes story.json] [--video-model "Matrix 2" --video-crop-x 12] [--cues cues.json]
     [--lrclib-id N] [--lyrics-file f] [--source-url URL] [--faces-only] [--with-media] [--no-images] [--no-preview]
     [--dancer] [--port 49913] [--redo words|fix|xsq|sections|preview|package]

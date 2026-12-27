@@ -11,12 +11,13 @@ import re
 import sys
 import zipfile
 from pathlib import Path
+import local_paths  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("name")
-    ap.add_argument("--show", default=r"F:\ShowFolderAI")
+    ap.add_argument("--show", default=str(local_paths.AI))
     ap.add_argument("--no-media", action="store_true", help="leave the audio out (sequences for sale; buyers supply the song)")
     a = ap.parse_args()
     show = Path(a.show)

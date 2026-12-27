@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import mh_calibration_sequence as cal  # noqa: E402
 import prop_test_sequence as pts  # noqa: E402
+import local_paths  # noqa: E402
 
 DARK = "Dimmer: 0.000000&comma;0.000000&comma;1.000000&comma;0.000000;"
 
@@ -29,7 +30,7 @@ def dark_settings(pan, tilt):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--show", default="F:/ShowFolderAI")
+    ap.add_argument("--show", default=str(local_paths.AI))
     ap.add_argument("--name", default="MH Head Templates")
     ap.add_argument("--pan-step", type=int, default=20)
     ap.add_argument("--tilt-step", type=int, default=15)

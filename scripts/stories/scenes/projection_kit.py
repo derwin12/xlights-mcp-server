@@ -19,9 +19,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dream_projection as D  # noqa: E402
+import local_paths  # noqa: E402
 from dream_projection import H, SPLIT, SX, SY, TOP, W, WALL, XX, YY, S, ease, env, lerp, rgb, since, up  # noqa: E402,F401
 
-SHOW = Path("E:/2023/ShowFolder3D")
+SHOW = local_paths.SHOW
 HH, HW = XX.shape
 HS = SPLIT // 2                                                      # first half-size row of the roof
 RX, RY = XX[HS:], YY[HS:]
@@ -36,7 +37,11 @@ SONG = {}
 def setup(name, secs, work):
     """Point the shared engine at this song and read its timing tracks."""
     D.XSQ, D.MP3 = SHOW / f"{name}.xsq", f"{SHOW.as_posix()}/Audio/{name}.mp3"
-    D.WORK, D.SECS = Path("F:/ShowFolderAI/SongWork") / work, secs
+    D.WORK, D.SECS = local_paths.WORK / work, secs
+    if not D.XSQ.exists():                                           # another song borrows this one's characters: no timing needed
+        SONG.update(beats=np.arange(0.0, secs, 0.5), bars=np.arange(0.0, secs, 2.0), words=[])
+        D.BEATS = SONG["beats"]
+        return SONG
     tr = {e.get("name"): [[(int(x.get("startTime")) / 1000, int(x.get("endTime")) / 1000, html.unescape(x.get("label") or "").lower()) for x in lay]
                           for lay in e.findall("EffectLayer")]
           for e in ET.parse(D.XSQ).getroot().find("ElementEffects") if e.get("type") == "timing"}

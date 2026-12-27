@@ -17,6 +17,7 @@ import json
 import statistics
 import xml.etree.ElementTree as ET
 from pathlib import Path
+import local_paths  # noqa: E402
 
 FAMILY = {"SS Spinner L": "SS", "SS Spinner R": "SS", "SS Spinner M": "SS", "Showstopper Spinner": "SS",
           "SS Spinner": "SS", "Ornament Left": "ORN", "Ornament Right": "ORN",
@@ -40,7 +41,7 @@ def beat_ms(ee):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--shows", nargs="+", default=["E:/2023/ShowFolder3D", "F:/ShowFolderQA"])
+    ap.add_argument("--shows", nargs="+", default=[str(local_paths.SHOW), str(local_paths.QA)])
     ap.add_argument("--out", default=str(Path(__file__).parent / "spinner_submodel_moves.json"))
     a = ap.parse_args()
     settings = collections.defaultdict(collections.Counter)

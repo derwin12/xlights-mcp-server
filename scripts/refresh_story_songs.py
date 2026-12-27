@@ -25,9 +25,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src"))
 from xlights_mcp.xlights.automation_client import call  # noqa: E402
+import local_paths  # noqa: E402
 
-PROD = Path("E:/2023/ShowFolder3D")
-AI = Path("F:/ShowFolderAI")
+PROD, AI = local_paths.SHOW, local_paths.AI
 # production name -> (story.json stem in ShowFolderAI, hook word for the NSR star bursts)
 SONGS = {
     "2WEI - Hit The Road Jack": ("2WEI-Hit-The-Road-Jack", "jack"),

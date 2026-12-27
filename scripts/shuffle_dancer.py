@@ -24,6 +24,7 @@ from pathlib import Path
 from PIL import Image
 
 from lyric_images import BLACK_LEVEL, Xsq
+import local_paths  # noqa: E402
 
 IMG_SUB = "Images/Dancer"
 COLORS = {"H": (210, 110, 20), "K": (255, 180, 120), "E": (60, 140, 255), "R": (255, 0, 0), "P": (255, 60, 170),
@@ -226,7 +227,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("xsq")
     ap.add_argument("phrases", help="fixed.json from lyrics_align.py")
-    ap.add_argument("--show", default=r"F:\ShowFolderAI")
+    ap.add_argument("--show", default=str(local_paths.AI))
     ap.add_argument("--models", nargs="+", default=list(MODELS))
     a = ap.parse_args()
 

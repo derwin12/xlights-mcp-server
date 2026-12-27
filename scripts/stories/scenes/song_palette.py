@@ -19,9 +19,13 @@ A missing file falls back to the old Christmas set, so older songs behave as bef
 
 import colorsys
 import json
+import sys
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from local_paths import local  # noqa: E402
 
 WHITE = (255, 255, 255)
 _FALLBACK = {
@@ -81,7 +85,7 @@ class SongPalette:
 
 
 def load(path):
-    p = Path(path)
+    p = local(path)                                                  # songs name the author's folder; look in this computer's
     story = json.loads(p.read_text()) if p.exists() else _FALLBACK
     P = SongPalette(story)
 

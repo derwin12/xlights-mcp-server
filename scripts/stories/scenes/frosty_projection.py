@@ -8,8 +8,8 @@ from projection_kit import *  # noqa: F403
 
 setup("Gene Autry - Frosty The Snowman (2026)", 174.0, "Gene-Autry-Frosty-The-Snowman")
 BEATS, BARS = SONG["beats"], SONG["bars"]
-T0 = {k: float(said(k)[0]) for k in ("frosty", "corncob", "button", "eyes", "magic", "hat", "sun", "broomstick", "stop", "goodbye", "cry")}
-ALIVE, MELTY, TOWN, STOP, BYE = 38.0, 95.0, 105.6, float(said("stop")[-1]), 128.4
+T0 = {k: float(next(iter(said(k)), 0.0)) for k in ("frosty", "corncob", "button", "eyes", "magic", "hat", "sun", "broomstick", "stop", "goodbye", "cry")}
+ALIVE, MELTY, TOWN, STOP, BYE = 38.0, 95.0, 105.6, float(([0.0, *said("stop")])[-1]), 128.4
 THUMP = said("thump")
 FROSTYS = said("frosty")
 RED, GREEN, GOLD, ICE, BLUE = (232, 28, 40), (24, 170, 70), (255, 200, 60), (170, 220, 255), (40, 90, 220)

@@ -2,7 +2,7 @@
 
     python projection_batch.py KEY [KEY ..]      or  christmas / others (projection_plans2.py) / more (projection_plans3.py, playlist order)
 
-Each song is drawn once without the window cut-outs (F:/.../Projection-Playlist/masters), then cut with masters/mask.png into
+Each song is drawn once without the window cut-outs (SongWork/Projection-Playlist/masters), then cut with masters/mask.png into
 Projection/For FPP. The cut runs while the next song is drawn. The FPP folder only ever receives finished files.
 """
 import os
@@ -17,8 +17,10 @@ from projection_plans import SONGS
 from projection_plans2 import CHRISTMAS, OTHERS
 from projection_plans3 import MORE
 
-MASTERS = Path("F:/ShowFolderAI/SongWork/Projection-Playlist/masters")
-FPP = Path("E:/2023/ShowFolder3D/Projection/For FPP")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+import local_paths  # noqa: E402
+
+MASTERS, FPP = local_paths.WORK / "Projection-Playlist/masters", local_paths.FPP
 
 
 def frames(p):

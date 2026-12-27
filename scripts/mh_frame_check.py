@@ -15,6 +15,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+import local_paths  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -25,7 +26,7 @@ LEANS = (-40.0, -17.0, -6.0, 8.0, 24.0, 42.0)
 LEANS8 = (-46.0, -40.0, -17.0, -6.0, 8.0, 24.0, 42.0, 48.0)  # --heads 8: MH-1..MH-8 for a wider preview
 LENS_X8 = (268, 408, 553, 694, 1095, 1242, 1389, 1532)  # lens centre x of MH-1..MH-8, --heads 8 (+-15 px)
 HEAD_ROW_CROP8 = "crop=1500:110:190:870"  # ffmpeg crop of the MH-1..MH-8 head row
-SHOW = Path("F:/ShowFolderAI")
+SHOW = local_paths.AI
 HEAD_ROW_CROP = "crop=1100:110:340:870"  # ffmpeg crop of the MH-2..MH-7 head row in a frame of SIZE
 
 

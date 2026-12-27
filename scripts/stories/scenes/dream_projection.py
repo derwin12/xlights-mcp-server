@@ -33,12 +33,13 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dream_common as C  # noqa: E402
+import local_paths  # noqa: E402
 import matrix_scenes as MS  # noqa: E402
 
 cv2.setNumThreads(1)
-XSQ = Path("E:/2023/ShowFolder3D/Aerosmith - Dream On (2026).xsq")
-MP3 = "E:/2023/ShowFolder3D/Audio/Aerosmith - Dream On (2026).mp3"
-WORK = Path("F:/ShowFolderAI/SongWork/Aerosmith-Dream-On")
+XSQ = local_paths.SHOW / "Aerosmith - Dream On (2026).xsq"
+MP3 = str(local_paths.SHOW / "Audio/Aerosmith - Dream On (2026).mp3")
+WORK = local_paths.WORK / "Aerosmith-Dream-On"
 FPS, OUT_W, OUT_H, SECS = 30, 1920, 1080, 262.0
 
 # ------------------------------------------------------------------ the wall (inches; y up)
@@ -95,12 +96,12 @@ RAD = np.hypot(XX - MID[0], (YY - MID[1]) * 1.6)
 ANG = np.arctan2((YY - MID[1]) * 1.6, XX - MID[0])
 
 # ------------------------------------------------------------------ the song
-CUES = MS.Cues.from_xsq(XSQ)
+CUES = MS.Cues.from_xsq(XSQ) if XSQ.exists() else MS.Cues([], [], 0.0)      # other songs only use the wall, looks and encoder
 BEATS = np.array(CUES.beats)
 P, PARTS = C.P, C.PARTS
 _w = CUES.words
 ONS = [(w[1], v[1], v[2]) for w, v in zip(_w, _w[1:]) if w[0].lower().startswith("dream") and v[0].lower().strip("',.!") == "on"]
-NOTES = [tuple(n) for n in json.loads((WORK / "piano.json").read_text())]
+NOTES = [tuple(n) for n in json.loads((WORK / "piano.json").read_text())] if (WORK / "piano.json").exists() else []
 DUSK = next((s for w, s, _ in _w if w.lower().startswith("dusk")), 59.58)
 HITS = [t for t in C.DRUMS["snare"] if 68 < t < 86.6]
 AUDIO = {}

@@ -21,6 +21,7 @@ import re
 import os
 import xml.etree.ElementTree as ET
 from pathlib import Path
+import local_paths  # noqa: E402
 
 SKIP = {"Faces", "Pictures", "Video", "Shader", "Text", "VU Meter", "Lyrics", "Guitar", "Piano", "DMX", "Moving Head",
         "Servo", "State", "Duplicate", "Off"}
@@ -95,7 +96,7 @@ def pairs(m):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--show", default="E:/2023/ShowFolder3D")
+    ap.add_argument("--show", default=str(local_paths.SHOW))
     ap.add_argument("--prop", default="SS Spinner L")
     ap.add_argument("--top", type=int, default=20)
     ap.add_argument("--out", default=str(Path(__file__).parent / "spinner_library" / "candidates.json"))

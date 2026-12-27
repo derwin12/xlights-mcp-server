@@ -5,7 +5,10 @@ description: Make the user's singing gnomes (Nelly Gnome = female singer, Nellis
 
 # Singing gnomes (Nelly + Nellis)
 
-Two Custom node-range props in the production layout E:\2023\ShowFolder3D. Use the gnome that matches the singer and
+**Folders:** SHOW, AI, QA, WORK and FPP below are this computer's folders. `python scripts/local_paths.py` prints them. To change one, write
+`scripts/local_paths.json` (not in the repo), e.g. `{"show": "D:/Lights/MyShow"}`. Never put a drive letter in a script: `import local_paths`.
+
+Two Custom node-range props in the production layout SHOW. Use the gnome that matches the singer and
 leave the other dark; a duet (or lead + backing) uses both. Run from the repo root with `PYTHONPATH=src`, with the
 sequence closed in xLights; `check_xsq_refs.py SEQ` after every step.
 

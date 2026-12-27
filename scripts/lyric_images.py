@@ -30,6 +30,7 @@ from pathlib import Path
 
 import requests
 from PIL import Image, ImageEnhance
+import local_paths  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 NOTO = "https://cdn.jsdelivr.net/gh/googlefonts/noto-emoji@v2.047/png/512/emoji_u{}.png"
@@ -216,7 +217,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("xsq")
     ap.add_argument("phrases", help="fixed.json from lyrics_align.py")
-    ap.add_argument("--show", default=r"F:\ShowFolderAI")
+    ap.add_argument("--show", default=str(local_paths.AI))
     ap.add_argument("--icons", nargs="+", default=[str(HERE / "lyric_icons.json")],
                     help="icon lists, later ones win; a value ending .png is a picture file (relative to its list)")
     ap.add_argument("--hold", type=float, default=2.4, help="seconds each picture stays up")

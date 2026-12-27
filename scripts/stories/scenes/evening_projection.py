@@ -4,10 +4,11 @@ Ten one-minute scenes fade into each other and the last one fades back into the 
 Pictures only: no messages on the roof (user 2026-12-23).
 """
 from projection_kit import *  # noqa: F403
+import local_paths
 from frosty_projection import GREEN, GOLD, ICE, RED, STREET, c3, frosty, pt
 
 EACH, FADE = 60.0, 3.0
-D.WORK, D.SECS = Path("F:/ShowFolderAI/SongWork/Evening-Lights-Projection"), 600.0
+D.WORK, D.SECS = local_paths.WORK / "Evening-Lights-Projection", 600.0
 D.audio = lambda: None                                               # no sound to follow
 BLUE, PINK, PURPLE, WHITE = (40, 90, 240), (255, 70, 170), (140, 50, 220), (255, 255, 255)
 FIVE = [RED, GOLD, GREEN, BLUE, PINK]

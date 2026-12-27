@@ -19,12 +19,13 @@ from pathlib import Path
 from xlights_mcp.sprites import dancers as d
 from xlights_mcp.sprites.band_place import place_band
 from xlights_mcp.sprites.place import parse_section_map
+import local_paths  # noqa: E402
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("xsq")
-    ap.add_argument("--show", default=r"F:\ShowFolderAI")
+    ap.add_argument("--show", default=str(local_paths.AI))
     ap.add_argument("--models", nargs="+", default=["Matrix"])
     ap.add_argument("--figure", default="male", choices=d.FIGURES, help="mixed alternates, starting female")
     ap.add_argument("--shirts", nargs="+", help="guitarist, singer, drummer colours: names or #RRGGBB")

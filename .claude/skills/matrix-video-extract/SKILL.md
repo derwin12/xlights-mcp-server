@@ -5,6 +5,9 @@ description: Turn a show-preview video of a pixel matrix (e.g. "24x50 Matrix" sh
 
 # Matrix preview video -> gap-free matrix video
 
+**Folders:** SHOW, AI, QA, WORK and FPP below are this computer's folders. `python scripts/local_paths.py` prints them. To change one, write
+`scripts/local_paths.json` (not in the repo), e.g. `{"show": "D:/Lights/MyShow"}`. Never put a drive letter in a script: `import local_paths`.
+
 Tool: `scripts/matrix_video_extract.py` (run from the repo root; on Windows Python pass `C:/...` paths, not `/c/...`).
 
 ```
@@ -35,8 +38,8 @@ choosing the best window of exactly 50 positions), dark columns that never light
 edge (missing columns are extrapolated and sampled as black; the CSV note says how many).
 
 ## Source list and progress
-`F:\ShowFolderAI\Videos\matrix-sequences.csv`: the 45 sequences with "matrix" in the name, filtered
+`AI\Videos\matrix-sequences.csv`: the 45 sequences with "matrix" in the name, filtered
 from an xlights.info search (a server-rendered table; each product page links its YouTube
 preview). Columns include `status`, `output_prefix`, `note`. **Result (2026-10-17): 44 done, 1 skipped** - `Chris Tomlin ... Noel` is
 a whole-house preview where the matrix is a small scene element, not the two-matrix layout. Outputs (native 50x24 + 800x384 per
-song, ~1.6 GB total) are in `F:\ShowFolderAI\Videos\`. The user confirmed they own/may use these sequences.
+song, ~1.6 GB total) are in `AI\Videos\`. The user confirmed they own/may use these sequences.

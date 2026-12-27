@@ -24,6 +24,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import prop_test_sequence as pts  # noqa: E402  (reuses its .xsq writer)
+import local_paths  # noqa: E402
 
 PAN = 90.0
 FRAME_MS = 25  # xLights sequence timing
@@ -468,7 +469,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("beams")
     ap.add_argument("name")
-    ap.add_argument("--show", default="F:/ShowFolderAI")
+    ap.add_argument("--show", default=str(local_paths.AI))
     ap.add_argument("--models", help="one MH model per detected head, left to right (default: MH-1..MH-8 for 8 heads; "
                     "the middle six, MH-2..MH-7, for 6 heads)")
     ap.add_argument("--audio", help="audio file (video's soundtrack, aligned to video t=0): sets the "

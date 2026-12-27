@@ -36,3 +36,6 @@ scripts/stories/scenes/projection_local.json
 scripts/stories/scenes/projection_todo_meta.json
 scripts/stories/scenes/projection_todo.txt
 scripts/stories/scenes/projection_playlist.txt
+
+# This computer's folders (scripts/local_paths.py)
+scripts/local_paths.json

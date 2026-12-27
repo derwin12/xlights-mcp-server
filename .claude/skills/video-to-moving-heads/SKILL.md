@@ -5,6 +5,9 @@ description: Reproduce the moving head (MH) beams of a fixed-camera light show v
 
 # Video -> Moving Head sequence
 
+**Folders:** SHOW, AI, QA, WORK and FPP below are this computer's folders. `python scripts/local_paths.py` prints them. To change one, write
+`scripts/local_paths.json` (not in the repo), e.g. `{"show": "D:/Lights/MyShow"}`. Never put a drive letter in a script: `import local_paths`.
+
 Pipeline (all in `scripts/`, run from the repo root):
 
 ```
@@ -14,7 +17,7 @@ fetch_video.py  ->  video_beam_analysis.py  ->  video_head_facing.py  ->  video_
 ```
 
 Keep source videos and analysis JSON in `test_videos/` (git-ignored; `MANIFEST.txt` lists the flags that worked per video).
-Finished sequences go in `F:\ShowFolderAI`; superseded versions get moved to `archive_beam_work\`, never deleted.
+Finished sequences go in `AI`; superseded versions get moved to `archive_beam_work\`, never deleted.
 
 ## Prerequisites
 - xLights running with xFade automation: `xlights_status` must say reachable (`render_clip` needs it).
@@ -113,7 +116,7 @@ per video (1000 vs 1080 high): find the vertical-beam frame, measure beam x, hea
   linked effect with an explicit dark `Dimmer` leaked a stray beam (Halloween 60.75 s). Earlier finals made with colour/dimmer in linked effects may have the same leak.
 - **Viewing**: the source heads are ~21/255 on black: brighten the source half (`lutyuv=y='clip(val*10-80,0,255)'`, not for coloured shows) to see the yokes.
   MH Preview must frame all 8 heads: `mh_frame_check.py write --heads 8`, render, `check VIDEO --heads 8`; head-row crop `crop=1500:110:190:870`.
-- **Package** each approved sequence: `python scripts/package_xsqz.py "<Title> MH vN"` -> `F:\ShowFolderAI\packages` (the .xsqz includes the layout, so the colour wheel travels with it).
+- **Package** each approved sequence: `python scripts/package_xsqz.py "<Title> MH vN"` -> `AI\packages` (the .xsqz includes the layout, so the colour wheel travels with it).
 
 ### Measuring the heads and sanity-checking the analysis (rig B)
 - **Use `scripts/roofline8_pipeline.py`** (`prep ID SLUG`, `reanalyze SLUG`, `build SLUG "<Title> MH v1"`, `side SLUG RENDER.mp4 OUT`). The head finder needs a frame whose 8 beams are
@@ -146,7 +149,7 @@ per video (1000 vs 1080 high): find the vertical-beam frame, measure beam x, hea
   **`--no-park`**: the user does not want dark heads to return home (pan 0 / tilt 0) between beams; they go straight to the next beam's pose and wait there.
   Prefer it for any source whose heads are not drawn (nothing shows where they rest).
 - With no head bodies the MH Preview framing check is not needed; the whole-house view works for a beam comparison (crop `crop=760:434:140:0` of the 1920x1058 render).
-- xLights may be on another show folder: when no sequence is open, `{"cmd":"changeShowFolder","folder":"F:\\ShowFolderAI","force":"false"}` to `/xlDoAutomation`,
+- xLights may be on another show folder: when no sequence is open, `{"cmd":"changeShowFolder","folder":"AI","force":"false"}` to `/xlDoAutomation`,
   and `switch_show ShowFolderAI` in the MCP (render_clip resolves the sequence path from the MCP's active show).
 
 ## Rig D: 8 beam-only heads on the roof top edge (no head bodies drawn)
@@ -173,6 +176,6 @@ per video (1000 vs 1080 high): find the vertical-beam frame, measure beam x, hea
   a package of such a file (xLights re-saves it with the slot moved to the head's own number but does NOT add the missing keys) imported with MH-2 -> MH-1
   and MH-7 -> MH-8 needed a click on every effect. The same sequence regenerated with the full key set imports with no clicks, whether the package is
   built from the generated file (`.xsqz` = zip of `xlights_rgbeffects.xml`, `xlights_networks.xml`, the `.xsq` with a bare `mediaFile` name and the mp3;
-  see `F:\ShowFolderAI\packages`) or packaged by xLights after a render (verified by the user 2026-10-03). The slot form (slot 1 / `Heads: 1` as
+  see `AI\packages`) or packaged by xLights after a render (verified by the user 2026-10-03). The slot form (slot 1 / `Heads: 1` as
   generated, or slot n as xLights re-saves it) does not matter. Never drop keys from `mh_effect_settings` to "match what xLights saves".
 - `git status` shows unrelated files (CLAUDE.md, other scripts): stage only your own.
