@@ -193,6 +193,14 @@ cuts the main scene out of a span; phone / disco ball, pet-rock wedding / umbrel
 **Effects over the tree shaders**: `opalite_tree_layers.py --overlay` after the tree story (sets `s.windows=[(0,0)]` so
 nothing is cut, stays out of the scene windows): the user's own over-shader moves - Morph sweeps, Shockwaves, Warp
 mirror/wavy (Canvas on), blurred spiral pairs (no Pinwheel, Galaxy or Curtain on the mega trees: overused). **Spirals on the mega tree fade in and out over 0.3 s** (user, Hit The Road Jack); vary each spiral pair (arms, twist, thickness, speed, blur, 3D, grow/shrink) rather than repeating one.
+**Layered spirals between the tree scenes** (user 2026-12-26, The End Of The World: turned down blocks of pink, orange, teal and
+violet; "these are all better choices" about this set): `spiral_looks.py` has six designs (Fine wrap, Soft 3D ribbon, Ribbon and
+falling light, Glitter sash, Soft lattice, Aurora) in two colour schemes; `end_of_the_world_v9.py` places them by song part.
+- One deep base colour (blue so far; try another per song only on a preview sheet first), pale champagne or ice lines, small sparkles, plenty of dark.
+- Base = Color Wash with HFade in sub-buffer 25-75 (the front half): dark at the tree's edges, so the spirals seem to jump out.
+- Tick Spirals 3D so bands are not hard-edged, with Thickness 24 or more (it shades the band). Blend mode Normal: Max and Additive failed.
+- Quiet parts: Aurora, Fine wrap. Choruses: the ribbons. Key change: the sash. The two trees get different line colours and wind opposite ways.
+- Slim any old Morph on the tree (Start/EndLength 2) or it floods the tree with solid colour.
 **Mind the tree's width** (user 2026-12-04, Brightside: the 30-wide taxi was "the yellow thing on the bottom" - "we
 need to keep the width in mind when we place text on the tree"): a 360 mega tree shows the street only about half its
 strings (~16 of 32, ~14 of 28). Words and objects wider than that wrap round the cone and can't be read. Put words on
@@ -212,6 +220,8 @@ models - matrix_scenes' stage mode refuses them) get one story drawn on a virtua
 `hitroad_garage.py` + `hitroad_garage_left.py` / `_right.py` (`--size 48x27`); things cross the gap on a shared path.
 Font-6 words wider than ~40 px clip on 48 wide (use the 3x5 font
 or `letters()`); the 3x5 font has no digits.
+**Painted look (the user liked it, 2026-12-26):** shaded, lit scenes with `led_paint.py`; see "Painted pictures" in the matrix-scenes
+skill and `eotw_minis_v2.py`. Use it for new stories.
 Shared sprites/timing: patient_zero_common.py (`ART` ASCII maps, `art()`, `runs()` = the chorus runs from the hook words).
 Look at the music video for scenes worth echoing (Patient Zero: snow, ballroom, night drive at 3:07-4:09) and ask what
 the user noticed. Make each window/matrix its own story - never copies of each other (user preference).
@@ -424,6 +434,9 @@ the master view (the script moves it). Hit The Road Jack (user): the fade starts
   browser: Claude in Chrome's file upload stops at 10 MB.
 
 ## Lessons (2026-11-30)
+- **Compare the repeated lines with each other** (The End Of The World: the last "don't they know it's" came out as "don't blame don't
+  it's", found by the user at 2:14). If a returning line differs from its earlier versions, listen again before the review render.
+  `end_of_the_world_v11.py` fixes the line, words, mouth shapes and TV words of a finished sequence.
 - **Whisper mishears a repetitive cover** (Hit The Road Jack: 'hit the road' -> 'check me out' / 'check your arms',
   a 90-word loop in 2 s) and lyrics_align only fixes phrases already >= 0.5 similar. If lrclib has synced lyrics whose
   times match the vocals, build words.json from the lrclib lines (backup words.whisper.json), `--lrclib-id N --redo fix`,

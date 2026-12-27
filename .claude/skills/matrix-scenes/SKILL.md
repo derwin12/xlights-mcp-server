@@ -33,6 +33,28 @@ python matrix_scenes.py stories/scenes/NAME.py "SHOW/SONG.xsq" --model MODEL --s
   with duplicate entries once got off-by-n refs: red washes and missing pictures). Fixed in write_xsq.
 - Don't `render_model_frame` odd-sized matrices (xLights crashes in its libx265 fallback); check them in render_clip.
 
+## Painted pictures (led_paint.py; the user liked this look, 2026-12-26)
+`stories/scenes/led_paint.py` paints at 6x size with real light, then shrinks to one sample per LED. Example:
+`eotw_minis_v2.py` (repaint of `eotw_minis.py`, same story and times). Write it with `python paint_story.py STORY SEQ --model
+"A,B" --out NEW.xsq` (stage stories, about 1 minute): 1,693 Pictures on one layer per matrix; xLights 2026.24 rendered it as painted.
+- **Fill the matrix.** The main figure takes 60-75% of the height (a bird 14 of 24 rows, not 8).
+- **One light per scene.** `solid()` takes a (shadow, middle, light) ramp that shifts hue, a rim colour from the sky and
+  `lamps`; a glowing heart, sun or window must light the things next to it. Keep lamps under about 1.0 or colours wash out.
+- **Three depths:** sky gradient with a moon, sun or stars; far and near hills; then the figure and what it stands on.
+- **Eyes and glints are `stamp()`s** (exact LEDs after the shrink). Stars are `dot()`s, so they stay behind the figure.
+- **Change light with the song part** (`MOODS` + `PLAN`), and keep things moving: breathing, blinks, wing beats, sway.
+- Keep hearts, suns and words clear of heads. Check the busiest moments, not only the calm ones.
+- **Mega trees** (`eotw_tree_more.py`): paint in 28x50 units stretched to the tree, choose tall subjects (hourglass, climbing rose),
+  and preview as a cone. Round things need the taper undone (see `earth()`), or they look like domes. Write with `--overlay`.
+- One matrix or a Custom model: `paint_story.py ... --size WxH` (`eotw_garage_v2.py`: singer, silhouettes, close-up).
+- **Check a few frames first:** the story exposes `s.frame(t)`. A frame costs about 0.1 s and a song has about 1,600, so
+  paint 12-20 chosen times (in parallel) while designing, and the whole song only once the look is approved.
+- Mega tree shapes (`eotw_tree_v2.py`: nine short scenes): only 14 of 28 columns face the street, and rows sit closer than
+  columns. Draw a round thing about 1:1 near the top and 1:1.6 lower down, with radius 4 columns or less. Keep glows weak so
+  the outline reads. Letters need font 6: the 3x5 font can't be read on a 28-wide tree. Preview as light dots on a cone, on both trees.
+- **One base colour across the tree:** scenes use the same deep blue as the spirals between them, so the cuts are not jarring.
+- Swapping scenes in a finished song: `end_of_the_world_v10.py` (paints only the windows, removes only the old scenes).
+
 ## How it maps to xLights
 - **Pictures** are tight-cropped RGBA PNGs at LED size with hard alpha: emoji posterised by matrix_storybook's
   `icon_image` (FLAT), words in the 3x5 font (`s.word`, which has no Q, Z or digits; use `font=6` for those), and props drawn with PIL
