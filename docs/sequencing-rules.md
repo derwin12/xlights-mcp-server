@@ -24,7 +24,9 @@ Most rules come from feedback on a real song, so each gives its reason. Break on
 8. **No favourite technique.** Layer ordinary effects, and use a shader only where it truly suits the moment.
 9. **Prefer drawn scenes and animation to shaders** when both would work.
 10. **Vary the simple things.** Chases should not always run left-right. Not every tree effect should be a spiral.
+    Never fill a prop with the same On effect bar after bar; give it a move per section.
 11. **Match the song's mood.** Gentle and classic songs get calm effects; quick, flashy shaders distract from them.
+    Quiet parts of the song get less light and subtle effects across the whole house (`scripts/add_quiet_dim.py`).
 12. **Match the song's subject across the whole yard.** In a storm song everything falls like rain and flashes on the
     thunder, not only the matrices.
 13. **Neighbouring props take turns.** Pair them up or pass the move along, rather than all doing the same thing.
@@ -71,6 +73,7 @@ Most rules come from feedback on a real song, so each gives its reason. Break on
 3. **Gnomes:** Nelly sings female parts, Nellis sings male parts. Colour their parts to suit the song, with the brim
    matching the hat. Light one brim at a time. Never change the shared face settings for one song.
 4. **Bulbs:** yellow is the female voice, blue is the male voice, red and green sing along.
+   **TV-Right** is the lyric matrix: the words go on it one at a time, on every song with lyrics.
 5. **Mega trees:** keep Galaxy swirls, Pinwheels and Curtain reveals off them. They are overused.
    The second tree uses swapped colours, so it is not a copy.
 6. **Spinners and ornaments:** use single submodels, not groups. Only some play at once, and tiny centre parts never

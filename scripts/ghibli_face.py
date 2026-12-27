@@ -169,6 +169,9 @@ def mouth(im: Image.Image, shape: str):
 
 
 LOOKS = {
+    "sienna": {"SKIN": (250, 206, 180), "SKIN_D": (212, 156, 134), "BLUSH": (240, 146, 138),
+               "HAIR": (104, 62, 46), "HAIR_D": (66, 38, 32), "HAIR_L": (164, 106, 78),
+               "LIP": (206, 78, 88), "LIP_D": (150, 46, 58), "IRIS": (92, 120, 170), "LASH": (44, 28, 34)},
     "dreamer": {"SKIN": (246, 202, 172), "SKIN_D": (208, 154, 126), "BLUSH": (238, 146, 128),
                 "HAIR": (128, 78, 50), "HAIR_D": (88, 50, 34), "HAIR_L": (190, 130, 86),
                 "LIP": (196, 98, 92), "LIP_D": (146, 62, 60), "IRIS": (70, 130, 170), "LASH": (50, 30, 24)},
@@ -1558,6 +1561,31 @@ def metal_extras(im: Image.Image):
     d.rectangle([cx + 14, 0, cx + 16, 2], fill=white)
 
 
+def sienna_extras(im: Image.Image):
+    """SIENNA SPIRO in the 'The End Of The World' video: a dark 1960s bouffant with swept bangs and flipped ends,
+    sparkling drop earrings, bare shoulders over a ruffled dress (slate, not black: black is unlit)."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.ellipse([cx - 14, -3, cx + 13, 13], fill=HAIR)                 # the high rounded crown
+    d.rectangle([cx - 9, 12, cx + 8, 14], fill=SKIN)                 # clear the base fringe
+    d.polygon([(cx - 6, 12), (cx - 3, 8), (cx + 2, 12)], fill=SKIN)  # forehead showing where the bangs part
+    d.line([(cx - 3, 7), (cx - 10, 13)], fill=HAIR_D)                # bangs swept to both sides
+    d.line([(cx - 2, 7), (cx + 9, 13)], fill=HAIR_D)
+    for x in (cx - 8, cx + 1, cx + 6):
+        d.line([(x, 1), (x + 3, 4)], fill=HAIR_L)
+    for sgn, x in ((-1, cx - 16), (1, cx + 15)):                     # ends flipping outward
+        d.line([(x - sgn, 26), (x, 28)], fill=HAIR)
+        d.point((x + sgn, 27), fill=HAIR_L)
+    d.rectangle([cx - 9, 29, cx + 8, 31], fill=SKIN)                 # bare shoulders
+    d.line([(cx - 3, 29), (cx + 2, 29)], fill=SKIN_D)
+    for x in range(cx - 14, cx + 14, 2):                             # ruffled neckline
+        d.point((x, 30 if abs(x - cx) > 9 else 31), fill=(112, 116, 170))
+        d.point((x + 1, 31), fill=(76, 80, 128))
+    for x in (cx - 11, cx + 10):                                     # drop earrings
+        d.point((x, 20), fill=(255, 255, 255))
+        d.line([(x, 21), (x, 23)], fill=(170, 215, 255))
+
+
 def dreamer_extras(im: Image.Image):
     """Aerosmith 'Dream On' (2026-12-19): a 1970s rock singer - long shaggy brown hair parted in the middle, a fuchsia
     headband with a trailing scarf, aqua beads. Our own drawn character."""
@@ -1704,6 +1732,8 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         metal_extras(im)
     elif LOOK == "glam":
         glam_extras(im)
+    elif LOOK == "sienna":
+        sienna_extras(im)
     elif LOOK == "dreamer":
         dreamer_extras(im)
     elif LOOK == "flo":
