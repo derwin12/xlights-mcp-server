@@ -13,7 +13,7 @@ words and "black is unlit" are the same: read that skill first. Folders: `python
 |---|---|
 | `painted_plans.py` | one plan per song: `(start, scene, settings)` |
 | `painted_cast.py` | the parts (moon, sun, sea, Earth, bird, heart ..) and the scenes `s_*` |
-| `projection_painted.py` | draws a song: `stills`, `part`, `make` |
+| `projection_painted.py` | draws a song: `stills`, `part`, `master`, `cut`, `make` |
 | `led_paint.py` | the paint kit shared with the matrix and mega tree pictures |
 | `dream_projection.py`, `projection_kit.py` | wall, windows, shutters, encoder: shared with `projection-video`, leave alone |
 
@@ -25,8 +25,17 @@ Needs `ffmpeg` on PATH, and `opencv-python-headless`, `numpy`, `Pillow`.
 2. `python projection_painted.py KEY stills OUT.png` (one still per scene, about 10 s) and **look at every one**; add `t1,t2` for the start and
    end of the scenes that build up.
 3. `python projection_painted.py KEY part OUT.mp4 20 30` to judge the movement.
-4. `python projection_painted.py KEY make` writes `Projection/Painted test/<media name>.mp4`. The user copies it to the Pi for a test.
+4. `python projection_painted.py KEY make` draws the unmasked master, `Projection/Masters/<media name> - no mask.mp4`, and cuts
+   `Projection/Painted test/<media name>.mp4` from it. The user copies the second one to the Pi for a test.
    It has the same name as the normal video, so only one of the two can be on the Pi.
+
+## Master and mask
+- **Keep the master of every song** (user 2026-12-27). It has the whole picture: no windows cut out, no shutters lit.
+- Windows or shutters off on the house: change `OPEN` / `SHUTTERS` in `dream_projection.py`, or pass a mask picture (1920x1080, white is lit), then
+  `python projection_painted.py KEY cut [MASK.png] [OUT.mp4]`. The cut lights the shutters and lays the mask over; nothing is drawn again.
+- Cut with this script, not `projection_mask.py apply`: that one would leave the shutters dark.
+- `stills` or `part` with `master` at the end shows the uncut picture.
+- For the FPP mask feature the Pi could play the master itself; its shutters are then plain picture, not lit.
 
 ## A new scene
 - `s_name(p, t, u, k, C)`: song time, scene time, beat pulse, colours. Inches; y runs DOWN from the eave: wall 0 to 56.5, roof 58 to 96.
