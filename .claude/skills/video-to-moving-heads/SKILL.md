@@ -163,6 +163,17 @@ per video (1000 vs 1080 high): find the vertical-beam frame, measure beam x, hea
 - In the render the left bank of four leans a little less than the source in wide fans; the user judged it a good match.
 - yt-dlp 2026.11.23 got YouTube's "sign in, not a bot" error; `pip install -U yt-dlp` (2026.12.12) fixed it.
 
+## Rig E: 8 white heads on a roof ridge next to a lit topper (letterboxed video)
+- First seen in a 125 s video (details in the local MANIFEST): 8 heads drawn as dark bumps on the ridge (no lens or yoke to read), evenly spaced 29.5 px, beams
+  converge at y 310 (1280x720). Measure the spacing from parallel beams (their horizontal gap = head spacing at every height), then find the y where a
+  symmetric fan's neighbouring beams are that far apart.
+- A **lit coloured prop at the heads** (a blue snowflake topper beside heads 6/7) passed the base test for a neighbour's wide beam: phantom beams, and those
+  heads' detection share was twice the others'. `--white-only` (brightness = weakest RGB channel) drops coloured lights; `--min-cover 0.8` drops the rest
+  (phantoms cover ~0.65 of the ray, real beams ~0.95). Check: even detection share per head, and every extra detection over a stricter run sits next to a real beam.
+- Analysis: `--background --white-only --min-cover 0.8 --max-angle 85 --min-score 25 --cover-level 60 --base-slack 9`. Strict levels (40/100) lose dim beams
+  (chase flashes, slow fade-outs); 15/30 recovers more of the fade tails. Converter as rig D (`--pan-mode upright --upright-full 20 --upright-cap 45 --white --no-park`).
+- Render: the default preview frames the heads near the top; side-by-side source `scale=1280:720,crop=760:325:245:0` over render `crop=1000:300:60:0`, both 1200 wide.
+
 ## Traps seen so far
 - Dropping short path segments left holes that the dark gap-fill turned into flicker; the converter now merges them.
 - Preview `SlewLimit` is a speed cap on how the head is *drawn* (deg/s per motor; not the DMX values). It was 100 and the source sweeps

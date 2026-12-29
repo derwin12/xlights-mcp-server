@@ -163,79 +163,46 @@ def hero(s, pose, way=0, f=1.0, fy=1.0, flip=False):
                    lambda d, cv: cv.paste(im.resize((w, h), Image.NEAREST), (0, 0)))
 
 
-def hero_tall_im(k, way=0):
-    """The guitarist drawn slim and upright (16x36) for the mega trees: the neck points up beside his head. k 0-3 = poses."""
-    c = WAYS[way % len(WAYS)]
-    im = Image.new("RGBA", (16, 36), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    R = lambda x0, y0, x1, y1, col: d.rectangle([x0, y0, x1, y1], fill=tuple(col) + (255,))    # noqa: E731
-    Ln = lambda q, col, w=2: d.line(q, fill=tuple(col) + (255,), width=w)                      # noqa: E731
-    bob = k % 2
-    y = 3 + bob
-    R(4, y - 1, 10, y + 10, c["hair"])
-    R(5, y + 1, 9, y + 7, c["skin"])
-    R(4, y, 6, y + 2, c["hair"])
-    R(8, y, 10, y + 2, c["hair"])
-    R(9, y - 1, 9, y + 8, c["lite"])
-    R(5, y + 4, 6, y + 4, (60, 60, 110))
-    R(8, y + 4, 8, y + 4, (60, 60, 110))
-    R(6, y + 6, 8, y + 6 + (k % 4 == 0), (170, 30, 60))
-    R(4, y + 10, 10, 23, c["skin"])
-    R(4, y + 10, 5, 22, c["vest"])
-    R(10, y + 10, 10, 22, c["vest"])
-    R(4, 23, 10, 23, c["trim"])
-    sp = (0, 1, 0, 2)[k]
-    Ln([(5, 24), (4 - sp, 33)], c["trs"], 4)
-    Ln([(9, 24), (11 + sp, 33)], c["trs"], 4)
-    R(1 - min(sp, 1), 34, 5, 35, c["boot"])
-    R(10, 34, 14 + min(sp, 1), 35, c["boot"])
-    Ln([(8, 22), (13, 5)], (150, 84, 40), 2)
-    R(12, 1, 15, 4, c["gtr"])
-    d.ellipse([1, 19, 9, 28], fill=c["gtr"] + (255,))
-    d.ellipse([5, 17, 12, 24], fill=c["gtr"] + (255,))
-    R(5, 22, 7, 22, INK)
-    R(7, 20, 9, 20, INK)
-    Ln([(10, y + 11), (14, y + 13), (12, y + 8)], c["skin"], 2)
-    if k == 0:
-        Ln([(3, y + 11), (1, y + 4), (1, 1)], c["skin"], 2)
-        R(0, 0, 2, 1, c["skin"])
-    else:
-        Ln([(3, y + 11), (1, 20), (4, 23 + (k % 2) * 2)], c["skin"], 2)
-    a = np.array(im)
-    on = np.pad(a[..., 3] > 0, 1)
-    grow = on.copy()
-    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-        grow |= np.roll(np.roll(on, dy, 0), dx, 1)
-    a[(grow & ~on)[1:-1, 1:-1]] = INK + (255,)
-    return Image.fromarray(a)
-
-
-def hero_tall(s, k, way, w, h):
-    im = hero_tall_im(k % 4, way).resize((w, h), Image.NEAREST)
-    return s.drawn(f"dream_tall{k % 4}{way % len(WAYS)}_{w}x{h}", w, h, lambda d, cv: cv.paste(im, (0, 0)))
+GTR_RED = (232, 24, 48)
 
 
 def guitar_im(w, h, col, trim=WHITE, lit=-1):
-    """An electric guitar standing on its body; lit 0-5 = a string flashes."""
+    """An electric guitar standing on its body, after the user's photo (2026-12-23): two horns, white pickguard, three
+    pick-ups, knobs, dark neck with dots, maple headstock. lit 0-5 = a string flashes."""
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     c = (w - 1) / 2
-    bh = round(h * 0.42)
+    bh = round(h * 0.46)
     y0 = h - bh
-    d.ellipse([0, y0 + bh * 0.36, w - 1, h - 1], fill=col + (255,))
-    d.ellipse([w * 0.1, y0, w * 0.9 - 1, y0 + bh * 0.62], fill=col + (255,))
-    d.polygon([(w * 0.72, y0), (w - 1, y0 + bh * 0.1), (w * 0.8, y0 + bh * 0.3)], fill=INK + (255,))
-    nw = max(1, w // 6)
-    d.rectangle([c - nw, h * 0.14, c + nw, y0 + bh * 0.35], fill=(170, 96, 44, 255))
-    for k in range(7):
-        y = h * 0.17 + k * (y0 - h * 0.17) / 7
-        d.line([(c - nw, y), (c + nw, y)], fill=(235, 225, 190, 255))
-    d.rectangle([c - nw - 1, 0, c + nw + 1, h * 0.13], fill=col + (255,))
-    for yy in (0.44, 0.62):
-        d.rectangle([c - nw - 1, y0 + bh * yy, c + nw + 1, y0 + bh * yy + 1], fill=trim + (255,))
+    X = lambda u: c + u * (w - 1) / 2                                # noqa: E731  -1..1 across
+    Y = lambda v: y0 + v * (bh - 1)                                  # noqa: E731  0..1 down the body
+    body = [(-.95, .0), (-.62, .0), (-.45, .16), (.45, .2), (.6, .08), (.88, .08), (.9, .24), (.74, .42), (.82, .56), (1, .72), (.97, .9),
+            (.7, 1), (-.7, 1), (-.97, .9), (-1, .72), (-.84, .54), (-.78, .4), (-.98, .2)]
+    d.polygon([(X(u), Y(v)) for u, v in body], fill=tuple(col) + (255,))
+    shade = tuple(int(v * 0.72) for v in col)
+    d.line([(X(-.7), h - 1), (X(.7), h - 1)], fill=shade + (255,))
+    guard = [(-.42, .2), (.5, .22), (.72, .14), (.68, .36), (.6, .46), (.84, .72), (.6, .76), (.3, .6), (-.4, .6), (-.58, .5), (-.38, .36)]
+    d.polygon([(X(u), Y(v)) for u, v in guard], fill=tuple(trim) + (255,))
+    nw = max(1, w // 7)
+    n0, n1 = round(h * 0.13), round(Y(.24))
+    d.rectangle([c - nw, n0, c + nw, n1], fill=(122, 66, 52, 255))   # the dark neck, lifted: black is unlit
+    for k, y in enumerate(range(n0 + 1, n1, 3)):
+        d.line([(c - nw, y), (c + nw, y)], fill=(206, 200, 196, 255))
+        if k % 2 and nw > 1:
+            d.point((round(c), y + 1), fill=(255, 240, 200, 255))
+    maple = (255, 190, 96, 255)
+    d.polygon([(c - nw, n0 - 1), (c - nw - 1, n0 * 0.3), (c, 0), (c + nw + 1, 0), (c + nw + 1, n0 * 0.5), (c + nw, n0 - 1)], fill=maple)
+    for y in range(1, n0 - 1, 2):
+        d.point((round(c - nw - 1), y), fill=(230, 230, 240, 255))   # tuners
+    for v in (.27, .39, .51):                                        # three pick-ups on the guard
+        d.line([(X(-.34), Y(v)), (X(.3), Y(v))], fill=(120, 110, 150, 255))
+    d.rectangle([X(-.36), Y(.64), X(.34), Y(.64) + max(0, bh // 24)], fill=(190, 194, 214, 255))      # bridge
+    if w >= 12:
+        for u, v in ((.44, .55), (.62, .66)):
+            d.point((round(X(u)), round(Y(v))), fill=(120, 110, 150, 255))
     if lit >= 0:
-        x = c - nw + (lit % (2 * nw + 1))
-        d.line([(x, 1), (x, y0 + bh * 0.8)], fill=WHITE + (255,))
+        x = round(c - nw + (lit % (2 * nw + 1)))
+        d.line([(x, 1), (x, Y(.64))], fill=(255, 255, 120, 255))
     return im
 
 
@@ -286,8 +253,30 @@ def steps(c, a, b, div=2):
     return list(zip(out, out[1:]))
 
 
-def trip(s, a, b, style, ramp, dim=1.0, div=2, z=1, wrap=False, rev=False, fade=0.0):
-    """The bands running from a to b, one step per beat part."""
+def hushed(s, key, spots, low=0.22):
+    """The bands with a dark, soft-edged pool behind each performer: spots = ((x, half width), ...)."""
+    tag = "_".join(f"{round(x)}.{round(hw)}" for x, hw in spots)
+
+    def draw(d, cv):
+        im = np.array(s.images[key].convert("RGBA")).astype(float)
+        x = np.arange(im.shape[1]) + 0.5
+        f = np.ones(im.shape[1])
+        for cx, hw in spots:
+            f = np.minimum(f, np.clip(low + (np.abs(x - cx) - hw) * 0.16, low, 1.0))
+        im[..., :3] *= f[None, :, None]
+        cv.paste(Image.fromarray(im.astype("uint8")), (0, 0))
+    w, h = s.size(key)
+    return s.drawn(f"dream_hush{tag}_{key.split('dream_psy')[-1].replace('.png', '')}", w, h, draw)
+
+
+def trip(s, a, b, style, ramp, dim=1.0, div=2, z=1, wrap=False, rev=False, fade=0.0, spots=()):
+    """The bands running from a to b, one step per beat part; spots = where performers stand (see hushed)."""
+    if spots:
+        st = steps(s.cues, a, b, div)
+        for k, (p, q) in enumerate(st):
+            s.pic(hushed(s, psy(s, style, ramp, -k if rev else k, dim, wrap), spots), p, q, s.W / 2, s.H / 2, z=z,
+                  fade_in=fade if fade and k == 0 else 0, fade_out=fade if fade and k == len(st) - 1 else 0)
+        return
     st = steps(s.cues, a, b, div)
     for k, (p, q) in enumerate(st):
         s.pic(psy(s, style, ramp, -k if rev else k, dim, wrap), p, q, s.W / 2, s.H / 2, z=z,

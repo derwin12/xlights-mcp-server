@@ -95,7 +95,7 @@ def r_wave(t0, t1, bars, k):
 def r_bars(t0, t1, bars, k):
     return ([("Bars", t0, t1, BARS.format(dir=("up", "down")[k % 2], n=2, cy=max(1, round((t1 - t0) / 8000, 1))),
               "base")],
-            [("Snowflakes", t0, t1, SNOW, "white")])
+            [("Twinkle", t0, t1, TWINKLE.format(n=8), "white")])
 
 
 def r_pinwheel(t0, t1, bars, k):
@@ -138,10 +138,10 @@ METEORS_UP = METEORS.replace("Meteors_Effect=Down", "Meteors_Effect=Up")
 
 
 def r_garlands(t0, t1, bars, k):
-    """Garlands draped down the tree (Christmas decorating), snow over them (Meet Me Next Christmas)."""
+    """Garlands draped down the tree (Christmas decorating), white twinkle over them (no falling snow: user 2026-12-20)."""
     return ([("Garlands", t0, t1, GARLANDS.format(dir=("Down", "Up")[k % 2], sp=12, ty=(1, 3)[k % 2],
                                                   cy=max(1.0, round((t1 - t0) / 6000, 1))), "base")],
-            [("Snowflakes", t0, t1, SNOW, "white")])
+            [("Twinkle", t0, t1, TWINKLE.format(n=8), "white")])
 
 
 def r_butterfly(t0, t1, bars, k):
@@ -183,7 +183,7 @@ STROBE = "E_CHECKBOX_Strobe_Music=0,E_SLIDER_Number_Strobes={n},E_SLIDER_Strobe_
 def r_liquid(t0, t1, bars, k):
     """Coloured liquid pouring down from two points at the top and pooling at the base."""
     return ([("Liquid", t0, t1, LIQUID.format(x1=(30, 20)[k % 2], x2=(70, 80)[k % 2]), "base")],
-            [("Snowflakes", t0, t1, SNOW, "white")])
+            [("Twinkle", t0, t1, TWINKLE.format(n=8), "white")])
 
 
 def r_lines(t0, t1, bars, k):
@@ -237,13 +237,15 @@ def r_spirograph(t0, t1, bars, k):
             [("Twinkle", t0, t1, TWINKLE.format(n=6), "white")])
 
 
+# snowwash (plain falling snow over a wash) is out of the defaults (user 2026-12-20, Pictures of You: "the simple
+# falling snow on the trees is overused from the previous sequences"); it can still be asked for with --extra.
 RECIPES = {
-    "verse": [r_snowwash, r_galaxy, r_spirals, r_wave, r_bars],
-    "pre": [r_galaxy, r_wave, r_snowwash, r_bars],
+    "verse": [r_garlands, r_galaxy, r_spirals, r_wave, r_bars],
+    "pre": [r_galaxy, r_wave, r_garlands, r_bars],
     "chorus": [r_pinwheel, r_fan, r_spirals_fast],
     "peak": [r_storm],
-    "outro": [r_dim, r_snowwash],
-    "intro": [r_snowwash, r_galaxy],
+    "outro": [r_dim, r_garlands],
+    "intro": [r_garlands, r_galaxy],
 }
 
 

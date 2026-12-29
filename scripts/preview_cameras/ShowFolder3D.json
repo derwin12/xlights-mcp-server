@@ -156,6 +156,23 @@
    "zoom_corrx": "0",
    "zoom_corry": "0",
    "is_3d": "1"
+  },
+  "YouTube 2026": {
+   "name": "YouTube 2026",
+   "posX": "0",
+   "posY": "0",
+   "posZ": "0",
+   "angleX": "8.163",
+   "angleY": "-0.017",
+   "angleZ": "0",
+   "distance": "-2000",
+   "zoom": "0.64183",
+   "panx": "27.58",
+   "pany": "-130.34",
+   "panz": "-0.913358",
+   "zoom_corrx": "0",
+   "zoom_corry": "0",
+   "is_3d": "1"
   }
  }
 }

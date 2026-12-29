@@ -26,7 +26,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 VIDEO = ("E_CHECKBOX_SynchroniseWithAudio=0,E_CHECKBOX_Video_AspectRatio=0,E_CHECKBOX_Video_TransparentBlack=0,"
-         "E_CHOICE_Video_DurationTreatment=Normal,E_FILEPICKERCTRL_Video_Filename={file},E_TEXTCTRL_SampleSpacing=0,"
+         "E_CHOICE_Video_DurationTreatment=Normal No Blue,E_FILEPICKERCTRL_Video_Filename={file},E_TEXTCTRL_SampleSpacing=0,"
          "E_TEXTCTRL_Video_CropBottom=0,E_TEXTCTRL_Video_CropLeft=0,E_TEXTCTRL_Video_CropRight=100,"
          "E_TEXTCTRL_Video_CropTop=100,E_TEXTCTRL_Video_Starttime=0.0,E_TEXTCTRL_Video_TransparentBlack=0,"
          "X_Effect_Description=Story video - plays on any matrix size - the original effects are below render-disabled")

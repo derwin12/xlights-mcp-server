@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Aerosmith 'Dream On' (audio-only upload, no music video): ShowFolderAI base build -> ShowFolder3D, the whole chain
-# (re-runnable). AN 8-BIT GUITARIST PLAYS THROUGH A PSYCHEDELIC DREAM: both garage doors (dream_garage.py), the boards and
+# (re-runnable). v4: THE FIVE-PIECE 8-BIT BAND (dream_band.py) IN A
+# PSYCHEDELIC DREAM, the drummer on the record's own drum hits (SongWork/Aerosmith-Dream-On/drums.json): both garage doors (dream_garage.py), the boards and
 # windows (dream_boards.py), the mega trees (dream_tree.py), prop moves (dream_props.py). Black-outs before the big drops.
 # Male lead: the drawn DreamSinger on Matrix - 1L, Nellis Gnome, Bulb Blue; the other bulbs join in the choruses.
 set -euo pipefail
@@ -130,6 +131,7 @@ python scripts/vary_chases.py "$SEQ"
 python scripts/add_house_hv.py "$SEQ" --chorus "$CH" --story "$STORY" --seed dream
 python scripts/cube_letters.py "$SEQ" --word SING --prefix sing --spans "123.8-136.5;163.4-177;222.8-247" \
     --colours "#F5FF66,#F235EC,#38FFEB,#88FF4D"
+python scripts/cube_drums.py "$SEQ" --hits F:/ShowFolderAI/SongWork/Aerosmith-Dream-On/drums.json --span 68.2-86.6 --crash 71.4
 
 step "v3: brighter drops, calmer verses, sign in the blackouts"
 python $SC/dream_lift.py "$SEQ"
@@ -137,11 +139,13 @@ python $SC/dream_lift.py "$SEQ"
 step "whole house + moving heads"
 python scripts/add_end_fade.py "$SEQ" --secs 1.5
 ms dream_props.py "99 Whole House w Matrix (last group)" 1000x400 --overlay
-python scripts/mh_pops.py "$SEQ" --pops "123.86:burst:2,163.40:cross:2,205.11:rise:2.5,222.78:burst:2.5,234.49:cross:2,252.15:fan:4"
+python scripts/mh_pops.py "$SEQ" --beat 0.377 --pops "123.86:burst:2,163.40:scissor:2.4:iceblue,205.11:open:2.5:yellow,216.5:peak:5.2:orange+white,222.78:cross:2.5,234.49:trade:2.4:iceblue+yellow,252.15:close:4"
 python scripts/blank_repeated_words.py "$SEQ" --model TV-Right
 python scripts/set_author.py "$SEQ"
 python scripts/fit_story_pictures.py "$SEQ" | tail -n 4
 python scripts/add_end_fade.py "$SEQ" --secs 1.5 --also "Bulb Red" "Bulb Green" "Bulb Blue" "Bulb Yellow" "Nellis Gnome"
+step "projection preview (wall + lower roof)"
+python $SC/projection_models.py sequence "$SEQ" "Projection/For FPP/Aerosmith - Dream On (2026).mp4"
 step check
 python scripts/check_xsq_refs.py "$SEQ"
 rm -rf "$TMP"

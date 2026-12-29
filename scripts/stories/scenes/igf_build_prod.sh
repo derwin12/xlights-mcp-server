@@ -128,6 +128,12 @@ $MS $SC/igf_columns.py "$SEQ" --model "Matrix - ColL,Matrix - ColR" --layout "$T
 # props (colours from the story.json)
 $MS $SC/igf_star.py "$SEQ" --model "Mega Super Star" --size 30x30 --out "$SEQ"
 $MS $SC/igf_star.py "$SEQ" --model "Mega Star" --size 30x30 --out "$SEQ"
+# the big finish: the whole cone is the Christmas tree, gold stars, poppers + snowmen on the minis (user 2026-12-20)
+$MS $SC/igf_finale.py "$SEQ" --model "AA Mega Super Tree" --size 32x75 --overlay --out "$SEQ"
+$MS $SC/igf_finale.py "$SEQ" --model "AA Mega Tree" --size 28x50 --overlay --out "$SEQ"
+$MS $SC/igf_finale.py "$SEQ" --model "Mega Super Star" --size 30x30 --overlay --out "$SEQ"
+$MS $SC/igf_finale.py "$SEQ" --model "Mega Star" --size 30x30 --overlay --out "$SEQ"
+$MS $SC/igf_finale.py "$SEQ" --model "Matrix-mini-left,Matrix-mini-right" --overlay --out "$SEQ"
 $MS $SC/igf_poles.py "$SEQ" --model "Group - Pixie Poles" --size 6x50 --out "$SEQ"
 $MS $SC/igf_spheres.py "$SEQ" --model "Group - Pixie Spheres" --size 10x5 --out "$SEQ"
 $MS $SC/igf_canes.py "$SEQ" --model "Group - Candy Canes" --size 51x100 --out "$SEQ"
@@ -159,8 +165,9 @@ python scripts/add_end_fade.py "$SEQ"
 # a whole-house ring on each toast word (the glasses clink on the garage) and the big last 'night'
 python scripts/add_house_shockwaves.py "$SEQ" --hits "56.75,59.52,75.94,78.17,82.0,149.45,150.93,153.11,156.99,234.62"   # cups + the sung 'off's (user)
 
-# moving heads: a few white pops - first hook, hook 2, the weekday bridge, the final hook, a slow fan at the end
-python scripts/mh_pops.py "$SEQ" --pops "32.39:burst:2,107.39:cross:2.5,195.51:rise:2,212.39:burst:2,234.62:fan:4.5"
+# moving heads: eight short moments, each a different move (user 2026-12-20: "more variety"): one head per weekday in
+# the bridge, a tree of beams over the roof when the Christmas tree lights up
+python scripts/mh_pops.py "$SEQ" --pops "32.39:wave:2:iceblue,45.95:close:1.8:white,107.39:scissor:2.8:orange+white,180.4:trade:3.72:yellow+iceblue,195.15/196.0/196.97/198.0/198.72/199.65/200.6/201.45:count:8.6:white,212.39:search:2.8:iceblue,223.75:open:2.2:orange,234.62:peak:4.8:yellow"
 python scripts/blank_repeated_words.py "$SEQ" --model TV-Right
 python scripts/fit_story_pictures.py "$SEQ"
 python scripts/add_end_fade.py "$SEQ" --also "Bulb Red" "Bulb Green" "Bulb Blue" "Bulb Yellow" "Nelly Gnome" "Nellis Gnome"

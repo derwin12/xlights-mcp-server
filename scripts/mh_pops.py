@@ -4,7 +4,9 @@
 
 User 2026-12-04 (Straight No Chaser 'Text Me Merry Christmas'): "use minimal moving head effects - only use it when
 the sequence really needs a pop!" - enhance_layout puts the heads on every bar of the song; this replaces all of
-that with a handful of accents. Each pop is TIME[:STYLE[:SECS]] (default burst, 2.0 s):
+that with a handful of accents. Each pop is TIME[:STYLE[:SECS[:COLOUR[+COLOUR...]]]] (default burst, 2.0 s, white); several
+colours go round the heads in turn. Only white, orange, yellow and iceblue are allowed (the user's choice). The heads have a colour WHEEL: the script stops on a colour that is not on it and
+warns when two wheel colours share a DMX value. Pick a different style for every pop in a song, and not last song's set.
 
   burst  - all heads straight up on a hard flash, the fan bursts outward and fades (a bass-drop style hit)
   cross  - beams lean out to the sides, then sweep in and cross over the middle, fading
@@ -18,10 +20,21 @@ that with a handful of accents. Each pop is TIME[:STYLE[:SECS]] (default burst, 
   blast  - a hard white flash in a fixed open fan, no pan / tilt movement (signature hits like Frozen's door knocks -
            user 2026-12-04: the moving bursts on the knocks read as the heads "on as they move")
 
+More styles (user 2026-12-20: "change up the moving head effects we use", "more variety"):
+  wave   - the heads flash one after the other, left to right, each swinging from upright out to the right (waveL = back)
+  open   - pairs light from the middle outward (4&5, 3&6, 2&7, 1&8) and stay, leaning wider each time
+  close  - the mirror: pairs light from the outside in and end upright
+  scissor- odd and even heads lean opposite ways and swap sides, twice
+  search - all eight beams parallel, sweeping across the sky and back like searchlights
+  trade  - odd and even heads take turns flashing, two fixed poses, one swap per 0.465 s (or BEAT, --beat)
+  peak   - a wide V closes until the beams meet in a tent / tree shape over the roof, then holds and fades
+  count  - one more head per time: TIME is a list T1/T2/.../T8 and SECS runs from T1; all flash on the last one
+
 Heads are dark everywhere else (a dark effect also runs from the last pop to the end of the sequence); each gap before a pop is a dark linked Moving Head effect (pan / tilt only,
 "Link end position to next" on) that moves the head into the pop's start pose while it is off. Backs the file up as .premh. Run check_xsq_refs.py afterwards.
 """
 import argparse
+import colorsys
 import shutil
 import sys
 import xml.etree.ElementTree as ET
@@ -44,6 +57,43 @@ BLAST_DIM = curve((0, 1), (0.35, 0.8), (1, 0))
 PAIR_DIM = curve((0, 1), (0.25, 0.85), (0.8, 0.6), (1, 0))
 
 
+# the only moving head colours (user 2026-12-20: "use only colors bright orange, yellow, ice blue and of course white");
+# ice blue = the wheel's cyan slot
+HUES = {"white": (0.0, 0.0, 1.0), "orange": (30.118 / 360, 1.0, 1.0), "yellow": (1 / 6, 1.0, 1.0),
+        "iceblue": (0.5, 1.0, 1.0)}
+
+
+def bright(dim):
+    """Orange turns brown when dimmed: hold it at full between its flash and its fade."""
+    v = dim.split("&comma;")
+    return "&comma;".join("1" if i % 2 and float(x) >= 0.5 else x for i, x in enumerate(v))
+
+
+def check_wheel(show, names):
+    """Stop on a colour the MH-1 wheel does not have; warn when another colour sits on the same DMX value."""
+    layout = Path(show) / "xlights_rgbeffects.xml"
+    if not layout.exists():
+        return
+    m = next((m for m in ET.parse(layout).getroot().iter("model") if m.get("name") == "MH-1"), None)
+    if m is None:
+        return
+    wheel = []
+    for i in range(40):
+        c = m.get(f"DmxColorWheelColor{i}")
+        if c:
+            h, s, _ = colorsys.rgb_to_hsv(*(int(c[k:k + 2], 16) / 255 for k in (1, 3, 5)))
+            wheel.append((h if s > 0.2 else None, m.get(f"DmxColorWheelDMX{i}"), c))
+    for n in sorted(names):
+        want = HUES[n][0] if n != "white" else None
+        hit = next((w for w in wheel if (w[0] is None) == (want is None) and (want is None or abs(w[0] - want) < 0.01)),
+                   None)               # xLights uses the first match too
+        if hit is None:
+            sys.exit(f"{n} is not on the MH-1 colour wheel")
+        clash = {w[2] for w in wheel if w[1] == hit[1] and w[2] != hit[2]}
+        if clash:
+            print(f"  WARNING {n} is DMX {hit[1]}, and so is {', '.join(sorted(clash))} - the real head can only show one")
+
+
 def fan(i):  # -1 (leftmost head) .. +1 (rightmost)
     return (i - 3.5) / 3.5
 
@@ -55,7 +105,8 @@ def lean_pan(t):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("xsq", type=Path)
-    ap.add_argument("--pops", required=True, help='comma-separated TIME[:STYLE[:SECS]]')
+    ap.add_argument("--pops", required=True, help='comma-separated TIME[:STYLE[:SECS[:COLOUR[+COLOUR]]]]')
+    ap.add_argument("--beat", type=float, default=0.465, help="seconds per beat, for the trade style")
     a = ap.parse_args()
 
     backup = a.xsq.with_suffix(".xsq.premh")
@@ -82,11 +133,14 @@ def main():
         rows[name] = el
 
     plan = {h: [] for h in range(8)}
+    tint = ["white"]
 
     def emit(h, s, e, t0, t1, dim, p0=None, p1=None):
+        s, e = (int(round(v / 25)) * 25 for v in (s, e))
         p0 = lean_pan(t0) if p0 is None else p0
         p1 = lean_pan(t1) if p1 is None else p1
-        plan[h].append((s, e, p0, p1, t0, t1, dim))
+        name = tint[h % len(tint)]
+        plan[h].append((s, e, p0, p1, t0, t1, bright(dim) if name == "orange" else dim, HUES[name]))
 
     def put(h, s, e, settings):
         # mh_settings writes slot 1 / "Heads: 1"; xLights only re-keys that to the fixture when the sequence is opened in
@@ -105,13 +159,19 @@ def main():
             "name": "Moving Head", "startTime": str(s), "endTime": str(e), "ref": str(sq.ref(settings)),
             "palette": str(pal)})
 
-    added = []
+    added, used = [], set()
     for spec in a.pops.split(","):
         parts = spec.strip().split(":")
-        t = float(parts[0])
+        times = [float(v) for v in parts[0].split("/")]
+        t = times[0]
         style = parts[1] if len(parts) > 1 and parts[1] else "burst"
         secs = float(parts[2]) if len(parts) > 2 else 2.0
         s, e = int(round(t * 1000)), int(round((t + secs) * 1000))
+        tint = parts[3].lower().split("+") if len(parts) > 3 else ["white"]
+        for n in tint:
+            if n not in HUES:
+                sys.exit(f"{n} is not a moving head colour here: use {', '.join(HUES)}")
+        used |= set(tint)
         heads = range(8)
         if style.startswith("pair"):
             k = int(style[4:])
@@ -131,22 +191,59 @@ def main():
                 emit(h, s, e, f * 3, f * 60, RISE_DIM)
             elif style == "blast":
                 emit(h, s, e, f * 30, f * 30, BLAST_DIM)
+            elif style in ("wave", "waveL"):
+                k, d = (h, 1) if style == "wave" else (7 - h, -1)
+                step = (e - s) / 10.5                       # overlapping flashes, about three heads lit at a time
+                emit(h, s + k * step, s + (k + 3.5) * step, 0.0, d * 35, BLAST_DIM, MH_PAN, lean_pan(d))
+            elif style in ("open", "close"):
+                ring = int(abs(h - 3.5))                    # 0 = the middle pair .. 3 = the outer pair
+                k = ring if style == "open" else 3 - ring
+                a0 = s + k * (e - s) * 0.14
+                w = (1 if f > 0 else -1) * (8 + ring * 14)
+                emit(h, a0, e, w, w if style == "open" else f * 4, curve((0, 1), (0.1, 0.75), (0.65, 0.9), (1, 0)))
+            elif style == "scissor":
+                w, q = (34 if h % 2 else -34), (e - s) / 2
+                emit(h, s, s + q, w, -w, curve((0, 1), (0.5, 0.7), (1, 1)))
+                emit(h, s + q, e, -w, w, curve((0, 1), (0.5, 0.8), (1, 0)))
+            elif style == "search":
+                q = (e - s) / 2
+                emit(h, s, s + q, -42, 42, curve((0, 0), (0.12, 1), (1, 1)), MH_PAN, MH_PAN)
+                emit(h, s + q, e, 42, -20, curve((0, 1), (0.6, 0.9), (1, 0)), MH_PAN, MH_PAN)
+            elif style == "trade":
+                n = max(2, round(secs / a.beat))
+                for k in range(h % 2, n, 2):
+                    w = f * 45 if h % 2 else -f * 30
+                    emit(h, s + k * a.beat * 1000, s + (k + 1) * a.beat * 1000, w, w, BLAST_DIM)
+            elif style == "peak":
+                q = (e - s) * 0.35
+                emit(h, s, s + q, f * 50, -f * 24, curve((0, 1), (0.15, 0.7), (1, 1)), MH_PAN, MH_PAN)
+                emit(h, s + q, e, -f * 24, -f * 24, curve((0, 1), (0.6, 0.85), (1, 0)), MH_PAN, MH_PAN)
+            elif style == "count":
+                if len(times) != 8:
+                    sys.exit("count needs eight times: T1/T2/.../T8")
+                a0, lastt = times[h] * 1000, times[7] * 1000
+                if h < 7:
+                    emit(h, a0, lastt, f * 38, f * 38, curve((0, 1), (0.15, 0.6), (0.9, 0.55), (1, 0)))
+                emit(h, lastt, e, f * 38, f * 38, curve((0, 1), (0.3, 0.8), (1, 0)))
             elif style == "fan":
                 emit(h, s, e, f * 15, f * 35, FAN_DIM)
             else:
                 sys.exit(f"unknown style {style}")
-        added.append(f"{t:.2f}s {style} {secs:g}s")
+        added.append(f"{t:.2f}s {style} {secs:g}s {'+'.join(tint)}")
+    check_wheel(a.xsq.parent, used)
     links = 0
     end_ms = int(round(float(sq.root.findtext("head/sequenceDuration")) * 1000 / 25) * 25)
     for h, pops in plan.items():
         cursor = 0
-        for s, e, p0, p1, t0, t1, dim in sorted(pops):
+        for s, e, p0, p1, t0, t1, dim, col in sorted(pops):
             if s - cursor >= 50:      # dark lead-in: parks the head at the pop's start pose (motors slew - user
                 # 2026-12-04: "they need a link mh effect prior to them to get them into place"); pan / tilt only,
                 # xLights' "Link end position to next Moving Head effect" on
                 put(h, cursor, s, mh_settings(p0, p0, t0, t0, MH_WHITE, "", link=True))
                 links += 1
-            put(h, s, e, mh_settings(p0, p1, t0, t1, MH_WHITE, "Dimmer: " + dim))
+            if s < cursor:
+                sys.exit(f"MH-{h + 1}: two pops overlap at {s / 1000:.2f}s")
+            put(h, s, e, mh_settings(p0, p1, t0, t1, col, "Dimmer: " + dim))
             cursor, last = e, (p1, t1)
         # close out dark to the end of the sequence, holding the last pop's end pose (user 2026-12-07, Frosty: the
         # heads "ended the sequence in the ON" - with no effect after the last pop the heads' lenses showed lit)

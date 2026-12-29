@@ -64,13 +64,13 @@ def base(W=48, H=32) -> Image.Image:
 def eyes(im: Image.Image, closed: bool):
     d = ImageDraw.Draw(im)
     cx = im.width // 2
-    if globals().get("LOOK") in ("gene", "metal"):        # a man's smiling eyes: brown, a catch light, no lashes
+    if globals().get("LOOK") in ("gene", "metal", "cure", "cure_flat"):   # a man's smiling eyes: a catch light, no lashes
         for x0 in (cx - 8, cx + 4):
             if closed:
                 d.line([(x0 - 1, 16), (x0, 15), (x0 + 3, 15), (x0 + 4, 16)], fill=LASH)
                 continue
             d.rectangle([x0, 14, x0 + 3, 17], fill=(250, 246, 240))    # white of the eye
-            d.rectangle([x0 + 1, 14, x0 + 2, 17], fill=(96, 64, 40))   # brown iris
+            d.rectangle([x0 + 1, 14, x0 + 2, 17], fill=IRIS if LOOK == "cure_flat" else (96, 64, 40))   # iris
             d.point((x0 + 1, 15), fill=SHINE)
             d.line([(x0, 13), (x0 + 3, 13)], fill=SKIN_D)              # upper lid
         return
@@ -175,6 +175,9 @@ LOOKS = {
     "dreamer": {"SKIN": (246, 202, 172), "SKIN_D": (208, 154, 126), "BLUSH": (238, 146, 128),
                 "HAIR": (128, 78, 50), "HAIR_D": (88, 50, 34), "HAIR_L": (190, 130, 86),
                 "LIP": (196, 98, 92), "LIP_D": (146, 62, 60), "IRIS": (70, 130, 170), "LASH": (50, 30, 24)},
+    "nightshift": {"SKIN": (250, 208, 182), "SKIN_D": (216, 160, 136), "BLUSH": (244, 140, 140),
+                   "HAIR": (150, 66, 60), "HAIR_D": (104, 40, 46), "HAIR_L": (205, 112, 84),
+                   "LIP": (225, 60, 90), "LIP_D": (165, 30, 60), "IRIS": (40, 130, 150), "LASH": (70, 30, 34)},
     "nick": {"SKIN": (244, 200, 170), "SKIN_D": (206, 150, 120), "BLUSH": (236, 146, 126),
              "HAIR": (92, 62, 44), "HAIR_D": (66, 44, 32), "HAIR_L": (130, 92, 64),
              "LIP": (198, 106, 96), "LIP_D": (148, 70, 62), "IRIS": (120, 90, 60), "LASH": (78, 52, 36)},
@@ -192,6 +195,14 @@ LOOKS = {
                "LIP": (206, 54, 84), "LIP_D": (150, 30, 56), "MOUTH": (120, 24, 44), "TEETH": (240, 120, 140),
                "TONGUE": (240, 120, 140)},     # user 2026-12-07: black coal mouth / hat read as a scary skull on LEDs
     "classic": {},
+    "cure": {"SKIN": (250, 240, 236), "SKIN_D": (206, 192, 204), "BLUSH": (250, 228, 228),
+             "HAIR": (58, 50, 78), "HAIR_D": (34, 28, 48), "HAIR_L": (112, 100, 146),
+             "LIP": (222, 28, 58), "LIP_D": (160, 14, 40), "MOUTH": (96, 10, 26), "IRIS": (70, 110, 170),
+             "LASH": (40, 30, 56)},
+    "cure_flat": {"SKIN": (250, 228, 200), "SKIN_D": (220, 186, 156), "BLUSH": (250, 228, 200),
+                  "HAIR": (52, 42, 96), "HAIR_D": (34, 26, 66), "HAIR_L": (118, 104, 182),
+                  "LIP": (230, 30, 50), "LIP_D": (170, 14, 36), "MOUTH": (100, 10, 28), "IRIS": (80, 130, 200),
+                  "LASH": (40, 30, 70)},
     "glam": {"SKIN": (250, 250, 252), "SKIN_D": (196, 204, 222), "BLUSH": (250, 250, 252),
              "HAIR": (36, 30, 44), "HAIR_D": (18, 14, 24), "HAIR_L": (84, 76, 104),
              "LIP": (214, 20, 36), "LIP_D": (150, 10, 24), "MOUTH": (90, 10, 20), "IRIS": (60, 120, 200),
@@ -234,6 +245,15 @@ LOOKS = {
     "alex": {"SKIN": (250, 205, 175), "SKIN_D": (215, 160, 130), "BLUSH": (240, 150, 135),
              "HAIR": (120, 82, 50), "HAIR_D": (80, 52, 32), "HAIR_L": (175, 130, 85),
              "LIP": (205, 105, 100), "LIP_D": (155, 70, 70), "IRIS": (90, 130, 170), "LASH": (40, 25, 15)},
+    "warren": {"SKIN": (250, 208, 178), "SKIN_D": (212, 158, 130), "BLUSH": (240, 148, 130),
+               "HAIR": (134, 92, 56), "HAIR_D": (92, 60, 36), "HAIR_L": (190, 142, 92),
+               "LIP": (208, 108, 100), "LIP_D": (156, 72, 68), "IRIS": (100, 140, 160), "LASH": (52, 34, 22)},
+    "warren2": {"SKIN": (252, 210, 180), "SKIN_D": (218, 164, 134), "BLUSH": (244, 164, 142),
+                "HAIR": (158, 108, 58), "HAIR_D": (104, 68, 36), "HAIR_L": (218, 168, 100),
+                "LIP": (214, 122, 112), "LIP_D": (156, 72, 68), "IRIS": (96, 146, 186), "LASH": (70, 46, 28)},
+    "warren2red": {"SKIN": (252, 210, 180), "SKIN_D": (218, 164, 134), "BLUSH": (244, 164, 142),
+                "HAIR": (158, 108, 58), "HAIR_D": (104, 68, 36), "HAIR_L": (218, 168, 100),
+                "LIP": (214, 122, 112), "LIP_D": (156, 72, 68), "IRIS": (96, 146, 186), "LASH": (70, 46, 28)},
     "alex2": {"SKIN": (250, 210, 185), "SKIN_D": (220, 165, 140), "BLUSH": (240, 155, 140),
               "HAIR": (95, 62, 38), "HAIR_D": (60, 38, 24), "HAIR_L": (165, 120, 75),
               "LIP": (210, 120, 115), "LIP_D": (160, 80, 80), "IRIS": (110, 140, 165), "LASH": (40, 25, 15)},
@@ -243,6 +263,9 @@ LOOKS = {
     "will": {"SKIN": (140, 90, 60), "SKIN_D": (104, 64, 40), "BLUSH": (140, 90, 60),
              "HAIR": (30, 22, 18), "HAIR_D": (18, 13, 10), "HAIR_L": (70, 55, 45),
              "LIP": (120, 66, 56), "LIP_D": (90, 46, 40), "IRIS": (60, 38, 24), "LASH": (20, 14, 10)},
+    "cupid": {"SKIN": (170, 106, 66), "SKIN_D": (126, 76, 46), "BLUSH": (170, 106, 66),
+              "HAIR": (70, 48, 38), "HAIR_D": (56, 38, 30), "HAIR_L": (140, 240, 140), "EYE": (60, 40, 30),
+              "LIP": (190, 84, 76), "LIP_D": (140, 56, 52), "IRIS": (90, 58, 36), "LASH": (60, 40, 30)},
     "flo": {"SKIN": (150, 96, 62), "SKIN_D": (112, 68, 42), "BLUSH": (150, 96, 62),
             "HAIR": (36, 24, 18), "HAIR_D": (24, 16, 12), "HAIR_L": (210, 170, 135),
             "LIP": (130, 70, 60), "LIP_D": (96, 48, 42), "IRIS": (70, 45, 28), "LASH": (24, 16, 12)},
@@ -255,6 +278,9 @@ LOOKS = {
     "carly": {"SKIN": (252, 214, 196), "SKIN_D": (222, 170, 150), "BLUSH": (245, 150, 150),
               "HAIR": (240, 175, 185), "HAIR_D": (205, 125, 145), "HAIR_L": (255, 225, 220),
               "LIP": (215, 70, 90), "LIP_D": (160, 40, 60), "IRIS": (90, 140, 180), "LASH": (40, 25, 25)},
+    "carlyrun": {"SKIN": (252, 216, 198), "SKIN_D": (222, 172, 152), "BLUSH": (240, 150, 145),
+                 "HAIR": (120, 78, 48), "HAIR_D": (82, 52, 32), "HAIR_L": (172, 120, 78),
+                 "LIP": (210, 110, 110), "LIP_D": (160, 72, 76), "IRIS": (110, 160, 200), "LASH": (40, 26, 20)},
     "mariah": {"SKIN": (245, 205, 175), "SKIN_D": (210, 160, 130), "BLUSH": (240, 150, 140),
                "HAIR": (225, 180, 110), "HAIR_D": (175, 125, 65), "HAIR_L": (255, 230, 170),
                "LIP": (205, 80, 90), "LIP_D": (150, 45, 60), "IRIS": (110, 80, 50), "LASH": (40, 25, 15)},
@@ -323,6 +349,25 @@ def carly_extras(im: Image.Image):
         d.point((x, 30), fill=lace)
         if x % 2 == 0:
             d.point((x, 31), fill=lace)
+
+
+def carlyrun_extras(im: Image.Image):
+    """Carly Rae Jepsen, 'Run Away With Me' (the user's photo, 2026-12-22): long straight chestnut hair with a full
+    fringe and lighter strands, blue-grey eyes, a soft rose lip, a dark top (charcoal - black is an unlit LED) with a
+    big gold chain necklace."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    for x, y in ((cx - 14, 17), (cx + 13, 17), (cx - 15, 23), (cx + 14, 23), (cx - 13, 28), (cx + 12, 28),
+                 (cx - 6, 3), (cx + 4, 2)):
+        d.point((x, y), fill=HAIR_L)                       # lighter strands in the long straight hair
+    top, gold, gold_l = (70, 66, 80), (205, 160, 60), (250, 215, 120)
+    d.rectangle([cx - 11, 31, cx + 10, 31], fill=top)      # dark top
+    d.point((cx - 4, 30), fill=gold)                       # gold chain links round the neck
+    d.point((cx + 3, 30), fill=gold)
+    for x in (cx - 3, cx - 1, cx + 1):
+        d.point((x, 31), fill=gold_l)
+    for x in (cx - 2, cx, cx + 2):
+        d.point((x, 31), fill=gold)
 
 
 def mariah_extras(im: Image.Image):
@@ -423,6 +468,31 @@ def anna_extras(im: Image.Image):
     d.line([(cx - 3, 30), (cx + 2, 30)], fill=SKIN_D)
     d.point((cx - 1, 31), fill=dark)
     d.point((cx, 31), fill=dark)
+
+
+def nightshift_extras(im: Image.Image):
+    """The night-shift singer for 'Silent Night Shift' (no video: an invented character): long auburn hair, a green elf
+    beanie with a raspberry cuff, big magenta headphones, a teal scarf."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    green, green_d, cuff = (70, 200, 60), (40, 140, 44), (255, 40, 110)
+    d.ellipse([cx - 12, -5, cx + 11, 12], fill=green)                  # beanie
+    d.rectangle([cx - 9, 9, cx + 8, 15], fill=SKIN)                   # forehead under the cuff
+    for x in range(cx - 10, cx + 10):                                  # a fringe parted in the middle
+        d.line([(x, 9), (x, 9 + min(3, abs(x - cx) // 3))], fill=HAIR if x % 3 else HAIR_L)
+    d.rectangle([cx - 12, 6, cx + 11, 8], fill=cuff)
+    for x in range(cx - 10, cx + 11, 4):                               # knit ribs
+        d.line([(x, 1), (x, 5)], fill=green_d)
+        d.line([(x, 6), (x, 8)], fill=(205, 20, 80))
+    d.line([(cx - 13, 6), (cx - 9, 1)], fill=(230, 120, 240))          # headphone band over the beanie
+    d.line([(cx - 9, 1), (cx + 8, 1)], fill=(230, 120, 240))
+    d.line([(cx + 8, 1), (cx + 12, 6)], fill=(230, 120, 240))
+    for x0 in (cx - 16, cx + 11):                                      # ear cups
+        d.rounded_rectangle([x0, 11, x0 + 4, 20], 2, fill=(215, 30, 215))
+        d.line([(x0 + 2, 13), (x0 + 2, 18)], fill=(255, 190, 255))
+    d.rectangle([cx - 10, 30, cx + 9, 31], fill=(0, 158, 142))         # scarf
+    for x in range(cx - 9, cx + 10, 4):
+        d.point((x, 31), fill=(180, 255, 235))
 
 
 def opalite_extras(im: Image.Image):
@@ -687,6 +757,66 @@ def man_extras(im: Image.Image, beard, quiff, collar, collar2=None):
     if collar2:                                                   # jacket lapels over the tee
         d.line([(cx - 13, 30), (cx - 6, 31)], fill=collar2)
         d.line([(cx + 12, 30), (cx + 5, 31)], fill=collar2)
+
+
+def warren_extras(im: Image.Image):
+    """Alex Warren in the 'Ordinary' video: short curly brown hair, a close reddish-brown beard, the cream denim
+    jacket (collar, a button) over a cream tee."""
+    man_extras(im, beard=(150, 96, 62), quiff=1, collar=(236, 226, 196))
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    for k, x in enumerate(range(cx - 10, cx + 10, 3)):               # curls: a bumpy crown with lit tops
+        y = (5, 3, 1, 0, 1, 3, 5)[k]
+        d.ellipse([x, y, x + 3, y + 3], fill=HAIR if k % 2 else HAIR_D)
+        d.point((x + 1, y + 1), fill=HAIR_L)
+    d.rectangle([cx - 9, 8, cx + 8, 14], fill=SKIN)                  # forehead under the curls
+    for x in (cx - 8, cx - 4, cx + 1, cx + 5):                       # curl ends over the hair line
+        d.line([(x, 8), (x + 1, 8)], fill=HAIR_D)
+    d.line([(cx - 8, 10), (cx - 4, 10)], fill=HAIR_D)                # brows
+    d.line([(cx + 3, 10), (cx + 7, 10)], fill=HAIR_D)
+    d.polygon([(cx - 14, 31), (cx - 9, 28), (cx - 5, 31)], fill=(236, 226, 196))    # jacket collar points
+    d.polygon([(cx + 13, 31), (cx + 8, 28), (cx + 4, 31)], fill=(236, 226, 196))
+    d.line([(cx - 9, 28), (cx - 5, 31)], fill=(190, 176, 142))
+    d.line([(cx + 8, 28), (cx + 4, 31)], fill=(190, 176, 142))
+
+
+def warren2_extras(im: Image.Image, top=(236, 226, 196), top_d=(190, 176, 142)):
+    """Alex Warren, second try (user 2026-12-23, against a press photo): loose golden-brown curls standing up off the
+    head, ears showing, a slimmer jaw and a short sandy beard that lets the skin through instead of a solid one."""
+    im.paste((0, 0, 0, 0), (0, 0, im.width, im.height))
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    beard, thin = (142, 90, 50), (184, 128, 86)                    # a shade darker (user: it vanished on the house)
+    d.rectangle([cx - 4, 26, cx + 3, 31], fill=SKIN_D)                                       # neck
+    d.polygon([(cx - 15, 31), (cx - 10, 29), (cx - 5, 28), (cx + 4, 28), (cx + 9, 29), (cx + 14, 31)], fill=top)
+    d.line([(cx - 5, 28), (cx - 1, 31)], fill=top_d)
+    d.line([(cx + 4, 28), (cx, 31)], fill=top_d)
+    for x in (cx - 11, cx + 9):                                                             # ears
+        d.rectangle([x, 14, x + 1, 18], fill=SKIN_D)
+    half = {**{y: 9 for y in range(6, 22)}, 22: 9, 23: 8, 24: 8, 25: 7, 26: 7, 27: 6, 28: 5, 29: 3}
+    for y, h in half.items():
+        d.line([(cx - h, y), (cx + h - 1, y)], fill=SKIN)
+        if y >= 18:                                                                         # the beard follows the jaw
+            w = 1 if y < 21 else 2 if y < 27 else h
+            for sx in (-1, 1):
+                a = cx - h if sx < 0 else cx + h - 1
+                for j in range(w):
+                    d.point((a - sx * j, y), fill=beard if j < w - 1 or y >= 28 else thin)
+    d.line([(cx - 4, 21), (cx + 3, 21)], fill=thin)                                         # moustache
+    d.line([(cx - 5, 22), (cx - 5, 26)], fill=thin)
+    d.line([(cx + 4, 22), (cx + 4, 26)], fill=thin)
+    d.line([(cx - 1, 19), (cx, 19)], fill=SKIN_D)                                           # nose
+    d.point((cx, 18), fill=SKIN_D)
+    d.rectangle([cx - 10, 7, cx - 9, 12], fill=HAIR_D)                                      # short sides
+    d.rectangle([cx + 8, 7, cx + 9, 12], fill=HAIR_D)
+    d.rectangle([cx - 9, 3, cx + 8, 7], fill=HAIR_D)
+    curls = ((-11, 5), (-7, 5), (-3, 4), (1, 5), (4, 4), (7, 5), (-10, 2), (-6, 1), (-1, 1), (3, 1), (6, 2), (-3, -1), (1, -1))
+    for k, (x, y) in enumerate(curls):                                                      # each curl: dark rim, lit top
+        d.ellipse([cx + x, y, cx + x + 4, y + 4], fill=HAIR)
+        d.arc([cx + x, y, cx + x + 4, y + 4], 190, 290, fill=HAIR_L)
+        d.arc([cx + x, y, cx + x + 4, y + 4], 20, 110, fill=HAIR_D)
+    for x in (cx - 8, cx + 4):
+        d.line([(x, 11), (x + 3, 11)], fill=HAIR_D)                                         # brows
 
 
 def singer_extras(im: Image.Image):
@@ -969,6 +1099,31 @@ def will_extras(im: Image.Image):
     d.line([(cx + 7, 30), (cx + 10, 30)], fill=tank_l)
     for x in range(cx - 5, cx + 5):                                # neon-green chain
         d.point((x, 30), fill=(57, 255, 20) if x % 2 else (24, 150, 10))
+
+
+def cupid_extras(im: Image.Image):
+    """'Cupid Shuffle' video: the bright green cap with a white badge, short goatee, green polo and a thin gold chain."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.rectangle([0, 0, im.width - 1, 31], fill=(0, 0, 0))         # no long hair
+    d.ellipse([cx - 11, 6, cx + 10, 31], fill=SKIN_D)              # face + jaw
+    d.ellipse([cx - 11, 5, cx + 10, 29], fill=SKIN)
+    d.ellipse([cx - 13, 14, cx - 10, 19], fill=SKIN_D)             # ears
+    d.ellipse([cx + 9, 14, cx + 12, 19], fill=SKIN_D)
+    cap, cap_d, cap_l = (20, 191, 20), (10, 130, 24), HAIR_L
+    d.ellipse([cx - 12, -1, cx + 11, 17], fill=cap)                # cap crown
+    d.rectangle([cx - 10, 11, cx + 9, 18], fill=SKIN)
+    d.rectangle([cx - 13, 8, cx + 12, 10], fill=cap_d)             # the brim, straight on
+    d.line([(cx - 11, 8), (cx + 10, 8)], fill=cap_l)
+    d.rectangle([cx - 2, 3, cx + 1, 6], fill=(255, 255, 255))      # badge
+    d.line([(cx - 8, 12), (cx - 4, 12)], fill=HAIR)                # brows
+    d.line([(cx + 3, 12), (cx + 7, 12)], fill=HAIR)
+    d.point((cx, 20), fill=SKIN_D)                                 # nose
+    d.point((cx - 1, 21), fill=SKIN_D)
+    d.line([(cx - 4, 22), (cx + 3, 22)], fill=HAIR)                # moustache
+    d.rectangle([cx - 3, 28, cx + 2, 29], fill=HAIR)               # goatee
+    d.rectangle([cx - 17, 30, cx + 16, 31], fill=cap)              # polo
+    d.line([(cx - 5, 30), (cx + 4, 30)], fill=(255, 200, 40))      # chain
 
 
 def flo_extras(im: Image.Image):
@@ -1611,6 +1766,94 @@ def dreamer_extras(im: Image.Image):
         d.point((x, 31), fill=(56, 255, 235))                       # beads
 
 
+def cure_extras(im: Image.Image):
+    """The Cure 'Pictures of You' (2026-12-20, the 1989 TV performance): a wild, teased crown of dark hair in chunky
+    tufts, a ragged fringe, a pale face, smoky violet shadow round the eyes, red lips, a dark mohair jumper. Drawn,
+    our own."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.rectangle([cx - 16, 0, cx + 15, 31], fill=(0, 0, 0))          # start over: no long straight hair
+    d.ellipse([cx - 16, -2, cx + 15, 18], fill=HAIR)                # big teased crown
+    d.rectangle([cx - 15, 8, cx - 10, 23], fill=HAIR)               # messy sides to the jaw
+    d.rectangle([cx + 9, 8, cx + 14, 23], fill=HAIR)
+    for pts in (((cx - 16, 8), (cx - 20, 2), (cx - 12, 3)), ((cx - 11, 2), (cx - 12, -3), (cx - 5, 0)),
+                ((cx - 3, 0), (cx + 1, -4), (cx + 3, 0)), ((cx + 5, 0), (cx + 11, -3), (cx + 10, 3)),
+                ((cx + 12, 3), (cx + 19, 2), (cx + 15, 9)), ((cx - 15, 18), (cx - 19, 24), (cx - 12, 22)),
+                ((cx + 14, 18), (cx + 18, 24), (cx + 11, 22))):
+        d.polygon(pts, fill=HAIR)                                    # chunky tufts
+    for x0, y0, x1, y1 in ((cx - 12, 2, cx - 8, 6), (cx - 2, 0, cx - 1, 5), (cx + 5, 1, cx + 8, 5),
+                           (cx - 14, 10, cx - 13, 19), (cx + 12, 10, cx + 13, 19)):
+        d.line([(x0, y0), (x1, y1)], fill=HAIR_L)                   # lighter strands catch the stage light
+    d.ellipse([cx - 10, 7, cx + 9, 30], fill=SKIN_D)                # pale face
+    d.ellipse([cx - 10, 6, cx + 9, 28], fill=SKIN)
+    d.rectangle([cx - 10, 6, cx + 9, 10], fill=HAIR)                 # ragged fringe
+    for x in (cx - 8, cx - 5, cx - 1, cx + 2, cx + 6):
+        d.line([(x, 11), (x + 1, 11)], fill=HAIR)
+    d.line([(cx - 6, 7), (cx - 4, 10)], fill=HAIR_L)
+    d.line([(cx + 3, 7), (cx + 4, 10)], fill=HAIR_L)
+    shadow = (168, 128, 186)
+    for x0 in (cx - 9, cx + 3):                                      # smoky shadow round the eyes
+        d.rectangle([x0, 13, x0 + 5, 18], fill=shadow)
+        d.rectangle([x0 + 1, 12, x0 + 4, 19], fill=shadow)
+    d.point((cx, 21), fill=SKIN_D)
+    d.point((cx - 1, 22), fill=SKIN_D)
+    jumper = (96, 80, 110)
+    d.rectangle([cx - 15, 29, cx + 14, 31], fill=jumper)            # dark mohair jumper
+    d.rectangle([cx - 3, 29, cx + 2, 30], fill=SKIN_D)
+    for x in range(cx - 14, cx + 14, 3):
+        d.point((x, 30), fill=(130, 112, 146))
+
+
+def cure_flat_extras(im: Image.Image):
+    """The Cure 'Pictures of You', user 2026-12-20: a flat, angular poster-style portrait - a wild spiky crown of dark
+    hair fanning out to the matrix edges, a fringe swept across one eye, a pale faceted face, smoky violet eye
+    shadow, red lips, a pearl necklace on a dark top. Drawn, our own. Hair is deep indigo, not black (unlit LEDs)."""
+    import math
+    d = ImageDraw.Draw(im)
+    W, H = im.size
+    cx, cy = W // 2, 12
+    d.rectangle([0, 0, W - 1, H - 1], fill=(0, 0, 0))
+    d.ellipse([cx - 16, -3, cx + 16, 27], fill=HAIR)                 # the mass of hair
+    # spikes fanning out all round, uneven lengths (the poster's wild crown)
+    lens = (9, 6, 11, 7, 10, 5, 12, 8, 10, 6, 13, 7, 9, 11, 6, 10, 8, 12, 7, 9)
+    for k, ang in enumerate(range(-40, 221, 13)):
+        a = math.radians(ang)
+        r0x, r0y = 15, 13
+        L = lens[k % len(lens)]
+        bx1, by1 = cx + r0x * math.cos(a - 0.16), cy - r0y * math.sin(a - 0.16)
+        bx2, by2 = cx + r0x * math.cos(a + 0.16), cy - r0y * math.sin(a + 0.16)
+        tx, ty = cx + (r0x + L) * math.cos(a + 0.12), cy - (r0y + L * 0.8) * math.sin(a + 0.12)
+        d.polygon([(bx1, by1), (bx2, by2), (tx, ty)], fill=HAIR if k % 3 else HAIR_D)
+        if k % 4 == 1:                                               # a few lit edges so the shape reads
+            d.line([(bx2, by2), (tx, ty)], fill=HAIR_L)
+    # dark top and the pearl necklace
+    top = (70, 44, 104)
+    d.polygon([(cx - 15, H), (cx - 9, H - 4), (cx + 9, H - 4), (cx + 15, H)], fill=top)
+    d.rectangle([cx - 3, 26, cx + 2, H - 3], fill=SKIN_D)            # neck
+    d.polygon([(cx - 6, H - 4), (cx + 5, H - 4), (cx, H)], fill=SKIN_D)  # the V of the neckline
+    for k, (x, y) in enumerate(((cx - 6, H - 4), (cx - 5, H - 3), (cx - 4, H - 3), (cx - 3, H - 2), (cx - 2, H - 2),
+                                (cx - 1, H - 2), (cx, H - 2), (cx + 1, H - 2), (cx + 2, H - 3), (cx + 3, H - 3),
+                                (cx + 4, H - 4))):
+        d.point((x, y), fill=(245, 242, 236) if k % 2 == 0 else (150, 110, 190))   # pearls + violet beads
+    # the face: flat planes, a cool shade down the right side
+    face = [(cx - 8, 8), (cx + 7, 8), (cx + 9, 16), (cx + 7, 23), (cx + 3, 28), (cx - 4, 28), (cx - 8, 23), (cx - 10, 16)]
+    d.polygon(face, fill=SKIN)
+    d.polygon([(cx + 4, 8), (cx + 7, 8), (cx + 9, 16), (cx + 7, 23), (cx + 3, 28), (cx + 2, 27), (cx + 5, 21),
+               (cx + 6, 14)], fill=SKIN_D)
+    d.polygon([(cx - 10, 16), (cx - 8, 23), (cx - 6, 25), (cx - 8, 17)], fill=SKIN_D)
+    # smoky shadow over the eyes
+    shadow = (160, 118, 176)
+    for x0 in (cx - 9, cx + 3):
+        d.rectangle([x0, 11, x0 + 5, 13], fill=shadow)
+    # the swept fringe: one big sheet from the left, sharp strands down across the right eye
+    d.polygon([(cx - 11, 5), (cx + 8, 5), (cx + 2, 9), (cx - 5, 12), (cx - 10, 14)], fill=HAIR)
+    d.polygon([(cx + 1, 6), (cx + 4, 6), (cx + 9, 19), (cx + 8, 19)], fill=HAIR)
+    d.line([(cx + 3, 7), (cx + 7, 16)], fill=HAIR_L)
+    # nose: a flat shaded wedge with a warm tip
+    d.polygon([(cx, 17), (cx + 1, 21), (cx - 1, 21)], fill=SKIN_D)
+    d.point((cx, 21), fill=(236, 160, 140))
+
+
 def glam_extras(im: Image.Image):
     """KISS 'Rock And Roll All Nite' (2026-12-13): Snow, the singer of our own Christmas glam band - white face paint,
     big teased black hair, an ice-blue snowflake on one cheek, a silver collar. Original make-up, no band likeness."""
@@ -1670,6 +1913,8 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         jc_extras(im)
     elif LOOK == "frosty":
         frosty_extras(im)
+    elif LOOK == "cupid":
+        cupid_extras(im)
     elif LOOK == "hippo":
         hippo_extras(im)
     elif LOOK == "pitbull":
@@ -1678,6 +1923,12 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         alex_extras(im)
     elif LOOK == "alex2":
         alex2_extras(im)
+    elif LOOK == "warren":
+        warren_extras(im)
+    elif LOOK == "warren2":
+        warren2_extras(im)
+    elif LOOK == "warren2red":
+        warren2_extras(im, (206, 40, 32), (140, 20, 22))                      # the red knit from the photo
     elif LOOK == "brandon":
         brandon_extras(im)
     elif LOOK == "brandon2":
@@ -1686,6 +1937,8 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         opalite_extras(im)
     elif LOOK == "carly":
         carly_extras(im)
+    elif LOOK == "carlyrun":
+        carlyrun_extras(im)
     elif LOOK == "mariah":
         mariah_extras(im)
     elif LOOK == "snc":
@@ -1734,17 +1987,29 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         glam_extras(im)
     elif LOOK == "sienna":
         sienna_extras(im)
+    elif LOOK == "cure":
+        cure_extras(im)
+    elif LOOK == "cure_flat":
+        cure_flat_extras(im)
     elif LOOK == "dreamer":
         dreamer_extras(im)
     elif LOOK == "flo":
         flo_extras(im)
     elif LOOK == "will":
         will_extras(im)
+    elif LOOK == "nightshift":
+        nightshift_extras(im)
     eyes(im, closed)
     if LOOK == "flo":
         flo_glasses(im)
     if LOOK == "metal":
         metal_glasses(im)
+    if LOOK == "cure_flat" and not closed:                             # heavy smoky lids over the top of each eye
+        d = ImageDraw.Draw(im)
+        cx = im.width // 2
+        for x0 in (cx - 8, cx + 4):
+            d.rectangle([x0, 13, x0 + 3, 14], fill=(160, 118, 176))
+            d.line([(x0 - 1, 15), (x0 + 4, 15)], fill=LASH)
     mouth(im, shape)
     if LOOK == "chipmunk":                                             # buck teeth under the nose, always showing
         d = ImageDraw.Draw(im)

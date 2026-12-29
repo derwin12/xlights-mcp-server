@@ -203,6 +203,41 @@ def list_models() -> dict:
 
 
 @mcp.tool()
+def propose_layout_profile(show_name: str | None = None, save: bool = False, replace: bool = False) -> dict:
+    """Propose which props of a show play which role in a song (mega tree, story / lyrics / video matrix,
+    singers, outline, arches, stars, floods...), from its layout. Song tools use the saved profile
+    (layout_profile.json beside the layout) instead of one house's prop names.
+
+    Show the proposal to the user and ask them to correct it before saving: singing voices (male / female)
+    and which groups they prefer cannot be read from names. save=True writes it; an existing profile holds
+    the user's corrections and is only replaced with replace=True.
+
+    Args:
+        show_name: registered show folder; the active one when omitted.
+        save: write layout_profile.json beside the layout.
+        replace: allow save to overwrite an existing profile.
+    """
+    from xlights_mcp.xlights.layout_profile import (
+        load_profile, profile_to_base_map, propose_profile, save_profile)
+
+    config = get_config()
+    show_path = _resolve_show(config, show_name or config.active_show)
+    if isinstance(show_path, dict):
+        return show_path
+    saved = load_profile(show_path)
+    prof = propose_profile(show_path)
+    base_map, dropped = profile_to_base_map(prof)
+    result = {"profile": prof, "base_map": base_map, "dropped": dropped,
+              "saved_profile_exists": saved is not None}
+    if save:
+        if saved and not replace:
+            result["error"] = "layout_profile.json exists and holds the user's corrections; pass replace=True."
+        else:
+            result["saved"] = str(save_profile(show_path, prof))
+    return result
+
+
+@mcp.tool()
 def list_controllers() -> dict:
     """List all controllers configured in the active xLights show.
 

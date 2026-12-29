@@ -10,7 +10,8 @@ User 2026-12-12 (There I Ruined It 'Deck the Halls (War Pigs)'): "at 28s can we 
 perhaps a mask for color". Every effect that fills exactly the span on the model is removed (the
 replace_shaders slot there), then the On (mask colour) goes on the topmost layer it freed and the shader on the next
 one down. Default shader settings are the user's on AA Mega Super Tree in their Bon Jovi 'Livin on a Prayer'.
-Backs the file up once as .premask.
+--trim (user, same song: "at 23s as well"): a slot that started earlier and ends with the span is cut at the span's
+start instead of left under the shader. Backs the file up once as .premask.
 """
 import argparse
 import shutil
@@ -34,8 +35,10 @@ def main():
     ap.add_argument("--models", nargs="+", required=True)
     ap.add_argument("--span", required=True, help="A-B seconds")
     ap.add_argument("--shader", required=True, help="path of the .fs file")
-    ap.add_argument("--color", required=True, help="mask colour(s), comma-separated (On uses the first)")
+    ap.add_argument("--color", required=True, help="mask colour; several, comma-separated = a gradient from the bottom to the top of the prop")
     ap.add_argument("--settings", default=DEFAULT)
+    ap.add_argument("--trim", action="store_true",
+                    help="also cut a longer slot that ends with the span: it plays up to the span's start")
     ap.add_argument("--fade", type=float, default=0.4, help="fade in / out (s)")
     a = ap.parse_args()
 
@@ -67,6 +70,14 @@ def main():
     r_sh, r_on = ref_of(shader), ref_of(ON.format(fi=a.fade, fo=a.fade))
     cols = a.color.split(",")
     p_on, p_sh = pal_of(cols[:1]), pal_of(["#FFFFFF"])
+    if len(cols) > 1:                                    # a spatial colour curve on the On (Timecurve 4 = up)
+        stops = ";".join(f"x={k / (len(cols) - 1):.3f}^c={c.lower()}" for k, c in enumerate(cols))
+        grad = ("C_BUTTON_Palette1=Active=TRUE|Id=ID_BUTTON_Palette1|Values=" + stops + "|Timecurve=4|,"
+                "C_CHECKBOX_Palette1=1")
+        if grad not in ptexts:
+            ptexts.append(grad)
+            ET.SubElement(pals, "ColorPalette").text = grad
+        p_on = ptexts.index(grad)
     for el in root.find("ElementEffects"):
         if el.get("name") not in a.models:
             continue
@@ -75,8 +86,13 @@ def main():
         for li, lay in enumerate(lays):
             for e in lay.findall("Effect"):
                 s, t = int(e.get("startTime")), int(e.get("endTime"))
-                if e.get("name") != "Pictures" and abs(s - t0) <= 25 and abs(t - t1) <= 25:
+                if e.get("name") == "Pictures" or abs(t - t1) > 25:
+                    continue
+                if abs(s - t0) <= 25:
                     lay.remove(e)
+                    freed.append(li)
+                elif s < t0 and a.trim:                  # a longer slot ending with the span: keep its start
+                    e.set("endTime", str(t0))
                     freed.append(li)
         free = sorted(set(li for li in range(len(lays)) if not any(
             int(e.get("startTime")) < t1 and int(e.get("endTime")) > t0 for e in lays[li].findall("Effect"))))
@@ -91,7 +107,7 @@ def main():
                                        "palette": str(pal)})
             after = [i for i, e in enumerate(lay.findall("Effect")) if int(e.get("startTime")) < t0]
             lay.insert(len(after), ef)
-        print(f"{el.get('name')}: removed {len(freed)}, On (2 is Unmask, {cols[0]}) L{top[0]} + "
+        print(f"{el.get('name')}: removed {len(freed)}, On (2 is Unmask, {'/'.join(cols)}) L{top[0]} + "
               f"{Path(a.shader).stem} L{top[1]} {t0 / 1000:.2f}-{t1 / 1000:.2f}")
     tree.write(a.xsq, encoding="UTF-8", xml_declaration=True)
 

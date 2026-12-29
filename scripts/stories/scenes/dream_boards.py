@@ -1,13 +1,14 @@
 """Aerosmith 'Dream On' - the smaller matrices (the story is picked by --model).
 
   "Matrix - 2R" 48x32              8-BIT RHYTHM GAME: gems fall down five lanes and burst on the line on every beat;
-                                   score; JAM / WOW in the drops, HI SCORE at the end
-  "Matrix - 1L" 48x32 --overlay    the singing face; where nobody sings (>= 3 s) the guitarist's close-up solo
+                                   score; JAM / WOW in the drops, HI SCORE at the end;
+                                   the player on screen changes: all five band members in turn
+  "Matrix - 1L" 48x32 --overlay    the singing face; where nobody sings (>= 3 s) close-ups of the players
   "Window Frame-Upper-1 Matrix" 13x27   a lava lamp, all song, another colour pair per part
   "Window Frame-Upper-3 Matrix" 17x27   the years: an hourglass that runs out and turns over in each drop
-  "Matrix Seeds" 28x41             a dreamer asleep; the dream bubble shows the stage; he wakes with the guitar
+  "Matrix Seeds" 28x41             a dreamer asleep; the dream bubble shows the five faces of the band; he wakes with the guitar
   "Matrix - ColL,Matrix - ColR"    two electric guitars, strings flashing; DREAM / ON, SING / YEAR stacked
-  "Matrix-mini-left,Matrix-mini-right"  guitar duel: two players trade riffs, the notes fly over the wall
+  "Matrix-mini-left,Matrix-mini-right"  guitar duel: lead against rhythm guitar, trading riffs; notes fly over the wall
 """
 
 import math
@@ -17,12 +18,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dream_common as C  # noqa: E402
+import dream_piano as piano  # noqa: E402
 from dream_common import (ACID, AQUA, COLS, FUCH, HOT, LOUD, PARTS, SUN, TANG, VIO, WHITE,  # noqa: E402
                           art, fit, guitar, hero, hourglass, ons, steps, times, trip, vtext)
+from dream_band import BAND, ROCK, act, bust, leave, put, sung, tall_im  # noqa: E402
 
 MODEL = sys.argv[sys.argv.index("--model") + 1] if "--model" in sys.argv else ""
 PREFIX = "dream_" + "".join(ch for ch in MODEL.split(",")[0].lower() if ch.isalnum())[:22]
-JAM = ("wind", "dn", "jump", "up")
 
 
 def game(s):
@@ -81,9 +83,10 @@ def game(s):
             if hot:
                 s.show(C.title(s, ("JAM", "X4", "WOW", "X8")[k % 4], WHITE, (SUN, ACID, AQUA, HOT)[k % 4]), p, q, 40.5, 13,
                        enter="pop", enter_s=0.12, exit=None, z=30)
-        for k, (p, q) in enumerate(steps(c, a, b, 1)):
-            key = hero(s, (JAM if hot else ("dn", "up", "dn", "up"))[k % 4], k % 7 if hot else 0, 0.46)
-            s.pic(key, p, q, 40.5, H - s.size(key)[1] / 2, z=20)
+        for k, (p, q) in enumerate(steps(c, a, b, 1)):               # "choose your player": a new face every 8 beats
+            who = BAND[(k // 8 + len(nm)) % 5]
+            key = bust(s, who, k // 4 % 4 if hot and k % 8 in (4, 5) else None, sung(s, (p + q) / 2) if who == "singer" else 0, 1)
+            s.pic(key, p, q, 40.5, H - s.size(key)[1] / 2 + k % 2, z=20)
     s.windows = [(0.0, c.duration)]
 
 
@@ -103,13 +106,20 @@ def closeup(s):
     gaps = sung_gaps(c)
     look = [("tunnel", "calm"), ("melt", "hot"), ("flower", "ice"), ("spiral", "acid"), ("rays", "warm"), ("wave", "full")]
     for k, (a, b) in enumerate(gaps):
+        if k == 0:                                                   # the intro: him at the piano
+            piano.solo_close(s, a, b)
+            continue
         hot = C.part_of((a + b) / 2) in LOUD
-        trip(s, a, b, *look[k % 6], 0.6 if hot else 0.4, 4 if hot else 2, z=2, fade=0.3)
-        st = steps(c, a, b, 1)
-        for i, (p, q) in enumerate(st):
-            key = hero(s, ("lean", "wind", "lean", "dn")[i % 4], (k + i) % 7 if hot else (0, 4)[k % 2], 1.35, flip=(i // 4) % 2 == 1)
-            s.pic(key, p, q, W / 2, H - s.size(key)[1] / 2 + 13, z=12, fade_in=0.3 if i == 0 else 0,
-                  fade_out=0.3 if i == len(st) - 1 else 0)
+        trip(s, a, b, *look[k % 6], 0.6 if hot else 0.4, 4 if hot else 2, z=2, fade=0.3, spots=((W / 2, 15),))
+        cast = ("lead", "rhythm", "bass")
+        last = C.P["outro"][0]
+        if a < last < b:                                             # the last chord: the player melts away
+            leave(s, "lead", W / 2, last, 4.0, "wind", 1.5, 1, z=12)
+            b = last
+        cuts = [a] + [t for t in c.bars_in(a + 2, b - 2)[1::2]] + [b]   # a new player every two bars
+        for i, (p, q) in enumerate(zip(cuts, cuts[1:])):
+            act(s, p, q, cast[(k + i) % 3], W / 2, ROCK if hot else ("lean", "dn", "nod", "up"), (None, None, None, i % 4) if hot else (None,),
+                f=1.5, top=1, z=12, fade=0.3 if len(cuts) == 2 else 0)
     s.windows = gaps
 
 
@@ -199,8 +209,8 @@ def dreamer(s):
     for nm, (a, b) in PARTS:
         hot = nm in LOUD
         for p, q in steps(c, max(a, 2.4), min(b, wake), 1):
-            key = hero(s, (JAM if hot else ("dn", "up", "dn", "up"))[k % 4], k % 7 if hot else (0, 4)[k // 16 % 2], 0.6)
-            s.pic(key, p, q, 14, 13, z=8)
+            who = BAND[k // 8 % 5]                                    # he dreams of the band, one face after another
+            s.pic(bust(s, who, k % 4 if hot and k % 4 == 3 else None, sung(s, p + 0.1) if who == "singer" else 0), p, q, 14, 12 + k % 2, z=8)
             k += 1
     for i, (p, q) in enumerate(steps(c, 0.3, wake, 1)):
         s.pic(sleeper(i // 2 % 2), p, q, W / 2, H - 11, z=12)
@@ -241,15 +251,23 @@ def columns(s):
         a = max(a, 0.3)
         hot = nm in LOUD
         for j, st in enumerate((cl, cr)):
-            trip(st, a, b, ("wave", "tunnel")[j] if hot else "wave", ("full", "acid")[j] if hot else "calm", 0.6 if hot else 0.35,
+            trip(st, a, b, ("wave", "tunnel")[j] if hot else "wave", ("full", "acid")[j] if hot else "calm", (0.6 if st is sm else 0.28) if hot else 0.35,
                  4 if hot else 1, z=2)
             if st is sm:                                              # the short column is too squat for a guitar
                 for k, (p, q) in enumerate(steps(c, a, b, 1)):
-                    key = hero(st, (JAM if hot else ("dn", "up", "dn", "up"))[k % 4], (k + 1) % 7 if hot else 0, st.W / C.HW)
+                    im = tall_im("singer", k if hot else (1, 3)[k % 2], k // 8 % 4 if hot and k % 8 == 7 else None,
+                                 sung(s, (p + q) / 2)).crop((1, 2, 17, 22))
+                    key = put(st, im, f"colsing{k % 4 if hot else 4 + k % 2}{k // 8 % 4 if hot and k % 8 == 7 else ''}_{sung(s, (p + q) / 2)}")
                     st.pic(key, p, q, st.W / 2, st.H - st.size(key)[1] / 2, z=12, fade_out=0.3 if q == C.END else 0)
                 continue
-            cols = (FUCH, SUN, AQUA, ACID) if hot else (COLS[nm][j],)
+            if nm == "intro":                                        # the piano keys, standing up
+                piano.keyboard(st, a, b, st.W, st.H, st.W / 2, st.H / 2, vertical=True, z=12, dim=0.5, fade=1.0)
+                continue
+            cols = (C.GTR_RED, SUN, C.GTR_RED, AQUA) if hot else (C.GTR_RED,)
             gw = 12 if st.W > 10 else 8
+            if nm == "outro":
+                st.pic(guitar(st, gw, min(st.H, 30), C.GTR_RED, -1), a, a + 4.2, st.W / 2, st.H / 2, z=12, fade_out=3.8)
+                continue
             for k, (p, q) in enumerate(steps(c, a, b, 2)):
                 if any(p < z - 0.05 and q > t + 0.05 for t, z in busy):
                     continue
@@ -271,16 +289,23 @@ def minis(s):
     for i, (nm, (a, b)) in enumerate(PARTS):
         a = max(a, 0.3)
         hot = nm in LOUD
+        if nm == "intro":
+            piano.halves(sl, sr, a, b)
+            continue
         for j, st in enumerate((sl, sr)):
             sty, ramp = look[(i + j) % 5]
-            trip(st, a, b, sty, ("full", "acid")[j] if hot else ramp, 0.6 if hot else 0.35, 4 if hot else 2, z=1)
+            trip(st, a, b, sty, ("full", "acid")[j] if hot else ramp, 0.6 if hot else 0.35, 4 if hot else 2, z=1, spots=((W / 2, 6),))
+        if nm == "outro":
+            leave(sl, "lead", W / 2, a, 4.0, "wind", top=1, z=14)
+            leave(sr, "rhythm", W / 2, a, 4.6, "wind", top=1, z=14, flip=True)
+            break
         cut = [a] + c.bars_in(a + 0.6, b - 0.6) + [b]
         for k, (p, q) in enumerate(zip(cut, cut[1:])):             # they trade bars; in the drops both play
             for j, st in enumerate((sl, sr)):
-                for m, (u, v) in enumerate(steps(c, p, q, 1)):
-                    pose = JAM[(m + j) % 4] if hot else ("lean", "up")[m % 2] if k % 2 == j else "dn"
-                    key = hero(st, pose, (m + k + 3 * j) % 7 if hot else (0, 4)[j], 0.7, flip=j == 1)
-                    st.pic(key, u, v, W / 2, H - st.size(key)[1] / 2, z=14, fade_out=0.3 if v == C.END else 0)
+                who = ("lead", "rhythm")[j]
+                mine = k % 2 == j                                      # his turn: he leans into it, the other keeps time
+                act(st, p, q, who, W / 2, ROCK if hot else ("lean", "up") if mine else ("nod", "dn"),
+                    (None, None, None, j + k % 2) if hot else (None,), top=1, z=14, flip=j == 1, start=2 * j)
                 if hot:
                     st.ring(p, W / 2, H / 2, WHITE, r=20, width=3, dur=0.5, z=10)
             if not hot and q - p > 1.6:

@@ -218,6 +218,8 @@ Galaxy / Fan radii in pixels - in current xLights set `..._Scale=1` and size the
 On a finished song: `swap_tree_spirals.py SEQ --model <tree> --plan stories/scenes/<song>_tree_layers.py
 [--swap-colours]`, then `fit_story_pictures.py SEQ` again (an older song still on story videos: run fit_story_pictures
 first - it takes the video layers off).
+**No video: Garage Right tells the complete story alone, Garage Left only adds details, no words** (user 2026-12-19;
+house rule 1 in docs/sequencing-rules.md, template `sns_garage.py`; it replaces the split-stage way below).
 **No video = the garage matrices need a story too** (user, Hit The Road Jack): Matrix Garage Left/Right (48x27, Custom
 models - matrix_scenes' stage mode refuses them) get one story drawn on a virtual 96-wide stage, run once per door:
 `hitroad_garage.py` + `hitroad_garage_left.py` / `_right.py` (`--size 48x27`); things cross the gap on a shared path.
@@ -417,7 +419,8 @@ the master view (the script moves it). Hit The Road Jack (user): the fade starts
   Other sessions may be driving xLights on 49913/49914: check before switching folders.
 
 ## 7. YouTube upload (optional, last - only once the user approves the review render; ask if they want it)
-- Render once more with `width=1920, height=1080` to `<name> vN HD.mp4` on the SAME xLights instance as the review
+- Render once more in HD at the SHAPE of the House Preview pane: ffprobe a review render (no width/height), keep its
+  ratio (1066x526 -> `width=2560, height=1264`). Forcing 1920x1080 on a wider pane crops both sides (2026-12-20). Save to `<name> vN HD.mp4` on the SAME xLights instance as the review
   renders (its House Preview viewpoint is the right one), check a mid frame, and copy it to
   `HousePreviewVideos/YouTube Uploads/<Artist> - <Title> - House Preview.mp4`.
 - Write the `.txt` beside it (TITLE / DESCRIPTION / TAGS / SETTINGS with `Playlist: House Previews 2026`,

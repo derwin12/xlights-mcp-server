@@ -26,7 +26,7 @@ MODEL = sys.argv[sys.argv.index("--model") + 1] if "--model" in sys.argv else ""
 PREFIX = "dream_props_" + "".join(ch for ch in MODEL.lower() if ch.isalnum())[:24]
 PM = "B_CHOICE_BufferStyle=Per Model Default"
 DEF = "B_CHOICE_BufferStyle=Default"
-NEON = (FUCH, AQUA, TANG, ACID, VIO, SUN)            # strong contrasts next to each other
+NEON = C.HUES_ALL            # strong contrasts next to each other (whole-house rings)
 OFF = 0                                              # each prop starts the cycle at another colour (set in build)
 
 
@@ -49,9 +49,10 @@ def colors(part, spec, k):
         return spec
     a, b = COLS[part]
     k2, k = k, k + OFF
+    H = lambda i: C.hue(part, i)                                     # noqa: E731  each loud part has its own neons
     return {"ab": (a, b), "w": (WHITE,), "aw": (a, WHITE), "bw": (b, WHITE), "alt": ((a,), (b,))[k2 % 2],
-            "neon": (NEON[k % 6],), "neon2": (NEON[k % 6], NEON[(k + 2) % 6]), "neon3": (NEON[k % 6], NEON[(k + 2) % 6], NEON[(k + 4) % 6]),
-            "pair": (NEON[k % 6], NEON[(k + 3) % 6])}[spec]
+            "neon": (H(k),), "neon2": (H(k), H(k + 1)), "neon3": (H(k), H(k + 1), H(k + 2)),
+            "pair": (H(k + 1), H(k + 2))}[spec]
 
 
 def marks(s, when, a, b, dur):
@@ -157,12 +158,18 @@ def house(s):
     ring = ("E_CHECKBOX_Shockwave_Blend_Edges=1,E_CHECKBOX_Shockwave_Scale=1,E_NOTEBOOK_Shockwave=Position,E_SLIDER_Shockwave_Accel=2,"
             "E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=40,E_SLIDER_Shockwave_End_Radius=140,E_SLIDER_Shockwave_End_Width={w1},"
             "E_SLIDER_Shockwave_Start_Radius=0,E_SLIDER_Shockwave_Start_Width={w0}")
-    for k, t in enumerate(C.KICKS):
+    for k, t in enumerate(C.KICKS + (71.42,)):                       # 71.42: the first cymbal crash of the drums
         big = t in C.BLACKOUTS
         add(s, "Shockwave", t, t + 1.0, ring.format(w0=8, w1=22 if big else 14), (WHITE, NEON[k % 6]), 30, DEF)
         if big:
             add(s, "On", t, t + 0.4, ON.format(a=100, b=100), (WHITE,), 34, DEF, fade=(0, 0.35))
             add(s, "Shockwave", t + 0.38, t + 1.4, ring.format(w0=8, w1=20), (NEON[(k + 2) % 6], NEON[(k + 4) % 6]), 28, DEF)
+    # the scream: rings rush INTO the house, every beat, then every half beat, until it goes black (v4)
+    a, b = C.P["scream"]
+    st = [(p, q) for p, q in C.steps(s.cues, a, 219.78, 1)] + C.steps(s.cues, 219.78, b - 0.75, 2)
+    suck = ring.replace("End_Radius=140", "End_Radius=0").replace("Start_Radius=0", "Start_Radius=140").replace("Accel=2", "Accel=0")
+    for k, (p, q) in enumerate(st):
+        add(s, "Shockwave", p, q, suck.format(w0=14, w1=8), (C.hue("scream", k), C.hue("scream", k + 1)), 30, DEF)
     s.windows = [(0.0, 0.0)]
 
 

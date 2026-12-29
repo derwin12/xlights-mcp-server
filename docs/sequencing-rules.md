@@ -35,8 +35,9 @@ Most rules come from feedback on a real song, so each gives its reason. Break on
 16. **No stray scraps.** A background that shows for a second or two looks like a mistake; merge it into the next one.
 
 ### Big moments
-17. **Moving heads are an accent:** about 4 to 6 pops at the biggest moments, dark the rest of the time. Short blasts on
-    a signature sound, such as a door knock, also work.
+17. **Moving heads are an accent:** about 4 to 8 short moments, dark the rest of the time. **Use a different move each
+    time**, and not the same set as the last song; tie some to the lyric (one head per weekday sung). Short blasts on a
+    signature sound, such as a door knock, also work.
 18. **Whole-house rings belong on single, clear hits.** Everything else must stay lit around the ring.
 19. **If the lyric asks for something big, let the whole house do it.** On "shut it down" the lights go out from the
     roof to the yard.
@@ -45,7 +46,8 @@ Most rules come from feedback on a real song, so each gives its reason. Break on
 ### Pictures and stories
 21. **Drawn pixel art, not emoji or smiley faces.**
 22. **Every matrix and window has its own story.** Never copies of each other.
-23. **Change the scene as the song goes on.** The same jumping figure all song gets old.
+23. **Change the scene as the song goes on.** The same jumping figure all song gets old,
+    and so does one scene held through the last 30 seconds: give the ending its own build-up.
 24. **Time pictures to the words.** One clear, large picture per idea, with the key word shown big.
 25. **Echo the music video** where it has something memorable.
 26. **Draw things people recognise at a glance.** A plain blob of colour does not read. Avoid body parts and
@@ -54,12 +56,16 @@ Most rules come from feedback on a real song, so each gives its reason. Break on
     Dark hair on a singing face is fine, because the background behind it is lit.
 28. **Show actions from a natural direction.** A drink pours in from a bottle at the top or side; it does not just rise.
 29. **Only about half of a round tree faces the street.** Stack letters vertically or use very short words, and keep
-    objects to half the tree's width.
+    objects to half the tree's width. No dark box behind a figure: the background runs up to its own outline.
+    People on a tree stand its full height, head to foot; a giant face filling the tree was tried and rejected. Their guitars have one
+    solid neck (no frets or hand across it), and they keep their own colours (no pop-art colour flips on trees). A Christmas tree is the exception: make the whole cone the tree, with boughs,
+    garlands and baubles all the way round. A small one drawn in the middle looks lost.
 
 ### Singing faces and lyrics
 30. **Drawn faces, styled to match the singer in the video.** Photo faces, flat cartoons, 8-bit faces and caricatures
     were all tried and rejected.
 31. **Faces show only while someone sings.** Bulbs fade out; a matrix switches to scenes during longer gaps.
+    The same goes for drawn singers: the mouth follows the lyric track, and an instrumental part shows the players.
 32. **Put a dim background behind a matrix face**, in the song's colours and dark enough that the face stands out.
 33. **Give each singing prop its own colours.** Left alone, they all come out white.
 34. **Split the voices.** Different singers get different props, and a call and response is shared between them.
@@ -67,27 +73,43 @@ Most rules come from feedback on a real song, so each gives its reason. Break on
 
 ## Part 2: the author's house (ShowFolder3D)
 
-1. **Music video on the left garage door, its own story on the right.** With no usable video, both doors carry a story
-   and things cross the gap between them.
+1. **Music video on the left garage door, its own story on the right.** With no usable video, **the right door tells
+   the complete story** and the left door adds complementary details, so a display with only one matrix still makes
+   sense. Every word, full counts (all five rings) and all the main characters go on the right. No words on the left:
+   it shows the neighbouring view. Only extras (presents on a belt, snow) may cross. Example: `sns_garage.py`.
 2. **Upper windows and Seeds:** slow, song-long window scenes of their own.
+   **Mini matrices:** a new idea for every song. Two figures passing a ball over the wall has been used too often.
 3. **Gnomes:** Nelly sings female parts, Nellis sings male parts. Colour their parts to suit the song, with the brim
    matching the hat. Light one brim at a time. Never change the shared face settings for one song.
-4. **Bulbs:** yellow is the female voice, blue is the male voice, red and green sing along.
+4. **Bulbs:** yellow is the female voice, blue is the male voice, red and green sing along. On a solo singer's
+   own lines only one bulb sings (plus her gnome); the other bulbs join on the hook.
    **TV-Right** is the lyric matrix: the words go on it one at a time, on every song with lyrics.
-5. **Mega trees:** keep Galaxy swirls, Pinwheels and Curtain reveals off them. They are overused.
+5. **Mega trees and mini trees:** keep Galaxy swirls, Pinwheels, Curtain reveals, stacked 3D Bars rings rolling down, and plain falling snow (Snowflakes or
+   Snowstorm over a wash) off them. They are overused. A snow lyric gets a drawn snowflake, not a flurry.
+   Accents on a tree scene: not a white Shockwave ring every time. Take turns with the user's own tree moves - quick
+   Fill Up wipes, Shape bursts (circle / hexagon / ellipse), 3-blade Fans, Warp water drops, Morph sweeps.
    The second tree uses swapped colours, so it is not a copy.
 6. **Spinners and ornaments:** use single submodels, not groups. Only some play at once, and tiny centre parts never
-   play alone.
+   play alone. **The middle showstopper spinner (SS Spinner M) has its own part**, not a copy of the left and right ones:
+   other submodels and other moves in the same song colours (`add_spinner_submodels.py` does this).
 7. **Flat trees** work in neighbouring pairs: 1+2, 3+4, 5+6.
-8. **Pixie poles:** no VU meters and no plain washes. **Icicles:** no wave effects.
+8. **Pixie poles:** no VU meters and no plain washes. **Icicles:** no wave effects; use a different look per song part (`add_icicle_looks.py`
+   has 15 besides the waves), not the same few in every song.
 9. **Do not leave these dark:** candy canes, presents and 3D cubes, mini trees, spiral trees, mega stars.
-10. **3D cubes** can spell a four-letter word, or a two-letter word on 1+2 and again on 3+4.
+10. **3D cubes** can spell a four-letter word, or a two-letter word on 1+2 and again on 3+4. Under heavy drums they can be
+    drums themselves (`cube_drums.py`), and the yard hits with the drums even when the part is still a verse.
 11. **Showstopper mini tree:** no pictures or story scenes. Two versions were tried and scrapped.
-12. **Moving heads:** white pops. Other colours must be on the heads' colour wheel or they show as white.
+12. **Moving heads:** white (user 2026-12-23: "go back to white"). Bright orange, yellow and ice blue (the wheel's cyan) only
+    when the user asks for colour.
 13. **Whole House w Matrix (last group)** stays the last row. Its rings use the Normal blend; Max blacks out the house.
 14. **Halloween songs:** orange, purple, toxic green, moon yellow and ghost white. Recolour the Christmas props and tell
     spooky stories.
 15. **Names:** `Artist - Title (2026)`, with the year always included and no apostrophes. Never overwrite an older version.
+16. **Video effects:** Duration Treatment `Normal No Blue`, so an effect that runs past the end of its video goes dark, not blue.
+
+**Projector backdrops** (wall and lower roof, mp4 for an FPP remote)
+- Name the mp4 exactly like the song's mp3. Finished files go in `Projection/For FPP`.
+- No information messages (radio station, show times) on the roof. Before-show loops use plain Christmas scenes: snow, greenery, bulbs.
 
 ## Part 3: before calling it done
 

@@ -1,6 +1,13 @@
 # Any-layout song sequencing: plan
 
-Status: proposed 2026-12-19, nothing built yet.
+Status: decisions made 2026-12-19; phase 1 built, awaiting the author's review.
+
+Phase 1 result (2026-12-19): `propose_layout_profile` tool, `scripts/layout_roles.py`, module
+`xlights_mcp/xlights/layout_profile.py`. On ShowFolder3D it agrees with 11 of the 18 map entries, short of the 16
+target. Every miss is listed by `--compare`: the four singer rows (the right four bulbs, but which one sings male /
+female cannot be read from the layout), Arches and House Outline (the map adds Yard Boarders and Spiral Trees by
+taste) and Stars (adds a stray 3D Star). All are one-time corrections in the saved profile. Sample, Basic and Test
+layouts give sensible proposals with every gap reported.
 
 ## Goal
 
@@ -96,8 +103,10 @@ All tests run on copies, never in the live folders.
 - **Public repo.** No purchased models, vendor sequences, songs, lyrics, addresses or personal paths in the base layout or
   examples.
 
-## Decisions for the author
+## Decisions (author, 2026-12-19)
 
-1. Who is it for first: people with xLights and Claude Code already working (recommended), or beginners?
-2. May a cut-down ShowFolderAI layout be published as the base layout? If not, phase 2 starts by making a neutral one.
-3. May one friend's layout be used as the final test?
+1. First audience: people with xLights and Claude Code already working. The README checks their setup; it does not teach
+   installing xLights, Python or Docker.
+2. A cut-down ShowFolderAI may be published as the base layout (only the base-build props; no controllers, addresses,
+   network data or purchased models).
+3. The author will ask a friend for a real layout for the final test.

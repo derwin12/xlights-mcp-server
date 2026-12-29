@@ -35,7 +35,21 @@ def main():
     ap.add_argument("--sing-gap", type=float, default=2.0)
     ap.add_argument("--brims", default="Hi Brim,Lo Brim", help="'SINGING,NOT_SINGING' submodels")
     ap.add_argument("--eyes-state", default="", help="time the brims by this state's State effects (add_gnome_eyes)")
+    ap.add_argument("--layout", type=Path, help="xlights_rgbeffects.xml to check the names against (default: beside SEQ)")
     a = ap.parse_args()
+    spans = []
+    for spec in (x for x in a.parts.split(";") if x.strip()):
+        span, cols = spec.split("=", 1)
+        t0, t1 = (int(float(v) * 1000) for v in span.split("-"))
+        spans.append((t0, t1, [c.rsplit(":", 1) for c in cols.split(",")]))
+    subs = sorted({s for _, _, sc in spans for s, _ in sc})
+    layout = a.layout or a.xsq.parent / "xlights_rgbeffects.xml"
+    model = next((m for m in ET.parse(layout).getroot().iter("model") if m.get("name") == a.model), None)
+    if model is None:
+        ap.error(f"no model '{a.model}' in {layout}")
+    have = [s.get("name") for s in model.iter("subModel")]
+    if bad := [s for s in subs if s not in have]:                 # xLights asks about each one on opening
+        ap.error(f"{a.model} has no submodel {', '.join(bad)} (names are case-sensitive; it has: {', '.join(have)})")
     shutil.copy(a.xsq, a.xsq.with_name(a.xsq.name + ".pregnomecolors"))
     w = Writer(a.xsq)
     el = next(e for e in w.eff if e.get("type") == "model" and e.get("name") == a.model)
@@ -52,12 +66,7 @@ def main():
                 # suppressed singing props fade in/out over 120 lead frames (user 2026-12-17)
                 st = re.sub(r",?E_SPINCTRL_Faces_LeadFrames=[^,]*", "", st) + ",E_SPINCTRL_Faces_LeadFrames=120"
             f.set("ref", w.ref(st))
-    spans = []
-    for spec in (x for x in a.parts.split(";") if x.strip()):
-        span, cols = spec.split("=", 1)
-        t0, t1 = (int(float(v) * 1000) for v in span.split("-"))
-        spans.append((t0, min(t1, dur), [c.rsplit(":", 1) for c in cols.split(",")]))
-    subs = sorted({s for _, _, sc in spans for s, _ in sc})
+    spans = [(t0, min(t1, dur), sc) for t0, t1, sc in spans]
     for sub in subs:                                              # fresh layer per submodel
         for lay in [l for l in el.findall("SubModelEffectLayer") if l.get("name") == sub]:
             el.remove(lay)

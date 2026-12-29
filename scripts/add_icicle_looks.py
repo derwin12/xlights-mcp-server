@@ -13,10 +13,17 @@ block by block. The looks are the user's own most-used icicle settings from the 
              (user 2026-12-11: waves look wrong on the icicles - rather not use them; prefer the other looks)
   fireworks  SingleStrand Fireworks 1D chase     chase      plain SingleStrand chase, no fade (a blob on the icicles - prefer comets)
   garlands   Garlands up then down               marquee    single-line Marquee band
+More looks (user 2026-12-23, Ordinary: "do we have more options for the icicles?"), from the user's older sequences;
+these split each 2-bar block into shorter moves, neighbouring moves in the block's two colours in turn:
+  curtain    closes and opens from the left, the right, below (4 a block)     grow   the drops fill downwards, a bar each
+  fall       a line of light falls down the drops, every half bar             shock  rings from the middle of the eaves (4)
+  expand     bars run out from the middle to both ends                        candy  slanted 3D stripes roll along
 Backup .preicicles. Run check_xsq_refs.py afterwards.
 """
 import argparse
+import re
 import shutil
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from add_spinners_flakes import Writer
@@ -69,32 +76,112 @@ LOOKS = {
                            "E_SLIDER_Marquee_Speed=3,E_SLIDER_Marquee_Stagger=0,E_SLIDER_Marquee_Start=0,"
                            "E_SLIDER_Marquee_Thickness=1"),
 }
+_CURTAIN = ("Curtain", "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Curtain_Repeat=0,E_CHOICE_Curtain_Edge={e},"
+                       "E_CHOICE_Curtain_Effect=close then open,E_SLIDER_Curtain_Swag=0,E_TEXTCTRL_Curtain_Speed=1")
+# look -> the moves one 2-bar block is cut into (equal lengths; the blocks start on bars, so the cuts land on beats)
+SPLITS = {
+    "curtain": [(_CURTAIN[0], _CURTAIN[1].format(e=e)) for e in ("left", "right", "bottom", "center")],
+    "grow": [("Fill", "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Fill_Color_Time=0,E_CHECKBOX_Fill_Offset_In_Pixels=1,"
+                      "E_CHECKBOX_Fill_Wrap=1,E_CHOICE_Fill_Direction=Down,E_SLIDER_Fill_Band_Size=0,E_SLIDER_Fill_Offset=0,"
+                      "E_SLIDER_Fill_Position=100,E_SLIDER_Fill_Skip_Size=0,E_VALUECURVE_Fill_Position=Active=TRUE|"
+                      "Id=ID_VALUECURVE_Fill_Position|Type=Ramp|Min=0.00|Max=100.00|P1=0.00|P2=100.00|RV=TRUE|,"
+                      "T_TEXTCTRL_Fadeout=0.40")] * 2,
+    "fall": [("Morph", "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Morph_End_Link=0,E_CHECKBOX_Morph_Start_Link=0,"
+                       "E_CHECKBOX_ShowHeadAtStart=0,E_NOTEBOOK_Morph=Options,E_SLIDER_MorphAccel=0,E_SLIDER_MorphDuration=20,"
+                       "E_SLIDER_MorphEndLength=1,E_SLIDER_MorphStartLength=1,E_SLIDER_Morph_End_X1=0,E_SLIDER_Morph_End_X2=100,"
+                       "E_SLIDER_Morph_End_Y1=0,E_SLIDER_Morph_End_Y2=0,E_SLIDER_Morph_Repeat_Count=0,"
+                       "E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0,E_SLIDER_Morph_Start_X1=0,"
+                       "E_SLIDER_Morph_Start_X2=100,E_SLIDER_Morph_Start_Y1=100,E_SLIDER_Morph_Start_Y2=100")] * 4,
+    "shock": [("Shockwave", "B_CHOICE_BufferStyle=Per Preview,E_CHECKBOX_Shockwave_Blend_Edges=1,E_NOTEBOOK_Shockwave=Position,"
+                            "E_SLIDER_Shockwave_Accel=0,E_SLIDER_Shockwave_CenterX=50,E_SLIDER_Shockwave_CenterY=50,"
+                            "E_CHECKBOX_Shockwave_Scale=1,E_SLIDER_Shockwave_End_Radius=100,E_SLIDER_Shockwave_End_Width=40,"
+                            "E_SLIDER_Shockwave_Start_Radius=1,E_SLIDER_Shockwave_Start_Width=8")] * 4,
+    "expand": [("Bars", "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=0,"
+                        "E_CHOICE_Bars_Direction=H-expand,E_SLIDER_Bars_BarCount=2,E_TEXTCTRL_Bars_Center=0,"
+                        "E_TEXTCTRL_Bars_Cycles=4,T_TEXTCTRL_Fadeout=0.30")],
+    "candy": [("Spirals", "B_CHOICE_BufferStyle=Default,E_CHECKBOX_Spirals_3D=1,E_CHECKBOX_Spirals_Blend=0,E_CHECKBOX_Spirals_Grow=0,"
+                          "E_CHECKBOX_Spirals_Shrink=0,E_SLIDER_Spirals_Count=3,E_SLIDER_Spirals_Rotation=-5,"
+                          "E_SLIDER_Spirals_Thickness=50,E_TEXTCTRL_Spirals_Movement=1.0")],
+}
+
+
+def one_colour(pals, i, k):
+    """Palette i with only its k-th switched-on colour left on (moves take turns; one-colour palettes stay)."""
+    t = pals[i].text or ""
+    on = re.findall(r"C_CHECKBOX_Palette(\d)=1", t)
+    if len(on) < 2:
+        return i
+    for n in on:
+        if n != on[k % len(on)]:
+            t = t.replace(f"C_CHECKBOX_Palette{n}=1", f"C_CHECKBOX_Palette{n}=0")
+    j = next((j for j, p in enumerate(pals) if (p.text or "") == t), None)
+    if j is None:
+        ET.SubElement(pals, "ColorPalette").text = t
+        j = len(pals) - 1
+    return j
+
+
+def recolour(lay, pals, colours):
+    """Grow / fall / shock moves in white or cream get the song's colours in turn (user 2026-12-08: not white all the time)."""
+    n = 0
+    for e in lay:
+        if e.get("name") not in ("Fill", "Morph", "Shockwave") or e.get("palette") is None:
+            continue
+        t = pals[int(e.get("palette"))].text or ""
+        new = t
+        for k in re.findall(r"C_CHECKBOX_Palette(\d)=1", t):
+            m = re.search(rf"C_BUTTON_Palette{k}=#(\w{{6}})", t)
+            if m and min(int(m.group(1)[i:i + 2], 16) for i in (0, 2, 4)) >= 190:
+                new = new.replace(m.group(0), f"C_BUTTON_Palette{k}={colours[n % len(colours)]}")
+        if new == t:
+            continue
+        n += 1
+        j = next((j for j, p in enumerate(pals) if (p.text or "") == new), None)
+        if j is None:
+            ET.SubElement(pals, "ColorPalette").text = new
+            j = len(pals) - 1
+        e.set("palette", str(j))
+    return n
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("xsq", type=Path)
-    ap.add_argument("--plan", required=True)
+    ap.add_argument("--plan", default="", help="leave out to only recolour a finished song")
+    ap.add_argument("--colours", default="", help="#hex,#hex: replaces white / cream in the grow, fall and shock looks")
     ap.add_argument("--model", default="Eaves - Icicles")
     a = ap.parse_args()
     plan = []
-    for part in a.plan.split(";"):
+    for part in filter(None, a.plan.split(";")):
         span, look = part.split("=")
         s0, s1 = (float(v) * 1000 for v in span.split("-"))
-        if look not in LOOKS:
-            raise SystemExit(f"unknown look {look}: {sorted(LOOKS)}")
+        if look not in LOOKS and look not in SPLITS:
+            raise SystemExit(f"unknown look {look}: {sorted([*LOOKS, *SPLITS])}")
         plan.append((s0, s1, look))
     shutil.copy(a.xsq, a.xsq.with_name(a.xsq.name + ".preicicles"))
     w = Writer(a.xsq)
     el = next(e for e in w.eff if e.get("name") == a.model and e.get("type") == "model")
-    lay = max(el.findall("EffectLayer"), key=lambda l: sum(1 for e in l if e.get("name") == "On"))
+    lays = el.findall("EffectLayer")
+    lay = max(lays, key=lambda l: sum(1 for e in l if e.get("name") == "On")) if plan else lays[0]
     done, k = {}, 0
-    for e in lay:
+    for e in list(lay):
         if e.get("name") != "On":
             continue
         t = int(e.get("startTime"))
         look = next((lk for s0, s1, lk in plan if s0 <= t < s1), None)
         if look is None:
+            continue
+        if look in SPLITS:
+            mv, t1, at = SPLITS[look], int(e.get("endTime")), list(lay).index(e)
+            cut = [round((t + (t1 - t) * i / len(mv)) / 25) * 25 for i in range(len(mv) + 1)]
+            pals, pal = w.r.find("ColorPalettes"), e.get("palette")
+            lay.remove(e)
+            for i, (name, st) in enumerate(mv):
+                at_ = dict(e.attrib, name=name, ref=str(w.ref(st)), startTime=str(cut[i]), endTime=str(cut[i + 1]))
+                if pal is not None and len(mv) > 1 and look != "shock":
+                    at_["palette"] = str(one_colour(pals, int(pal), i))
+                lay.insert(at + i, ET.Element("Effect", at_))
+            done[look] = done.get(look, 0) + 1
             continue
         name, st = LOOKS[look]
         if "{dir}" in st:
@@ -103,6 +190,8 @@ def main():
         e.set("name", name)
         e.set("ref", w.ref(st))
         done[look] = done.get(look, 0) + 1
+    if a.colours:
+        print(recolour(lay, w.r.find("ColorPalettes"), a.colours.split(",")), "white moves recoloured")
     w.save()
     print(f"{a.model}: " + ", ".join(f"{v} {k_}" for k_, v in done.items()))
 

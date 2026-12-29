@@ -277,7 +277,7 @@ MH_PRE_MS = 1000  # longest lead-in a head gets to reach its next pose
 
 
 VIDEO = ("E_CHECKBOX_SynchroniseWithAudio=0,E_CHECKBOX_Video_AspectRatio=0,E_CHECKBOX_Video_TransparentBlack=0,"
-         "E_CHOICE_Video_DurationTreatment=Normal,E_FILEPICKERCTRL_Video_Filename={f},E_TEXTCTRL_SampleSpacing=0,"
+         "E_CHOICE_Video_DurationTreatment=Normal No Blue,E_FILEPICKERCTRL_Video_Filename={f},E_TEXTCTRL_SampleSpacing=0,"
          "E_TEXTCTRL_Video_CropBottom={cb},E_TEXTCTRL_Video_CropLeft={cl},E_TEXTCTRL_Video_CropRight={cr},E_TEXTCTRL_Video_CropTop={ct},"
          "E_TEXTCTRL_Video_Starttime=0.0,E_TEXTCTRL_Video_TransparentBlack=0,T_CHECKBOX_LayerMorph=0,T_CHOICE_LayerMethod=Normal,"
          "T_SLIDER_EffectLayerMix=0")
@@ -867,6 +867,7 @@ def main() -> None:
     ap.add_argument("--classic-look", action="store_true", help="old fixed colour story and shader rotation for every song")
     ap.add_argument("--half-time", action="store_true",
                     help="tempo was detected double: keep every other downbeat (the parity with the stronger kick)")
+    ap.add_argument("--beats", help="JSON [[seconds, beat number 1-4], ...]: use these beats, no detection")
     ap.add_argument("--sections", help="JSON list overriding the detected sections: [[start_s, end_s, 'verse|pre|chorus|peak|drive|outro|intro', energy], ...] ('pre' = a pre-chorus: verse effects, the colour story's 'pre' colours; 'peak' = chorus effects in the 'peak' colours; 'drive' = chorus effects in the 'pre' colours, for a high-energy part that is not the hook)")
     ap.add_argument("--drops", help='whole-house shockwaves + moving-head burst on bass drops: "auto" or seconds, e.g. "22.5,67.3"')
     ap.add_argument("--mh-hits", action="store_true",
@@ -897,7 +898,13 @@ def main() -> None:
     xsq = Path(args.xsq)
     mp3 = Path(args.mp3) if args.mp3 else xsq.with_suffix(".mp3")
 
-    beats = detect_beats(mp3)
+    if args.beats:          # a checked beat list for songs whose tempo drifts (user's older track, 2026-12-24)
+        from types import SimpleNamespace
+        grid = json.load(open(args.beats, encoding="utf-8"))
+        gaps = sorted(b[0] - a[0] for a, b in zip(grid, grid[1:]))
+        beats = SimpleNamespace(downbeat_times=[t for t, n in grid if int(n) == 1], tempo=60 / gaps[len(gaps) // 2])
+    else:
+        beats = detect_beats(mp3)
     if args.sections:
         from types import SimpleNamespace
         parts = [SimpleNamespace(label=lab, start_time=float(a), end_time=float(b), energy_level=float(en))
