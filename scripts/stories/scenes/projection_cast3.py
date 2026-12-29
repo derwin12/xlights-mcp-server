@@ -634,6 +634,105 @@ def r_road(t, c):
     return np.where(dash[..., None], rgb((255, 206, 60)), out)
 
 
+def popcorn(im, x, y, h, t, k):
+    """One popped kernel: uneven puffs out of a golden hull."""
+    p = Pen(im, x, y, h, 14 * math.sin(t * 3 + k * 1.3), -1 if k % 2 else 1)
+    p.o(0.02, 0.24, 0.15, 0.10, (235, 150, 30), 10)
+    puffs = ((-0.20, 0.42, 0.17), (0.17, 0.38, 0.15), (0.26, 0.56, 0.13), (-0.10, 0.68, 0.19), (0.13, 0.72, 0.13), (0.02, 0.50, 0.17))
+    for u, v, r in puffs:
+        p.b(u, v, r, (255, 214, 130))
+        p.b(u - 0.015, v + 0.025, r * 0.84, WHITE)
+    for a, b in (((-0.10, 0.50), (-0.02, 0.58)), ((0.12, 0.47), (0.17, 0.55)), ((0.00, 0.36), (0.06, 0.42))):
+        p.l(a, b, (255, 200, 100), 0.03)
+
+
+def popbox(im, x, y, h, t, k):
+    """A striped cinema box; the popcorn on top jumps."""
+    p = Pen(im, x, y, h, 3 * math.sin(t * 4 + k))
+    for j in range(6):
+        v = 0.62 + (0.10 if j % 2 else 0.03) + 0.12 * abs(math.sin(t * 5 + j * 1.9 + k))
+        p.b(-0.25 + 0.10 * j, v, 0.09, (255, 232, 160))
+        p.b(-0.26 + 0.10 * j, v + 0.015, 0.065, WHITE)
+    for j in range(6):
+        a, b = -0.30 + 0.10 * j, -0.22 + 0.0733 * j
+        p.p([(a, 0.62), (a + 0.10, 0.62), (b + 0.0733, 0.02), (b, 0.02)], WHITE if j % 2 else (230, 30, 40))
+    p.o(0, 0.34, 0.17, 0.11, (255, 200, 50))
+
+
+def beermug(im, x, y, h, t, k):
+    p = Pen(im, x, y, h, 7 * math.sin(t * 4 + k), -1 if k % 2 else 1)
+    p.ring(0.27, 0.38, 0.14, (200, 225, 255), 0.07)
+    p.r(-0.26, 0.04, 0.24, 0.68, (255, 180, 40))
+    for j in range(3):
+        p.r(-0.20 + 0.15 * j, 0.10, -0.14 + 0.15 * j, 0.56, (255, 220, 110))
+    for j in range(4):
+        d = (t * 0.6 + j * 0.27) % 1
+        p.b(-0.17 + 0.11 * j, 0.10 + 0.48 * d, 0.022, WHITE)
+    for j in range(4):
+        p.b(-0.21 + 0.135 * j, 0.72 + 0.02 * math.sin(t * 3 + j), 0.10, WHITE)
+    p.r(-0.28, 0.01, 0.26, 0.07, (200, 225, 255))
+
+
+def teardrop(im, x, y, h, t, k):
+    """A falling tear and its little splash."""
+    c = ((90, 180, 255), (130, 215, 255))[k % 2]
+    p = Pen(im, x, y + h * 0.05 * math.sin(t * 2.5 + k), h)
+    p.b(0, 0.36, 0.25, c)
+    p.p([(-0.235, 0.45), (0.235, 0.45), (0, 0.94)], c)
+    p.o(-0.10, 0.36, 0.05, 0.10, WHITE, 15)
+
+
+def birdcage(im, x, y, h, t, k):
+    """A gold cage, door open, a red bird inside."""
+    p = Pen(im, x, y, h, 4 * math.sin(t * 2 + k))
+    p.o(-0.02, 0.36, 0.13, 0.10, (240, 40, 50))
+    p.b(0.10, 0.45, 0.075, (240, 40, 50))
+    p.p([(0.16, 0.47), (0.16, 0.42), (0.24, 0.44)], ORANGE)
+    p.p([(-0.12, 0.38), (-0.28, 0.30), (-0.14, 0.31)], (240, 40, 50))
+    q = [(0.33 * math.cos(a), 0.55 + 0.33 * math.sin(a)) for a in np.linspace(0, math.pi, 13)]
+    for a, b in zip(q, q[1:]):
+        p.l(a, b, GOLD, 0.05)
+    for u in (-0.33, -0.165, 0.0, 0.165, 0.33):
+        p.l((u, 0.10), (u, 0.55 + math.sqrt(max(0.0, 0.33 ** 2 - u * u))), GOLD, 0.035)
+    p.r(-0.38, 0.05, 0.38, 0.13, GOLD)
+    p.ring(0, 0.94, 0.05, GOLD, 0.03)
+
+
+def germ(im, x, y, h, t, k):
+    """A round green or purple bug with knobs, no face."""
+    c, d = (((90, 220, 90), (200, 255, 120)), ((190, 90, 240), (240, 170, 255)))[k % 2]
+    p, a0, r = Pen(im, x, y, h), t * 0.8 + k, 0.24 + 0.015 * math.sin(t * 5 + k)
+    for j in range(9):
+        a = a0 + j * 0.698
+        u, v = math.cos(a), math.sin(a)
+        p.l((0, 0.5), (0.38 * u, 0.5 + 0.38 * v), c, 0.05)
+        p.b(0.39 * u, 0.5 + 0.39 * v, 0.06, d)
+    p.b(0, 0.5, r, c)
+    for u, v, q in ((-0.08, 0.57, 0.07), (0.09, 0.47, 0.055), (-0.03, 0.39, 0.04)):
+        p.b(u, v, q, d)
+
+
+def bowtie(im, x, y, h, t, k):
+    p, c = Pen(im, x, y, h, 5 * math.sin(t * 3 + k)), (RED, (60, 130, 255), GOLD)[k % 3]
+    for o in (-1, 1):
+        p.p([(o * 0.04, 0.50), (o * 0.46, 0.72), (o * 0.46, 0.28)], c)
+        p.l((o * 0.14, 0.52), (o * 0.36, 0.58), WHITE, 0.03)
+        p.l((o * 0.14, 0.48), (o * 0.36, 0.42), WHITE, 0.03)
+    p.b(0, 0.50, 0.10, WHITE)
+
+
+def streetlamp(im, x, y, h, t, k):
+    """An old street lamp with a cool white light."""
+    p, g = Pen(im, x, y, h), 0.9 + 0.1 * math.sin(t * 2.3 + k * 1.7)
+    p.b(0, 0.79, 0.27, (70, 100, 215), g)
+    p.b(0, 0.79, 0.21, (120, 155, 250), g)
+    p.r(-0.05, 0.03, 0.05, 0.68, (165, 185, 235))
+    p.r(-0.13, 0.0, 0.13, 0.06, (150, 170, 225))
+    p.l((-0.12, 0.62), (0.12, 0.62), (150, 170, 225), 0.035)
+    p.p([(-0.09, 0.68), (0.09, 0.68), (0.15, 0.90), (-0.15, 0.90)], (235, 242, 255), g)
+    p.p([(-0.18, 0.90), (0.18, 0.90), (0, 1.02)], (150, 170, 225))
+
+
 def candle(im, x, y, h, t, k):
     """A plain church candle with a holder; the flame flickers."""
     p, w = Pen(im, x, y, h), 0.02 * math.sin(t * 9 + k * 2)
@@ -786,3 +885,234 @@ def o_calendar(im, t, c):
             m = 1.9 * len(str(i + 1))
             word(im, str(i + 1), x - m, x + m, y - 3.6, y + 3.6, min(1.0, wink + 0.2), WHITE, (60, 0, 70))
     snow(im, t, 40 if late else 90)
+
+
+# ---- pictures for the other two showcase playlists (user 2026-12-25)
+def hockey(im, x, y, h, t, k):
+    """A hockey stick that taps a puck."""
+    p, f = Pen(im, x, y, h, 9 * math.sin(t * 5 + k), -1 if k % 2 else 1), abs(math.sin(t * 2.5 + k / 2))
+    p.l((-0.26, 0.98), (0.10, 0.16), (255, 190, 90), 0.075)
+    p.l((0.08, 0.13), (0.40, 0.10), (255, 190, 90), 0.12)
+    for j in range(3):
+        p.l((0.17 + 0.08 * j, 0.06), (0.17 + 0.08 * j, 0.15), WHITE, 0.035)
+    for j in range(3):
+        p.l((-0.27 + 0.03 * j, 0.96 - 0.07 * j), (-0.21 + 0.03 * j, 0.99 - 0.07 * j), RED, 0.05)
+    u = -0.10 - 0.22 * f
+    p.o(u, 0.09, 0.14, 0.06, (90, 130, 230))
+    p.o(u, 0.13, 0.14, 0.055, (170, 200, 255))
+
+
+def trophy(im, x, y, h, t, k):
+    """A tall silver cup with bands."""
+    p, s = Pen(im, x, y, h, 4 * math.sin(t * 3 + k)), (215, 225, 245)
+    p.r(-0.27, 0.02, 0.27, 0.22, s)
+    p.r(-0.21, 0.22, 0.21, 0.38, (180, 195, 230))
+    p.r(-0.14, 0.38, 0.14, 0.58, s)
+    p.p([(-0.10, 0.58), (0.10, 0.58), (0.30, 0.92), (-0.30, 0.92)], (180, 195, 230))
+    p.o(0, 0.92, 0.30, 0.07, WHITE)
+    for v in (0.08, 0.15, 0.30, 0.45, 0.52):
+        p.l((-0.14 if v > 0.4 else -0.20, v), (0.14 if v > 0.4 else 0.20, v), (90, 120, 200), 0.025)
+    p.star(0, 0.74, 0.11, GOLD, t * 40)
+
+
+def flamehead(im, x, y, h, t, k):
+    """A round red fellow with hair of fire."""
+    p = Pen(im, x, y, h, 3 * math.sin(t * 3 + k))
+    for j, c in enumerate((RED, ORANGE, GOLD)):
+        q = 1 - 0.24 * j
+        for i in range(5):
+            a = 0.13 * (i - 2)
+            p.p([(q * (a - 0.13), 0.60), (q * (a + 0.13), 0.60), (q * a * 1.5 + 0.03 * math.sin(t * 8 + i + k), 0.62 + q * (0.40 - 0.05 * abs(i - 2)))], c)
+    p.b(0, 0.42, 0.29, (255, 120, 60))
+    for o in (-1, 1):
+        p.l((o * 0.05, 0.55), (o * 0.20, 0.61), (150, 30, 20), 0.045)
+        p.e(o * 0.11, 0.47, 0.065, math.sin(t + k))
+    p.b(0, 0.38, 0.07, (255, 70, 50))
+    p.s(0, 0.29, 0.24, (150, 20, 20), sings(t + k, 6))
+
+
+def pineapple(im, x, y, h, t, k):
+    p = Pen(im, x, y, h, 5 * math.sin(t * 3 + k))
+    for a in (-46, -24, 0, 24, 46):
+        r = math.radians(a)
+        p.p([(-0.07, 0.62), (0.07, 0.62), (0.36 * math.sin(r), 0.64 + 0.36 * math.cos(r))], (60, 210, 90))
+    p.o(0, 0.34, 0.25, 0.33, (255, 180, 40))
+    for j in range(-2, 3):
+        p.l((-0.17, 0.34 + 0.11 * j - 0.07), (0.17, 0.34 + 0.11 * j + 0.07), (225, 120, 30), 0.025)
+        p.l((-0.17, 0.34 + 0.11 * j + 0.07), (0.17, 0.34 + 0.11 * j - 0.07), (225, 120, 30), 0.025)
+
+
+def pie(im, x, y, h, t, k):
+    p = Pen(im, x, y, h, 4 * math.sin(t * 3 + k))
+    for j in range(3):
+        u = -0.18 + 0.18 * j
+        p.l((u + 0.03 * math.sin(t * 3 + j), 0.70), (u - 0.03 * math.sin(t * 3 + j), 0.90), (235, 240, 255), 0.04)
+    p.p([(-0.44, 0.36), (0.44, 0.36), (0.32, 0.08), (-0.32, 0.08)], (200, 215, 245))
+    p.o(0, 0.40, 0.46, 0.20, (235, 160, 70))
+    p.o(0, 0.42, 0.36, 0.14, RED)
+    for o in (-0.2, 0.0, 0.2):
+        p.l((o - 0.06, 0.31), (o + 0.06, 0.53), (255, 205, 120), 0.05)
+    p.l((-0.33, 0.42), (0.33, 0.42), (255, 205, 120), 0.05)
+
+
+def record(im, x, y, h, t, k):
+    """A spinning record; blue, because black is dark on the house."""
+    p, a = Pen(im, x, y, h), t * 3 + k
+    p.b(0, 0.5, 0.46, (50, 70, 190))
+    for r in (0.40, 0.33, 0.26):
+        p.ring(0, 0.5, r, (110, 140, 255), 0.025)
+    p.b(0, 0.5, 0.18, (RED, GOLD, PINK)[k % 3])
+    for o in (0, math.pi):
+        p.p([(0.0, 0.5), (0.43 * math.cos(a + o), 0.5 + 0.43 * math.sin(a + o)), (0.43 * math.cos(a + o + 0.3), 0.5 + 0.43 * math.sin(a + o + 0.3))], (190, 210, 255), 0.7)
+    p.b(0, 0.5, 0.045, WHITE)
+
+
+def _santahead(p, v, q, t, k):
+    p.b(0, v, 0.17 * q, SKIN)
+    p.o(0, v - 0.10 * q, 0.20 * q, 0.15 * q, WHITE)
+    p.s(0, v - 0.07 * q, 0.12 * q, RED, sings(t, 6))
+    for o in (-1, 1):
+        p.b(o * 0.065 * q, v + 0.05 * q, 0.03 * q, (40, 70, 190))
+    p.b(0, v + 0.01 * q, 0.035 * q, (255, 120, 110))
+    p.p([(-0.18 * q, v + 0.10 * q), (0.18 * q, v + 0.10 * q), (0.22 * q, v + 0.27 * q)], RED)
+    p.o(0, v + 0.11 * q, 0.20 * q, 0.045 * q, WHITE)
+    p.b(0.22 * q, v + 0.26 * q, 0.055 * q, WHITE)
+
+
+def fatsanta(im, x, y, h, t, k):
+    """Santa as wide as he is tall; the belly wobbles."""
+    p, w = Pen(im, x, y, h), 0.02 * math.sin(t * 9 + k)
+    for o in (-1, 1):
+        p.r(o * 0.16 - 0.09, 0.0, o * 0.16 + 0.09, 0.12, (110, 120, 160))
+        p.l((o * 0.36, 0.44), (o * 0.50, 0.60 + 0.08 * math.sin(t * 4 + o)), RED, 0.12)
+        p.b(o * 0.51, 0.62 + 0.08 * math.sin(t * 4 + o), 0.07, WHITE)
+    p.o(0, 0.36, 0.45 + w, 0.29 - w, RED)
+    p.r(-0.44, 0.27, 0.44, 0.34, (120, 130, 170))
+    p.r(-0.08, 0.25, 0.08, 0.36, GOLD)
+    _santahead(p, 0.70, 0.95, t, k)
+
+
+def thinsanta(im, x, y, h, t, k):
+    """Santa as thin as a candy cane."""
+    p = Pen(im, x, y, h, 5 * math.sin(t * 4 + k))
+    for o in (-1, 1):
+        p.l((o * 0.05, 0.24), (o * 0.09, 0.05), RED, 0.07)
+        p.o(o * 0.12, 0.04, 0.08, 0.04, (110, 120, 160))
+        p.l((o * 0.08, 0.54), (o * 0.27, 0.42 + 0.14 * math.sin(t * 5 + o)), RED, 0.07)
+        p.b(o * 0.28, 0.42 + 0.14 * math.sin(t * 5 + o), 0.05, WHITE)
+    p.r(-0.10, 0.22, 0.10, 0.62, RED)
+    p.r(-0.11, 0.33, 0.11, 0.38, (120, 130, 170))
+    p.r(-0.03, 0.32, 0.03, 0.39, GOLD)
+    _santahead(p, 0.73, 0.82, t, k)
+
+
+def opal(im, x, y, h, t, k):
+    """A smooth stone that shimmers through pale colours."""
+    p = Pen(im, x, y, h, 5 * math.sin(t * 2 + k))
+    p.o(0, 0.5, 0.36, 0.46, GOLD)
+    p.o(0, 0.5, 0.31, 0.41, (190, 235, 245))
+    for j, c in enumerate(((255, 160, 210), (140, 255, 215), (150, 180, 255), (255, 225, 150))):
+        a = t * 0.9 + k + j * 1.571
+        p.o(0.13 * math.cos(a), 0.5 + 0.19 * math.sin(a), 0.11, 0.15, c, 30 * j, 0.8)
+    p.o(-0.10, 0.68, 0.05, 0.09, WHITE, 25)
+
+
+def burger(im, x, y, h, t, k):
+    """A burger whose bun lifts on the beat."""
+    p, u = Pen(im, x, y, h, 4 * math.sin(t * 3 + k)), 0.05 * abs(math.sin(t * 5 + k))
+    p.o(0, 0.18, 0.42, 0.14, (235, 160, 70))
+    p.r(-0.42, 0.18, 0.42, 0.26, (235, 160, 70))
+    p.o(0, 0.32, 0.46, 0.09, (170, 80, 40))
+    p.p([(-0.46, 0.41 + u / 2), (0.46, 0.41 + u / 2), (0.22, 0.26 + u / 2), (0.02, 0.38 + u / 2), (-0.22, 0.26 + u / 2)], GOLD)
+    p.o(0, 0.44 + u / 2, 0.43, 0.05, RED)
+    for j in range(6):
+        p.b(-0.40 + 0.16 * j, 0.49 + u, 0.075, (90, 220, 70))
+    p.o(0, 0.60 + u, 0.42, 0.28, (245, 170, 75))
+    p.r(-0.42, 0.52 + u, 0.42, 0.60 + u, (245, 170, 75))
+    for a, b in ((-0.22, 0.70), (-0.06, 0.80), (0.10, 0.70), (0.25, 0.74), (-0.31, 0.62)):
+        p.o(a, b + u, 0.035, 0.022, (255, 245, 205), 20)
+
+
+def robothelm(im, x, y, h, t, k):
+    """A shiny robot helmet with a light bar running across the visor."""
+    p, c = Pen(im, x, y, h, 3 * math.sin(t * 2 + k)), ((255, 200, 70), (190, 215, 250))[k % 2]
+    p.o(0, 0.58, 0.38, 0.40, c)
+    p.r(-0.38, 0.22, 0.38, 0.58, c)
+    p.p([(-0.38, 0.23), (0.38, 0.23), (0.20, 0.04), (-0.20, 0.04)], c)
+    for o in (-1, 1):
+        p.r(o * 0.41 - 0.05, 0.36, o * 0.41 + 0.05, 0.66, (110, 130, 200))
+    p.r(-0.33, 0.42, 0.33, 0.70, (40, 40, 130))
+    n = (math.sin(t * 5 + k) + 1) * 3.5
+    for j in range(8):
+        f = max(0.0, 1 - abs(j - n) / 2.2)
+        p.r(-0.30 + 0.076 * j, 0.47, -0.245 + 0.076 * j, 0.65, FIVE[(j + k) % 5], 0.35 + 0.65 * f)
+    p.l((-0.12, 0.17), (0.12, 0.17), (110, 130, 200), 0.05)
+    for o in (-1, 1):
+        p.l((o * 0.30, 0.36), (o * 0.17, 0.10), (110, 130, 200), 0.03)
+    p.o(-0.15, 0.84, 0.10, 0.04, WHITE, 25)
+
+
+def dancetree(im, x, y, h, t, k):
+    """A Christmas tree that dances and sings."""
+    w = math.sin(t * 6 + k * math.pi)
+    p = Pen(im, x, y, h, 9 * w)
+    p.r(-0.08, 0.0, 0.08, 0.16, (170, 100, 50))
+    for o in (-1, 1):
+        p.l((o * 0.22, 0.42), (o * 0.45, 0.52 + 0.16 * w * o), (60, 190, 80), 0.08)
+        p.b(o * 0.46, 0.53 + 0.16 * w * o, 0.06, RED)
+    for j, (b, a) in enumerate(((0.40, 0.12), (0.32, 0.34), (0.22, 0.56))):
+        p.p([(-b, a), (b, a), (0, a + 0.36)], ((30, 150, 60), (40, 175, 70), (55, 200, 85))[j])
+    for j, (a, b) in enumerate(((-0.27, 0.17), (0.0, 0.16), (0.27, 0.17), (-0.13, 0.66), (0.13, 0.66))):
+        p.b(a, b, 0.04, FIVE[(j + int(t * 3)) % 5])
+    for o in (-1, 1):
+        p.b(o * 0.09, 0.50, 0.055, WHITE)
+        p.b(o * 0.09, 0.50, 0.03, (40, 70, 190))
+    p.s(0, 0.37, 0.16, RED, sings(t, 6))
+    p.star(0, 0.93, 0.10, GOLD)
+
+
+def marshmallow(im, x, y, h, t, k):
+    """A soft marshmallow with a scarf; it squashes as it bounces."""
+    q = 0.03 * math.sin(t * 6 + k)
+    p, c = Pen(im, x, y, h, 4 * math.sin(t * 3 + k)), ((255, 250, 250), (255, 190, 215))[k % 2]
+    p.r(-0.33 - q, 0.16, 0.33 + q, 0.80 - q, c)
+    p.o(0, 0.16, 0.33 + q, 0.10, c)
+    p.o(0, 0.80 - q, 0.33 + q, 0.10, (225, 235, 255))
+    for o in (-1, 1):
+        p.b(o * 0.13, 0.58, 0.045, (40, 70, 190))
+        p.b(o * 0.23, 0.48, 0.05, (255, 140, 160))
+    p.s(0, 0.46, 0.15, RED, sings(t, 5))
+    s = (RED, GREEN, BLUE)[k % 3]
+    p.r(-0.35 - q, 0.24, 0.35 + q, 0.33, s)
+    p.r(0.12, 0.06, 0.23, 0.28, s)
+
+
+def dome(im, x, y, h, t, k):
+    """Striped onion domes on a palace."""
+    p = Pen(im, x, y, h)
+    for u, v, q, c in ((-0.28, 0.42, 0.75, BLUE), (0.28, 0.42, 0.75, GREEN), (0.0, 0.56, 1.0, RED)):
+        p.r(u - 0.12 * q, 0.0, u + 0.12 * q, v, (255, 205, 150))
+        p.r(u - 0.045, v - 0.22, u + 0.045, v - 0.08, GOLD, 0.7 + 0.3 * math.sin(t * 4 + k + u * 9))
+        p.b(u, v + 0.09 * q, 0.155 * q, c)
+        p.p([(u - 0.13 * q, v + 0.17 * q), (u + 0.13 * q, v + 0.17 * q), (u, v + 0.38 * q)], c)
+        for o in (-1, 0, 1):
+            p.l((u + o * 0.09 * q, v), (u + o * 0.02 * q, v + 0.28 * q), WHITE, 0.03)
+        p.b(u, v + 0.39 * q, 0.03, GOLD)
+
+
+def beardman(im, x, y, h, t, k):
+    """A dancer with a big beard, a fur hat and folded arms, kicking."""
+    p, w = Pen(im, x, y, h), math.sin(t * 7 + k)
+    for o in (-1, 1):
+        up_ = max(0.0, w * o)
+        p.l((o * 0.08, 0.26), (o * (0.14 + 0.26 * up_), 0.05 + 0.13 * up_), (80, 110, 220), 0.11)
+        p.o(o * (0.17 + 0.28 * up_), 0.05 + 0.13 * up_, 0.08, 0.05, (200, 110, 60))
+    p.p([(-0.17, 0.60), (0.17, 0.60), (0.23, 0.22), (-0.23, 0.22)], RED)
+    p.r(-0.21, 0.30, 0.21, 0.35, GOLD)
+    p.b(0, 0.73, 0.14, SKIN)
+    p.p([(-0.15, 0.72), (0.15, 0.72), (0.08, 0.46), (-0.08, 0.46)], (165, 95, 50))
+    p.s(0, 0.67, 0.10, RED, sings(t, 6))
+    for o in (-1, 1):
+        p.b(o * 0.055, 0.77, 0.026, (40, 70, 190))
+        p.l((o * 0.20, 0.55), (-o * 0.10, 0.45), (255, 90, 70), 0.09)
+    p.o(0, 0.89, 0.19, 0.09, (190, 130, 80))
