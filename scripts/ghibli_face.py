@@ -169,6 +169,9 @@ def mouth(im: Image.Image, shape: str):
 
 
 LOOKS = {
+    "stella": {"SKIN": (250, 206, 176), "SKIN_D": (208, 154, 128), "BLUSH": (240, 146, 130),
+               "HAIR": (100, 64, 52), "HAIR_D": (64, 40, 38), "HAIR_L": (156, 106, 82),
+               "LIP": (206, 84, 84), "LIP_D": (150, 50, 54), "IRIS": (110, 84, 60), "LASH": (48, 30, 30)},
     "sienna": {"SKIN": (250, 206, 180), "SKIN_D": (212, 156, 134), "BLUSH": (240, 146, 138),
                "HAIR": (104, 62, 46), "HAIR_D": (66, 38, 32), "HAIR_L": (164, 106, 78),
                "LIP": (206, 78, 88), "LIP_D": (150, 46, 58), "IRIS": (92, 120, 170), "LASH": (44, 28, 34)},
@@ -1716,6 +1719,29 @@ def metal_extras(im: Image.Image):
     d.rectangle([cx + 14, 0, cx + 16, 2], fill=white)
 
 
+def stella_extras(im: Image.Image):
+    """Stella Lefty in the 'Boston' video: long dark hair parted in the middle, no fringe, a cream striped shirt open at
+    the neck."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    d.ellipse([cx - 13, 0, cx + 12, 16], fill=HAIR)
+    d.polygon([(cx - 1, 4), (cx - 9, 11), (cx + 8, 11), (cx, 4)], fill=SKIN)       # centre parting
+    d.rectangle([cx - 9, 11, cx + 8, 17], fill=SKIN)
+    for x0, x1 in ((cx - 14, cx - 10), (cx + 9, cx + 13)):                         # long hair past the shoulders
+        d.rectangle([x0, 9, x1, 31], fill=HAIR)
+    for x, y0 in ((cx - 15, 15), (cx + 14, 15)):
+        d.line([(x, y0), (x, 31)], fill=HAIR_D)
+    for x in (cx - 12, cx + 11):
+        d.line([(x, 8), (x, 28)], fill=HAIR_L)
+    d.line([(cx - 5, 2), (cx - 9, 7)], fill=HAIR_L)
+    d.line([(cx + 4, 2), (cx + 8, 7)], fill=HAIR_L)
+    d.line([(cx - 7, 12), (cx - 4, 12)], fill=HAIR_D)                              # brows
+    d.line([(cx + 3, 12), (cx + 6, 12)], fill=HAIR_D)
+    for sg, x in ((-1, cx - 4), (1, cx + 3)):                                      # open shirt collar
+        for i in range(6):
+            d.line([(x + sg * i, 31 - min(1, i // 2)), (x + sg * i, 31)], fill=(250, 236, 206) if i % 2 == 0 else (190, 176, 150))
+
+
 def sienna_extras(im: Image.Image):
     """SIENNA SPIRO in the 'The End Of The World' video: a dark 1960s bouffant with swept bangs and flipped ends,
     sparkling drop earrings, bare shoulders over a ruffled dress (slate, not black: black is unlit)."""
@@ -1987,6 +2013,8 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         glam_extras(im)
     elif LOOK == "sienna":
         sienna_extras(im)
+    elif LOOK == "stella":
+        stella_extras(im)
     elif LOOK == "cure":
         cure_extras(im)
     elif LOOK == "cure_flat":

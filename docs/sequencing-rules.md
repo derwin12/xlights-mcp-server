@@ -20,7 +20,9 @@ Most rules come from feedback on a real song, so each gives its reason. Break on
 6. **Two-tone text needs a bright second shade.** A dark one disappears and the word looks plain.
 
 ### Movement and effects
-7. **A fresh mix for every song.** Do not copy the last song's prop effects.
+7. **A fresh mix for every song.** Do not copy the last song's prop effects, and do not leave the house rows (outline, arches, borders,
+   spiral trees, floods, flat trees, stars) on the shared scripts' defaults: they made every song look alike. Plan them per song part
+   and check with `scripts/compare_songs.py`.
 8. **No favourite technique.** Layer ordinary effects, and use a shader only where it truly suits the moment.
 9. **Prefer drawn scenes and animation to shaders** when both would work.
 10. **Vary the simple things.** Chases should not always run left-right. Not every tree effect should be a spiral.
@@ -30,7 +32,10 @@ Most rules come from feedback on a real song, so each gives its reason. Break on
 12. **Match the song's subject across the whole yard.** In a storm song everything falls like rain and flashes on the
     thunder, not only the matrices.
 13. **Neighbouring props take turns.** Pair them up or pass the move along, rather than all doing the same thing.
-14. **Resting props keep a slow, quiet glow.** Taking turns should not leave holes in the yard.
+14. **Resting props keep a slow, quiet glow** in the busy parts, so taking turns does not leave holes in the yard. **In quiet parts, rest
+    some props on purpose: almost dark, with only a gentle slow twinkle and a few white
+    strobes over it** (`scripts/rest_props.py`; floods go fully off): keep the singer, the story and one or two moving things, then bring the
+    props back in steps so the chorus feels big. Choose which ones rest, and vary it from song to song.
 15. **Fade effects in and out**, especially on slow songs. Hard edges look harsh.
 16. **No stray scraps.** A background that shows for a second or two looks like a mistake; merge it into the next one.
 
@@ -55,7 +60,8 @@ Most rules come from feedback on a real song, so each gives its reason. Break on
 27. **Black is an unlit pixel.** Dark hats, animals and outlines vanish or turn spooky. Use grey or colour.
     Dark hair on a singing face is fine, because the background behind it is lit.
 28. **Show actions from a natural direction.** A drink pours in from a bottle at the top or side; it does not just rise.
-29. **Only about half of a round tree faces the street.** Stack letters vertically or use very short words, and keep
+29. **Only about half of a round tree faces the street.** Stack letters vertically or use very short words, never
+    spell a word one letter at a time, and keep
     objects to half the tree's width. No dark box behind a figure: the background runs up to its own outline.
     People on a tree stand its full height, head to foot; a giant face filling the tree was tried and rejected. Their guitars have one
     solid neck (no frets or hand across it), and they keep their own colours (no pop-art colour flips on trees). A Christmas tree is the exception: make the whole cone the tree, with boughs,
@@ -85,7 +91,7 @@ Most rules come from feedback on a real song, so each gives its reason. Break on
    own lines only one bulb sings (plus her gnome); the other bulbs join on the hook.
    **TV-Right** is the lyric matrix: the words go on it one at a time, on every song with lyrics.
 5. **Mega trees and mini trees:** keep Galaxy swirls, Pinwheels, Curtain reveals, stacked 3D Bars rings rolling down, and plain falling snow (Snowflakes or
-   Snowstorm over a wash) off them. They are overused. A snow lyric gets a drawn snowflake, not a flurry.
+   Snowstorm over a wash) and the Tendril squiggle off them. They are overused. A snow lyric gets a drawn snowflake, not a flurry.
    Accents on a tree scene: not a white Shockwave ring every time. Take turns with the user's own tree moves - quick
    Fill Up wipes, Shape bursts (circle / hexagon / ellipse), 3-blade Fans, Warp water drops, Morph sweeps.
    The second tree uses swapped colours, so it is not a copy.
@@ -95,7 +101,8 @@ Most rules come from feedback on a real song, so each gives its reason. Break on
 7. **Flat trees** work in neighbouring pairs: 1+2, 3+4, 5+6.
 8. **Pixie poles:** no VU meters and no plain washes. **Icicles:** no wave effects; use a different look per song part (`add_icicle_looks.py`
    has 15 besides the waves), not the same few in every song.
-9. **Do not leave these dark:** candy canes, presents and 3D cubes, mini trees, spiral trees, mega stars.
+9. **Do not leave these dark:** candy canes, presents and 3D cubes, mini trees, spiral trees, mega stars, and the wreath (Wreath-Inner and
+   Wreath-Outer; even a simple twinkle will do). `scripts/find_dark_props.py` lists what was missed.
 10. **3D cubes** can spell a four-letter word, or a two-letter word on 1+2 and again on 3+4. Under heavy drums they can be
     drums themselves (`cube_drums.py`), and the yard hits with the drums even when the part is still a verse.
 11. **Showstopper mini tree:** no pictures or story scenes. Two versions were tried and scrapped.
@@ -122,7 +129,7 @@ Most rules come from feedback on a real song, so each gives its reason. Break on
 
 **Sequence**
 - [ ] The reference check reports no mismatches and no missing pictures. A solid red prop usually means a missing one.
-- [ ] No prop is dark all song unless that was the plan.
+- [ ] No prop is dark all song unless that was the plan, and some props rest in the quiet parts.
 - [ ] End fade in place, whole-house group still last.
 - [ ] Anything changed by hand in xLights is still there after a rebuild.
 

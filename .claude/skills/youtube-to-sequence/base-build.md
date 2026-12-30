@@ -3,7 +3,7 @@
 **Folders:** SHOW, AI, QA, WORK and FPP below are this computer's folders. `python scripts/local_paths.py` prints them. To change one, write
 `scripts/local_paths.json` (not in the repo), e.g. `{"show": "D:/Lights/MyShow"}`. Never put a drive letter in a script: `import local_paths`.
 
-Folded in 2026-12-11 from the retired song-to-package and eclipse-song-pipeline skills. SKILL.md step 1 gives the
+Folded in 2026-12-11 from the retired song-to-package and eclipse-song-pipeline skills. `song-history.md` step 1 gives the
 command used for house songs; this file is the detail behind it.
 
 ## song_to_package.py
@@ -42,7 +42,7 @@ About 2.5 min for a 2-4 min song. Writes into the show folder:
 - Words the aligner still gets wrong: edit fixed.json directly (keep each word's s/e, spread new words over the old
   span) and `--redo xsq`. Words missing from the aligner dictionary come back as `BREATH*`; our word is kept as the label.
 - Diff fixed.json against Genius before the first preview (see memory: genius-lyric-diff); on repetitive songs see
-  SKILL.md Lessons (lrclib synced lines + `--lrclib-id N --redo fix`).
+  `song-history.md` Lessons (lrclib synced lines + `--lrclib-id N --redo fix`).
 - Trimming: re-encode from the untouched original mp3 in one pass, then `--redo words`; to cut only the end, drop the
   phrases past the cut from fixed.json and `--redo xsq`. Cut where the audio decays to silence, not mid-note.
 - Aligner runs in the container via `scripts/nus_small_align.sh` (lang dir of only the song's words: 2-3 GB instead of
@@ -73,7 +73,7 @@ About 2.5 min for a 2-4 min song. Writes into the show folder:
   EffectLayer in the xsq is the top layer. Tempo/section detection is unverified: if bars look half/double speed, say so.
 - `lyric_images.py` (emoji lyric pictures) is skipped for house songs (`--no-images`): the user wants drawn pixel art.
 
-## Rendering from ShowFolderAI (rarely needed now - review renders are on the target show, SKILL.md step 6)
+## Rendering from ShowFolderAI (rarely needed now - review renders are on the target show, SKILL.md section 5)
 - xLights must be on that show folder with the normal house preview selected (not "MH Preview"; the API cannot select
   it). Check which instance listens on 49913 / 49914 first. Renders run about real time; xLights exports one at a time.
 - After regenerating an .xsq, close and reopen it in xLights before rendering (it keeps the old copy in memory).
@@ -81,6 +81,6 @@ About 2.5 min for a 2-4 min song. Writes into the show folder:
 - To check moving-head motion: select MH Preview, render a clip to the scratchpad, crop the head row; switch back after.
 
 ## Selling packages (status 2026-10-25, not built)
-The .xsqz goes to xlightsseq.com (the user posts it; YouTube descriptions link there - SKILL.md step 7).
+The .xsqz goes to xlightsseq.com (the user posts it; YouTube descriptions link there - `song-history.md` section 7).
 Ideas parked: Vimeo upload (token lacks upload scope), Google Drive via rclone (`rclone config create gdrive drive`),
 a Playwright fill of the xlightsseq.com add-resource form stopping before Submit. Credentials would live in `.env`.
