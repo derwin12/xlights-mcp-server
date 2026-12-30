@@ -159,6 +159,7 @@ MID="$LAST,Group - Arches,Group - Candy Canes,Group - Pixie *,Ornament *,Group -
 FIRST="$MID,!Group - Floods,FlatTree-*,Group - Flat Tree*,Group - Spiral Trees,Group - Pixel Tree,Group - Column Matrices,Pole *,Spiral X *,ChromaFlake *,EFlake46,?? 360 Mini Tree *"
 python scripts/rest_props.py "$SEQ" --rest "0-15.6=$FIRST" --rest "15.6-30.7=$MID" --rest "30.7-46.2=$LAST" \
     --rest "147.3-153=$LAST,FlatTree-*,Group - Flat Tree*,Group - Pixie Spheres" --rest "153-159.15=$MID,FlatTree-*,Group - Flat Tree*,Spiral X *,?? 360 Mini Tree *"
+python $SC/boston_hand_edits.py "$SEQ"
 
 step "whole house + moving heads"
 python scripts/add_end_fade.py "$SEQ" --secs 1

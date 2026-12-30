@@ -1,17 +1,16 @@
 """Stella Lefty 'Boston' - the mega trees (--overlay; native layers show in the verses).
 
-intro + final: small trains circling the cone under the stars. ch1 / ch2: the big tree is a giant wrapped present, the smaller one has BOSTON stacked. post1 / post2: strings
+intro + final: small trains circling the cone under the stars. ch1 / ch2: the big tree has layered blue spirals, the smaller one has BOSTON stacked. post1 / post2: strings
 of big party bulbs round the cone. v2 second half: a lighthouse as tall as the tree. bridge: the whole cone is the Christmas tree.
 The second tree has swapped colours and its trains run the other way.
 """
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import boston_common as C  # noqa: E402
 import rawm_props as R  # noqa: E402
+import spiral_looks as LOOK  # noqa: E402
 from boston_common import BLUE, GOLD, GREEN, ICE, P, RED, SNOW, WHITE, every, paste, sky, steps  # noqa: E402
 from chx_fx import SHAPE  # noqa: E402
 
@@ -20,37 +19,20 @@ TWO = "Super" not in MODEL
 PREFIX = "bos_tree"
 
 
-def gift_im(w, h, style, green, shine):
-    """The whole cone as one wrapped present: paper with a pattern, ribbons down the cone and round it, a big bow near the top."""
-    paper = (10, 110, 45) if green else (190, 14, 30)
-    ribbon, mark = (WHITE, GOLD) if green else (GOLD, WHITE)
-    im = Image.new("RGBA", (w, h), C.rgba(paper))
-    d = ImageDraw.Draw(im)
-    if style == 0:                                                   # snowballs
-        for r, y in enumerate(range(3, h, 8)):
-            for x in range(r % 2 * 4, w, 8):
-                d.rectangle([x, y, x + 1, y + 1], fill=C.rgba(mark))
-    elif style == 1:                                                 # candy stripes
-        for y in range(-w, h, 10):
-            d.line([(0, y + w // 2), (w, y)], fill=C.rgba(C.dim(mark, .75)), width=3)
-    else:                                                            # checks
-        for y in range(0, h, 8):
-            for x in range((y // 8 % 2) * 4, w, 8):
-                d.rectangle([x, y, x + 3, y + 3], fill=C.rgba(C.dim(paper, .45)))
-    m, lit = w // 2, C.rgba(ribbon if shine else C.dim(ribbon, .7))
-    for x in (0, m):
-        d.rectangle([x - 1, 0, x, h], fill=lit)
-    d.line([(w - 1, 0), (w - 1, h)], fill=lit)
-    band = round(h * .68)
-    d.rectangle([0, band, w, band + h // 15], fill=lit)
-    y = round(h * .24)                                               # the bow: two round loops and a knot, no tails (they made an A)
-    for s in (-1, 1):
-        x0, x1 = sorted((m - (s < 0) + s, m - (s < 0) + s * 6))
-        d.ellipse([x0 - 1, y - 7, x1 + 1, y + 7], fill=C.rgba(C.dim(paper, .35)))
-        d.ellipse([x0, y - 6, x1, y + 6], fill=C.rgba(ribbon))
-        d.ellipse([x0 + 2, y - 3, x1 - 2, y + 3], fill=C.rgba(C.dim(paper, .5)))
-    d.rectangle([m - 2, y - 3, m + 1, y + 3], fill=C.rgba(mark))
-    return im
+def spirals(s, look, a, b, way=1):
+    """One of the layered spiral designs the user likes (spiral_looks.py), deep blue with icy lines, from a to b."""
+    fx = dict(LOOK.designs(*LOOK.SCHEMES["ice"]))[look]
+    d = b - a
+    for i, (name, st, cols, sparkle) in enumerate(fx):
+        st = {q: str(v) for q, v in st.items()}
+        if name == "Spirals":                                         # the designs were tuned on 6 s
+            st["E_TEXTCTRL_Spirals_Movement"] = f"{float(st['E_TEXTCTRL_Spirals_Movement']) * d / 6 * way:.2f}"
+            st["E_SLIDER_Spirals_Rotation"] = str(int(st["E_SLIDER_Spirals_Rotation"]) * way)
+        if name == "Color Wash":
+            st["E_TEXTCTRL_ColorWash_Cycles"] = f"{max(1, d / 5):.1f}"
+        R.add(s, name, a, b, ",".join(f"{q}={v}" for q, v in st.items()), tuple(tuple(bytes.fromhex(c[1:])) for c in cols), 20 - i, "", (.3, .3))
+        if sparkle:
+            s.fx[-1].palette += f",C_COLOURPICKERCTRL_SparklesColour=#FFFFFF,C_SLIDER_SparkleFrequency={sparkle}"
 
 
 def build(s):
@@ -102,20 +84,22 @@ def build(s):
 
     for nm in ("ch1", "ch2"):
         a, b = P[nm]
+        if H > 60:                                                   # user: no letters, present or candy stripes on the big cone; blue spirals instead
+            m = min(c.beats, key=lambda v: abs(v - (a + b) / 2))
+            look = "Soft 3D ribbon" if nm == "ch1" else "Glitter sash"
+            spirals(s, look, a, m)
+            spirals(s, look, m, b, -1)
+            wins.append((a, b))
+            continue
         flip = (nm == "ch2") ^ TWO
         s.pic(sky(s, (110, 8, 22) if not flip else (6, 80, 40), (50, 4, 40) if not flip else (4, 40, 70), .9), a, b, X, H / 2, z=1, fade_in=.3, fade_out=.3)
         s.twinkle(a, b, (GOLD, WHITE), count=5, z=2)
         cols = (WHITE, GOLD) if not flip else (GOLD, WHITE)
-        if H > 60:                                                   # no letters on the big cone (user): it is a giant present instead
-            for k, (p, q) in enumerate(steps(c, a, b, 1)):
-                st, sh = k // 8 % 3, k % 2
-                paste(s, f"gift{st}{int(flip)}{sh}", gift_im(W, H, st, flip, not sh), p, q, z=6, fade_out=.3 if q >= b else 0)
-        for k, (p, q) in enumerate(every(c, a, b, 2) if H <= 60 else ()):
-            lw, lh, gap = (9, 10, 2) if H > 60 else (8, 7, 1)
+        for k, (p, q) in enumerate(every(c, a, b, 2)):
+            lw, lh, gap = 8, 7, 1
             im = C.stack_im("BOSTON", lw, lh, gap, cols if k % 2 else cols[::-1])
             paste(s, f"bst{H}_{k % 2}{int(flip)}", im, p, q, at=((W - lw) // 2, (H - im.height) // 2), z=12, fade_out=.3 if q >= b else 0)
-        if H <= 60:                                                  # rings would cross the bow
-            accents(a, b)
+        accents(a, b)
         wins.append((a, b))
 
     for nm in ("post1", "post2"):
