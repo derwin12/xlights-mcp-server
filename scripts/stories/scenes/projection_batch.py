@@ -1,11 +1,14 @@
 """Masters and Pi files for a list of songs, one after another; a song whose Pi file exists is skipped.
 
+The Pi file is the UNMASKED picture (user 2026-12-30: the mask is laid over live in FPP). --masked cuts the windows out here instead.
+
     python projection_batch.py KEY [KEY ..]      or  christmas / others (projection_plans2.py) / more (projection_plans3.py, playlist order)
 
-Each song is drawn once without the window cut-outs (SongWork/Projection-Playlist/masters), then cut with masters/mask.png into
-Projection/For FPP. The cut runs while the next song is drawn. The FPP folder only ever receives finished files.
+Each song is drawn once without the window cut-outs (SongWork/Projection-Playlist/masters), then copied into Projection/For FPP, or with
+--masked cut with masters/mask.png. That runs while the next song is drawn. The FPP folder only ever receives finished files.
 """
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -28,6 +31,14 @@ def frames(p):
                               capture_output=True, text=True, check=True).stdout)
 
 
+def deliver(key, master, out):
+    """The unmasked master as the Pi file; the name only appears once the copy is complete."""
+    part = out.with_suffix(".part")
+    shutil.copyfile(master, part)
+    os.replace(part, out)
+    print(f"{time.strftime('%H:%M')} DONE {out.name} ({frames(out) / 30:.0f} s, unmasked)", flush=True)
+
+
 def cut(key, master, out):
     t, tmp = time.time(), MASTERS / f"{key}.cut.mp4"
     projection_mask.apply(str(master), str(MASTERS / "mask.png"), str(tmp))
@@ -35,7 +46,6 @@ def cut(key, master, out):
     if a != b:
         raise RuntimeError(f"{key}: master {a} frames, cut {b}")
     part = out.with_suffix(".part")
-    import shutil
     shutil.copyfile(tmp, part)
     os.replace(part, out)
     tmp.unlink()
@@ -43,9 +53,11 @@ def cut(key, master, out):
 
 
 def main():
-    keys = [k for a in sys.argv[1:] for k in ({"christmas": CHRISTMAS, "others": OTHERS, "more": list(MORE)}.get(a) or [a])]
+    masked = "--masked" in sys.argv
+    keys = [k for a in sys.argv[1:] if a != "--masked" for k in ({"christmas": CHRISTMAS, "others": OTHERS, "more": list(MORE)}.get(a) or [a])]
     MASTERS.mkdir(parents=True, exist_ok=True)
-    projection_mask.mask(str(MASTERS / "mask.png"))
+    if masked:
+        projection_mask.mask(str(MASTERS / "mask.png"))
     jobs, bad = [], []
     with ThreadPoolExecutor(1) as ex:
         for k in keys:
@@ -60,13 +72,13 @@ def main():
                 print("FAILED", k, r.stderr[-600:], flush=True)
                 continue
             print(f"{time.strftime('%H:%M')} drawn {k} {time.time() - t:.0f} s", flush=True)
-            jobs.append((k, ex.submit(cut, k, master, out)))
+            jobs.append((k, ex.submit(cut if masked else deliver, k, master, out)))
         for k, j in jobs:
             try:
                 j.result()
             except Exception as e:                                   # noqa: BLE001
                 bad.append(k)
-                print("FAILED cut", k, e, flush=True)
+                print("FAILED delivery", k, e, flush=True)
     print("ALL DONE" if not bad else f"FINISHED WITH FAILURES: {bad}", flush=True)
     sys.exit(bool(bad))
 

@@ -1,7 +1,7 @@
 """Projection backdrops for the show playlist: one player, a plan per song (user 2026-12-23).
 
     python projection_show.py KEY stills OUT.png [t1,t2,..]      python projection_show.py KEY video OUT.mp4
-    python projection_show.py KEY make                           into Projection/For FPP under the media file's own name
+    python projection_show.py KEY make                           MASKED, into Projection/For FPP; normally use projection_batch.py (unmasked)
 
 A plan is a list of (start, wall, roof, pair, row, how): a background for the siding and one for the roof, a character for the two
 wide pieces of siding and one for the row on the roof, and how the row moves (hop, parade, swim, sway). Cues are words: when one is
