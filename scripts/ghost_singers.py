@@ -236,7 +236,7 @@ class Show:
                 f[w["roi"]] = mouth(w, o, wide, rnd)
             f += w["E"] * f32(.20 + .55 * on + .10 * o)
             amp, sway, ph = .5 + .3 * on, float(np.sin(np.pi * beat / 2 + w["ph"])), w["ph"]
-            rot, sc = float(np.radians(1.3 * sway * amp + .5 * d1)), 1.85 * (1 + .02 * on)
+            rot, sc = float(np.radians(1.3 * sway * amp + .5 * d1)), w.get("scale", 1.85) * (1 + .02 * on)
             x, y = (self.gx - self.slot / 2) / sc, (self.gy - 1060 + (1 - float(np.cos(np.pi * beat))) * 2 * amp) / sc
             sx = 384 + float(np.cos(rot)) * x + float(np.sin(rot)) * y - 5 * sway * amp
             sy = 592 - float(np.sin(rot)) * x + float(np.cos(rot)) * y
@@ -258,7 +258,7 @@ class Show:
 
     def face(self, i, g, size=400):
         """Close-up of one singer's mouth and eyes."""
-        w, sc = self.cast[g], 1.85
+        w, sc = self.cast[g], self.cast[g].get("scale", 1.85)
         x = int(w["x"] + self.slot / 2 + (w["lip"][0] - 384) * sc - size / 2)
         y = int(max(0, 1060 + (w["lip"][1] - 592) * sc - size * .6))
         return self.frame(i)[y:y + size, max(0, x):max(0, x) + size]

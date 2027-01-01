@@ -45,6 +45,7 @@ For the house wall and roof the video still needs the mask and fit of the `proje
 | `chin`, `fall` | lip line to chin (or beard tip); how far below that the movement fades out |
 | `open` | jaw drop at full open, about 20 |
 | `eyes`, `neck`, `boost` | eye centres; height of the neck; brightness (dark clothes about 1.5, white dress 1.0) |
+| `scale` | optional, 1.85 unless given; smaller for a tall hat or feathers |
 
 3. `poses poses.png` shows all eight mouth shapes. A line across the cheek or a torn lip means `lip` or `half` is off.
 

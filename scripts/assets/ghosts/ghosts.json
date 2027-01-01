@@ -1,4 +1,6 @@
 {
   "bride": {"lip": [386.5, 170.7], "half": 15.5, "curve": 0.7, "chin": 27, "fall": 34, "open": 20, "eyes": [[365, 129], [406, 129]], "neck": 205, "boost": 1.0},
-  "groom": {"lip": [384.5, 234.9], "half": 16.5, "curve": 4.0, "chin": 40, "fall": 30, "open": 21, "eyes": [[363, 192], [404, 192]], "neck": 262, "boost": 1.55}
+  "groom": {"lip": [384.5, 234.9], "half": 16.5, "curve": 4.0, "chin": 40, "fall": 30, "open": 21, "eyes": [[363, 192], [404, 192]], "neck": 262, "boost": 1.55},
+  "hunter": {"lip": [385, 174.7], "half": 16, "curve": 3.2, "chin": 34, "fall": 32, "open": 26, "eyes": [[361, 134], [407, 134]], "neck": 215, "boost": 1.15},
+  "diva": {"lip": [388.5, 243.3], "half": 13.5, "curve": 1.3, "chin": 24, "fall": 30, "open": 18, "eyes": [[371, 212], [404, 212]], "neck": 275, "boost": 1.1, "scale": 1.75}
 }
