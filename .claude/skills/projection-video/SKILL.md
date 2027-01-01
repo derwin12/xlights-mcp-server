@@ -56,7 +56,7 @@ Everything is in `scripts/stories/scenes/`; run the commands from there. Style r
 6. `python projection_batch.py KEY`
 
 ## Painted with AI (the style the user prefers, 2026-12-30)
-Done: New Year's Day (`projection_newyear.py`), Pictures Of You (`projection_pictures.py`), Baby Shark (`projection_shark.py`), Be Our Guest (`projection_guest.py`). Copy the nearest one.
+Done: New Year's Day (`projection_newyear.py`), Pictures Of You (`projection_pictures.py`), Baby Shark (`projection_shark.py`), Be Our Guest (`projection_guest.py`), Its Raining Tacos (`projection_tacos.py`). Copy the nearest one.
 - `<song>_projection_art.py` holds the prompts and paints through `scripts/ai_image.py` (Cloudflare, free daily allowance). Look at a contact sheet;
   repaint with another seed what has a line across the sky or odd shapes.
 - **AI paints what stands still, code draws what moves** (`projection_paint.py`: `Ground`, `rockets`, `fall`, `make`), on the sequence's own beats.
