@@ -13,9 +13,10 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+import local_paths  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-SHOW = Path(r"F:\ShowFolderAI")
+SHOW = local_paths.AI
 YT = "https://www.youtube.com/watch?v="
 
 # file suffix -> (YouTube id, title for lrclib and the radio, Genius page or None)

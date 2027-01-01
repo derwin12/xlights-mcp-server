@@ -12,6 +12,10 @@ time span and palette and is refilled:
   chorus blocks  (the shockwave layer has effects inside): a chase climbing each tree (Rotate CC 90) on beats 2 and 4,
                  a Fill up on beats 1 and 3, and a Pinwheel over the first bar of the block
 --style stakes swaps the order (Wave first, chases on 1 and 3) so a second group looks different.
+--style columns (user 2026-12-18, I Gotta Feeling: "change up the use of vu meters on the pixel trees and col matrices")
+is for small matrices: verses per 2 bars Meteors rising -> Curtain (centre, open then close) -> Bars H-expanding;
+chorus blocks Bars on every beat, up on 1 and 3 and down on 2 and 4, with an exploding Meteors burst over the
+block's first bar.
 Backs up as .prevu. Run check_xsq_refs.py and add_end_fade.py is not needed (no rows are added).
 """
 import argparse
@@ -46,12 +50,24 @@ MORPH_UP = ("B_CHOICE_BufferStyle=Per Model Default,E_CHECKBOX_Morph_End_Link=0,
             "E_SLIDER_Morph_End_Y1=100,E_SLIDER_Morph_End_Y2=100,E_SLIDER_Morph_Repeat_Count=0,"
             "E_SLIDER_Morph_Repeat_Skip=1,E_SLIDER_Morph_Stagger=0")
 
+METEORS_UP = (PM + ",E_CHECKBOX_FadeWithDistance=1,E_CHECKBOX_Meteors_UseMusic=0,E_CHOICE_Meteors_Effect=Up,"
+              "E_CHOICE_Meteors_Type=Palette,E_SLIDER_Meteors_Count=10,E_SLIDER_Meteors_Length=30,"
+              "E_SLIDER_Meteors_Speed=12,E_SLIDER_Meteors_Swirl_Intensity=0,E_SLIDER_Meteors_XOffset=0,"
+              "E_SLIDER_Meteors_YOffset=0,T_TEXTCTRL_Fadein=0.25,T_TEXTCTRL_Fadeout=0.25")
+METEORS_BURST = METEORS_UP.replace("Meteors_Effect=Up", "Meteors_Effect=Explode").replace("Count=10", "Count=20")
+CURTAIN = (PM + ",E_CHECKBOX_Curtain_Repeat=0,E_CHOICE_Curtain_Edge=center,E_CHOICE_Curtain_Effect=open then close,"
+           "E_SLIDER_Curtain_Swag=3,E_TEXTCTRL_Curtain_Speed=1.0")
+BARS_HX = (PM + ",E_CHECKBOX_Bars_3D=0,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=1,"
+           "E_CHOICE_Bars_Direction=H-expand,E_SLIDER_Bars_BarCount=2,E_TEXTCTRL_Bars_Cycles=1.0")
+BARS_BEAT = (PM + ",E_CHECKBOX_Bars_3D=1,E_CHECKBOX_Bars_Gradient=0,E_CHECKBOX_Bars_Highlight=1,"
+             "E_CHOICE_Bars_Direction={d},E_SLIDER_Bars_BarCount=2,E_TEXTCTRL_Bars_Cycles=1.0")
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("xsq")
     ap.add_argument("--rows", nargs="+", default=["Group - Flat Trees"])
-    ap.add_argument("--style", nargs="+", default=None, help="flat or stakes per row (default flat)")
+    ap.add_argument("--style", nargs="+", default=None, help="flat, stakes or columns per row (default flat)")
     a = ap.parse_args()
     shutil.copyfile(a.xsq, a.xsq + ".prevu")
     tree = ET.parse(a.xsq)
@@ -99,7 +115,13 @@ def main():
                         ET.SubElement(layer, "Effect", {"ref": ref(st), "name": name, "startTime": str(a0),
                                                         "endTime": str(a1), "palette": pal})
                         n += 1
-                if chorus:
+                if chorus and style == "columns":
+                    put(extra, "Meteors", bl[0], bl[1], METEORS_BURST)
+                    for b0, b1 in zip(bl, bl[1:]):
+                        q = [b0 + (b1 - b0) * k // 4 for k in range(5)]
+                        for k in range(4):
+                            put(lay, "Bars", q[k], q[k + 1], BARS_BEAT.format(d=("up", "down")[k % 2]))
+                elif chorus:
                     put(extra, "Pinwheel", bl[0], bl[1], PINWHEEL)
                     for b0, b1 in zip(bl, bl[1:]):
                         q = [b0 + (b1 - b0) * k // 4 for k in range(5)]
@@ -111,11 +133,13 @@ def main():
                     moves = [("Spirals", SPIRALS), ("Wave", WAVE), ("Bars", BARS)]
                     if style == "stakes":
                         moves = moves[1:] + moves[:1]
+                    elif style == "columns":
+                        moves = [("Meteors", METEORS_UP), ("Curtain", CURTAIN), ("Bars", BARS_HX)]
                     pairs = list(zip(bl[::2], bl[2::2] + ([bl[-1]] if len(bl) % 2 == 0 else [])))
                     for k, (b0, b1) in enumerate(pairs):
                         name, st = moves[(k + t0 // 1000) % 3]
                         put(lay, name, b0, b1, st)
-                    for b0, b1 in zip(bl, bl[1:]):
+                    for b0, b1 in zip(bl, bl[1:]) if style != "columns" else ():
                         put(extra, "Morph", b0 + (b1 - b0) // 2, b0 + (b1 - b0) // 2 + min(900, (b1 - b0) // 2), MORPH_UP)
         print(f"{row}: {n} effects replace the VU Meters ({style})")
     ET.indent(tree, space="    ")

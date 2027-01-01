@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from pydantic import BaseModel, Field
 
 
@@ -27,6 +29,18 @@ class SubModel(BaseModel):
     parent: str
 
 
+def _is_head_channel_name(name: str) -> bool:
+    """True for rows named after a moving head's control channel ("MH Pan", "Tilt 2").
+
+    Whole words only, so "Window Panel" stays a light. "Shutter" also needs a moving-head word, because houses
+    have shutters too.
+    """
+    words = set(re.findall(r"[a-z]+", name.lower()))
+    if words & {"pan", "tilt", "dimmer"}:
+        return True
+    return "shutter" in words and bool(words & {"mh", "moving", "head", "heads"})
+
+
 class LightModel(BaseModel):
     """A light model (physical light element) in the xLights show."""
 
@@ -37,6 +51,11 @@ class LightModel(BaseModel):
     string_type: str = "RGB Nodes"
     submodels: list[SubModel] = Field(default_factory=list)
     face_definitions: list[str] = Field(default_factory=list)  # e.g. ["Standing Snowman Singing Face"]
+
+    @property
+    def is_dmx_fixture(self) -> bool:
+        """Moving heads, servos and their channel rows. Pixel effects on these drive motors, not lights."""
+        return self.display_as.lower().startswith("dmx") or _is_head_channel_name(self.name)
 
     @property
     def model_category(self) -> str:
@@ -76,6 +95,28 @@ class ShowConfig(BaseModel):
     models: list[LightModel] = Field(default_factory=list)
     model_groups: list[ModelGroup] = Field(default_factory=list)
     total_channels: int = 0
+
+    @property
+    def pixel_models(self) -> list[LightModel]:
+        """Models that automatic generation may put light effects on."""
+        return [m for m in self.models if not m.is_dmx_fixture]
+
+    def group_has_dmx_fixture(self, group_name: str) -> bool:
+        """True if a group holds a DMX fixture, directly or through a nested group or submodel."""
+        fixtures = {m.name for m in self.models if m.is_dmx_fixture}
+        groups = {g.name: g.members for g in self.model_groups}
+        seen: set[str] = set()
+        todo = [group_name]
+        while todo:
+            current = todo.pop()
+            if current in seen:
+                continue
+            seen.add(current)
+            for member in groups.get(current, []):
+                if member in fixtures or member.split("/")[0] in fixtures:
+                    return True
+                todo.append(member)
+        return False
 
     def get_models_by_controller(self, controller_name: str) -> list[LightModel]:
         """Get all models assigned to a specific controller."""

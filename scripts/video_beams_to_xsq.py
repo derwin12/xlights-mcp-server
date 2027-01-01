@@ -24,6 +24,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import prop_test_sequence as pts  # noqa: E402  (reuses its .xsq writer)
+import local_paths  # noqa: E402
 
 PAN = 90.0
 FRAME_MS = 25  # xLights sequence timing
@@ -295,7 +296,7 @@ def pose_from_lean(lean, mode, gain, toward=None, yoke_cos=None, group=None, arg
         return pan, np.clip(tilt, 0.0, MAX_TILT)
     if mode in ("steer", "orient"):
         # Tilt is held near STEER_TILT and pan steers the beam: lean = atan(tan(tilt) * sin(pan)).
-        # The yoke arms then show on both sides of the lens, as on a PixelPro-style rig, instead of
+        # The yoke arms then show on both sides of the lens, as on the 6-head roofline rig, instead of
         # hiding behind the head at pan 90. A beam cannot lean past the tilt, so the tilt rises just
         # enough that pan stays within +-STEER_PAN_LIMIT.
         need = np.degrees(np.arctan(np.tan(np.radians(np.abs(lean))) / np.sin(np.radians(STEER_PAN_LIMIT))))
@@ -468,12 +469,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("beams")
     ap.add_argument("name")
-    ap.add_argument("--show", default="F:/ShowFolderAI")
+    ap.add_argument("--show", default=str(local_paths.AI))
     ap.add_argument("--models", help="one MH model per detected head, left to right (default: MH-1..MH-8 for 8 heads; "
                     "the middle six, MH-2..MH-7, for 6 heads)")
     ap.add_argument("--audio", help="audio file (video's soundtrack, aligned to video t=0): sets the "
                     "sequence media file and adds a Beats timing track")
     ap.add_argument("--upright-full", type=float, default=UPRIGHT_FULL, help="--pan-mode upright: lean (deg) at which pan reaches 90 (larger = heads tilt toward the camera more)")
+    ap.add_argument("--no-park", action="store_true", help="--pan-mode upright: a dark head does not return to pan 0 / tilt 0; it goes straight to the next beam's pose and waits there")
     ap.add_argument("--upright-cap", type=float, default=UPRIGHT_CAP, help="--pan-mode upright: largest pan in deg (45 keeps the yoke arms in view)")
     ap.add_argument("--pan-mode", choices=["fixed", "lean", "steer", "orient", "upright"], default="fixed",
                     help="fixed: pan 90 deg, tilt = lean; lean: pan swivels with the beam; steer: tilt held near "
@@ -667,7 +669,7 @@ def main():
                     split = seg[0] - pre_ms
                     filled.append((cursor, split, gpp, gpp, gtt, gtt, hsv_gap, DARK_DIMMER, False, False))
                     cursor = split
-                if args.pan_mode == "upright" and seg[0] - cursor > pre_ms:
+                if args.pan_mode == "upright" and not args.no_park and seg[0] - cursor > pre_ms:
                     # upright mode: while dark every head stands straight forward and up (pan 0, tilt 0), as the source
                     # heads do, and only swings to the next beam's pose for the last UPRIGHT_PRE_MS ...
                     split = seg[0] - pre_ms

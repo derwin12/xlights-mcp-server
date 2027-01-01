@@ -18,8 +18,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matrix_storybook as mb  # noqa: E402
 from matrix_storybook import Scene, icon, kick, sky  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
+import local_paths  # noqa: E402
 
-SHOW = Path("E:/2023/ShowFolder3D")
+SHOW = local_paths.SHOW
 LYRICS = Path(__file__).resolve().parent / "lyrics"
 W, H = 25, 24
 BOX = (0, 0, W, H)

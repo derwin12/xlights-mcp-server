@@ -513,6 +513,15 @@ def _generate_auto(
     """
     rng = random.Random(hash(mp3_path.stem))  # deterministic per song
 
+    # Moving heads and other DMX fixtures get no effects: a chase or wash on them moves motors.
+    full_show_config = show_config
+    show_config = show_config.model_copy(update={"models": show_config.pixel_models})
+    skipped_fixtures = [m.name for m in full_show_config.models if m.is_dmx_fixture]
+    if not show_config.models:
+        return {"error": "No light models to sequence: this show only has moving heads / DMX fixtures"}
+    if skipped_fixtures:
+        logger.info(f"Left alone (moving heads / DMX): {skipped_fixtures}")
+
     # Build palette pool
     theme_palettes = get_theme_palettes(theme)
     palette_pool = list(theme_palettes.values())
@@ -937,7 +946,7 @@ def _generate_auto(
             output_path = Path(show_config.show_path) / f"{base_name} (generated {counter}).xsq"
             counter += 1
 
-    write_xsq(spec, show_config, output_path)
+    write_xsq(spec, full_show_config, output_path)
 
     layers_used = set(e.layer for e in all_effects)
 
@@ -949,6 +958,7 @@ def _generate_auto(
         "tempo": f"{analysis.beats.tempo:.0f} BPM",
         "sections": len(analysis.sections),
         "models_with_effects": len(show_config.models),
+        "skipped_dmx_fixtures": skipped_fixtures,
         "total_effects": len(all_effects),
         "layers_used": len(layers_used),
         "unique_palettes": len(all_palettes),
@@ -979,7 +989,7 @@ def _generate_guided_preview(analysis: SongAnalysis, show_config: ShowConfig) ->
         })
 
     models_by_category = {}
-    for m in show_config.models:
+    for m in show_config.pixel_models:
         cat = m.model_category
         models_by_category.setdefault(cat, []).append(m.name)
 

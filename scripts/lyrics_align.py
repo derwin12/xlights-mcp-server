@@ -107,6 +107,9 @@ def pick_lyrics(track: str, artist: str | None, heard: list[str], lrclib_id: int
     try:
         if lrclib_id:
             cands = [lrclib_get(f"get/{lrclib_id}")]
+            if not cands[0].get("plainLyrics"):          # an 'instrumental' entry has no lyrics at all
+                raise SystemExit(f"lrclib #{lrclib_id} has no lyrics (instrumental={cands[0].get('instrumental')}); "
+                                 "pick another --lrclib-id")
         else:
             params = {"track_name": track}
             if artist:

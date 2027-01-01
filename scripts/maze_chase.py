@@ -20,12 +20,13 @@ from pathlib import Path
 
 from xlights_mcp.sprites.place import parse_section_map
 from xlights_mcp.sprites.maze_place import place_maze
+import local_paths  # noqa: E402
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("xsq")
-    ap.add_argument("--show", default=r"F:\ShowFolderAI")
+    ap.add_argument("--show", default=str(local_paths.AI))
     ap.add_argument("--models", nargs="+", default=["Matrix"])
     ap.add_argument("--colours", nargs="+", help="wall/scarf colours (3): names or #RRGGBB")
     ap.add_argument("--section-colours", help='colours per section, e.g. "Chorus=#FFD700/#FF0000/#00FF00"')

@@ -24,6 +24,9 @@ Props that sit a block out keep a slow bed on another submodel (user: v2 was "to
 props also get their bed under the chases.
 The ornaments' small centre parts (Center Flake, Ring 1 Inner, Center Star) always play together with an outer part
 (Outer Ring / Petals), same effect and time (user: "just the few pixels in the center" is not enough).
+The MIDDLE spinner has its own part (user 2026-12-24: "treat the showstopper middle being a bit different than the other
+2, dont simply duplicate the effects"): its own chases, hits, beds and designed moves per section, never the ones L and R
+use in that section, and in the stages where all three play it answers with another part of the wheel.
 Left/right pairs mirror (Outer Swirl Left <-> Right, SpiralsCW <-> CCW). Colours come per bar from the palette row.
 Re-run add_end_fade.py afterwards (rows are re-added at the end).
 """
@@ -173,6 +176,32 @@ def main():
 
     # per section: a look for each family - two chases, two hits, a bed - never reusing the last section's chases
     looks, last = {}, {"SS": [], "ORN": []}
+    mid_rng, mid_last = random.Random((a.seed or Path(a.xsq).stem) + "/spinner-middle"), {"chase": [], "design": []}
+
+    def base(sub):
+        return sub.split("-")[0].split(" PPD")[0].strip()      # Big Petals-Even counts as Big Petals
+
+    def mid_look(ss):
+        """The middle spinner's own look: nothing L / R use in this section, only parts the middle one has."""
+        taken = {base(x) for x in ss["chase"]} | {base(x[0]) for x in ss["hit"] + [ss["bed"], ss["rest"]]}
+        taken |= {base(MIRROR[x]) for x in ss["chase"] if x in MIRROR}
+        pool = {k: [x for x in v if sub_for("M", x if k == "chase" else x[0])
+                    and base(x if k == "chase" else x[0]) not in taken] for k, v in POOLS["SS"].items()}
+        fresh = [x for x in pool["chase"] if x not in mid_last["chase"]]
+        ch = mid_rng.sample(fresh if len(fresh) >= 3 else pool["chase"], 3)
+        hits = mid_rng.sample(pool["hit"], 2)
+        beds = [b for b in pool["bed"] if b[0] not in ch] or pool["bed"]
+        b1 = mid_rng.choice(beds)
+        rest = mid_rng.choice([b for b in beds if b[0] != b1[0]] or beds)
+        des = [d for d, (_, fxs) in DESIGNS["SS"].items()
+               if d not in ss["design"] and all(sub_for("M", f.sub) for f in fxs)]
+        new = [d for d in des if d not in mid_last["design"]]
+        des = mid_rng.sample(new if len(new) >= 2 else des, min(3, len(new if len(new) >= 2 else des)))
+        mid_last.update(chase=ch, design=des)
+        return {"chase": ch, "hit": hits, "bed": b1, "rest": rest, "design": des}
+
+    def lkey(key):
+        return "MID" if key == "M" else PROPS[key][1]
 
     def look(sec):
         if sec not in looks:
@@ -187,6 +216,7 @@ def main():
                            "design": rng.sample([d for d in DESIGNS[fam] if d not in last.get(fam + "d", [])], 3)}
                 last[fam + "d"] = lk[fam]["design"]
                 last[fam] = ch
+            lk["MID"] = mid_look(lk["SS"])
             looks[sec] = lk
         return looks[sec]
 
@@ -211,7 +241,6 @@ def main():
                     bag.append(bag.pop(0))
             stage = bag.pop(0)
         stage_log.append((blk, sec, stage))
-        ss, orn = lk["SS"], lk["ORN"]
         used.clear()
 
         for i in range(i0, i1):
@@ -222,18 +251,15 @@ def main():
             alt = i % 2       # second bar of the block swaps the chase pair
 
             def chase(key, b0, b1, n=0):
-                fam = PROPS[key][1]
-                c = (ss if fam == "SS" else orn)["chase"]
+                c = lk[lkey(key)]["chase"]
                 put(key, "chase", c[(n + alt) % len(c)], "SingleStrand", q[b0], q[b1], p)
 
             def hit_(key, b, n=0):
-                fam = PROPS[key][1]
-                h = (ss if fam == "SS" else orn)["hit"][n % 2]
+                h = lk[lkey(key)]["hit"][n % 2]
                 put(key, "hit", h[0], h[1], q[b], q[b] + hit, p)
 
             def bed(key):
-                fam = PROPS[key][1]
-                sub, eff = (ss if fam == "SS" else orn)["bed"]
+                sub, eff = lk[lkey(key)]["bed"]
                 if i == i0:
                     put(key, "bed", sub, eff, bars[i0], bars[i1], p)
 
@@ -241,7 +267,7 @@ def main():
                 """Play this section's n-th designed move on the prop (one 4-beat move per bar; parts the prop
                 lacks are skipped - M has no Outer/Mid/Inner Band, so a band move falls back to the next design)."""
                 fam = PROPS[key][1]
-                opts = lk[fam]["design"]
+                opts = lk[lkey(key)]["design"]
                 for k in range(len(opts)):
                     beats, fxs = DESIGNS[fam][opts[(n + k) % len(opts)]]
                     if all(sub_for(key, f.sub) for f in fxs):
@@ -284,7 +310,8 @@ def main():
                 chase("M", 2, 4, 1); hit_("M", 0)
                 hit_("L", 3, 1); hit_("R", 3, 1)
             elif stage == "even_odd":
-                for k in ("L", "M", "R"):
+                hit_("M", 0); chase("M", 1, 3, 2); hit_("M", 3, 1)      # the middle answers, no petals
+                for k in ("L", "R"):
                     for b in (0, 2):
                         put(k, "hit", "10 Big Petals-Even", "On", q[b], q[b] + hit, p)
                     for b in (1, 3):
@@ -323,7 +350,7 @@ def main():
         playing = set(used)
         p0 = pal(bars[i0])
         for k, (name, fam) in PROPS.items():
-            lk_f = lk[fam]
+            lk_f = lk[lkey(k)]
             if k not in playing:
                 put(k, "bed", lk_f["rest"][0], lk_f["rest"][1], bars[i0], bars[i1], p0)
             elif ch is not None and stage not in ("all", "even_odd", "orn_centre"):
@@ -332,6 +359,7 @@ def main():
     print(f"{w.count} effects on {', '.join(n for n, _ in PROPS.values())}")
     for sec, lk in looks.items():
         print(f"  {sec}: SS chases {lk['SS']['chase']} bed {lk['SS']['bed']}; ORN chases {lk['ORN']['chase']} bed {lk['ORN']['bed']}")
+        print(f"      middle: chases {lk['MID']['chase']} hits {lk['MID']['hit']} bed {lk['MID']['bed']} designs {lk['MID']['design']}")
     import collections
     print("  stages:", dict(collections.Counter(s for _, _, s in stage_log)))
 

@@ -32,6 +32,7 @@ BASE_SAMPLES = 12  # leading ray samples (~8-30 px from the head) that must also
 MIN_BASE_COVER = 0.75  # a ray running alongside another head's beam is lit mid-way but not at its own head
 BASE_SLACK = 7  # px: lateral slack of the base test; must stay below ~half the head spacing
 FINE_WINDOW = 4  # +- candidate rays (0.5 deg each) searched for the precise angle
+WHITE_ONLY = False  # judge brightness by the weakest channel: white beams stay, coloured house lights drop out
 
 
 def build_rays(origin):
@@ -48,7 +49,7 @@ def build_rays(origin):
 
 
 def analyze_frame(img, rays):
-    gray = img.max(axis=2).astype(np.float32)
+    gray = (img.min(axis=2) if WHITE_ONLY else img.max(axis=2)).astype(np.float32)
     # Beams are a pixel or two wide near the fixture, so a 5x5 max makes ray sampling tolerant of
     # the 0.5 deg angular step when judging how much of the ray is lit.
     gray_d = cv2.dilate(gray, np.ones((5, 5), np.uint8))
@@ -147,6 +148,12 @@ def main():
     ap.add_argument("--base-cover", type=float, default=MIN_BASE_COVER,
                     help="share of the first ray samples that must be lit at the head (default 0.75); lower it "
                          "(0 disables) when beams fade in away from the lens and heads are well spaced")
+    ap.add_argument("--min-cover", type=float, default=MIN_COVER,
+                    help="share of the whole ray that must be lit (default 0.6); raise to ~0.8 when a lit prop at a "
+                         "head plus a neighbour's wide beam fake a beam (those score ~0.65, real beams ~0.95)")
+    ap.add_argument("--white-only", action="store_true",
+                    help="white beams only: brightness is the weakest RGB channel, so a lit coloured prop at a head "
+                         "(a blue topper on the ridge) cannot pass the base test for a neighbour's beam")
     args = ap.parse_args()
 
     if fetch_video.is_url(args.video):  # YouTube etc.: download once (cached by id), then analyse the file
@@ -156,7 +163,8 @@ def main():
     # the per-frame analysis reads these module settings
     globals().update(ANGLES=np.arange(-args.max_angle, args.max_angle + 0.01, 0.5),
                      MIN_SCORE=args.min_score, COVER_LEVEL=args.cover_level, BASE_SLACK=args.base_slack,
-                     MIN_BASE_COVER=args.base_cover)
+                     MIN_BASE_COVER=args.base_cover, WHITE_ONLY=args.white_only,
+                     MIN_COVER=args.min_cover)
 
     heads = DEFAULT_HEADS
     if args.heads:

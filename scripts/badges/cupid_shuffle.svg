@@ -1,0 +1,29 @@
+<!-- light-up dance floor -->
+<ellipse cx="512" cy="606" rx="150" ry="24" fill="#c04cff" opacity=".5" filter="url(#b18)"/>
+<g stroke="#0b1730" stroke-width="3" stroke-linejoin="round">
+<path d="M432 584 H472 L462 602 H414Z" fill="#14bf14"/><path d="M472 584 H512 V602 H462Z" fill="#ff10b0"/><path d="M512 584 H552 L562 602 H512Z" fill="#4164ff"/><path d="M552 584 H592 L610 602 H562Z" fill="#e8ac26"/>
+<path d="M414 602 H462 L452 624 H392Z" fill="#8e39ff"/><path d="M462 602 H512 V624 H452Z" fill="#e8ac26"/><path d="M512 602 H562 L572 624 H512Z" fill="#14bf14"/><path d="M562 602 H610 L632 624 H572Z" fill="#eb2c38"/>
+</g>
+<!-- loudspeaker -->
+<g transform="translate(284,534)"><rect x="-46" y="-80" width="92" height="160" rx="12" fill="#ff10b0" opacity=".5" filter="url(#b18)"/><rect x="-44" y="-78" width="88" height="152" rx="10" fill="#1b2546" stroke="#9db8d2" stroke-width="4"/>
+<circle cy="-42" r="21" fill="#0a1024" stroke="#e8ac26" stroke-width="5"/><circle cy="-42" r="8" fill="#ffd97a"/><circle cy="24" r="34" fill="#0a1024" stroke="#ff4cc6" stroke-width="6"/><circle cy="24" r="21" fill="#26346a"/><circle cy="24" r="10" fill="#ff8ade"/>
+<path d="M-58 0 Q-68 24 -58 48 M58 0 Q68 24 58 48" stroke="#ff4cc6" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<!-- right / left arrows, sneaker -->
+<g stroke-linejoin="round" stroke-width="3"><path transform="translate(249,378)" d="M-24 -9 H2 V-23 L27 0 L2 23 V9 H-24Z" fill="#23d423" stroke="#c8ffc8"/><path transform="translate(772,378)" d="M24 -9 H-2 V-23 L-27 0 L-2 23 V9 H24Z" fill="#3f78ff" stroke="#cfdcff"/></g>
+<g transform="translate(786,480) rotate(-10)"><circle r="30" fill="#eb2c38" opacity=".35" filter="url(#b8)"/><path d="M-28 -16 L-8 -18 Q0 -4 16 -2 Q30 0 30 12 H-28Z" fill="#eb2c38" stroke="#7c0e16" stroke-width="2"/><path d="M-30 10 H32 Q32 19 24 19 H-24 Q-30 19 -30 10Z" fill="#fff"/><path d="M-8 -11 l8 -5 M-3 -5 l8 -5 M4 -1 l7 -5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<!-- the dancer in the green cap, mid-kick -->
+<ellipse cx="505" cy="520" rx="105" ry="110" fill="#8a7bff" opacity=".32" filter="url(#b18)"/>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M492 520 L484 560 L482 594" stroke="#2f4a94" stroke-width="33"/><path d="M492 520 L484 560 L482 592" stroke="#5c80cd" stroke-width="25"/>
+<path d="M516 520 L560 538 L600 520" stroke="#2f4a94" stroke-width="33"/><path d="M516 520 L560 536 L598 519" stroke="#5c80cd" stroke-width="25"/>
+<path d="M472 460 L434 474 L414 440" stroke="#0b7a0b" stroke-width="27"/><path d="M472 459 L435 472 L416 442" stroke="#1ccb1c" stroke-width="19"/>
+<path d="M540 460 L578 470 L600 444" stroke="#0b7a0b" stroke-width="27"/><path d="M540 459 L577 468 L598 445" stroke="#1ccb1c" stroke-width="19"/></g>
+<path d="M466 592 H500 Q504 612 496 613 H446 Q442 600 466 592Z" fill="#fff" stroke="#9aa8c8" stroke-width="2"/><path d="M445 608 H498" stroke="#eb2c38" stroke-width="5"/>
+<path d="M594 502 L616 486 Q634 474 636 488 L616 536 Q606 538 600 530Z" fill="#fff" stroke="#9aa8c8" stroke-width="2"/><path d="M637 490 L617 535" stroke="#eb2c38" stroke-width="5"/>
+<circle cx="411" cy="431" r="13" fill="#b06c40"/><circle cx="604" cy="436" r="13" fill="#b06c40"/>
+<path d="M468 450 Q506 436 544 450 L536 526 Q506 536 474 526Z" fill="#1ccb1c" stroke="#0b7a0b" stroke-width="3"/><path d="M473 484 Q506 492 541 484 L539 502 Q506 510 474 502Z" fill="#fff" opacity=".92"/>
+<rect x="495" y="432" width="22" height="18" rx="8" fill="#8f5430"/>
+<ellipse cx="506" cy="406" rx="36" ry="37" fill="#b06c40" stroke="#6e3d20" stroke-width="2"/><ellipse cx="470" cy="409" rx="6" ry="9" fill="#a05f36"/><ellipse cx="542" cy="409" rx="6" ry="9" fill="#a05f36"/>
+<circle cx="494" cy="405" r="5" fill="#241308"/><circle cx="521" cy="405" r="5" fill="#241308"/><circle cx="492.500" cy="403" r="1.800" fill="#fff"/><circle cx="519.500" cy="403" r="1.800" fill="#fff"/>
+<path d="M491 418 Q508 440 526 418Z" fill="#fff" stroke="#6e3d20" stroke-width="2" stroke-linejoin="round"/>
+<path d="M468 394 Q466 356 506 356 Q546 356 544 394Z" fill="url(#hat)" stroke="#0b7a0b" stroke-width="2"/><path d="M466 390 Q506 380 546 390 Q566 394 570 402 Q540 398 466 400Z" fill="#fff" stroke="#9aa8c8" stroke-width="2"/><circle cx="506" cy="356" r="4" fill="#fff"/>

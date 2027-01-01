@@ -8,6 +8,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
+from xlights_mcp.config import sequence_author
 from xlights_mcp.xlights.models import LightModel, ShowConfig
 from xlights_mcp.xlights.palettes import ColorPalette
 
@@ -89,9 +90,10 @@ def write_xsq(
     # <head> section
     head = ET.SubElement(root, "head")
     _add_text_elem(head, "version", "2025.13")
-    _add_text_elem(head, "author", "")
+    author, author_website = sequence_author()  # ~/.xlights-mcp/author.json
+    _add_text_elem(head, "author", author)
     _add_text_elem(head, "author-email", "")
-    _add_text_elem(head, "author-website", "")
+    _add_text_elem(head, "author-website", author_website)
     _add_text_elem(head, "song", spec.song_title)
     _add_text_elem(head, "artist", spec.artist)
     _add_text_elem(head, "album", spec.album)

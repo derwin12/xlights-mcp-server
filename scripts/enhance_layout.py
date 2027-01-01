@@ -159,7 +159,9 @@ def section_plan(sections, bars):
     """Return per-bar palette names and the list of (start_ms, end_ms, kind, energy) sections."""
     secs = []
     for s in sections:
-        kind = {"chorus": "chorus", "outro": "outro"}.get(s.label, "verse")
+        # peak / drive keep their label (the per-bar plan turns both into chorus effects); before 2026-12-18 'peak'
+        # fell through to verse here, so a --sections 'peak' never took effect
+        kind = {"chorus": "chorus", "outro": "outro", "peak": "peak", "drive": "drive"}.get(s.label, "verse")
         if s.label == "transition":
             kind = "verse"
         secs.append((int(s.start_time * 1000), int(s.end_time * 1000), kind, s.energy_level))
@@ -275,7 +277,7 @@ MH_PRE_MS = 1000  # longest lead-in a head gets to reach its next pose
 
 
 VIDEO = ("E_CHECKBOX_SynchroniseWithAudio=0,E_CHECKBOX_Video_AspectRatio=0,E_CHECKBOX_Video_TransparentBlack=0,"
-         "E_CHOICE_Video_DurationTreatment=Normal,E_FILEPICKERCTRL_Video_Filename={f},E_TEXTCTRL_SampleSpacing=0,"
+         "E_CHOICE_Video_DurationTreatment=Normal No Blue,E_FILEPICKERCTRL_Video_Filename={f},E_TEXTCTRL_SampleSpacing=0,"
          "E_TEXTCTRL_Video_CropBottom={cb},E_TEXTCTRL_Video_CropLeft={cl},E_TEXTCTRL_Video_CropRight={cr},E_TEXTCTRL_Video_CropTop={ct},"
          "E_TEXTCTRL_Video_Starttime=0.0,E_TEXTCTRL_Video_TransparentBlack=0,T_CHECKBOX_LayerMorph=0,T_CHOICE_LayerMethod=Normal,"
          "T_SLIDER_EffectLayerMix=0")
@@ -286,7 +288,8 @@ RADIO_TEXT = ("E_CHECKBOX_Text_Color_PerWord=0,E_CHECKBOX_Text_PixelOffsets=0,E_
               "E_CHOICE_Text_Effect=normal,E_CHOICE_Text_Font=5-5x5 Mono,E_FILEPICKERCTRL_Text_File=,"
               "E_FONTPICKER_Text_Font='segoe ui',E_NOTEBOOK=Start Position,E_SLIDER_Text_XEnd=0,E_SLIDER_Text_XStart=0,"
               "E_SLIDER_Text_YEnd=0,E_SLIDER_Text_YStart=0,E_TEXTCTRL_Text={t},E_TEXTCTRL_Text_Speed=10,"
-              "T_CHECKBOX_LayerMorph=0,T_CHOICE_LayerMethod=Normal,T_SLIDER_EffectLayerMix=0")
+              "T_CHECKBOX_LayerMorph=0,T_CHOICE_LayerMethod=Normal,T_SLIDER_EffectLayerMix=0,"
+              "T_TEXTCTRL_Fadeout=3.00")       # user 2026-12-06: fade the radio's text out at the end of the song
 RADIO_VU = ("B_CHOICE_BufferStyle=Default,E_CHECKBOX_Regex=0,E_CHOICE_VUMeter_Type={t},E_SLIDER_VUMeter_Bars=20,"
             "E_SLIDER_VUMeter_Gain=0,E_SLIDER_VUMeter_Sensitivity=70,E_TEXTCTRL_Filter=")
 STROBE = "E_CHECKBOX_Strobe_Music=1,E_SLIDER_Number_Strobes=2,E_SLIDER_Strobe_Duration=8,E_SLIDER_Strobe_Type=1"
@@ -813,7 +816,7 @@ def drop_effects(sq: Seq, lay, drops_ms) -> None:
                                       "ref": str(sq.ref(DROP_SHOCK)), "palette": pal})
 
 
-def add_drop_shockwaves(sq: Seq, bars, drops, bar_pal) -> None:
+def add_drop_shockwaves(sq: Seq, bars, drops, bar_pal, exact_ms=None) -> None:
     """Whole-house hit on each bass drop (drop_effects) on a new top layer of every prop row that has effects
     (black is transparent there, so the props' own effects keep running around the ring)."""
     rows = [m for m in DROP_PROPS
@@ -821,8 +824,9 @@ def add_drop_shockwaves(sq: Seq, bars, drops, bar_pal) -> None:
     for m in rows:
         lay = ET.Element("EffectLayer")
         sq.layers(m).insert(0, lay)
-        drop_effects(sq, lay, [bars[i] for i in drops])
-    print(f"bass drops at {', '.join(f'{bars[i] / 1000:.1f}s' for i in drops) or 'none'}: white flash + shockwave on {', '.join(rows)}")
+        drop_effects(sq, lay, exact_ms or [bars[i] for i in drops])
+    shown = exact_ms or [bars[i] for i in drops]
+    print(f"bass drops at {', '.join(f'{t / 1000:.2f}s' for t in shown) or 'none'}: white flash + shockwave on {', '.join(rows)}")
 
 
 def order_rows(sq: Seq, show_dir: Path) -> None:
@@ -857,13 +861,14 @@ def main() -> None:
     ap.add_argument("--video-brightness", type=int, default=VIDEO_BRIGHTNESS, help="colour-panel brightness of the video effect")
     ap.add_argument("--no-lyrics", action="store_true", help="leave the Lyrics Matrix blank")
     ap.add_argument("--no-radio", action="store_true", help="leave the Radio_EFL model blank")
-    ap.add_argument("--no-showstoppers", action="store_true", help="leave SS Spinner / SS Snowflake blank")
+    ap.add_argument("--no-ss-props", "--no-showstoppers", dest="no_showstoppers", action="store_true", help="leave SS Spinner / SS Snowflake blank")
     ap.add_argument("--no-heads", action="store_true", help="leave the moving heads (MH-1..MH-8) blank")
     ap.add_argument("--look-video", help="the song's video: its main hues become the colour story (song_look.py)")
     ap.add_argument("--classic-look", action="store_true", help="old fixed colour story and shader rotation for every song")
     ap.add_argument("--half-time", action="store_true",
                     help="tempo was detected double: keep every other downbeat (the parity with the stronger kick)")
-    ap.add_argument("--sections", help="JSON list overriding the detected sections: [[start_s, end_s, 'verse|pre|chorus|outro|intro', energy], ...] ('pre' = a pre-chorus: verse effects, the colour story's 'pre' colours)")
+    ap.add_argument("--beats", help="JSON [[seconds, beat number 1-4], ...]: use these beats, no detection")
+    ap.add_argument("--sections", help="JSON list overriding the detected sections: [[start_s, end_s, 'verse|pre|chorus|peak|drive|outro|intro', energy], ...] ('pre' = a pre-chorus: verse effects, the colour story's 'pre' colours; 'peak' = chorus effects in the 'peak' colours; 'drive' = chorus effects in the 'pre' colours, for a high-energy part that is not the hook)")
     ap.add_argument("--drops", help='whole-house shockwaves + moving-head burst on bass drops: "auto" or seconds, e.g. "22.5,67.3"')
     ap.add_argument("--mh-hits", action="store_true",
                     help="moving heads flash/snap on the detected drum accents in verses and choruses (heavy-beat songs)")
@@ -893,7 +898,13 @@ def main() -> None:
     xsq = Path(args.xsq)
     mp3 = Path(args.mp3) if args.mp3 else xsq.with_suffix(".mp3")
 
-    beats = detect_beats(mp3)
+    if args.beats:          # a checked beat list for songs whose tempo drifts (user's older track, 2026-12-24)
+        from types import SimpleNamespace
+        grid = json.load(open(args.beats, encoding="utf-8"))
+        gaps = sorted(b[0] - a[0] for a, b in zip(grid, grid[1:]))
+        beats = SimpleNamespace(downbeat_times=[t for t, n in grid if int(n) == 1], tempo=60 / gaps[len(gaps) // 2])
+    else:
+        beats = detect_beats(mp3)
     if args.sections:
         from types import SimpleNamespace
         parts = [SimpleNamespace(label=lab, start_time=float(a), end_time=float(b), energy_level=float(en))
@@ -947,7 +958,13 @@ def main() -> None:
     for i in range(len(bars) - 1):
         s = sec_at(bars[i])
         kind = s[2]
-        if kind == "chorus":
+        if kind == "peak":          # --sections label "peak" (Frozen's storm): chorus effects, the peak colours
+            kind = "chorus"
+            pk = "peak"
+        elif kind == "drive":       # --sections label "drive" (I Gotta Feeling's chants / rap): chorus effects, 'pre' colours
+            kind = "chorus"
+            pk = "pre" if "pre" in PALETTES else "verse"
+        elif kind == "chorus":
             pk = "chorusA" if (chorus_bar // 8) % 2 == 0 else "chorusB"
             chorus_bar += 1
         elif kind == "outro":
@@ -1028,7 +1045,7 @@ def main() -> None:
     # only when the Trees VU meter does, and the tint is the Trees' first colour so the two trees match.
     used = collections.Counter()
     # shader "peak" = only the song's loudest choruses (the absolute 0.9 cut-off marks most choruses on some songs)
-    top = 0.97 * max([x[3] for x in secs if x[2] == "chorus"] or [1.0])
+    top = 0.97 * max([x[3] for x in secs if x[2] in ("chorus", "peak")] or [1.0])
     for b0, b1, pk in tree_blocks:
         story = "peak" if bar_kind[b0] == "chorus" and sec_at(bars[b0])[3] >= top else pk
         pick = SHADER_PICK.get(story) or SHADER_PICK["verse"]   # a "pre" block uses the verse shaders
@@ -1056,11 +1073,14 @@ def main() -> None:
         add_lyric_words(sq, tree_blocks, bars)
     if not args.no_radio:
         add_radio(sq, bars, bar_kind, bar_peak, bar_pal, tree_blocks, ET.parse(xsq).getroot().findtext("head/song") or xsq.stem, dur, args.artist)
-    drops = []
+    drops, drops_ms = [], None
     if args.drops == "auto":
         drops = bass_drops(mp3, bars)
     elif args.drops:
         drops = sorted({min(range(n), key=lambda j: abs(bars[j] - float(x) * 1000)) for x in args.drops.split(",")})
+        # the hits land on the given times (Flo Rida 'My House': the bar grid ran 1-2 beats off the kicks, so a
+        # drop snapped to the nearest bar fell in the silence before it); the bar index still drives the heads
+        drops_ms = sorted(int(round(float(x) * 1000 / 25)) * 25 for x in args.drops.split(","))
     if not args.no_heads:
         add_moving_heads(sq, bars, bar_kind, bar_peak, secs, None if args.classic_look else xsq.stem,
                          more=args.more_moves, drops=drops, hits=drum_accents(mp3) if args.mh_hits else None)
@@ -1068,7 +1088,7 @@ def main() -> None:
         add_showstoppers(sq, bars, bar_kind, bar_peak, bar_pal, secs, xsq.stem)
 
     if drops:
-        add_drop_shockwaves(sq, bars, drops, bar_pal)
+        add_drop_shockwaves(sq, bars, drops, bar_pal, drops_ms)
 
     # hide model/group rows with no effects (timing rows stay as they are)
     used = {e.get("name") for e in sq.eff if e.get("type") == "model" and e.findall(".//Effect")}

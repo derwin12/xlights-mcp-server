@@ -45,6 +45,9 @@ def main():
     ap.add_argument("xsq", type=Path)
     ap.add_argument("--model", default="Matrix Garage Right")
     ap.add_argument("--layout", type=Path)
+    ap.add_argument("--box", help="X,Y,W,H: the picture inside the video frame, in source pixels, when it is framed by "
+                                  "artwork rather than black bars (Friends In Low Places plays inside a cartoon TV: "
+                                  "47,176,351,231 = the screen below the channel logo)")
     a = ap.parse_args()
     w, h = model_size(a.layout or a.xsq.parent / "xlights_rgbeffects.xml", a.model)
     target = w / h
@@ -66,7 +69,7 @@ def main():
                                           "stream=width,height", "-of", "csv=p=0", str(path)],
                                          capture_output=True, text=True).stdout.strip().split(",")[:2])
         # the downloaded file is used as it is (user: no re-encoding) - so frame inside its black bars, if any
-        bx, by, bw, bh = content_box(path, vw, vh)
+        bx, by, bw, bh = map(int, a.box.split(",")) if a.box else content_box(path, vw, vh)
         if bw / bh > target:                 # the picture is wider than the matrix: cut its sides
             cw, ch = bh * target, bh
         else:                                # taller: cut its top and bottom

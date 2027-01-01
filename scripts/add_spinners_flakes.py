@@ -7,8 +7,8 @@ Moves and their settings come from the user's own sequences (spinner_flake_moves
 prop/row/effect in F:/ShowFolderQA + E:/2023/ShowFolder3D, 163 ChromaFlake / 110 EFlake / ~210 SS Spinner sequences),
 timed to the sequence's Bars/Beats tracks; colours are borrowed per bar from the palette row (the colour story).
 
-ChromaFlakes (L, R ping-pong): verses - Arms chase / Spokes A|B chase on alternate beats; choruses - a centre Shockwave
-on their beats and the Inner Star flashing on the downbeat. EFlake46: verses - Tips fill up on beats 1 and 3, Spokes
+ChromaFlakes (L, R ping-pong, same moves, R one beat later): verses - Arms chase, then a Spokes chase (A / B alternating
+per bar on both); choruses - a centre Shockwave on their beats and the Inner Star flashing on each one's first beat. EFlake46: verses - Tips fill up on beats 1 and 3, Spokes
 chase on 2; choruses - Shockwave on 2 and 4, Spokes chase on 1 and 3. SS Spinner L/R: each section picks two of the
 user's favourite chase submodels (L and R mirrored), beats 1-2 / 3-4; choruses add whole-spinner Shockwaves (L on 2/4,
 R on 1/3) and the Starburst on the downbeat. Every chorus opens with a Pinwheel on all five, and the bar after a chorus
@@ -99,6 +99,7 @@ def main():
     ap.add_argument("xsq")
     ap.add_argument("--chorus", required=True, help="chorus spans in seconds: 'a-b;c-d;...'")
     ap.add_argument("--palette-row", default="Group - Arches", help="row whose palette (colour story) each bar borrows")
+    ap.add_argument("--seed", help="random seed name (default: the file stem) - pass the original name after a rename to keep the same spinner picks")
     a = ap.parse_args()
     w = Writer(a.xsq)
     bars = timing(w.r, "Bars")
@@ -113,7 +114,7 @@ def main():
     def in_chorus(t):
         return next((k for k, (c0, c1) in enumerate(choruses) if c0 <= t < c1), None)
 
-    rng = random.Random(Path(a.xsq).stem + "/spinners")
+    rng = random.Random((a.seed or Path(a.xsq).stem) + "/spinners")
     els = {m: w.reset(m) for m in CF + [EF] + SS}
     picks, prev = {}, None
     for i in range(len(bars) - 1):
@@ -134,12 +135,13 @@ def main():
             b1, b2 = (0, 2) if side == 0 else (1, 3)
             if ch is None:
                 w.add(el, "Arms", "SingleStrand", q[b1], q[b1] + min(550, beat), mv("ChromaFlake", "Arms", "SingleStrand"), p)
-                spoke = "Spokes A" if side == 0 else "Spokes B"
+                # user (Fireball): same moves on both, ping-pong - the spoke half alternates per bar on both flakes
+                spoke = "Spokes A" if i % 2 == 0 else "Spokes B"
                 w.add(el, spoke, "SingleStrand", q[b2], q[b2] + min(700, beat), mv("ChromaFlake", spoke, "SingleStrand"), p)
             else:
                 for b in (b1, b2):
                     w.add(el, "(whole)", "Shockwave", q[b], q[b] + min(400, beat), mv("ChromaFlake", "(whole)", "Shockwave"), p)
-                w.add(el, "Inner Star", "On", q[0], q[0] + min(350, beat), mv("ChromaFlake", "Inner Star", "On"), p)
+                w.add(el, "Inner Star", "On", q[b1], q[b1] + min(350, beat), mv("ChromaFlake", "Inner Star", "On"), p)
             if first:
                 w.add(el, "(whole)", "Pinwheel", q[0], bars[i + 1], mv("ChromaFlake", "(whole)", "Pinwheel"), p, layer=1)
             if after:

@@ -6,8 +6,9 @@
 --scrub WORD (every occurrence): removes the word and its phonemes from every lyric timing track (so faces stay shut
 while radio_edit.py mutes it), drops it from phrase labels, and deletes Text effects showing it (Lyrics Matrix / TV);
 blanks leftover EffectDB text so no trace stays in the file.
---hold WORD=SECONDS (last occurrence only): word, phrase and final phoneme end at start + SECONDS, and the Text effect
-showing that word is stretched to match (up to the next text).
+--hold WORD=SECONDS (last occurrence only; WORD@T=SECONDS = the occurrence nearest T seconds): word, phrase and final phoneme end at start + SECONDS, and the Text effect
+showing that word is stretched to match (up to the next text). WORD=SECONDS* holds EVERY occurrence (Friends In Low
+Places: each 'okay' is sung out for ~3 s, the aligner gave it 0.3 s).
 --merge "A B=AB": a word Whisper split in two (Fast Car's "someone" heard as "some more"): every place the two words
 follow each other becomes one word AB (word layer, phrase labels), and the Text effects showing them become one
 showing AB over both spans. Phonemes are left as they were.
@@ -67,6 +68,29 @@ def merge_xsq(r, db, tracks, merges, report):
         report.append(f"merged '{w1} {w2}' -> '{new}' at {sorted(starts)}")
 
 
+def hold_one(r, db, tracks, word, last, new_end, report):
+    """One sung-out word at `last` ms: word, phrase and final phoneme end at new_end; its Text effects stretch too."""
+    for el in tracks:
+        for lay in el.findall("EffectLayer"):
+            cand = [e for e in lay if int(e.get("startTime")) <= last + 60 < int(e.get("endTime")) + 60
+                    or (int(e.get("startTime")) >= last - 10 and int(e.get("endTime")) <= last + 1500)]
+            if cand:
+                e = max(cand, key=lambda x: int(x.get("endTime")))
+                if int(e.get("endTime")) < new_end and not any(int(x.get("startTime")) >= int(e.get("endTime"))
+                                                                and int(x.get("startTime")) < new_end for x in lay):
+                    e.set("endTime", str(new_end))
+    for el in r.find("ElementEffects"):
+        for lay in el.iter("EffectLayer"):
+            for e in lay:
+                if e.get("name") == "Text" and e.get("ref") is not None and abs(int(e.get("startTime")) - last) < 80:
+                    m = re.search(r"E_TEXTCTRL_Text=([^,]*)", db[int(e.get("ref"))].text or "")
+                    if m and norm(m.group(1)) == word:
+                        nxt = [int(x.get("startTime")) for x in lay if int(x.get("startTime")) > int(e.get("startTime"))]
+                        e.set("endTime", str(min([new_end] + nxt)))
+                        report.append(f"held {word.upper()} text on {el.get('name')}")
+    report.append(f"held last '{word}' {last} -> {new_end}")
+
+
 def edit_xsq(p, scrub, hold, merges=()):
     shutil.copyfile(p, p + ".prelyricfix")
     tree = ET.parse(p)
@@ -101,32 +125,13 @@ def edit_xsq(p, scrub, hold, merges=()):
             if e.text and re.search(rf"E_TEXTCTRL_Text={word},", e.text, re.I):
                 e.text = re.sub(rf"E_TEXTCTRL_Text={word},", "E_TEXTCTRL_Text=,", e.text, flags=re.I)
         report.append(f"scrubbed '{word}' at {sorted(spans)}")
-    for word, secs in hold:
-        starts = [int(e.get("startTime")) for el in tracks for e in el.findall("EffectLayer")[1]
-                  if norm(e.get("label") or "") == word]
-        if not starts:
-            continue
-        last = max(starts)
-        new_end = last + int(secs * 1000)
-        for el in tracks:
-            for lay in el.findall("EffectLayer"):
-                cand = [e for e in lay if int(e.get("startTime")) <= last + 60 < int(e.get("endTime")) + 60
-                        or (int(e.get("startTime")) >= last - 10 and int(e.get("endTime")) <= last + 1500)]
-                if cand:
-                    e = max(cand, key=lambda x: int(x.get("endTime")))
-                    if int(e.get("endTime")) < new_end and not any(int(x.get("startTime")) >= int(e.get("endTime"))
-                                                                    and int(x.get("startTime")) < new_end for x in lay):
-                        e.set("endTime", str(new_end))
-        for el in r.find("ElementEffects"):
-            for lay in el.iter("EffectLayer"):
-                for e in lay:
-                    if e.get("name") == "Text" and e.get("ref") is not None and abs(int(e.get("startTime")) - last) < 80:
-                        m = re.search(r"E_TEXTCTRL_Text=([^,]*)", db[int(e.get("ref"))].text or "")
-                        if m and norm(m.group(1)) == word:
-                            nxt = [int(x.get("startTime")) for x in lay if int(x.get("startTime")) > int(e.get("startTime"))]
-                            e.set("endTime", str(min([new_end] + nxt)))
-                            report.append(f"held {word.upper()} text on {el.get('name')}")
-        report.append(f"held last '{word}' {last} -> {new_end}")
+    for word, secs, every, at in hold:
+        starts = sorted({int(e.get("startTime")) for el in tracks for e in el.findall("EffectLayer")[1]
+                         if norm(e.get("label") or "") == word})
+        if at is not None and starts:
+            starts = [min(starts, key=lambda t: abs(t - at * 1000))]
+        for last in (starts if every else starts[-1:]):
+            hold_one(r, db, tracks, word, last, last + int(secs * 1000), report)
     ET.indent(tree, space="    ")
     with open(p, "w", encoding="utf-8") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n')
@@ -159,10 +164,11 @@ def edit_json(p, scrub, hold, merges=()):
                     ph["text"] = re.sub(rf"\s*\b{word}\b", "", ph["text"], flags=re.I).strip()
             if ws and "end" in ph:
                 ph["end"] = ws[-1]["e"]
-    for word, secs in hold:
+    for word, secs, every, at in hold:
         hits = [(ph, w) for ph in d for w in ph["words"] if norm(w["w"]) == word]
-        if hits:
-            ph, w = hits[-1]
+        if at is not None and hits:
+            hits = [min(hits, key=lambda h: abs(h[1]["s"] - at))]
+        for ph, w in (hits if every else hits[-1:]):
             w["e"] = max(w["e"], w["s"] + secs)
             if "end" in ph:
                 ph["end"] = max(ph["end"], w["e"])
@@ -180,7 +186,8 @@ def main():
     a = ap.parse_args()
     merges = [(tuple(norm(x) for x in m.split("=")[0].split()), m.split("=")[1].strip()) for m in a.merge]
     scrub = [norm(w) for w in a.scrub]
-    hold = [(norm(h.split("=")[0]), float(h.split("=")[1])) for h in a.hold]
+    hold = [(norm(h.split("=")[0].split("@")[0]), float(h.split("=")[1].rstrip("*")), h.endswith("*"),
+             float(h.split("=")[0].split("@")[1]) if "@" in h.split("=")[0] else None) for h in a.hold]
     for p in a.xsq:
         edit_xsq(p, scrub, hold, merges)
     for p in a.json:

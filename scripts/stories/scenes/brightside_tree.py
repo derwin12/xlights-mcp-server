@@ -6,7 +6,7 @@
 The theatre motif (brightside_common.py). Scenes key off single hook words (times from the Lyrics track):
   intro      red velvet curtains part on a gold-glitter star backdrop
   'cage'     the gold birdcage at the foot of the tree, the cardinal flies out and up to the top
-  'kiss'     big lips pop, hearts float up; a gold '?' after the last one
+  'kiss'     big lips pop, hearts float up; then a green heart cracks in two (jealousy coming)
   'asleep' / 'cab'  the moon rises over a starry tree, a yellow taxi drives across the bottom
   pre-chorus 1      the curtains swing shut, red
   chorus     JEALOUSY in green with a green heart (chorus 2: the heart cracks), 'sea' a halo sinks into the waves,
@@ -36,6 +36,21 @@ def Y(v):
 
 def big(s):
     return 2 if s.H >= 70 else 1
+
+
+def stack(s, word, cols, t0, t1, y0=None, shade=None, z=26):
+    """A word as a vertical stack of letters down the front of the tree (user 2026-12-04: a 360 tree shows only about
+    half its width, so DESTINY / JEALOUSY written across wrapped round the cone). Letters drop in one after another;
+    cols = one colour per letter (or one for all). Bold 6-row font on the tall tree, 3x5 on the short one.
+    Returns the y just below the last letter."""
+    tall = s.H >= 70
+    step = 7 if tall else 6
+    y = (y0 if y0 is not None else (4 if tall else 3))
+    for i, ch in enumerate(word):
+        col = cols[i] if isinstance(cols[0], (tuple, list)) else cols
+        key = s.word(ch, col, font=6, shade=shade) if tall else s.word(ch, col)
+        s.show(key, t0 + i * 0.07, t1, CX, y + i * step, enter="top", enter_s=0.2, exit="fade", exit_s=0.2, z=z)
+    return y + len(word) * step
 
 
 def words_in(s, a, b):
@@ -112,26 +127,38 @@ def cage_scene(s, a, b, back=False):
 
 
 def kiss_scene(s, a, b, rain=False):
+    """'kiss': big lips pop and hearts float up (verse 2: hearts rain); on the LAST kiss a green heart pops where the
+    lips would be and cracks in two (user 2026-12-04: replaces a gold '?') - the jealousy of the chorus coming."""
     k = big(s)
     s.wash(a, b, (26, 0, 8), z=1, fade_in=0.3, fade_out=0.3)
     ks = times(s, "kiss", a, b)
     lips = art(s, "lips", k)
     for n, t in enumerate(ks):
+        y = Y(14 + n * 18) if rain else Y(56 - n * 18)
         if rain:          # verse 2: hearts rain from each kiss
             for m in range(3):
                 x = CX + (-8, 0, 8)[m] * k / 2 + (n % 2) * 2
                 s.glide(art(s, "heart", k), [(t + m * 0.12, x, -4), (t + 2.0 + m * 0.12, x, s.H + 4)], z=22)
-            s.show(lips, t, t + 0.9, CX, Y(14 + n * 18), enter="pop", enter_s=0.2, exit="fade", exit_s=0.3, z=24)
+        if n == len(ks) - 1:
+            crack(s, t, b, y)
+            continue
+        if rain:
+            s.show(lips, t, t + 0.9, CX, y, enter="pop", enter_s=0.2, exit="fade", exit_s=0.3, z=24)
         else:
-            s.show(lips, t, min(t + 1.6, b), CX, Y(56 - n * 18), enter="pop", enter_s=0.2, exit="fade",
-                   exit_s=0.3, z=24)
-            s.ring(t, CX, Y(56 - n * 18), RED, r=14 * k, width=2, dur=0.5, z=22)
+            s.show(lips, t, min(t + 1.6, b), CX, y, enter="pop", enter_s=0.2, exit="fade", exit_s=0.3, z=24)
+            s.ring(t, CX, y, RED, r=14 * k, width=2, dur=0.5, z=22)
             s.glide(art(s, "heart", k), [(t + 0.2, CX, Y(50 - n * 18)), (t + 2.0, CX + (-6, 6)[n % 2] * k, Y(4))],
                     z=23)
-    if ks:
-        s.show(art(s, "question", k), ks[-1] + 1.0, b, CX, Y(30), enter="pop", enter_s=0.2, exit="fade",
-               exit_s=0.3, hits=s.cues.beats_in(ks[-1] + 1.3, b), amp=1, z=26)
     return a, b
+
+
+def crack(s, t0, b, y):
+    """A 14-wide green heart pops at t0, cracks along a jagged line and the halves drift apart until b."""
+    tc = t0 + min(0.6, max(0.3, (b - t0) * 0.45))
+    s.show(art(s, "heart_g", 2), t0, tc, CX, y, enter="pop", enter_s=0.2, exit=None, z=26)
+    for half, dx in (("heart_gL", -2), ("heart_gR", 2)):
+        s.glide(art(s, half, 2), [(tc, CX, y), (tc + 0.15, CX + dx, y + 1), (b, CX + dx * 1.5, y + 6)], z=26)
+    s.ring(tc, CX, y, WHITE, r=9, width=2, dur=0.4, z=27)
 
 
 def cab_scene(s, a, b, city=False):
@@ -145,11 +172,14 @@ def cab_scene(s, a, b, city=False):
         sk = skyline(s, "t", s.W, Y(26))
         s.pic(sk, a, b, CX, s.H - Y(13), fade_in=0.4, fade_out=0.4, z=12)
     tc = first(s, "cab", a, b, ta + 1.5)
-    cab = art(s, "cab", k)
-    yb = s.H - (Y(6) if not city else Y(4))
-    s.glide(cab, [(tc - 0.4, -10 * k, yb), (tc + 2.2, s.W / 2, yb), (b, s.W + 10 * k, yb)], z=24)
-    for t in times(s, "calling", a, b):
-        s.ring(t, CX, Y(30), GOLD, r=10 * k, width=2, dur=0.4, z=20)
+    cab = art(s, "cab", 1)        # 15 wide = the tree's front face (scale 2 wrapped round the cone)
+    yb = s.H - 9 / 2              # wheels on the bottom row (the sprite is 9 rows tall)
+    # user 2026-12-04: the cab should show up sooner - it drives in on 'calling' and pulls up on 'cab', waits,
+    # then drives off at the end of the scene
+    tcall = first(s, "calling", a, tc, tc - 0.8)
+    s.glide(cab, [(tcall - 0.5, -10, yb), (tc + 0.2, s.W / 2, yb), (b - 1.0, s.W / 2 + 1, yb), (b, s.W + 10, yb)],
+            z=24)
+    # (no gold ring on 'calling' - the cab arriving marks it; beside the moon the ring read as a '?', user 2026-12-04)
     return a, b
 
 
@@ -180,13 +210,10 @@ def jealousy(s, n, a, b):
     tj = first(s, "jealous", a, b, a + 0.1)
     ts = first(s, "saint", a, b, tj + 0.9)
     tsea = first(s, "sea", a, b, ts + 1.4)
-    s.show(s.word("JEAL", GREEN, font=6, shade=(0, 70, 20)), tj, ts, CX, Y(16), enter="top", enter_s=0.25,
-           exit="fade", exit_s=0.2, z=26)
-    s.show(s.word("OUSY", WHITE, font=6, shade=(0, 70, 20)), tj + 0.3, ts, CX, Y(28), enter="bottom", enter_s=0.25,
-           exit="fade", exit_s=0.2, z=26)
-    heart = art(s, "heart_g", 2 * k)
-    s.show(heart, tj, tsea, CX, Y(48), enter="pop", enter_s=0.3, exit="fade", exit_s=0.3,
-           hits=c.beats_in(tj + 0.3, tsea), amp=2, z=22)
+    stack(s, "JEALOUSY", [GREEN] * 4 + [WHITE] * 4, tj, ts, shade=(0, 70, 20))
+    heart = art(s, "heart_g", 2)                     # 14 wide: the tree's front face (was 28 on the tall tree)
+    s.show(heart, ts, tsea, CX, Y(48), enter="pop", enter_s=0.3, exit="fade", exit_s=0.3,
+           hits=c.beats_in(ts + 0.3, tsea), amp=2, z=22)
     if n == 1:                                       # chorus 2: the heart cracks
         s.glide(heart, [(tsea - 0.6, CX, Y(48)), (tsea - 0.45, CX - 2, Y(48)), (tsea - 0.3, CX + 2, Y(48)),
                         (tsea - 0.15, CX, Y(48))], z=22)
@@ -229,19 +256,17 @@ def destiny(s, a, b):
     k = big(s)
     s.wash(a, b, (24, 14, 0), z=1, fade_in=0.2, fade_out=0.3)
     td = first(s, "destiny", a, b, a + 0.1)
-    s.show(s.word("DESTINY", GOLD, font=5) if s.W < 32 else s.word("DESTINY", GOLD, font=6, shade=(110, 60, 0)),
-           td, b, CX, Y(14), enter="pop", enter_s=0.25, exit="fade", exit_s=0.3, z=26)
-    bell = art(s, "bell", k)
+    below = stack(s, "DESTINY", GOLD, td, b, shade=(110, 60, 0) if s.H >= 70 else None)
     beats = c.beats_in(td, b)
-    for side in (-1, 1):
-        x = CX + side * 7 * k
-        pts = [(td, x, Y(44))]
-        for j, t in enumerate(beats):
-            pts.append((t, x + side * ((j % 2) * 2 - 1) * k, Y(44)))
-        pts.append((b, x, Y(44)))
-        s.glide(bell, pts, z=22)
+    if s.H >= 70:                                    # small bells under the word, inside the front face
+        bell = art(s, "bell", 1)
+        yb = below + 6
+        for side in (-1, 1):
+            x = CX + side * 4
+            pts = [(td, x, yb)] + [(t, x + side * ((j % 2) * 2 - 1), yb) for j, t in enumerate(beats)] + [(b, x, yb)]
+            s.glide(bell, pts, z=22)
     for j, t in enumerate(beats):
-        s.ring(t, CX + (-7, 7)[j % 2] * k, Y(46), (GOLD, WHITE)[j % 2], r=10 * k, width=2, dur=0.4, z=20)
+        s.ring(t, CX + (-4, 4)[j % 2], min(below + 6, s.H - 4), (GOLD, WHITE)[j % 2], r=8, width=2, dur=0.4, z=20)
     return a, b
 
 
@@ -252,7 +277,7 @@ def brightside(s, a, b):
     te = first(s, "eyes", a, b, a + 0.1)
     tb = first(s, "brightside", a, b, te + 1.5)
     curtains(s, te, te + 1.2, opening=True, z=30)
-    sun = art(s, "sun", k)
+    sun = art(s, "sun", 1)                           # 13 wide: the tree's front face (was 26 on the tall tree)
     s.glide(sun, [(te, CX, s.H + 8), (tb, CX, Y(22)), (tb + 1.0, CX, Y(14)), (b, CX, Y(14))], z=24)
     for j, col in enumerate((GOLD, WHITE, (255, 140, 0), GOLD)):
         s.ring(tb + j * 0.18, CX, Y(14), col, r=s.H * 0.8, width=3, dur=0.9, z=22)

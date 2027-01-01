@@ -122,11 +122,11 @@ def chorus(s, n, a, b):
     s.glide(art(s, "halo"), [(tsea - 0.6, cx, 4), (tsea + 0.6, cx, s.H - 6), (tsea + 1.4, cx, s.H + 2)], z=21)
     for k, t in enumerate(times(s, "swim", a, b) + times(s, "lullab", a, b)):
         s.glide(art(s, "note"), [(t, 8 + k * 12, s.H - 6), (t + 1.6, 10 + k * 12, 2)], z=24)
-    # '?' on 'alibis'
-    s.wash(tal, tp, (16, 10, 0), z=0, fade_in=0.2, fade_out=0.2)
-    for k in range(3):
-        s.show(art(s, "question", 2), tal + k * 0.25, tp, 10 + k * 14, 14, enter="pop", enter_s=0.15, exit="fade",
-               exit_s=0.2, z=22)
+    # 'choking on your alibis': the word ALIBIS in red, shaking on the beats (user 2026-12-04: the three gold '?'
+    # that were here didn't read)
+    s.wash(tal, tp, (20, 0, 4), z=0, fade_in=0.2, fade_out=0.2)
+    s.show(s.word("ALIBIS", RED, font=5, shade=(70, 0, 10)), tal, tp, cx, 14, enter="pop", enter_s=0.2, exit="fade",
+           exit_s=0.2, hits=c.beats_in(tal + 0.3, tp), amp=1, z=22)
     # coins on 'price' (chorus 2) / gold rings (chorus 1)
     s.wash(tp, td, (24, 14, 0), z=0, fade_in=0.2, fade_out=0.2)
     if n == 1:

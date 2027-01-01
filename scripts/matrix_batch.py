@@ -1,4 +1,4 @@
-"""Run matrix_video_extract over the todo rows of the Pixel Pro matrix CSV.
+"""Run matrix_video_extract over the todo rows of the matrix preview CSV.
 
     python scripts/matrix_batch.py CSV OUT_DIR WORK_DIR [--limit N]
 

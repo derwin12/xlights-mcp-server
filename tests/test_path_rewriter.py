@@ -19,13 +19,13 @@ class TestRewriteSettingsString:
     def test_filepickerctrl_rewritten(self, tmp_path):
         settings = (
             "E_CHOICE_Chase_Type1=Left-Right,"
-            "E_FILEPICKERCTRL_Video_Filename=/Users/xtreme/Desktop/xLights/Videos/intro.mp4,"
+            "E_FILEPICKERCTRL_Video_Filename=/Users/creator/Desktop/xLights/Videos/intro.mp4,"
             "E_SLIDER_Chase_Rotations=10"
         )
         warnings: list[str] = []
         result = _rewrite_settings_string(settings, tmp_path, warnings)
         assert str(tmp_path / "intro.mp4") in result
-        assert "/Users/xtreme" not in result
+        assert "/Users/creator" not in result
         # Non-path keys preserved
         assert "E_CHOICE_Chase_Type1=Left-Right" in result
         assert "E_SLIDER_Chase_Rotations=10" in result

@@ -12,6 +12,7 @@ import re
 import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageDraw
+import local_paths  # noqa: E402
 
 COLS = [(255, 60, 60), (60, 255, 60), (80, 140, 255), (255, 220, 0), (255, 0, 255), (0, 255, 255), (255, 140, 0),
         (200, 200, 255), (160, 255, 120), (255, 160, 200), (120, 80, 255), (255, 255, 255)]
@@ -50,7 +51,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("model")
     ap.add_argument("out_prefix")
-    ap.add_argument("--layout", default="E:/2023/ShowFolder3D/xlights_rgbeffects.xml")
+    ap.add_argument("--layout", default=str(local_paths.SHOW / "xlights_rgbeffects.xml"))
     ap.add_argument("--per-page", type=int, default=40)
     ap.add_argument("--cols", type=int, default=8)
     ap.add_argument("--scale", type=float, default=4)

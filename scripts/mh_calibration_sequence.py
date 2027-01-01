@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import prop_test_sequence as pts  # noqa: E402  (reuses its .xsq writer)
+import local_paths  # noqa: E402
 
 PANS = [-90, -45, 0, 45, 90]
 TILTS = [-60, -30, 0, 30, 60]
@@ -32,7 +33,7 @@ def mh_settings(pan, tilt, head=1, rgb_hsv="0.000000&comma;0.000000&comma;1.0000
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--show", default="F:/ShowFolderAI")
+    ap.add_argument("--show", default=str(local_paths.AI))
     ap.add_argument("--model", default="MH-1")
     ap.add_argument("--name", default="MH Calibration")
     args = ap.parse_args()

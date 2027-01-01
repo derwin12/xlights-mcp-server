@@ -83,7 +83,7 @@ async def remap_sequence(
       }
     ],
     "missing_assets": [
-      "/Users/xtreme/Desktop/Christmas 2023/Videos/custom_video.mp4"
+      "/Users/creator/Desktop/Christmas 2023/Videos/custom_video.mp4"
     ],
     "warnings": [
       "Effect on 'Mega Tree' layer 2 references missing media: custom_video.mp4"

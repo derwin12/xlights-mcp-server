@@ -102,7 +102,7 @@ FILLER_WORDS = frozenset({
 **Rationale**:
 - Effect settings in EffectDB are stored as comma-separated `key=value` strings (confirmed by `xsq_reader.py` and `xsq_writer.py`).
 - Path-bearing keys follow the pattern `*FILEPICKERCTRL*` (e.g., `E_FILEPICKERCTRL_Video_Filename`, `E_0FILEPICKERCTRL_IFS`).
-- The original creator's absolute paths (e.g., `/Users/xtreme/Desktop/Christmas 2023/Videos/foo.mp4`) must be rewritten to the user's show folder.
+- The original creator's absolute paths (e.g., `/Users/creator/Desktop/Christmas 2023/Videos/foo.mp4`) must be rewritten to the user's show folder.
 - Strategy: extract the filename from the original path, check if it exists (either in the show folder or as an extracted asset), and rewrite to the user's show folder path. If not found, keep the rewritten path but log a warning (FR-019b).
 
 **Implementation**:

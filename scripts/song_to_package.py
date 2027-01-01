@@ -41,6 +41,7 @@ sys.path.insert(0, str(HERE))
 
 import fetch_video  # noqa: E402
 import lyrics_align  # noqa: E402
+import local_paths  # noqa: E402
 
 STEPS = ["audio", "words", "fix", "xsq", "sections", "preview", "package"]
 LYRIC_LINES = 12    # a YouTube description needs this many short lines in a row to count as lyrics
@@ -167,7 +168,7 @@ def main() -> None:
     ap.add_argument("--name", help='sequence name (default "<artist> - <track>")')
     ap.add_argument("--track", help="song title for lrclib (default from YouTube)")
     ap.add_argument("--artist", help="artist for lrclib (default from YouTube; for a cover the original artist)")
-    ap.add_argument("--show", default=r"F:\ShowFolderAI")
+    ap.add_argument("--show", default=str(local_paths.AI))
     ap.add_argument("--faces-only", action="store_true", help="skip the Eclipse6 house layout effects")
     ap.add_argument("--with-media", action="store_true", help="put the mp3 in the package")
     ap.add_argument("--cues", help="voice cues for song_to_singing_props.py")
@@ -184,9 +185,10 @@ def main() -> None:
     ap.add_argument("--dancer", action="store_true", help="pixel dancer doing the Cupid Shuffle calls (to the right / "
                     "left / kick / walk it by yourself) on the Mega Tree and Matrix (shuffle_dancer.py)")
     ap.add_argument("--classic-look", action="store_true", help="old fixed colours/shaders (songs built before 2026-10-26)")
-    ap.add_argument("--palettes", help="colour story JSON for enhance_layout.py (roles per section, see eclipse-song-pipeline skill)")
+    ap.add_argument("--palettes", help="colour story JSON for enhance_layout.py (roles per section, see youtube-to-sequence skill base-build.md)")
     ap.add_argument("--sections", help="song parts JSON for enhance_layout.py (overrides its loudness-based detection): "
                                        "[[start_s, end_s, \"verse|pre|chorus|outro|intro\", energy], ...]")
+    ap.add_argument("--half-time", action="store_true", help="enhance_layout: the tempo was detected double")
     ap.add_argument("--video-model", help='matrix that plays the YouTube video (e.g. "Matrix 2") instead of shaders and '
                                           "pictures; the video goes to <show>/Videos/<name>.mp4")
     ap.add_argument("--video-crop", type=int, default=0, help="percent cropped from the video's top and bottom (2:1 Matrix: 6)")
@@ -255,6 +257,8 @@ def main() -> None:
     if todo("xsq", xsq):
         cmd = [str(HERE / "song_to_singing_props.py"), "--audio", str(mp3), "--wav16k", str(wav),
                "--words", str(fixed), "--show", str(show), "--out", str(xsq), "--title", track]
+        if artist:
+            cmd += ["--artist", artist]          # user 2026-12-07: artist in the head like the title
         if a.cues:
             cmd += ["--cues", a.cues]
         run(*cmd)
@@ -269,6 +273,8 @@ def main() -> None:
                 cmd += ["--palettes", a.palettes]
             if a.sections:   # the real song parts (a loud rock song is "all chorus" to the detector)
                 cmd += ["--sections", a.sections]
+            if a.half_time:
+                cmd += ["--half-time"]
             if a.video_model:
                 cmd += ["--video", f"Videos/{clip.name}", "--video-model", a.video_model,
                         "--video-crop", str(a.video_crop), "--video-crop-x", str(a.video_crop_x)]

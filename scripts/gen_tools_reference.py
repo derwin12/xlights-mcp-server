@@ -41,6 +41,7 @@ GROUPS = [
     ("Sequence Inspection", "🔍", [
         "list_models",
         "list_controllers",
+        "propose_layout_profile",
         "list_sequences",
         "inspect_sequence",
         "list_timing_tracks",

@@ -22,6 +22,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 import prop_test_sequence as pts  # noqa: E402
 import video_beams_to_xsq as v2x  # noqa: E402
+import local_paths  # noqa: E402
 
 PAN = 90.0
 SIDES = (("left", [1, 2, 3, 4]), ("right", [5, 6, 7, 8]))
@@ -98,7 +99,7 @@ def main():
     ap.add_argument("--start", type=float, required=True)
     ap.add_argument("--end", type=float, required=True)
     ap.add_argument("--group", default="Moving Heads Group")
-    ap.add_argument("--show", default="F:/ShowFolderAI")
+    ap.add_argument("--show", default=str(local_paths.AI))
     ap.add_argument("--audio")
     ap.add_argument("--lead", type=float, default=2.0, help="seconds of dark pre-position before the fan")
     args = ap.parse_args()

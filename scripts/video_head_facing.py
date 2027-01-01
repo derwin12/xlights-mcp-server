@@ -13,7 +13,7 @@ the front (toward the camera) or back half-turn.
 Usage:
     python scripts/video_head_facing.py VIDEO OUT.json [--heads x,y;x,y;...] [--start S] [--duration D]
 VIDEO may be a URL (see fetch_video.py). Coordinates are in a 1280x720 frame; the default heads are
-the Pixel Pro Displays roofline rig. OUT.json: {"fps", "heads", "lens": [[teal fraction per head]...], "yoke": [[yoke spread per head]...]}.
+the 6-head roofline rig. OUT.json: {"fps", "heads", "lens": [[teal fraction per head]...], "yoke": [[yoke spread per head]...]}.
 """
 import argparse
 import json
