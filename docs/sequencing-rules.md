@@ -46,7 +46,9 @@ Most rules come from feedback on a real song, so each gives its reason. Break on
 18. **Whole-house rings belong on single, clear hits.** Everything else must stay lit around the ring.
 19. **If the lyric asks for something big, let the whole house do it.** On "shut it down" the lights go out from the
     roof to the yard.
-20. **End with a short fade of the whole house.** On a quiet intro, fade up and finish before the first sung word.
+20. **End with a fade of the whole house that follows the music:** short on a hard ending, but as long as the record's own
+    fade-out (`add_end_fade.py --smooth --secs 7` keeps the colours; without it the house cuts to black). Moving heads stay out of the fade group:
+    dimming their pan and tilt would swing the beams. On a quiet intro, fade up and finish before the first sung word.
 
 ### Pictures and stories
 21. **Drawn pixel art, not emoji or smiley faces.**
@@ -105,6 +107,10 @@ Most rules come from feedback on a real song, so each gives its reason. Break on
    Wreath-Outer; even a simple twinkle will do). `scripts/find_dark_props.py` lists what was missed.
 10. **3D cubes** can spell a four-letter word, or a two-letter word on 1+2 and again on 3+4. Under heavy drums they can be
     drums themselves (`cube_drums.py`), and the yard hits with the drums even when the part is still a verse.
+    **A drum beat people know is played by the yard from its first hit, intro included** (`drum_hits.py`; `nyd_drums.py`: kick hops over the
+    arches, snare flashes white). Resting props must not take the movement out of the first minute: something always travels. But not everything at
+    once: the opening builds, a few rows joining every 2 to 4 bars. **A solo is featured by a small instrument layered over the scene**
+    (never one that fills the tree) and by props that light on its notes.
 11. **Showstopper mini tree:** no pictures or story scenes. Two versions were tried and scrapped.
 12. **Moving heads:** white (user 2026-12-23: "go back to white"). Bright orange, yellow and ice blue (the wheel's cyan) only
     when the user asks for colour.

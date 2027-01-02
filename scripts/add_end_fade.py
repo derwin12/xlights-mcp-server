@@ -1,7 +1,7 @@
 """Fade the whole house out at the end of a sequence, the way the user does it by hand (Patient Zero COMPLETE, 2026-11-30).
 
     python scripts/add_end_fade.py SEQ.xsq [--group "99 Whole House w Matrix (last group)"] [--secs 0.65]
-        [--also "Bulb Red" "Nelly Gnome" ...] [--fade-in 10.5]
+        [--also "Bulb Red" "Nelly Gnome" ...] [--fade-in 10.5] [--ramp | --smooth]
 
 Puts one On effect on GROUP (on its top layer; other layers on that row are kept) over the last SECS of the sequence: colour black (#000000), layer blend "Min", On end level 0
 and a 0.2 s fade out - so every prop dims to black over the last moments. GROUP becomes the LAST model row in the
@@ -38,6 +38,11 @@ FADE_OUT_SETTINGS = ("E_TEXTCTRL_Eff_On_End=0,E_TEXTCTRL_Eff_On_Start=100,T_CHEC
                      "T_CHOICE_LayerMethod=Min,T_SLIDER_EffectLayerMix=0")
 
 
+# --smooth (user 2026-12-30, New Year's Day: "stretch out the final fade"): the Min ramp caps red, green and blue one by one, so an
+# orange sunrise turns grey halfway. The Brightness blend multiplies the picture instead: every colour keeps its hue as it dims.
+SMOOTH_SETTINGS = FADE_OUT_SETTINGS.replace("T_CHOICE_LayerMethod=Min", "T_CHOICE_LayerMethod=Brightness")
+
+
 def move_last_model(parent, el):
     """Move `el` right after the last non-timing child of `parent`."""
     parent.remove(el)
@@ -59,6 +64,7 @@ def main():
                          "first sung word); re-running replaces it")
     ap.add_argument("--ramp", action="store_true",
                     help="a gradual fade (white On ramping 100 -> 0) instead of the black cut - for a long --secs")
+    ap.add_argument("--smooth", action="store_true", help="a gradual fade that keeps the colours (Brightness blend); best for a long --secs")
     a = ap.parse_args()
     shutil.copyfile(a.xsq, a.xsq + ".preendfade")
     tree = ET.parse(a.xsq)
@@ -76,7 +82,7 @@ def main():
     el = next((x for x in eff if x.get("name") == a.group), None)
     if el is None:
         el = ET.SubElement(eff, "Element", type="model", name=a.group)
-    ref, pal = (add(db, "Effect", FADE_OUT_SETTINGS), add(pals, "ColorPalette", WHITE)) if a.ramp else         (add(db, "Effect", SETTINGS), add(pals, "ColorPalette", PALETTE))
+    ref, pal = (add(db, "Effect", SMOOTH_SETTINGS), add(pals, "ColorPalette", WHITE)) if a.smooth else (add(db, "Effect", FADE_OUT_SETTINGS), add(pals, "ColorPalette", WHITE)) if a.ramp else         (add(db, "Effect", SETTINGS), add(pals, "ColorPalette", PALETTE))
     fin = int(round(a.fade_in * 1000)) // 25 * 25
     if fin:
         fref, fpal = add(db, "Effect", FADE_IN_SETTINGS), add(pals, "ColorPalette", WHITE)
@@ -85,7 +91,7 @@ def main():
         for layer in list(row.findall("EffectLayer")):
             for e in list(layer):
                 rf = e.get("ref")
-                if e.get("name") == "On" and rf is not None and "T_CHOICE_LayerMethod=Min" in (db[int(rf)].text or ""):
+                if e.get("name") == "On" and rf is not None and ("T_CHOICE_LayerMethod=Min" in (db[int(rf)].text or "") or db[int(rf)].text == SMOOTH_SETTINGS):
                     layer.remove(e)
             if len(layer) == 0:
                 row.remove(layer)
@@ -116,7 +122,7 @@ def main():
     with open(a.xsq, "w", encoding="utf-8") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n')
         tree.write(fh, encoding="unicode", xml_declaration=False)
-    print(f"{a.group}: {'white ramp' if a.ramp else 'black'} Min-blend On {start / 1000:.3f}-{end / 1000:.3f} s, last model row"
+    print(f"{a.group}: {'smooth Brightness-blend' if a.smooth else 'white ramp Min-blend' if a.ramp else 'black Min-blend'} On {start / 1000:.3f}-{end / 1000:.3f} s, last model row"
           + (f"; fade-in from black 0-{fin / 1000:.2f} s" if fin else "")
           + (f"; also on {', '.join(also)}" if also else ""))
 

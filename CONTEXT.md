@@ -1,14 +1,14 @@
 # Session Context
 
 ## Current Task
-Aerosmith "Dream On" (2026) is finished in E:\2023\ShowFolder3D (review render v3): 8-bit guitarists, psychedelic bands, blackouts before the drops. Scripts: `scripts/stories/scenes/dream_*.py`, rebuild with `dream_build_prod.sh`.
+Singing ghost projector videos (skill `singing-ghosts`, `scripts/ghost_singers.py`, pushed on `painted-projection`). Ghostbusters with hunter + diva is done: `F:/ShowFolderAI/SongWork/ghostbusters_ghosts/ghostbusters_hunter_diva.mp4`; user approved the 19 s test, full song not reviewed yet.
 
 ## Key Decisions
-- Drops: black, white only on the hit itself, then neon pairs; neon beds under the thin chases; quiet parts at 80 % (`dream_lift.py`).
-- The radio sign's effects sit on submodel rows, outside the whole-house group: cut them for blackouts and the end fade.
-- Vendor mapping is parked (skill `vendor-mapping`, app EasyMapper): engine stays generic, per-show choices in `<show>/show_mapping.json`.
+- Jaw rig on stills, mostly mid mouth positions, no harsh motion. Cast per song: bride, groom, hunter, diva; draw candidates, user picks.
+- Words can come from an old sequence's lyric tracks (`from_xsq.py` in that folder) instead of transcribing.
+- Projector videos stay unmasked; the mask is laid over live in FPP. Free Cloudflare pictures reset 7 pm EST; `--model local` has no limit.
 
 ## Next Steps
-- xLights branch (proposed, not started; source in H:\XlightsSourceDir\xLights): `"camera"` on `exportVideoPreview`, then a `housePreview` command.
-- Optional for Dream On: HD render + YouTube upload (ask first); v2 copies end in `.old20261219204014`.
-- Older: EasyMapper v0.2.2 release when the user says; KISS branch not merged; other uncommitted song scripts in the tree.
+- Ghosts: fit to the house (narrow width, `projection_crop.py`) and test brightness; optional drift-in / look at each other / smoke ending; then lyric-track reading in the script and an MCP tool that starts a render and reports progress. `F:/ShowFolder_GhostSing` not yet opened in xLights.
+- Painted videos: user tests the six in `Projection/For FPP` and the `Projection/Narrow test` set on the house; then cut the others and decide on the other 292.
+- Uncommitted: `nyd_*` scripts, `projection_crop.py`, `comfy_local.py`, streamdeck, others. Older: xLights `housePreview` idea, EasyMapper v0.2.2, KISS branch not merged.

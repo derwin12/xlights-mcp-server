@@ -169,6 +169,12 @@ def mouth(im: Image.Image, shape: str):
 
 
 LOOKS = {
+    "violetshades": {"SKIN": (246, 192, 160), "SKIN_D": (204, 140, 114), "BLUSH": (238, 160, 134),
+                     "HAIR": (92, 54, 38), "HAIR_D": (62, 36, 30), "HAIR_L": (156, 98, 66),
+                     "LIP": (204, 104, 98), "LIP_D": (150, 66, 66), "IRIS": (90, 140, 210), "LASH": (60, 34, 44)},
+    "snowsinger": {"SKIN": (252, 208, 180), "SKIN_D": (214, 158, 132), "BLUSH": (246, 140, 128),
+                   "HAIR": (124, 80, 48), "HAIR_D": (84, 52, 36), "HAIR_L": (196, 142, 88),
+                   "LIP": (206, 92, 92), "LIP_D": (150, 58, 62), "IRIS": (80, 150, 200), "LASH": (52, 32, 26)},
     "stella": {"SKIN": (250, 206, 176), "SKIN_D": (208, 154, 128), "BLUSH": (240, 146, 130),
                "HAIR": (100, 64, 52), "HAIR_D": (64, 40, 38), "HAIR_L": (156, 106, 82),
                "LIP": (206, 84, 84), "LIP_D": (150, 50, 54), "IRIS": (110, 84, 60), "LASH": (48, 30, 30)},
@@ -1767,6 +1773,98 @@ def sienna_extras(im: Image.Image):
         d.line([(x, 21), (x, 23)], fill=(170, 215, 255))
 
 
+def snowsinger_extras(im: Image.Image):
+    """U2 'New Year's Day' (2026-12-30): a singer out in the snow - short brown hair blown up and to one side by the
+    wind, a big turned-up coat collar (slate blue, never black: black is an unlit pixel) and a crimson scarf. Our own character."""
+    im.paste((0, 0, 0, 0), (0, 0, im.width, im.height))
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    coat, coat_l, scarf, scarf_l = (62, 84, 150), (112, 142, 214), (214, 26, 48), (255, 96, 96)
+    d.rectangle([cx - 4, 26, cx + 3, 31], fill=SKIN_D)                                       # neck
+    for x in (cx - 11, cx + 9):                                                             # ears
+        d.rectangle([x, 14, x + 1, 18], fill=SKIN_D)
+    half = {**{y: 9 for y in range(6, 22)}, 22: 9, 23: 8, 24: 8, 25: 7, 26: 7, 27: 6, 28: 5, 29: 3}
+    for y, h in half.items():
+        d.line([(cx - h, y), (cx + h - 1, y)], fill=SKIN)
+    for x in (cx - 8, cx + 6):                                                              # cold cheeks
+        d.rectangle([x, 21, x + 1, 22], fill=BLUSH)
+    d.line([(cx - 1, 19), (cx, 19)], fill=SKIN_D)                                           # nose
+    d.point((cx, 18), fill=SKIN_D)
+    for sx in (-1, 1):                                                                      # turned-up collar beside the jaw
+        a = cx + (sx * 9 if sx > 0 else -10)
+        d.polygon([(a, 31), (a + sx * 9, 31), (a + sx * 7, 22), (a + sx * 3, 20), (a, 25)], fill=coat)
+        d.line([(a + sx * 3, 20), (a, 25), (a, 31)], fill=coat_l)
+    d.rectangle([cx - 8, 29, cx + 7, 31], fill=scarf)
+    d.line([(cx - 8, 29), (cx + 7, 29)], fill=scarf_l)
+    d.rectangle([cx - 11, 7, cx - 9, 14], fill=HAIR)                                        # sides
+    d.rectangle([cx + 8, 7, cx + 10, 14], fill=HAIR)
+    d.ellipse([cx - 11, 1, cx + 10, 13], fill=HAIR)
+    d.polygon([(cx - 8, 12), (cx - 6, 9), (cx + 4, 8), (cx + 8, 12), (cx + 7, 14), (cx - 8, 14)], fill=SKIN)
+    for x, y, u, v in ((-9, 6, -6, -1), (-5, 4, -1, -2), (0, 4, 6, -2), (5, 5, 12, 0), (8, 8, 15, 5)):   # tufts, the wind from the left
+        d.polygon([(cx + x - 2, y + 3), (cx + x + 3, y + 3), (cx + u, v)], fill=HAIR)
+        d.line([(cx + x, y + 1), (cx + u, v)], fill=HAIR_L)
+    for x in (cx - 6, cx - 1, cx + 5):                                                      # strands over the brow
+        d.line([(x, 6), (x + 3, 10)], fill=HAIR_D)
+    for x in (cx - 8, cx + 4):
+        d.line([(x, 11), (x + 3, 11)], fill=HAIR_D)                                         # brows
+
+
+def violetshades_extras(im: Image.Image):
+    """U2 'New Year's Day' v3 (user 2026-12-30, a style picture: "this might be better for the singing face"): a drawn rock singer -
+    dark hair swept up and back, stubble, ear studs, a dark jacket (slate, black is an unlit pixel); the violet wraparound
+    glasses go on after the eyes (violet_glasses)."""
+    im.paste((0, 0, 0, 0), (0, 0, im.width, im.height))
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    coat, coat_l, stub = (58, 62, 96), (110, 118, 170), (196, 138, 112)
+    d.rectangle([cx - 5, 26, cx + 4, 31], fill=SKIN_D)                                       # neck
+    for x in (cx - 12, cx + 10):                                                            # ears
+        d.rectangle([x, 14, x + 1, 19], fill=SKIN_D)
+    half = {**{y: 10 for y in range(5, 22)}, 22: 10, 23: 9, 24: 9, 25: 8, 26: 8, 27: 7, 28: 6, 29: 4}
+    for y, h in half.items():
+        d.line([(cx - h, y), (cx + h - 1, y)], fill=SKIN)
+    for y in range(21, 30):                                                                 # stubble along the jaw and chin
+        h = half[y]
+        for x in range(cx - h, cx + h):
+            if (x - (cx - h) < 3 or (cx + h - 1) - x < 3 or y >= 28) and (x + y) % 2 == 0:
+                d.point((x, y), fill=stub)
+    d.line([(cx - 1, 20), (cx + 1, 20)], fill=SKIN_D)                                       # nose
+    d.point((cx - 12, 20), fill=(255, 226, 120))                                            # ear studs
+    d.point((cx + 11, 20), fill=(255, 255, 255))
+    for sx in (-1, 1):                                                                      # jacket and lapels
+        a = cx + (6 if sx > 0 else -7)
+        d.polygon([(a, 31), (a + sx * 16, 31), (a + sx * 13, 28), (a + sx * 3, 25)], fill=coat)
+        d.line([(a + sx * 3, 25), (a, 31)], fill=coat_l)
+    d.rectangle([cx - 12, 6, cx - 10, 13], fill=HAIR)                                       # short sides
+    d.rectangle([cx + 9, 6, cx + 11, 13], fill=HAIR)
+    d.polygon([(cx - 12, 8), (cx - 11, 3), (cx - 7, 0), (cx + 5, 0), (cx + 10, 3), (cx + 11, 8), (cx + 8, 6), (cx + 3, 5), (cx - 5, 5), (cx - 9, 7)], fill=HAIR)
+    for x, u in ((-8, -8), (-5, -5), (-2, -1), (1, 3), (4, 7), (7, 9)):                     # combed up and back
+        d.line([(cx + x, 5), (cx + u, 1)], fill=HAIR_L)
+    for x in (-6, 0, 5):
+        d.line([(cx + x, 5), (cx + x, 2)], fill=HAIR_D)
+
+
+def violet_glasses(im: Image.Image, closed: bool):
+    """One-piece violet wraparound lens over the eyes, see-through, with a pale rim, a glint and round side studs."""
+    d = ImageDraw.Draw(im)
+    cx = im.width // 2
+    lens = (176, 84, 240)
+    px = im.load()
+    for y in range(11, 20):
+        for x in range(cx - 11, cx + 11):
+            if y >= 18 and abs(x - cx + .5) < 3 or y == 19 and (x < cx - 9 or x > cx + 8):   # nose notch, round corners
+                continue
+            r, g, b = px[x, y][:3]
+            k = .62
+            px[x, y] = (*(round(v * (1 - k) + w * k) for v, w in zip((r, g, b), lens)), 255)
+    d.line([(cx - 11, 11), (cx + 10, 11)], fill=(236, 206, 255))
+    d.line([(cx - 1, 17), (cx, 17)], fill=(236, 206, 255))
+    d.line([(cx + 4, 13), (cx + 6, 13)], fill=(255, 255, 255))
+    d.line([(cx - 9, 13), (cx - 8, 13)], fill=(255, 255, 255))
+    for x in (cx - 12, cx + 10):
+        d.rectangle([x, 13, x + 1, 15], fill=(210, 216, 236))
+
+
 def dreamer_extras(im: Image.Image):
     """Aerosmith 'Dream On' (2026-12-19): a 1970s rock singer - long shaggy brown hair parted in the middle, a fuchsia
     headband with a trailing scarf, aqua beads. Our own drawn character."""
@@ -2019,6 +2117,10 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         cure_extras(im)
     elif LOOK == "cure_flat":
         cure_flat_extras(im)
+    elif LOOK == "snowsinger":
+        snowsinger_extras(im)
+    elif LOOK == "violetshades":
+        violetshades_extras(im)
     elif LOOK == "dreamer":
         dreamer_extras(im)
     elif LOOK == "flo":
@@ -2032,6 +2134,8 @@ def frame(shape: str, closed: bool, W=48, H=32) -> Image.Image:
         flo_glasses(im)
     if LOOK == "metal":
         metal_glasses(im)
+    elif LOOK == "violetshades":
+        violet_glasses(im, closed)
     if LOOK == "cure_flat" and not closed:                             # heavy smoky lids over the top of each eye
         d = ImageDraw.Draw(im)
         cx = im.width // 2

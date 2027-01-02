@@ -8,6 +8,7 @@ Coordinates are layout inches (y up). The dark roof wants big bright shapes; fac
 
 import html
 import math
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -32,6 +33,7 @@ ALL = np.clip((YY - D.BOTTOM) / (WALL[3] - D.BOTTOM), 0, 1)          # 0 at the 
 CX = 160.0                                                           # the roof's middle
 GAPS = [(-2, 65), (209, 264), (123, 139)]                            # bare siding: two wide pieces and a narrow one
 SONG = {}
+WORDS = tuple(float(v) for v in os.environ.get("PROJECTION_WORDS", "0,322").split(","))      # the roof between these inches is for words (projection_crop.py)
 
 
 def setup(name, secs, work):
@@ -237,10 +239,11 @@ def word(im, text, a, b, lo, hi, v=1.0, fill=(255, 255, 255), edge=(4, 4, 30)):
     im[box] = q * (1 - m * v) + m * v * rgb(fill)
 
 
-def roof_line(im, t, words, end, fill=((255, 255, 255),), edge=(4, 4, 30), a=0.0, b=322.0, gap=20.0):
+def roof_line(im, t, words, end, fill=((255, 255, 255),), edge=(4, 4, 30), a=None, b=None, gap=20.0):
     """Words along the roof, each from its own time: [(text, time), ..], all gone at end."""
     if not words[0][1] <= t < end:
         return
+    a, b = WORDS[0] if a is None else a, WORDS[1] if b is None else b
     unit = (b - a - gap * (len(words) - 1)) / sum(len(w) + 0.0 for w, _ in words)
     unit = min(unit, 34.0)
     x = (a + b - unit * sum(len(w) for w, _ in words) - gap * (len(words) - 1)) / 2
